@@ -61,5 +61,14 @@
       "channel": "live",
       "patch": "10.3.0"
     }
+  },
+  {
+    "id": "s55p03-best-gift-ever",
+    "description": "At the start of the trial, you earn 4/5/6 Tokens. The first time you drop an Item of each type, spend 1 Token, then the dropped item is consumed. Then, based on the item's type: - Flashlight: Whenever you pallet-stun the Killer, they are also blinded for 2s. - Fog Vial: Whenever you fast-vault, for 5s, your Scratch Marks disappear 50% faster. - Key: You gain +1 rummage on each chest. - Map: Auras you see for a duration last +1s. - Medkit: While healing another Survivor, you also gain healing progress at 25% speed. - Toolbox: You see the Auras of the 3 Generators closest to each other.",
+    "source": {
+      "url": "https://support.deadbydaylight.com/hc/en-us/articles/56077446887060-10-3-1-Patch-Notes",
+      "channel": "live",
+      "patch": "10.3.1"
+    }
   }
 ]

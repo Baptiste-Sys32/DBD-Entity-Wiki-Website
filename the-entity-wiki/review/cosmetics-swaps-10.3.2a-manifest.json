@@ -1,0 +1,99 @@
+{
+  "asOf": "2026-12-13",
+  "operations": [
+    {
+      "file": "content/cosmetics.json",
+      "path": [
+        "characterSwaps"
+      ],
+      "append": true,
+      "value": {
+        "id": "the-singularity--thing-from-the-stars",
+        "name": "Thing from the Stars",
+        "baseCharacterId": "86c73d92-fb78-4bb5-a517-99fe15a72ebb",
+        "baseCharacterName": "The Singularity",
+        "baseCharacterType": "Killer",
+        "groupKey": "legendary",
+        "groupLabel": "Legendary",
+        "collectionName": "Character swaps",
+        "image": "./dbd_images/cosmetics/character_swaps/the-singularity--thing-from-the-stars.png",
+        "aliases": [
+          "thing from the stars",
+          "legendary",
+          "character swap",
+          "character swaps",
+          "hud swap",
+          "the singularity"
+        ],
+        "sourceKind": "wiki-category",
+        "sourcePage": "HUX-A7-13/Thing from the Stars",
+        "assetProvenance": "official-headshot",
+        "status": "ready",
+        "rarity": "Legendary",
+        "outfitLinkMode": "character_swap",
+        "boundSlots": [],
+        "bindSummary": "",
+        "isLinkedSet": false,
+        "isCharacterSwap": true,
+        "pieceType": "Outfit",
+        "sourceBucket": "Character swaps",
+        "assetFileTitleCandidates": [
+          "File:CC123 charSelect portrait.png"
+        ],
+        "description": "Character swaps outfit for The Singularity"
+      },
+      "source": {
+        "url": "https://deadbydaylight.wiki.gg/wiki/HUX-A7-13/Thing_from_the_Stars",
+        "channel": "live",
+        "patch": "HUX-A7-13/Thing from the Stars"
+      }
+    },
+    {
+      "file": "content/cosmetics.json",
+      "path": [
+        "characterSwaps"
+      ],
+      "append": true,
+      "value": {
+        "id": "sable-ward--grave-robber",
+        "name": "Grave Robber",
+        "baseCharacterId": "69703a45-e940-4e72-8499-37c99562aa22",
+        "baseCharacterName": "Sable Ward",
+        "baseCharacterType": "Survivor",
+        "groupKey": "costume",
+        "groupLabel": "Costume",
+        "collectionName": "Character swaps",
+        "image": "./dbd_images/cosmetics/character_swaps/sable-ward--grave-robber.png",
+        "aliases": [
+          "grave robber",
+          "costume",
+          "character swap",
+          "character swaps",
+          "hud swap",
+          "sable ward"
+        ],
+        "sourceKind": "wiki-category",
+        "sourcePage": "Sable Ward/Grave Robber",
+        "assetProvenance": "official-headshot",
+        "status": "ready",
+        "rarity": "Costume",
+        "outfitLinkMode": "character_swap",
+        "boundSlots": [],
+        "bindSummary": "",
+        "isLinkedSet": false,
+        "isCharacterSwap": true,
+        "pieceType": "Outfit",
+        "sourceBucket": "Character swaps",
+        "assetFileTitleCandidates": [
+          "File:CC122 charSelect portrait.png"
+        ],
+        "description": "Character swaps outfit for Sable Ward"
+      },
+      "source": {
+        "url": "https://deadbydaylight.wiki.gg/wiki/Sable_Ward/Grave_Robber",
+        "channel": "live",
+        "patch": "Sable Ward/Grave Robber"
+      }
+    }
+  ]
+}

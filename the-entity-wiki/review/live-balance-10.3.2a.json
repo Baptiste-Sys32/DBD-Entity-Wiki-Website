@@ -1,0 +1,67 @@
+{
+  "asOf": "2026-12-13",
+  "operations": [
+    {
+      "file": "content/power-mechanics.json",
+      "path": [
+        "the_terrifier_950",
+        "mechanics"
+      ],
+      "before": [
+        "Hold the Secondary Power button to open the Bag of Toys and choose 1 of 2 random Toys, starting a 10 second cooldown",
+        "The 5 single-use Toys (Acid Bottle, Flamethrower, Handgun, Flail, Bike Horn) damage healthy Survivors and inflict Torture on injured Survivors for 40 seconds",
+        "A Tortured Survivor struck by a different Toy is downed, while the same Toy only resets the timer",
+        "Each Torture inflicted grants that Toy 1 Deadliness up to 3; max-Deadliness Toys injure and Torture healthy Survivors and down injured ones",
+        "Taunting a Terrified Survivor within 6 metres, or hooking one, grants every Toy 1 Deadliness and removes Terrified",
+        "Downing a second-stage Survivor with a max-Deadliness Toy opens a 15 second kill window",
+        "The Bike Horn detects Survivors and inflicts Oblivious, the Handgun fires a 120 metre hitscan shot, and the Flail strikes over short obstacles"
+      ],
+      "value": [
+        "Hold the Secondary Power button to open the Bag of Toys and choose 1 of 2 random Toys, starting an 8 second cooldown",
+        "The 5 single-use Toys (Acid Bottle, Flamethrower, Handgun, Flail, Bike Horn) damage healthy Survivors and inflict Torture on injured Survivors for 40 seconds",
+        "A Tortured Survivor struck by a different Toy is downed, while the same Toy only resets the timer",
+        "Endurance blocks Toy damage but no longer prevents Torture, and the most recently applied Torture effect still afflicts the Survivor",
+        "Each Torture inflicted grants that Toy 1 Deadliness up to 3, and reaching the limit raises every other Toy limit by 1 to a maximum of 5; max-Deadliness Toys injure and Torture healthy Survivors and down injured ones",
+        "Taunting a Terrified Survivor within 6 metres, or hooking one, grants every Toy 1 Deadliness and removes Terrified",
+        "Downing a second-stage Survivor with a max-Deadliness Toy opens a 15 second kill window",
+        "The Bike Horn detects Survivors and inflicts Oblivious, the Handgun fires a 120 metre hitscan shot, and the Flail can hit multiple Survivors over short obstacles without obstructions ending the swing"
+      ],
+      "source": {
+        "url": "https://support.deadbydaylight.com/hc/en-us/articles/56324115608596-10-3-2-Patch-Notes",
+        "patch": "10.3.2",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/power-mechanics.json",
+      "path": [
+        "the_judgment_950",
+        "mechanics"
+      ],
+      "before": [
+        "Hold the Power button to control a column of Divine Light, then cast it forward to damage and inflict Heresy",
+        "The longer Divine Light is controlled, the shorter the cast delay and the longer the cast duration; near-misses reveal Killer Instinct; steering curves over 0.8s while Zealous and 0.3s when not Zealous",
+        "Heretics (survivors with Heresy) suffer special skill checks while repairing and can be sent to the Exile from the Dying State; liberated Exiles respawn at least 32m away with 1s of Divine Light immunity",
+        "Exiling a Heretic triggers Zealous for 60 seconds, increasing Divine Light's size, cast duration, and control window",
+        "Survivors repent at Shrines of Judgment to remove Heresy or rescue the Exiled, and taunting The Judgment inflicts Heresy"
+      ],
+      "value": [
+        "Hold the Power button to control a column of Divine Light, then cast it forward to damage and inflict Heresy",
+        "The longer Divine Light is controlled, the shorter the cast delay and the longer the cast duration; near-misses reveal Killer Instinct; cast column control is retained for 0.6s while Zealous",
+        "Heretics (survivors with Heresy) suffer special skill checks while repairing and can be sent to the Exile from the Dying State; liberated Exiles respawn at least 32m away with 1s of Divine Light immunity",
+        "Exiling a Heretic triggers Zealous for 30 seconds, increasing Divine Light's size, cast duration, and control window",
+        "Survivors repent at Shrines of Judgment to remove Heresy or rescue the Exiled, and taunting The Judgment inflicts Heresy"
+      ],
+      "source": {
+        "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137115177",
+        "patch": "10.3.2a",
+        "channel": "live"
+      }
+    }
+  ],
+  "notes": [
+    "Terrifier guide/mechanics: Bag cooldown 10s to 8s, Deadliness maximum 5 (starting cap 3 unchanged), Flail multi-hit, Endurance no longer prevents Torture.",
+    "Judgment mechanics also fixes steering to live 0.6s while Zealous (local text held the reverted 10.1.2 state of 0.8s/0.3s).",
+    "Guide, stats, glossary and database text changes are in git diff for commit applying 10.3.1/10.3.2/Live Balance; sources are BHVR support 10.3.1 and 10.3.2 articles plus the Steam Live Balance announcement."
+  ]
+}
