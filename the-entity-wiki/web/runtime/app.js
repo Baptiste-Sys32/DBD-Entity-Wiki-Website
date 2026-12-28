@@ -22,6 +22,7 @@ var getPerkCode = perkName => {
   }
   return words.map(w => w[0]).join('').toUpperCase();
 };
+var isListedItem = item => item.bloodweb === true && item.role === 'survivor';
 var normalizeSearchText = text => String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
 var compactSearchText = text => text.replace(/[^a-z0-9]+/g, '');
 var getPerkInitials = name => (normalizeSearchText(name).replace(/^(hex|boon|scourge hook|teamwork|invocation):\s*/, '').replace(/'/g, '').match(/[a-z0-9]+/g) || []).map(word => word[0]).join('');
@@ -2983,8 +2984,8 @@ var Navigation = _ref22 => {
       survivors: DATABASE.survivors.length,
       perks: DATABASE.perks.length,
       addons: DATABASE.addons.length,
-      items: DATABASE.items.length,
-      offerings: DATABASE.offerings.length,
+      items: DATABASE.items.filter(isListedItem).length,
+      offerings: DATABASE.offerings.filter(offering => !offering.retired).length,
       realms: DATABASE.realms.length,
       maps: DATABASE.maps.length,
       cosmetics: LAZY_DATA.counts.cosmetics,
@@ -3821,7 +3822,6 @@ var ChaosShuffleView = _ref24 => {
     className: "flex-1"
   }, React.createElement(StandardView, null)));
 };
-var isListedItem = item => item.bloodweb === true && item.role === 'survivor';
 var HomeView = _ref25 => {
   var _randomResult$item, _randomResult$item2, _importPreview$perks, _importPreview$addons;
   var {
