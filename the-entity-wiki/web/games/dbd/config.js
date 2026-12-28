@@ -163,6 +163,8 @@
       worldle: 'Wordle', prestige: 'Prestige', progression: 'Progression', matches: 'Matches',
       favorites: 'Favorites'
     };
+    /* 'quotes' is an old address of the community page. */
+    const KNOWN_VIEWS = new Set(['home', 'quotes', ...ARTICLE_VIEWS, ...Object.keys(SEO_VIEW_LABELS)]);
     const DEFAULT_IMAGES = {
       Killer: './assets/default-killer.png',
       Survivor: './assets/default-survivor.png',

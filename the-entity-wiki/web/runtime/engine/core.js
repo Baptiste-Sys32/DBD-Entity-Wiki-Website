@@ -1,3 +1,8 @@
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == typeof i ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != typeof t || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != typeof i) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
 function asyncGeneratorStep(n, t, e, r, o, a, c) { try { var i = n[a](c), u = i.value; } catch (n) { return void e(n); } i.done ? t(u) : Promise.resolve(u).then(r, o); }
 function _asyncToGenerator(n) { return function () { var t = this, e = arguments; return new Promise(function (r, o) { var a = n.apply(t, e); function _next(n) { asyncGeneratorStep(a, r, o, _next, _throw, "next", n); } function _throw(n) { asyncGeneratorStep(a, r, o, _next, _throw, "throw", n); } _next(void 0); }); }; }
 var triggerHaptic = function () {
@@ -21,16 +26,31 @@ var triggerHaptic = function () {
     return _ref.apply(this, arguments);
   };
 }();
+var ROUTE_CONTEXT_KEYS = ['id', 'search', 'mode', 'tab', 'targetId', 'targetType', 'cosmeticId', 'scroll'];
+var pickRouteContext = raw => {
+  var context = {};
+  ROUTE_CONTEXT_KEYS.forEach(key => {
+    if (raw && raw[key]) context[key] = String(raw[key]);
+  });
+  return context;
+};
+var buildRouteUrl = function buildRouteUrl(view) {
+  var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+  var params = new URLSearchParams();
+  if (view && view !== 'home') params.set('view', view);
+  Object.entries(pickRouteContext(context)).forEach(_ref2 => {
+    var [key, value] = _ref2;
+    return params.set(key, value);
+  });
+  var query = params.toString();
+  return (window.location.pathname || '/') + (query ? "?".concat(query) : '');
+};
 var readLaunchContext = () => {
   try {
     var params = new URLSearchParams(window.location.search || '');
     var hasRoute = ['view', 'search', 'mode', 'tab', 'targetId', 'targetType', 'profileId', 'cosmeticId'].some(key => params.has(key));
     var view = params.get('view') || 'home';
-    var context = {};
-    ['search', 'mode', 'tab', 'targetId', 'targetType', 'id', 'cosmeticId', 'scroll'].forEach(key => {
-      var value = params.get(key);
-      if (value) context[key] = value;
-    });
+    var context = pickRouteContext(Object.fromEntries(params));
     return {
       view,
       context,
@@ -47,5 +67,174 @@ var readLaunchContext = () => {
       hasRoute: false
     };
   }
+};
+var ROUTE_SCROLL_KEY = 'wiki_route_scroll';
+var useWikiRouter = _ref3 => {
+  var {
+    initialView,
+    initialContext,
+    keepAddress,
+    mainRef,
+    onRouteChange
+  } = _ref3;
+  var newKey = () => "".concat(Date.now().toString(36)).concat(Math.random().toString(36).slice(2, 8));
+  var [route, setRoute] = useState(() => {
+    var _window$history$state;
+    var saved = (_window$history$state = window.history.state) === null || _window$history$state === void 0 ? void 0 : _window$history$state.wikiRoute;
+    return {
+      key: (saved === null || saved === void 0 ? void 0 : saved.key) || newKey(),
+      index: (saved === null || saved === void 0 ? void 0 : saved.index) || 0,
+      view: initialView || 'home',
+      context: pickRouteContext(initialContext),
+      restored: Boolean(saved)
+    };
+  });
+  var routeRef = useRef(route);
+  var searchTimer = useRef(null);
+  var onRouteChangeRef = useRef(onRouteChange);
+  onRouteChangeRef.current = onRouteChange;
+  var scrollPositions = useRef(null);
+  if (!scrollPositions.current) {
+    try {
+      scrollPositions.current = JSON.parse(sessionStorage.getItem(ROUTE_SCROLL_KEY)) || {};
+    } catch (e) {
+      scrollPositions.current = {};
+    }
+  }
+  var getScroller = () => {
+    var _mainRef$current;
+    return ((_mainRef$current = mainRef.current) === null || _mainRef$current === void 0 ? void 0 : _mainRef$current.querySelector('.overflow-y-auto')) || null;
+  };
+  var rememberScroll = () => {
+    var scroller = getScroller();
+    if (scroller) scrollPositions.current[routeRef.current.key] = Math.round(scroller.scrollTop);
+  };
+  var writeHistory = function writeHistory(method, entry) {
+    var url = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : buildRouteUrl(entry.view, entry.context);
+    try {
+      window.history[method]({
+        wikiRoute: {
+          key: entry.key,
+          index: entry.index
+        }
+      }, '', url);
+    } catch (e) {}
+  };
+  var flushSearch = () => {
+    if (!searchTimer.current) return;
+    window.clearTimeout(searchTimer.current);
+    searchTimer.current = null;
+    writeHistory('replaceState', routeRef.current);
+  };
+  var showRoute = next => {
+    var _onRouteChangeRef$cur;
+    routeRef.current = next;
+    setRoute(next);
+    (_onRouteChangeRef$cur = onRouteChangeRef.current) === null || _onRouteChangeRef$cur === void 0 || _onRouteChangeRef$cur.call(onRouteChangeRef, next);
+  };
+  var navigate = function navigate(view) {
+    var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var {
+      replace = false
+    } = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : {};
+    flushSearch();
+    var current = routeRef.current;
+    var nextContext = pickRouteContext(context);
+    var sameAddress = buildRouteUrl(view, nextContext) === buildRouteUrl(current.view, current.context);
+    if (sameAddress) {
+      var _onRouteChangeRef$cur2;
+      (_onRouteChangeRef$cur2 = onRouteChangeRef.current) === null || _onRouteChangeRef$cur2 === void 0 || _onRouteChangeRef$cur2.call(onRouteChangeRef, current);
+      return;
+    }
+    rememberScroll();
+    var next = {
+      key: newKey(),
+      index: replace ? current.index : current.index + 1,
+      view,
+      context: nextContext,
+      restored: false
+    };
+    writeHistory(replace ? 'replaceState' : 'pushState', next);
+    showRoute(next);
+  };
+  var syncSearch = value => {
+    var current = routeRef.current;
+    var search = value || '';
+    if ((current.context.search || '') === search) return;
+    routeRef.current = _objectSpread(_objectSpread({}, current), {}, {
+      context: pickRouteContext(_objectSpread(_objectSpread({}, current.context), {}, {
+        search
+      }))
+    });
+    window.clearTimeout(searchTimer.current);
+    searchTimer.current = window.setTimeout(flushSearch, 250);
+  };
+  useEffect(() => {
+    var entry = routeRef.current;
+    writeHistory('replaceState', entry, keepAddress ? window.location.href : undefined);
+    var onPopState = event => {
+      var _event$state;
+      window.clearTimeout(searchTimer.current);
+      searchTimer.current = null;
+      rememberScroll();
+      var saved = (_event$state = event.state) === null || _event$state === void 0 ? void 0 : _event$state.wikiRoute;
+      var {
+        view,
+        context
+      } = readLaunchContext();
+      var next = {
+        key: (saved === null || saved === void 0 ? void 0 : saved.key) || newKey(),
+        index: (saved === null || saved === void 0 ? void 0 : saved.index) || 0,
+        view,
+        context,
+        restored: true
+      };
+      if (!saved) writeHistory('replaceState', next, window.location.href);
+      showRoute(next);
+    };
+    var onPageHide = () => {
+      flushSearch();
+      rememberScroll();
+      try {
+        var recent = Object.entries(scrollPositions.current).slice(-100);
+        sessionStorage.setItem(ROUTE_SCROLL_KEY, JSON.stringify(Object.fromEntries(recent)));
+      } catch (e) {}
+    };
+    window.addEventListener('popstate', onPopState);
+    window.addEventListener('pagehide', onPageHide);
+    return () => {
+      window.removeEventListener('popstate', onPopState);
+      window.removeEventListener('pagehide', onPageHide);
+      window.clearTimeout(searchTimer.current);
+    };
+  }, []);
+  useEffect(() => {
+    var top = route.restored ? scrollPositions.current[route.key] : 0;
+    if (!top || route.context.targetId || route.context.cosmeticId) return undefined;
+    var deadline = Date.now() + 1500;
+    var frame = 0;
+    var stop = () => window.cancelAnimationFrame(frame);
+    var step = () => {
+      var scroller = getScroller();
+      if (scroller) scroller.scrollTop = top;
+      var reached = scroller && Math.abs(scroller.scrollTop - top) < 2;
+      if (!reached && Date.now() < deadline) frame = window.requestAnimationFrame(step);
+    };
+    step();
+    var userEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+    userEvents.forEach(name => window.addEventListener(name, stop, {
+      passive: true
+    }));
+    return () => {
+      stop();
+      userEvents.forEach(name => window.removeEventListener(name, stop));
+    };
+  }, [route.key]);
+  return {
+    route,
+    routeRef,
+    navigate,
+    syncSearch
+  };
 };
 var getNoteKey = (type, id) => "".concat(type, ":").concat(id);

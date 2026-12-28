@@ -633,15 +633,10 @@
     };
     const normalizeUiState = (raw) => {
       const next = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
-      const allowedViews = new Set(['home', 'settings', ...ARTICLE_VIEWS, ...ALL_NAV_OPTIONS.map(option => option.id)]);
       const context = next.context && typeof next.context === 'object' && !Array.isArray(next.context) ? next.context : {};
-      const normalizedContext = {};
-      ['search', 'mode', 'tab', 'targetId', 'targetType', 'id', 'cosmeticId', 'scroll'].forEach((key) => {
-        if (context[key]) normalizedContext[key] = String(context[key]);
-      });
       return {
-        view: allowedViews.has(next.view) ? next.view : 'home',
-        context: normalizedContext,
+        view: KNOWN_VIEWS.has(next.view) ? next.view : 'home',
+        context: pickRouteContext(context),
         perkFilter: String(next.perkFilter || 'All'),
         perkSearch: String(next.perkSearch || '')
       };
@@ -2904,9 +2899,10 @@
         </div>
       );
     };
-    const HomeView = ({ setView, data, theme, builds = [], maps = [], challenges = [], setBuildSeed, perks = [], setBuilds, items = [], addons = [], offerings = [], cosmeticsCatalog = { characterSwaps: [], fullSets: [] }, allCharacters = [], onOpenCharacterProfile, onPerkTap, settings = {} }) => {
+    const HomeView = ({ setView, initialSearch = '', onSearchChange, data, theme, builds = [], maps = [], challenges = [], setBuildSeed, perks = [], setBuilds, items = [], addons = [], offerings = [], cosmeticsCatalog = { characterSwaps: [], fullSets: [] }, allCharacters = [], onOpenCharacterProfile, onPerkTap, settings = {} }) => {
       const { killers = [], survivors = [] } = data || {};
-      const [searchTerm, setSearchTerm] = useState('');
+      const [searchTerm, setSearchTerm] = useState(initialSearch);
+      useEffect(() => { onSearchChange?.(searchTerm); }, [searchTerm]);
       const deferredSearchTerm = useDeferredValue(searchTerm);
       const [results, setResults] = useState([]);
       const [randomResult, setRandomResult] = useState(null);
@@ -4569,11 +4565,12 @@
         </div>
       );
     };
-    const RealmsView = ({ onBack, maps, realms: dbRealms = [], onViewLayout, onOpenRealm, initialSearch = '' }) => {
+    const RealmsView = ({ onBack, maps, realms: dbRealms = [], onViewLayout, onOpenRealm, initialSearch = '', onSearchChange }) => {
       const [mapSearch, setMapSearch] = useState(initialSearch || '');
       useEffect(() => {
         setMapSearch(initialSearch || '');
       }, [initialSearch]);
+      useEffect(() => { onSearchChange?.(mapSearch); }, [mapSearch]);
       const mapsById = useMemo(() => {
         const lookup = new Map();
         (maps || []).forEach(mp => {
@@ -7327,7 +7324,7 @@
         </div>
       );
     };
-    const ItemsView = ({ onBack, items = [], addons = [], killers = [], settings = {}, initialSearch = '', initialMode = 'survivor', initialTargetId = '', initialTargetType = '', favoriteItems = [], favoriteAddons = [], onToggleFavoriteItem, onToggleFavoriteAddon }) => {
+    const ItemsView = ({ onBack, onSearchChange, items = [], addons = [], killers = [], settings = {}, initialSearch = '', initialMode = 'survivor', initialTargetId = '', initialTargetType = '', favoriteItems = [], favoriteAddons = [], onToggleFavoriteItem, onToggleFavoriteAddon }) => {
       const [search, setSearch] = useState(initialSearch);
       const [expandedId, setExpandedId] = useState(null);
       const [mode, setMode] = useState(initialMode);
@@ -7410,6 +7407,7 @@
       useEffect(() => {
         setSearch(initialSearch || '');
       }, [initialSearch]);
+      useEffect(() => { onSearchChange?.(search); }, [search]);
       useEffect(() => {
         setMode(initialMode || 'survivor');
       }, [initialMode]);
@@ -7656,7 +7654,7 @@
         </div>
       );
     };
-    const OfferingsView = ({ onBack, offerings = [], initialSearch = '', initialTargetId = '', favoriteOfferings = [], onToggleFavoriteOffering }) => {
+    const OfferingsView = ({ onBack, onSearchChange, offerings = [], initialSearch = '', initialTargetId = '', favoriteOfferings = [], onToggleFavoriteOffering }) => {
       const [search, setSearch] = useState(initialSearch);
       const [filterRole, setFilterRole] = useState('All');
       const [filterSecret, setFilterSecret] = useState(false);
@@ -7695,6 +7693,7 @@
       useEffect(() => {
         setSearch(initialSearch || '');
       }, [initialSearch]);
+      useEffect(() => { onSearchChange?.(search); }, [search]);
       useEffect(() => {
         if (!targetOffering) return;
         setExpandedId(targetOffering.id);
@@ -10678,31 +10677,36 @@
       );
       const launchContext = useMemo(() => readLaunchContext(), []);
       const initialUiState = useMemo(() => normalizeUiState(loadFromStorage(STORAGE_KEYS.uiState, {})), []);
-      const initialView = launchContext.hasRoute ? (launchContext.view || 'home') : initialUiState.view;
-      const initialViewContext = launchContext.hasRoute ? (launchContext.context || {}) : (initialUiState.context || {});
-      const [currentView, setViewRaw] = useState(initialView || 'home');
-      const [viewContext, setViewContext] = useState(initialViewContext || {});
-      const viewHistoryRef = useRef([{ view: initialView || 'home', context: initialViewContext || {} }]);
+      /* On the web the address decides the page, so "/" is always the main page.
+         The Android app has no address bar and resumes where it was left. */
+      const resumeSaved = isAndroidNative && !launchContext.hasRoute;
       const mainRef = useRef(null);
-      const setView = (view, context = {}) => {
-        setViewContext(context);
-        setViewRaw(view);
-        const history = viewHistoryRef.current;
-        if (history.length === 0 || history[history.length - 1].view !== view) {
-          history.push({ view, context });
-          if (history.length > 50) history.splice(0, history.length - 50);
+      const { route, routeRef, navigate, syncSearch } = useWikiRouter({
+        initialView: resumeSaved ? initialUiState.view : launchContext.view,
+        initialContext: resumeSaved ? initialUiState.context : launchContext.context,
+        keepAddress: !resumeSaved,
+        mainRef,
+        onRouteChange: (next) => {
+          setLayoutMap(null);
+          setPreviewPerk(null);
+          setShowCompareModal(false);
+          setDrawerOpen(false);
+          if (next.view === 'perks') applyPerkSearch(next.context.search || '');
         }
-      };
+      });
+      /* The perk list keeps its last search between visits. */
+      const setView = (view, context = {}, options) => navigate(
+        view,
+        view === 'perks' && !context.search ? { ...context, search: perkSearchRef.current } : context,
+        options
+      );
+      const currentView = route.view;
+      const viewContext = route.context;
+      /* Back and Forward return to the saved position instead of the section. */
+      const scrollSection = route.restored ? null : (viewContext.scroll || null);
       const goBack = () => {
-        const history = viewHistoryRef.current;
-        if (history.length > 1) {
-          history.pop();
-          const prev = history[history.length - 1];
-          setViewContext(prev.context || {});
-          setViewRaw(prev.view);
-        } else if (window.Capacitor?.Plugins?.App) {
-          window.Capacitor.Plugins.App.exitApp();
-        }
+        if (routeRef.current.index > 0) window.history.back();
+        else window.Capacitor?.Plugins?.App?.exitApp();
       };
       useEffect(() => {
         try {
@@ -10710,9 +10714,9 @@
           const viewLabels = SEO_VIEW_LABELS;
           let title = SEO_DEFAULT_TITLE;
           const id = viewContext.id;
+          let entry = null;
           if (id) {
             const pools = [killers, survivors, perks, maps, realms, items, offerings];
-            let entry = null;
             for (const pool of pools) {
               entry = (pool || []).find(e => e && e.id === id) || null;
               if (entry) break;
@@ -10725,7 +10729,20 @@
           } else if (viewLabels[currentView]) {
             title = `${viewLabels[currentView]}${suffix}`;
           }
+          const missing = !KNOWN_VIEWS.has(currentView) || (ARTICLE_VIEWS.includes(currentView) && !entry);
+          if (missing) title = `Page not found${suffix}`;
           document.title = title;
+          /* The server answers 200 for every ?view= address, so missing pages
+             ask search engines not to index them. */
+          let robotsTag = document.querySelector('meta[name="robots"]');
+          if (missing && !robotsTag) {
+            robotsTag = document.createElement('meta');
+            robotsTag.setAttribute('name', 'robots');
+            robotsTag.setAttribute('content', 'noindex');
+            document.head.appendChild(robotsTag);
+          } else if (!missing && robotsTag) {
+            robotsTag.remove();
+          }
           /* Self-referencing canonical per deep link so search engines can
              index ?view= / ?id= pages individually (the sitemap lists these
              URLs). Volatile params (search, tab, scroll, ...) are stripped
@@ -10745,7 +10762,16 @@
         } catch (e) { /* keep default title */ }
       }, [currentView, viewContext]);
       const [perkFilter, setPerkFilter] = useState(initialUiState.perkFilter || 'All');
-      const [perkSearch, setPerkSearch] = useState(initialUiState.perkSearch || '');
+      const [perkSearch, setPerkSearch] = useState(currentView === 'perks' ? (viewContext.search || '') : initialUiState.perkSearch);
+      const perkSearchRef = useRef(perkSearch);
+      const applyPerkSearch = (value) => {
+        perkSearchRef.current = value;
+        setPerkSearch(value);
+      };
+      const changePerkSearch = (value) => {
+        applyPerkSearch(value);
+        if (routeRef.current.view === 'perks') syncSearch(value);
+      };
       const [buildSeed, setBuildSeed] = useState(null);
       const [comparePerks, setComparePerks] = useState([]);
       const [showCompareModal, setShowCompareModal] = useState(false);
@@ -10919,7 +10945,7 @@
         const target = allCharactersById.get(launchContext.profileId);
         if (!target) return;
         const view = (target.type === 'Killer' || target.power) ? 'killer' : 'survivor';
-        setView(view, { id: target.id, ...(launchContext.cosmeticId ? { cosmeticId: launchContext.cosmeticId } : {}) });
+        setView(view, { id: target.id, ...(launchContext.cosmeticId ? { cosmeticId: launchContext.cosmeticId } : {}) }, { replace: true });
       }, [launchContext, allCharactersById]);
       useEffect(() => {
         let cancelled = false;
@@ -11132,7 +11158,7 @@
       };
       const renderContent = () => {
         switch (currentView) {
-          case 'home': return <HomeView setView={setView} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} onOpenCharacterProfile={openCharacterArticle} onPerkTap={openPerkArticle} settings={settings} />;
+          case 'home': return <HomeView setView={setView} initialSearch={viewContext.search || ''} onSearchChange={syncSearch} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} onOpenCharacterProfile={openCharacterArticle} onPerkTap={openPerkArticle} settings={settings} />;
           case 'progression':
             return (
               <ProgressionView
@@ -11191,7 +11217,7 @@
                 </div>
               </div>
             );
-            return <CharacterArticleView character={article} roleCount={articleList.length} cosmeticFocusId={viewContext.cosmeticId || null} scrollSection={viewContext.scroll || null} onHome={() => setView('home')} onOpenList={() => setView(isKillerView ? 'killers' : 'survivors')} onOpenTimeline={() => setView('timeline')} onOpenCommunity={() => setView('communityContent')} allPerks={perks} onPerkTap={openPerkArticle} theme={theme} settings={settings} noteValue={isKillerView ? getEntityNote('killer', article.id) : ''} onNoteChange={(value) => { if (isKillerView) setEntityNote('killer', article.id, value); }} cosmeticsByBaseId={cosmeticsByBaseId} allAddons={addons} />;
+            return <CharacterArticleView character={article} roleCount={articleList.length} cosmeticFocusId={viewContext.cosmeticId || null} scrollSection={scrollSection} onHome={() => setView('home')} onOpenList={() => setView(isKillerView ? 'killers' : 'survivors')} onOpenTimeline={() => setView('timeline')} onOpenCommunity={() => setView('communityContent')} allPerks={perks} onPerkTap={openPerkArticle} theme={theme} settings={settings} noteValue={isKillerView ? getEntityNote('killer', article.id) : ''} onNoteChange={(value) => { if (isKillerView) setEntityNote('killer', article.id, value); }} cosmeticsByBaseId={cosmeticsByBaseId} allAddons={addons} />;
           }
           case 'realm': {
             const realm = (realms || []).find(r => r.id === viewContext.id) || null;
@@ -11204,7 +11230,7 @@
                 </div>
               </div>
             );
-            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} onHome={() => setView('home')} onOpenList={() => setView('realms')} onOpenTimeline={() => setView('timeline')} onOpenRelease={openReleaseArticle} onOpenCharacter={openCharacterArticle} onViewLayout={setLayoutMap} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={viewContext.scroll || null} />;
+            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} onHome={() => setView('home')} onOpenList={() => setView('realms')} onOpenTimeline={() => setView('timeline')} onOpenRelease={openReleaseArticle} onOpenCharacter={openCharacterArticle} onViewLayout={setLayoutMap} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={scrollSection} />;
           }
           case 'release': {
             const release = (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) || null;
@@ -11217,7 +11243,7 @@
                 </div>
               </div>
             );
-            return <ReleaseArticleView release={release} releases={TIMELINE_DATA.releases} realms={realms} killers={killers} survivors={survivors} perks={perks} maps={maps} onHome={() => setView('home')} onOpenList={() => setView('timeline')} onOpenCharacter={openCharacterArticle} onOpenRelease={openReleaseArticle} onOpenRealm={openRealmArticle} scrollSection={viewContext.scroll || null} />;
+            return <ReleaseArticleView release={release} releases={TIMELINE_DATA.releases} realms={realms} killers={killers} survivors={survivors} perks={perks} maps={maps} onHome={() => setView('home')} onOpenList={() => setView('timeline')} onOpenCharacter={openCharacterArticle} onOpenRelease={openReleaseArticle} onOpenRealm={openRealmArticle} scrollSection={scrollSection} />;
           }
           case 'perk': {
             const perk = (perks || []).find(x => x.id === viewContext.id) || null;
@@ -11230,25 +11256,33 @@
                 </div>
               </div>
             );
-            return <PerkArticleView perk={perk} perks={perks} killers={killers} survivors={survivors} onHome={() => setView('home')} onOpenList={() => setView('perks')} onOpenCharacter={openCharacterArticle} onOpenPerk={openPerkArticle} noteValue={getEntityNote('perk', perk.id)} onNoteChange={(value) => setEntityNote('perk', perk.id, value)} settings={settings} scrollSection={viewContext.scroll || null} />;
+            return <PerkArticleView perk={perk} perks={perks} killers={killers} survivors={survivors} onHome={() => setView('home')} onOpenList={() => setView('perks')} onOpenCharacter={openCharacterArticle} onOpenPerk={openPerkArticle} noteValue={getEntityNote('perk', perk.id)} onNoteChange={(value) => setEntityNote('perk', perk.id, value)} settings={settings} scrollSection={scrollSection} />;
           }
-          case 'killers': return <ListView allCharacters={[...killers, ...survivors]} data={visibleKillers} type="Killers" activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={setPerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} onShowPower={openCharacterArticle} favoritePerks={settings.favoriteKillers || []} onToggleFavorite={(id) => toggleFavorite('Killer', id)} onViewProfile={openCharacterArticle} settings={settings} />;
-          case 'survivors': return <ListView allCharacters={[...killers, ...survivors]} data={visibleSurvivors} type="Survivors" activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={setPerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterArticle} settings={settings} />;
-          case 'perks': return <ListView allCharacters={[...killers, ...survivors]} data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={setPerkSearch} onBack={() => setView('home')} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkArticle} onPerkPreview={setPreviewPerk} settings={settings} />;
+          case 'killers': return <ListView allCharacters={[...killers, ...survivors]} data={visibleKillers} type="Killers" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} onShowPower={openCharacterArticle} favoritePerks={settings.favoriteKillers || []} onToggleFavorite={(id) => toggleFavorite('Killer', id)} onViewProfile={openCharacterArticle} settings={settings} />;
+          case 'survivors': return <ListView allCharacters={[...killers, ...survivors]} data={visibleSurvivors} type="Survivors" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterArticle} settings={settings} />;
+          case 'perks': return <ListView allCharacters={[...killers, ...survivors]} data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={changePerkSearch} onBack={() => setView('home')} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkArticle} onPerkPreview={setPreviewPerk} settings={settings} />;
           case 'roulette': return <ChaosShuffleView onBack={() => setView('home')} perks={visiblePerks} killers={visibleKillers} survivors={visibleSurvivors} items={items} addons={visibleAddons} offerings={offerings} settings={settings} ownedOnlyGlobal={settings.ownedOnlyGlobal === true} />;
-          case 'realms': return <RealmsView onBack={() => setView('home')} maps={maps} realms={realms} onViewLayout={setLayoutMap} onOpenRealm={openRealmArticle} initialSearch={viewContext.search || ''} />;
+          case 'realms': return <RealmsView onBack={() => setView('home')} onSearchChange={syncSearch} maps={maps} realms={realms} onViewLayout={setLayoutMap} onOpenRealm={openRealmArticle} initialSearch={viewContext.search || ''} />;
           case 'glossary': return <GlossaryView onBack={() => setView('home')} />;
           case 'prestige': return <PrestigeCalculatorView onBack={() => setView('home')} />;
           case 'gameIcons': return <GameIconsView onBack={() => setView('home')} theme={theme} />;
-          case 'items': return <ItemsView onBack={() => setView('home')} items={items} addons={visibleAddons} killers={visibleKillers} settings={settings} initialSearch={viewContext.search || ''} initialMode={viewContext.mode || 'survivor'} initialTargetId={viewContext.targetId || ''} initialTargetType={viewContext.targetType || ''} favoriteItems={settings.favoriteItems || []} favoriteAddons={settings.favoriteAddons || []} onToggleFavoriteItem={(id) => toggleFavorite('Item', id)} onToggleFavoriteAddon={(id) => toggleFavorite('Addon', id)} />;
-          case 'offerings': return <OfferingsView onBack={() => setView('home')} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
+          case 'items': return <ItemsView onBack={() => setView('home')} onSearchChange={syncSearch} items={items} addons={visibleAddons} killers={visibleKillers} settings={settings} initialSearch={viewContext.search || ''} initialMode={viewContext.mode || 'survivor'} initialTargetId={viewContext.targetId || ''} initialTargetType={viewContext.targetType || ''} favoriteItems={settings.favoriteItems || []} favoriteAddons={settings.favoriteAddons || []} onToggleFavoriteItem={(id) => toggleFavorite('Item', id)} onToggleFavoriteAddon={(id) => toggleFavorite('Addon', id)} />;
+          case 'offerings': return <OfferingsView onBack={() => setView('home')} onSearchChange={syncSearch} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
           case 'communityContent':
           case 'quotes':
             return <CommunityContentView onBack={() => setView('home')} communityContent={communityContent} />;
           case 'timeline': return <TimelineView onBack={() => setView('home')} setView={setView} killers={killers} survivors={survivors} theme={theme} />;
           case 'settings': return <SettingsView onBack={() => setView('home')} settings={settings} setSettings={setSettings} backupSummary={websiteBackupSummary} onCopyBackup={copyWebsiteBackup} onDownloadBackup={downloadWebsiteBackup} onRestoreBackup={restoreWebsiteBackup} isMobile={device.isMobile} />;
           case 'favorites': return <FavoritesView onBack={() => setView('home')} settings={settings} killers={killers} survivors={survivors} perks={perks} items={items} addons={addons} offerings={offerings} toggleFavorite={toggleFavorite} setView={setView} onPerkTap={openPerkArticle} />;
-          default: return <HomeView setView={setView} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} onOpenCharacterProfile={openCharacterArticle} onPerkTap={openPerkArticle} settings={settings} />;
+          default: return (
+            <div className="flex flex-col h-full overflow-y-auto custom-scrollbar">
+              <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
+                <h1 className="cx-title">Page not found</h1>
+                <p className="cx-hatnote">This address does not match any page on the wiki.</p>
+                <p><button type="button" className="cx-alink" onClick={() => setView('home')}>Return to the Main page</button>.</p>
+              </div>
+            </div>
+          );
         }
       };
       return (
@@ -11261,10 +11295,10 @@
         >
           {!device.isMobile && <WikiHeader currentView={currentView} setView={setView} />}
           <SiteFooter currentView={currentView} />
-          {device.isMobile && <WebsiteHeader currentView={currentView} setView={setView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={(currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
+          {device.isMobile && <WebsiteHeader currentView={currentView} setView={setView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={!KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
           <div className="website-workspace relative z-10 flex-1 min-h-0 flex">
-            {!device.isMobile && <Navigation currentView={currentView} setView={setView} theme={theme} isMobile={false} onPerksReset={() => setPerkSearch('')} customNavItems={DEFAULT_SETTINGS.navItems} />}
-            <main ref={mainRef} className="website-main relative flex-1 min-w-0 overflow-hidden"><div key={currentView} className="view-transition h-full">{renderContent()}</div></main>
+            {!device.isMobile && <Navigation currentView={currentView} setView={setView} theme={theme} isMobile={false} onPerksReset={() => changePerkSearch('')} customNavItems={DEFAULT_SETTINGS.navItems} />}
+            <main ref={mainRef} className="website-main relative flex-1 min-w-0 overflow-hidden"><div key={route.key} className="view-transition h-full">{renderContent()}</div></main>
           </div>
           {device.isMobile && (
             <SectionDrawer open={drawerOpen} currentView={currentView} onBrowse={(id) => { setDrawerOpen(false); setView(id); }} onClose={() => setDrawerOpen(false)} />

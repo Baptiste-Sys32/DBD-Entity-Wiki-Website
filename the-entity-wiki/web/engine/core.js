@@ -1,4 +1,4 @@
-/* Wiki Engine - app core: haptics gate, launch-context router input, entity note keys. Game-agnostic; shares globals. */
+/* Wiki Engine - app core: haptics gate, address router, entity note keys. Game-agnostic; shares globals. */
     const triggerHaptic = async (style = 'Medium') => {
       try {
         const stored = localStorage.getItem('dbd_settings_v1');
@@ -12,16 +12,28 @@
       } catch (e) {
       }
     };
+    /* Everything a page needs to be reopened from its address. */
+    const ROUTE_CONTEXT_KEYS = ['id', 'search', 'mode', 'tab', 'targetId', 'targetType', 'cosmeticId', 'scroll'];
+    const pickRouteContext = (raw) => {
+      const context = {};
+      ROUTE_CONTEXT_KEYS.forEach((key) => {
+        if (raw && raw[key]) context[key] = String(raw[key]);
+      });
+      return context;
+    };
+    const buildRouteUrl = (view, context = {}) => {
+      const params = new URLSearchParams();
+      if (view && view !== 'home') params.set('view', view);
+      Object.entries(pickRouteContext(context)).forEach(([key, value]) => params.set(key, value));
+      const query = params.toString();
+      return (window.location.pathname || '/') + (query ? `?${query}` : '');
+    };
     const readLaunchContext = () => {
       try {
         const params = new URLSearchParams(window.location.search || '');
         const hasRoute = ['view', 'search', 'mode', 'tab', 'targetId', 'targetType', 'profileId', 'cosmeticId'].some((key) => params.has(key));
         const view = params.get('view') || 'home';
-        const context = {};
-        ['search', 'mode', 'tab', 'targetId', 'targetType', 'id', 'cosmeticId', 'scroll'].forEach((key) => {
-          const value = params.get(key);
-          if (value) context[key] = value;
-        });
+        const context = pickRouteContext(Object.fromEntries(params));
         return {
           view,
           context,
@@ -32,5 +44,134 @@
       } catch (error) {
         return { view: 'home', context: {}, profileId: '', cosmeticId: '', hasRoute: false };
       }
+    };
+    /* Keeps the browser address, history and current page in step.
+       Pages scroll inside mainRef rather than the window, so the browser cannot
+       restore scroll on Back; positions are kept here, one per history entry. */
+    const ROUTE_SCROLL_KEY = 'wiki_route_scroll';
+    const useWikiRouter = ({ initialView, initialContext, keepAddress, mainRef, onRouteChange }) => {
+      const newKey = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+      const [route, setRoute] = useState(() => {
+        const saved = window.history.state?.wikiRoute;
+        return {
+          key: saved?.key || newKey(),
+          index: saved?.index || 0,
+          view: initialView || 'home',
+          context: pickRouteContext(initialContext),
+          restored: Boolean(saved)
+        };
+      });
+      const routeRef = useRef(route);
+      const searchTimer = useRef(null);
+      const onRouteChangeRef = useRef(onRouteChange);
+      onRouteChangeRef.current = onRouteChange;
+      const scrollPositions = useRef(null);
+      if (!scrollPositions.current) {
+        try { scrollPositions.current = JSON.parse(sessionStorage.getItem(ROUTE_SCROLL_KEY)) || {}; }
+        catch (e) { scrollPositions.current = {}; }
+      }
+      const getScroller = () => mainRef.current?.querySelector('.overflow-y-auto') || null;
+      const rememberScroll = () => {
+        const scroller = getScroller();
+        if (scroller) scrollPositions.current[routeRef.current.key] = Math.round(scroller.scrollTop);
+      };
+      const writeHistory = (method, entry, url = buildRouteUrl(entry.view, entry.context)) => {
+        try {
+          window.history[method]({ wikiRoute: { key: entry.key, index: entry.index } }, '', url);
+        } catch (e) { /* browsers cap rapid history writes; the page still changes */ }
+      };
+      const flushSearch = () => {
+        if (!searchTimer.current) return;
+        window.clearTimeout(searchTimer.current);
+        searchTimer.current = null;
+        writeHistory('replaceState', routeRef.current);
+      };
+      const showRoute = (next) => {
+        routeRef.current = next;
+        setRoute(next);
+        onRouteChangeRef.current?.(next);
+      };
+      const navigate = (view, context = {}, { replace = false } = {}) => {
+        flushSearch();
+        const current = routeRef.current;
+        const nextContext = pickRouteContext(context);
+        const sameAddress = buildRouteUrl(view, nextContext) === buildRouteUrl(current.view, current.context);
+        if (sameAddress) {
+          onRouteChangeRef.current?.(current);
+          return;
+        }
+        rememberScroll();
+        const next = {
+          key: newKey(),
+          index: replace ? current.index : current.index + 1,
+          view,
+          context: nextContext,
+          restored: false
+        };
+        writeHistory(replace ? 'replaceState' : 'pushState', next);
+        showRoute(next);
+      };
+      /* Typing in a page's search box updates its address without adding a
+         history entry, so Back and copied links keep the search. */
+      const syncSearch = (value) => {
+        const current = routeRef.current;
+        const search = value || '';
+        if ((current.context.search || '') === search) return;
+        routeRef.current = { ...current, context: pickRouteContext({ ...current.context, search }) };
+        window.clearTimeout(searchTimer.current);
+        searchTimer.current = window.setTimeout(flushSearch, 250);
+      };
+      useEffect(() => {
+        const entry = routeRef.current;
+        writeHistory('replaceState', entry, keepAddress ? window.location.href : undefined);
+        const onPopState = (event) => {
+          window.clearTimeout(searchTimer.current);
+          searchTimer.current = null;
+          rememberScroll();
+          const saved = event.state?.wikiRoute;
+          const { view, context } = readLaunchContext();
+          const next = { key: saved?.key || newKey(), index: saved?.index || 0, view, context, restored: true };
+          if (!saved) writeHistory('replaceState', next, window.location.href);
+          showRoute(next);
+        };
+        const onPageHide = () => {
+          flushSearch();
+          rememberScroll();
+          try {
+            const recent = Object.entries(scrollPositions.current).slice(-100);
+            sessionStorage.setItem(ROUTE_SCROLL_KEY, JSON.stringify(Object.fromEntries(recent)));
+          } catch (e) { /* scroll memory is optional */ }
+        };
+        window.addEventListener('popstate', onPopState);
+        window.addEventListener('pagehide', onPageHide);
+        return () => {
+          window.removeEventListener('popstate', onPopState);
+          window.removeEventListener('pagehide', onPageHide);
+          window.clearTimeout(searchTimer.current);
+        };
+      }, []);
+      useEffect(() => {
+        const top = route.restored ? scrollPositions.current[route.key] : 0;
+        /* Pages opened on a specific entry scroll to it themselves. */
+        if (!top || route.context.targetId || route.context.cosmeticId) return undefined;
+        /* Lists can take a few frames to reach their full height. */
+        const deadline = Date.now() + 1500;
+        let frame = 0;
+        const stop = () => window.cancelAnimationFrame(frame);
+        const step = () => {
+          const scroller = getScroller();
+          if (scroller) scroller.scrollTop = top;
+          const reached = scroller && Math.abs(scroller.scrollTop - top) < 2;
+          if (!reached && Date.now() < deadline) frame = window.requestAnimationFrame(step);
+        };
+        step();
+        const userEvents = ['wheel', 'touchstart', 'pointerdown', 'keydown'];
+        userEvents.forEach((name) => window.addEventListener(name, stop, { passive: true }));
+        return () => {
+          stop();
+          userEvents.forEach((name) => window.removeEventListener(name, stop));
+        };
+      }, [route.key]);
+      return { route, routeRef, navigate, syncSearch };
     };
     const getNoteKey = (type, id) => `${type}:${id}`;
