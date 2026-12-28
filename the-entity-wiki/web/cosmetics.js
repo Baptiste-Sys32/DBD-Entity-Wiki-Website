@@ -3,17 +3,17 @@ var COSMETICS_CATALOG = {
   "metadata": {
     "sourceDiscoveryGeneratedAt": "2026-10-07T06:45:56.990Z",
     "characterSwapCount": 122,
-    "fullSetCount": 4549,
-    "cosmeticCount": 4549,
+    "fullSetCount": 4543,
+    "cosmeticCount": 4543,
     "linkedFullSetCount": 67,
     "linkedCosmeticCount": 67,
     "fullSetLinkModeCounts": {
-      "unlinked": 4482,
+      "unlinked": 4476,
       "partially_linked": 7,
       "linked": 60
     },
     "cosmeticLinkModeCounts": {
-      "unlinked": 4482,
+      "unlinked": 4476,
       "partially_linked": 7,
       "linked": 60
     },
@@ -12457,7 +12457,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:GK outfit 019.png"
       ],
-      "description": "Jeffrey learned there was an opera about a killer clown being performed in the park.Design inspired by Schmeesky."
+      "description": "Jeffrey learned there was an opera about a killer clown being performed in the park. Design inspired by Schmeesky."
     },
     {
       "id": "the-clown--missing-cat--outfit--gk-outfit-016",
@@ -40765,7 +40765,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:KK outfit 031.png"
       ],
-      "description": "A twisted display of her memories from a school trip to a museum.Designed by Domrebel."
+      "description": "A twisted display of her memories from a school trip to a museum. Designed by Domrebel."
     },
     {
       "id": "the-legion--backstabber-susie--outfit--kk-outfit-034",
@@ -65415,7 +65415,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:K23 outfit 018.png"
       ],
-      "description": "He requested a memorable outfit for his latest music video.Designed by Domrebel."
+      "description": "He requested a memorable outfit for his latest music video. Designed by Domrebel."
     },
     {
       "id": "the-trickster--fire-moon-performer--outfit--k23-outfit-008",
@@ -67721,7 +67721,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:K35 outfit 011.png"
       ],
-      "description": "The biggest kid in the schoolyard had everyone's attention – he told them The Unknown was so scary, it even killed the Big Bad Wolf.Design inspired by DuckieGrumpy."
+      "description": "The biggest kid in the schoolyard had everyone's attention – he told them The Unknown was so scary, it even killed the Big Bad Wolf. Design inspired by DuckieGrumpy."
     },
     {
       "id": "the-unknown--unsolved--outfit--k35-outfit-014",
@@ -67763,7 +67763,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:K35 outfit 014.png"
       ],
-      "description": "The entire police department was on high alert after a detective went missing during a murder investigation.Design inspired by Shyboi."
+      "description": "The entire police department was on high alert after a detective went missing during a murder investigation. Design inspired by Shyboi."
     },
     {
       "id": "the-unknown--sister-sunshine--outfit--k35-outfit-019",
@@ -70382,7 +70382,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:TW outfit 024.png"
       ],
-      "description": "A dark part of him, buried deep inside, emerged from the shadows with a cruel grin.Design inspired by KahChen."
+      "description": "A dark part of him, buried deep inside, emerged from the shadows with a cruel grin. Design inspired by KahChen."
     },
     {
       "id": "the-wraith--stray-cat--outfit--tw-outfit-017",
@@ -89611,178 +89611,6 @@ var COSMETICS_CATALOG = {
       "description": "A trip to Mexico to find and roughen up a police informant."
     },
     {
-      "id": "david-king--beat-cop--outfit--fs-outfit-006",
-      "name": "Beat Cop",
-      "baseCharacterId": "bf7d5108-7017-4428-a012-865b2bc8e72f",
-      "baseCharacterName": "David King",
-      "baseCharacterType": "Survivor",
-      "groupKey": "cosmetic",
-      "groupLabel": "SAW",
-      "collectionName": "CAREER COP",
-      "image": "./dbd_images/cosmetics/full_sets/david-king--beat-cop--outfit--fs-outfit-006.png",
-      "aliases": [
-        "beat cop",
-        "career cop",
-        "saw",
-        "outfit",
-        "david king",
-        "head",
-        "body",
-        "legs",
-        "unlinked",
-        "unlinked outfit"
-      ],
-      "sourceKind": "wiki-collection-page",
-      "sourcePage": "SAW Collection",
-      "assetProvenance": "official-outfit-icon",
-      "status": "ready",
-      "rarity": "Very Rare",
-      "outfitLinkMode": "unlinked",
-      "boundSlots": [
-        "Head",
-        "Body",
-        "Legs"
-      ],
-      "bindSummary": "Head + Body + Legs",
-      "isLinkedSet": false,
-      "isCharacterSwap": false,
-      "pieceType": "Outfit",
-      "sourceBucket": "SAW",
-      "assetFileTitleCandidates": [
-        "File:FS outfit 006.png"
-      ],
-      "description": "Before he was a Detective, Tapp walked the beat, like most other cops."
-    },
-    {
-      "id": "david-king--undercover-cop--outfit--fs-outfit-007",
-      "name": "Undercover Cop",
-      "baseCharacterId": "bf7d5108-7017-4428-a012-865b2bc8e72f",
-      "baseCharacterName": "David King",
-      "baseCharacterType": "Survivor",
-      "groupKey": "cosmetic",
-      "groupLabel": "SAW",
-      "collectionName": "CAREER COP",
-      "image": "./dbd_images/cosmetics/full_sets/david-king--undercover-cop--outfit--fs-outfit-007.png",
-      "aliases": [
-        "undercover cop",
-        "career cop",
-        "saw",
-        "outfit",
-        "david king",
-        "head",
-        "body",
-        "legs",
-        "unlinked",
-        "unlinked outfit"
-      ],
-      "sourceKind": "wiki-collection-page",
-      "sourcePage": "SAW Collection",
-      "assetProvenance": "official-outfit-icon",
-      "status": "ready",
-      "rarity": "Very Rare",
-      "outfitLinkMode": "unlinked",
-      "boundSlots": [
-        "Head",
-        "Body",
-        "Legs"
-      ],
-      "bindSummary": "Head + Body + Legs",
-      "isLinkedSet": false,
-      "isCharacterSwap": false,
-      "pieceType": "Outfit",
-      "sourceBucket": "SAW",
-      "assetFileTitleCandidates": [
-        "File:FS outfit 007.png"
-      ],
-      "description": "Detective Tapp has had a long and varied career, including time undercover."
-    },
-    {
-      "id": "david-king--grill-champ--outfit--fs-outfit-010",
-      "name": "Grill Champ",
-      "baseCharacterId": "bf7d5108-7017-4428-a012-865b2bc8e72f",
-      "baseCharacterName": "David King",
-      "baseCharacterType": "Survivor",
-      "groupKey": "cosmetic",
-      "groupLabel": "SAW",
-      "collectionName": "The Book of Saw",
-      "image": "./dbd_images/cosmetics/full_sets/david-king--grill-champ--outfit--fs-outfit-010.png",
-      "aliases": [
-        "grill champ",
-        "the book of saw",
-        "saw",
-        "outfit",
-        "david king",
-        "head",
-        "body",
-        "legs",
-        "unlinked",
-        "unlinked outfit"
-      ],
-      "sourceKind": "wiki-collection-page",
-      "sourcePage": "SAW Collection",
-      "assetProvenance": "official-outfit-icon",
-      "status": "ready",
-      "rarity": "Very Rare",
-      "outfitLinkMode": "unlinked",
-      "boundSlots": [
-        "Head",
-        "Body",
-        "Legs"
-      ],
-      "bindSummary": "Head + Body + Legs",
-      "isLinkedSet": false,
-      "isCharacterSwap": false,
-      "pieceType": "Outfit",
-      "sourceBucket": "SAW",
-      "assetFileTitleCandidates": [
-        "File:FS outfit 010.png"
-      ],
-      "description": "What could be if David Tapp gave up his obsession of Jigsaw? Perhaps he could finally relax and enjoy the summer days."
-    },
-    {
-      "id": "david-king--crisis-ready--outfit--fs-outfit-008",
-      "name": "Crisis Ready",
-      "baseCharacterId": "bf7d5108-7017-4428-a012-865b2bc8e72f",
-      "baseCharacterName": "David King",
-      "baseCharacterType": "Survivor",
-      "groupKey": "cosmetic",
-      "groupLabel": "SAW",
-      "collectionName": "TRUE SWINE",
-      "image": "./dbd_images/cosmetics/full_sets/david-king--crisis-ready--outfit--fs-outfit-008.png",
-      "aliases": [
-        "crisis ready",
-        "true swine",
-        "saw",
-        "outfit",
-        "david king",
-        "head",
-        "body",
-        "legs",
-        "unlinked",
-        "unlinked outfit"
-      ],
-      "sourceKind": "wiki-collection-page",
-      "sourcePage": "SAW Collection",
-      "assetProvenance": "official-outfit-icon",
-      "status": "ready",
-      "rarity": "Very Rare",
-      "outfitLinkMode": "unlinked",
-      "boundSlots": [
-        "Head",
-        "Body",
-        "Legs"
-      ],
-      "bindSummary": "Head + Body + Legs",
-      "isLinkedSet": false,
-      "isCharacterSwap": false,
-      "pieceType": "Outfit",
-      "sourceBucket": "SAW",
-      "assetFileTitleCandidates": [
-        "File:FS outfit 008.png"
-      ],
-      "description": "Learning advanced tactics and improving crisis management skills at a police retreat. Being prepared requires hours of training and practice."
-    },
-    {
       "id": "david-king--enforcer--outfit--dk-outfit-009",
       "name": "Enforcer",
       "baseCharacterId": "bf7d5108-7017-4428-a012-865b2bc8e72f",
@@ -90351,7 +90179,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:FS Torso009.png"
       ],
-      "description": "Body cosmetic for Detective Tapp"
+      "description": "There was something suspicious nagging him. He couldn't focus on anything else, not even taking a well-deserved break during holidays; he had to investigate the matter further."
     },
     {
       "id": "detective-tapp--bloody-ballistic-vest--body--fs-torso01-p01",
@@ -98786,7 +98614,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:S24 outfit 019.png"
       ],
-      "description": "Inspired by a memory of her trip to Montreal.Designed by Domrebel."
+      "description": "Inspired by a memory of her trip to Montreal. Designed by Domrebel."
     },
     {
       "id": "elodie-rakoto--seeker-of-secrets--outfit--s24-outfit-023",
@@ -105789,7 +105617,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:FM outfit 029.png"
       ],
-      "description": "She took some time off after a tournament to enjoy Montreal.Designed by Domrebel."
+      "description": "She took some time off after a tournament to enjoy Montreal. Designed by Domrebel."
     },
     {
       "id": "feng-min--gone-forgotten--outfit--fm-outfit-002-04",
@@ -107693,7 +107521,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:S37 outfit 025.png"
       ],
-      "description": "Gabriel was surprised to find a Space Rider comic at the ship’s store. He held the old book and couldn't help but smile.Design inspired by vrgabriel_."
+      "description": "Gabriel was surprised to find a Space Rider comic at the ship’s store. He held the old book and couldn't help but smile. Design inspired by vrgabriel_."
     },
     {
       "id": "gabriel-soma--mending-magic--outfit--s37-outfit-018",
@@ -109693,7 +109521,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:S31 outfit 024.png"
       ],
-      "description": "Uncle Stefan set her sights on an abandoned medieval garden, rumored to have been tended by a notorious occultist.Design inspired by Ace."
+      "description": "Uncle Stefan set her sights on an abandoned medieval garden, rumored to have been tended by a notorious occultist. Design inspired by Ace."
     },
     {
       "id": "haddie-kaur--queen-s-ball-attire--outfit--s31-outfit-025",
@@ -116522,7 +116350,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:MS outfit 027.png"
       ],
-      "description": "Amid pulsing music and flashing lights, Jane hit the catwalk as the featured guest of Fashion Week.Design inspired by Brewster1121."
+      "description": "Amid pulsing music and flashing lights, Jane hit the catwalk as the featured guest of Fashion Week. Design inspired by Brewster1121."
     },
     {
       "id": "jane-romero--home-at-last--outfit--ms-outfit-026",
@@ -140962,7 +140790,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:NK outfit 026.png"
       ],
-      "description": "She came upon a flea market stall operated by a global art collective.Designed by Domrebel."
+      "description": "She came upon a flea market stall operated by a global art collective. Designed by Domrebel."
     },
     {
       "id": "nea-karlsson--virtual-skater--outfit--nk-outfit-032",
@@ -147254,7 +147082,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:S41 outfit 014.png"
       ],
-      "description": "She devoted multiple episodes of her radio show to uncover a serial killer the press called Little Red.Design inspired by DuckieGrumpy."
+      "description": "She devoted multiple episodes of her radio show to uncover a serial killer the press called Little Red. Design inspired by DuckieGrumpy."
     },
     {
       "id": "sable-ward--reflections-in-red--outfit--s41-outfit-021",
@@ -147380,7 +147208,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:S41 outfit 019.png"
       ],
-      "description": "The Rose Killer’s abandoned house was not far from her place. It was a once-in-a-lifetime chance and she took it.Design inspired by Fairy Kun."
+      "description": "The Rose Killer’s abandoned house was not far from her place. It was a once-in-a-lifetime chance and she took it. Design inspired by Fairy Kun."
     },
     {
       "id": "sable-ward--sassy-guest--outfit--s41-outfit-020",
@@ -155191,7 +155019,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:S34 outfit 014.png"
       ],
-      "description": "He discovered his gloomy but colorful attire at an abandoned workshop while exploring the Lost Realms.Designed by Domrebel."
+      "description": "He discovered his gloomy but colorful attire at an abandoned workshop while exploring the Lost Realms. Designed by Domrebel."
     },
     {
       "id": "vittorio-toscano--alluring-haven--outfit--s34-outfit-017",
@@ -160180,7 +160008,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:S25 outfit 021.png"
       ],
-      "description": "Yun-jin found herself alone in the gym, riding a stationary bike while music blasted from the speakers.Design inspired by Smutchyyy."
+      "description": "Yun-jin found herself alone in the gym, riding a stationary bike while music blasted from the speakers. Design inspired by Smutchyyy."
     },
     {
       "id": "yun-jin-lee--photoshoot-pyjamas--outfit--s25-outfit-011",
@@ -168191,7 +168019,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:UK outfit 021.png"
       ],
-      "description": "Caleb downed his bourbon, his scarred face cast in shadow. His quarry hadn't recognized him, but he and his men were already on edge.Design inspired by Trip."
+      "description": "Caleb downed his bourbon, his scarred face cast in shadow. His quarry hadn't recognized him, but he and his men were already on edge. Design inspired by Trip."
     },
     {
       "id": "kate-denson--the-slayer--outfit--gs-outfit-042",
@@ -168226,7 +168054,7 @@ var COSMETICS_CATALOG = {
       "assetFileTitleCandidates": [
         "File:GS outfit 042.png"
       ],
-      "description": "Kate Denson winced as her savings dwindled, but her manager swore the music video was a career-making investment.Design inspired by TinaBeans."
+      "description": "Kate Denson winced as her savings dwindled, but her manager swore the music video was a career-making investment. Design inspired by TinaBeans."
     },
     {
       "id": "the-deathslinger--dust-devil--head--uk-head021",
@@ -172407,41 +172235,6 @@ var COSMETICS_CATALOG = {
       "description": "He'd put on this sweater and head to the nearest rundown bar to drown his sorrows."
     },
     {
-      "id": "david-king--wary-greetings--body--fs-torso009",
-      "name": "Wary Greetings",
-      "baseCharacterId": "bf7d5108-7017-4428-a012-865b2bc8e72f",
-      "baseCharacterName": "David King",
-      "baseCharacterType": "Survivor",
-      "groupKey": "cosmetic",
-      "groupLabel": "Ugly Sweaters",
-      "collectionName": "Ugly Sweaters",
-      "image": "./dbd_images/cosmetics/full_sets/david-king--wary-greetings--body--fs-torso009.png",
-      "aliases": [
-        "wary greetings",
-        "ugly sweaters",
-        "body",
-        "david king",
-        "unlinked",
-        "unlinked outfit"
-      ],
-      "sourceKind": "wiki-collection-page",
-      "sourcePage": "Ugly Sweaters Collection",
-      "assetProvenance": "official-piece-icon",
-      "status": "ready",
-      "rarity": "Rare",
-      "outfitLinkMode": "unlinked",
-      "boundSlots": [],
-      "bindSummary": "",
-      "isLinkedSet": false,
-      "isCharacterSwap": false,
-      "pieceType": "Body",
-      "sourceBucket": "Ugly Sweaters",
-      "assetFileTitleCandidates": [
-        "File:FS Torso009.png"
-      ],
-      "description": "There was something suspicious nagging him. He couldn't focus on anything else, not even taking a well-deserved break during holidays; he had to investigate the matter further."
-    },
-    {
       "id": "felix-richter--holiday-formal--body--s23-torso009",
       "name": "Holiday Formal",
       "baseCharacterId": "038f08fb-503a-4e82-81aa-cd83c45c2357",
@@ -172510,41 +172303,6 @@ var COSMETICS_CATALOG = {
         "File:S24 Torso007.png"
       ],
       "description": "A sweater for a girl fixated on her goal, wherever it takes her."
-    },
-    {
-      "id": "zarina-kassir--snap-snap-sweater--body--us-torso011",
-      "name": "Snap Snap Sweater",
-      "baseCharacterId": "fb437383-7baa-4242-af8c-cf9da40718e1",
-      "baseCharacterName": "Zarina Kassir",
-      "baseCharacterType": "Survivor",
-      "groupKey": "cosmetic",
-      "groupLabel": "Ugly Sweaters",
-      "collectionName": "Ugly Sweaters",
-      "image": "./dbd_images/cosmetics/full_sets/zarina-kassir--snap-snap-sweater--body--us-torso011.png",
-      "aliases": [
-        "snap snap sweater",
-        "ugly sweaters",
-        "body",
-        "zarina kassir",
-        "unlinked",
-        "unlinked outfit"
-      ],
-      "sourceKind": "wiki-collection-page",
-      "sourcePage": "Ugly Sweaters Collection",
-      "assetProvenance": "official-piece-icon",
-      "status": "ready",
-      "rarity": "Rare",
-      "outfitLinkMode": "unlinked",
-      "boundSlots": [],
-      "bindSummary": "",
-      "isLinkedSet": false,
-      "isCharacterSwap": false,
-      "pieceType": "Body",
-      "sourceBucket": "Ugly Sweaters",
-      "assetFileTitleCandidates": [
-        "File:US Torso011.png"
-      ],
-      "description": "The camera’s ready and Zarina’s on the record these holidays."
     },
     {
       "id": "cheryl-mason--sweater-of-metatron--body--s22-torso009",
