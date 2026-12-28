@@ -4133,7 +4133,7 @@
                       return null;
                     }
                     return (
-                      <table className="cx-wikitable">
+                      <div className="cx-tablewrap"><table className="cx-wikitable">
                         <caption>Latest releases from the lore timeline</caption>
                         <thead>
                           <tr><th>Release</th><th>Date</th><th>Summary</th><th></th></tr>
@@ -4151,7 +4151,7 @@
                             </tr>
                           ))}
                         </tbody>
-                      </table>
+                      </table></div>
                     );
                   })()}
                 </section>
@@ -4652,7 +4652,7 @@
                     ) : (item.owner || 'Universal')}
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>{item.type}</td>
-                  <td>{item.description ? <PerkDescriptionBlock perk={item} settings={settings} accentColor="var(--link)" className="inline" lineClassName="leading-relaxed" /> : '\u2014'}</td>
+                  <td className="cx-effect">{item.description ? <PerkDescriptionBlock perk={item} settings={settings} accentColor="var(--link)" className="inline" lineClassName="leading-relaxed" /> : '\u2014'}</td>
                   <td className="cx-star">
                     {onToggleFavoriteFn && (
                       <button type="button" onClick={(e) => { e.stopPropagation(); onToggleFavoriteFn(); }} aria-label="Toggle favorite" className={isFavorite ? 'cx-star-on' : undefined}>
@@ -7631,7 +7631,7 @@
 <div className="pb-32 space-y-3 -mx-6 px-6">
             {mode === 'survivor' && (
               filteredItems.length === 0 ? <div className="text-center text-zinc-500 mt-12">No items found.</div> :
-              <table className="cx-wikitable">
+              <div className="cx-tablewrap"><table className="cx-wikitable">
                 <thead><tr><SortTh label="Item" sortKey="name" activeKey={itemSort.key} dir={itemSort.dir} defaultDir="asc" onSort={handleItemSort} /><SortTh label="Rarity" sortKey="rarity" activeKey={itemSort.key} dir={itemSort.dir} defaultDir="desc" onSort={handleItemSort} /><th>Effect</th><th aria-hidden="true"></th></tr></thead><tbody>
                 {filteredItems.map(item => {
                   const isExpanded = expandedId === item.id;
@@ -7717,7 +7717,7 @@
                     </React.Fragment>
                   );
                 })}
-              </tbody></table>
+              </tbody></table></div>
             )}
             {mode === 'killer' && (
               filteredKillers.length === 0 ? <div className="text-center text-zinc-500 mt-12">No killers found.</div> :

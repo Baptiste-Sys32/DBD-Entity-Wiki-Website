@@ -12,7 +12,7 @@ var WikiHeaderSearchPortal = _ref => {
   var isDesktop = typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches;
   if (isDesktop && slot) return ReactDOM.createPortal(children, slot);
   return React.createElement("div", {
-    className: "sticky top-0 z-20 px-6 pb-4 pt-1 pointer-events-none"
+    className: "cx-search-sticky sticky z-20 px-6 pb-4 pointer-events-none"
   }, React.createElement("div", {
     className: "relative max-w-3xl mx-auto pointer-events-auto"
   }, children));
