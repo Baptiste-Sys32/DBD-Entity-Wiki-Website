@@ -13,8 +13,6 @@ const DATA_PATH = path.join(WEB_ROOT, 'data.js');
 const COSMETICS_DATA_PATH = path.join(WEB_ROOT, 'cosmetics.js');
 const COMMUNITY_CONTENT_DATA_PATH = path.join(WEB_ROOT, 'community-content.js');
 const WORLDLE_DATA_PATH = path.join(WEB_ROOT, 'worldle-data.js');
-const CAPACITOR_CONFIG_PATH = path.join(ROOT, 'capacitor.config.json');
-const ANDROID_MANIFEST_PATH = path.join(ROOT, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
 const ENGINE_DIR = path.join(WEB_ROOT, 'engine');
 const GAMES_DIR = path.join(WEB_ROOT, 'games');
 
@@ -137,23 +135,6 @@ function auditHtml(indexHtml, extraSources) {
       if (pattern.test(code)) fail(`${message} in web/${name}.`);
     });
   });
-}
-
-function auditCapacitorConfig() {
-  const config = JSON.parse(fs.readFileSync(CAPACITOR_CONFIG_PATH, 'utf8'));
-  if (config.webDir !== 'web') {
-    fail(`capacitor.config.json should point to "web", found "${config.webDir}".`);
-  }
-  if (config.server && config.server.url) {
-    fail('capacitor.config.json has server.url configured, which breaks the offline bundle contract.');
-  }
-}
-
-function auditAndroidManifest() {
-  const manifest = fs.readFileSync(ANDROID_MANIFEST_PATH, 'utf8');
-  if (/android\.permission\.INTERNET/.test(manifest)) {
-    fail('AndroidManifest.xml declares android.permission.INTERNET, which breaks the strict offline contract.');
-  }
 }
 
 function auditRoutes(indexHtml) {
@@ -381,8 +362,6 @@ function main() {
   const communityContent = parseCommunityContentData();
   const worldleData = parseWorldleData();
   auditHtml(indexHtml, extraSources);
-  auditCapacitorConfig();
-  auditAndroidManifest();
   auditRoutes(bundleText);
   auditRequiredFiles(indexHtml, extraSources);
   auditLazyData(database);

@@ -61,8 +61,7 @@ Sitemap: `node scripts/build-sitemap.js [--check]
 
 - **Generic, reuse unchanged**: `atomic-write.js`, `build-runtime.js`,
   `network-resilience.js`, `text-format.js`, `web-source.js`,
-  `deploy-pages.sh`, `upload-r2-assets.sh`, `prepare-android-release-assets.js`
-  (parameterize asset dir per game).
+  `deploy-pages.sh`, `upload-r2-assets.sh`.
 - **Config-driven, pass per-game args**: `build-data.js`, `build-sitemap.js`,
   `parity-check.js`, `verify-offline-runtime.js` (scans `web/engine/` +
   `web/games/` too), `sync-all-updates.js`, `audit-cosmetics.js`,
@@ -78,7 +77,6 @@ Sitemap: `node scripts/build-sitemap.js [--check]
   `sync-approved-update.js`, `build-og-cover.py`.
 - **Checks**: `maintenance.test.js` and `smoke-test.py` (run by CI),
   `hardening-browser.py`, `maintenance-browser.py`, `popup-browser.py`.
-- **Retired, do not run**: `sync-perk-descriptions.py`. Use `sync-descriptions.js`.
 
 How to apply a game update: [`review/maintenance-workflow.md`](review/maintenance-workflow.md).
 

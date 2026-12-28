@@ -22,6 +22,7 @@ settings in `web/games/dbd/config.js`. See `the-entity-wiki/ADAPTER.md`.
 | killer, survivor | CharacterArticleView | power, perks, add-ons, lore, chronicle and cosmetics sections; killer notes; focus on one cosmetic through `cosmeticId` |
 | perk | PerkArticleView | description, "Works Well With", notes |
 | realm | RealmArticleView | maps, characters introduced alongside, chronicle, notes |
+| map | MapArticleView | layouts, overview, other maps in the realm, characters introduced alongside, notes. Notes saved under a map's older IDs still show |
 | release | ReleaseArticleView | what each release added |
 | items | ItemsView | survivor items and killer add-ons, search, type filter, favorites, target highlight |
 | offerings | OfferingsView | role filter, search, favorites, target highlight |
