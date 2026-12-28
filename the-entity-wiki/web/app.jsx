@@ -8192,7 +8192,7 @@
       { label: 'SpookyLoopz (YouTube)', context: 'High-level killer guides and decision-making demos. Link-out only.', url: 'https://www.youtube.com/@SpookyLoopz', sourceType: 'video' },
       { label: 'DBDGuide', context: 'Codes, perk tier lists and counter guides. Link-out only.', url: 'https://dbdguide.com/', sourceType: 'guides' }
     ];
-    const CommunityContentView = ({ communityContent }) => {
+    const CommunityContentView = ({ communityContent, allPerks = [], settings = {} }) => {
       const [activeTab, setActiveTab] = useState('addons');
       const [addonSearch, setAddonSearch] = useState('');
       const [selectedKillerKey, setSelectedKillerKey] = useState('');
@@ -8376,6 +8376,13 @@
         () => activePerkDetailsLookup.get(toLookupKey(selectedBuildPerkName)) || null,
         [activePerkDetailsLookup, selectedBuildPerkName]
       );
+
+      // The builds source lags behind game patches, so prefer the site's own perk text.
+      const selectedSitePerk = useMemo(() => {
+        const key = toLookupKey(selectedBuildPerkName);
+        if (!key) return null;
+        return allPerks.find((perk) => [perk.name].concat(perk.aliases || []).some((label) => toLookupKey(label) === key)) || null;
+      }, [allPerks, selectedBuildPerkName]);
 
       const characterEntries = useMemo(() => {
         if (characterRole === 'survivor') {
@@ -8612,7 +8619,9 @@
                           <>
                             <p className="text-white font-semibold text-sm">{selectedBuildPerkDetails.name}</p>
                             <p className="text-[11px] text-zinc-500">Obtained from: {selectedBuildPerkDetails.obtainedFrom || 'Unknown'}</p>
-                            <p className="text-xs text-zinc-300 leading-relaxed break-words whitespace-normal">{selectedBuildPerkDetails.descriptionText || 'No perk description available in this saved record.'}</p>
+                            {selectedSitePerk
+                              ? <PerkDescriptionBlock perk={selectedSitePerk} settings={settings} className="space-y-1" lineClassName="text-xs text-zinc-300 leading-relaxed break-words whitespace-normal" />
+                              : <p className="text-xs text-zinc-300 leading-relaxed break-words whitespace-normal">{selectedBuildPerkDetails.descriptionText || 'No perk description available in this saved record.'}</p>}
                             {(selectedBuildPerkDetails.links || []).length > 0 && (
                               <div className="flex flex-wrap gap-2 pt-1">
                                 {selectedBuildPerkDetails.links.map((link) => (
@@ -11340,7 +11349,7 @@
           case 'offerings': return <OfferingsView onSearchChange={syncSearch} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
           case 'communityContent':
           case 'quotes':
-            return <CommunityContentView communityContent={communityContent} />;
+            return <CommunityContentView communityContent={communityContent} allPerks={perks} settings={settings} />;
           case 'timeline': return <TimelineView setView={setView} killers={killers} survivors={survivors} theme={theme} />;
           case 'settings': return <SettingsView settings={settings} setSettings={setSettings} backupSummary={websiteBackupSummary} onCopyBackup={copyWebsiteBackup} onDownloadBackup={downloadWebsiteBackup} onRestoreBackup={restoreWebsiteBackup} isMobile={device.isMobile} />;
           case 'favorites': return <FavoritesView settings={settings} killers={killers} survivors={survivors} perks={perks} items={items} addons={addons} offerings={offerings} toggleFavorite={toggleFavorite} setView={setView} onPerkTap={openPerkArticle} />;
