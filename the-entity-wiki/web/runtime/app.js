@@ -689,15 +689,10 @@ var normalizeMatchPrefs = raw => {
 };
 var normalizeUiState = raw => {
   var next = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
-  var allowedViews = new Set(['home', 'settings', ...ARTICLE_VIEWS, ...ALL_NAV_OPTIONS.map(option => option.id)]);
   var context = next.context && typeof next.context === 'object' && !Array.isArray(next.context) ? next.context : {};
-  var normalizedContext = {};
-  ['search', 'mode', 'tab', 'targetId', 'targetType', 'id', 'cosmeticId', 'scroll'].forEach(key => {
-    if (context[key]) normalizedContext[key] = String(context[key]);
-  });
   return {
-    view: allowedViews.has(next.view) ? next.view : 'home',
-    context: normalizedContext,
+    view: KNOWN_VIEWS.has(next.view) ? next.view : 'home',
+    context: pickRouteContext(context),
     perkFilter: String(next.perkFilter || 'All'),
     perkSearch: String(next.perkSearch || '')
   };
@@ -3798,6 +3793,8 @@ var HomeView = _ref24 => {
   var _randomResult$item, _randomResult$item2, _importPreview$perks, _importPreview$addons;
   var {
     setView,
+    initialSearch = '',
+    onSearchChange,
     data,
     theme,
     builds = [],
@@ -3822,7 +3819,10 @@ var HomeView = _ref24 => {
     killers = [],
     survivors = []
   } = data || {};
-  var [searchTerm, setSearchTerm] = useState('');
+  var [searchTerm, setSearchTerm] = useState(initialSearch);
+  useEffect(() => {
+    onSearchChange === null || onSearchChange === void 0 || onSearchChange(searchTerm);
+  }, [searchTerm]);
   var deferredSearchTerm = useDeferredValue(searchTerm);
   var [results, setResults] = useState([]);
   var [randomResult, setRandomResult] = useState(null);
@@ -5898,12 +5898,16 @@ var RealmsView = _ref27 => {
     realms: dbRealms = [],
     onViewLayout,
     onOpenRealm,
-    initialSearch = ''
+    initialSearch = '',
+    onSearchChange
   } = _ref27;
   var [mapSearch, setMapSearch] = useState(initialSearch || '');
   useEffect(() => {
     setMapSearch(initialSearch || '');
   }, [initialSearch]);
+  useEffect(() => {
+    onSearchChange === null || onSearchChange === void 0 || onSearchChange(mapSearch);
+  }, [mapSearch]);
   var mapsById = useMemo(() => {
     var lookup = new Map();
     (maps || []).forEach(mp => {
@@ -9631,6 +9635,7 @@ var GlossaryView = _ref38 => {
 var ItemsView = _ref39 => {
   var {
     onBack,
+    onSearchChange,
     items = [],
     addons = [],
     killers = [],
@@ -9731,6 +9736,9 @@ var ItemsView = _ref39 => {
   useEffect(() => {
     setSearch(initialSearch || '');
   }, [initialSearch]);
+  useEffect(() => {
+    onSearchChange === null || onSearchChange === void 0 || onSearchChange(search);
+  }, [search]);
   useEffect(() => {
     setMode(initialMode || 'survivor');
   }, [initialMode]);
@@ -10090,6 +10098,7 @@ var ItemsView = _ref39 => {
 var OfferingsView = _ref40 => {
   var {
     onBack,
+    onSearchChange,
     offerings = [],
     initialSearch = '',
     initialTargetId = '',
@@ -10133,6 +10142,9 @@ var OfferingsView = _ref40 => {
   useEffect(() => {
     setSearch(initialSearch || '');
   }, [initialSearch]);
+  useEffect(() => {
+    onSearchChange === null || onSearchChange === void 0 || onSearchChange(search);
+  }, [search]);
   useEffect(() => {
     if (!targetOffering) return;
     setExpandedId(targetOffering.id);
@@ -14418,39 +14430,39 @@ var App = () => {
   var communityContent = useMemo(() => normalizeCommunityContentSnapshot(typeof COMMUNITY_CONTENT === 'undefined' ? {} : COMMUNITY_CONTENT), []);
   var launchContext = useMemo(() => readLaunchContext(), []);
   var initialUiState = useMemo(() => normalizeUiState(loadFromStorage(STORAGE_KEYS.uiState, {})), []);
-  var initialView = launchContext.hasRoute ? launchContext.view || 'home' : initialUiState.view;
-  var initialViewContext = launchContext.hasRoute ? launchContext.context || {} : initialUiState.context || {};
-  var [currentView, setViewRaw] = useState(initialView || 'home');
-  var [viewContext, setViewContext] = useState(initialViewContext || {});
-  var viewHistoryRef = useRef([{
-    view: initialView || 'home',
-    context: initialViewContext || {}
-  }]);
+  var resumeSaved = isAndroidNative && !launchContext.hasRoute;
   var mainRef = useRef(null);
+  var {
+    route,
+    routeRef,
+    navigate,
+    syncSearch
+  } = useWikiRouter({
+    initialView: resumeSaved ? initialUiState.view : launchContext.view,
+    initialContext: resumeSaved ? initialUiState.context : launchContext.context,
+    keepAddress: !resumeSaved,
+    mainRef,
+    onRouteChange: next => {
+      setLayoutMap(null);
+      setPreviewPerk(null);
+      setShowCompareModal(false);
+      setDrawerOpen(false);
+      if (next.view === 'perks') applyPerkSearch(next.context.search || '');
+    }
+  });
   var setView = function setView(view) {
     var context = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-    setViewContext(context);
-    setViewRaw(view);
-    var history = viewHistoryRef.current;
-    if (history.length === 0 || history[history.length - 1].view !== view) {
-      history.push({
-        view,
-        context
-      });
-      if (history.length > 50) history.splice(0, history.length - 50);
-    }
+    var options = arguments.length > 2 ? arguments[2] : undefined;
+    return navigate(view, view === 'perks' && !context.search ? _objectSpread(_objectSpread({}, context), {}, {
+      search: perkSearchRef.current
+    }) : context, options);
   };
+  var currentView = route.view;
+  var viewContext = route.context;
+  var scrollSection = route.restored ? null : viewContext.scroll || null;
   var goBack = () => {
     var _window$Capacitor6;
-    var history = viewHistoryRef.current;
-    if (history.length > 1) {
-      history.pop();
-      var prev = history[history.length - 1];
-      setViewContext(prev.context || {});
-      setViewRaw(prev.view);
-    } else if ((_window$Capacitor6 = window.Capacitor) !== null && _window$Capacitor6 !== void 0 && (_window$Capacitor6 = _window$Capacitor6.Plugins) !== null && _window$Capacitor6 !== void 0 && _window$Capacitor6.App) {
-      window.Capacitor.Plugins.App.exitApp();
-    }
+    if (routeRef.current.index > 0) window.history.back();else (_window$Capacitor6 = window.Capacitor) === null || _window$Capacitor6 === void 0 || (_window$Capacitor6 = _window$Capacitor6.Plugins) === null || _window$Capacitor6 === void 0 || (_window$Capacitor6 = _window$Capacitor6.App) === null || _window$Capacitor6 === void 0 || _window$Capacitor6.exitApp();
   };
   useEffect(() => {
     try {
@@ -14458,9 +14470,9 @@ var App = () => {
       var viewLabels = SEO_VIEW_LABELS;
       var title = SEO_DEFAULT_TITLE;
       var id = viewContext.id;
+      var entry = null;
       if (id) {
         var pools = [killers, survivors, perks, maps, realms, items, offerings];
-        var entry = null;
         for (var pool of pools) {
           entry = (pool || []).find(e => e && e.id === id) || null;
           if (entry) break;
@@ -14472,7 +14484,18 @@ var App = () => {
       } else if (viewLabels[currentView]) {
         title = "".concat(viewLabels[currentView]).concat(suffix);
       }
+      var missing = !KNOWN_VIEWS.has(currentView) || ARTICLE_VIEWS.includes(currentView) && !entry;
+      if (missing) title = "Page not found".concat(suffix);
       document.title = title;
+      var robotsTag = document.querySelector('meta[name="robots"]');
+      if (missing && !robotsTag) {
+        robotsTag = document.createElement('meta');
+        robotsTag.setAttribute('name', 'robots');
+        robotsTag.setAttribute('content', 'noindex');
+        document.head.appendChild(robotsTag);
+      } else if (!missing && robotsTag) {
+        robotsTag.remove();
+      }
       var siteBase = SEO_SITE_BASE;
       var canonical = siteBase + '/';
       if (currentView && currentView !== 'home') {
@@ -14488,7 +14511,16 @@ var App = () => {
     } catch (e) {}
   }, [currentView, viewContext]);
   var [perkFilter, setPerkFilter] = useState(initialUiState.perkFilter || 'All');
-  var [perkSearch, setPerkSearch] = useState(initialUiState.perkSearch || '');
+  var [perkSearch, setPerkSearch] = useState(currentView === 'perks' ? viewContext.search || '' : initialUiState.perkSearch);
+  var perkSearchRef = useRef(perkSearch);
+  var applyPerkSearch = value => {
+    perkSearchRef.current = value;
+    setPerkSearch(value);
+  };
+  var changePerkSearch = value => {
+    applyPerkSearch(value);
+    if (routeRef.current.view === 'perks') syncSearch(value);
+  };
   var [buildSeed, setBuildSeed] = useState(null);
   var [comparePerks, setComparePerks] = useState([]);
   var [showCompareModal, setShowCompareModal] = useState(false);
@@ -14686,7 +14718,9 @@ var App = () => {
       id: target.id
     }, launchContext.cosmeticId ? {
       cosmeticId: launchContext.cosmeticId
-    } : {}));
+    } : {}), {
+      replace: true
+    });
   }, [launchContext, allCharactersById]);
   useEffect(() => {
     var cancelled = false;
@@ -14936,6 +14970,8 @@ var App = () => {
       case 'home':
         return React.createElement(HomeView, {
           setView: setView,
+          initialSearch: viewContext.search || '',
+          onSearchChange: syncSearch,
           data: {
             killers: visibleKillers,
             survivors: visibleSurvivors,
@@ -15050,7 +15086,7 @@ var App = () => {
             character: article,
             roleCount: articleList.length,
             cosmeticFocusId: viewContext.cosmeticId || null,
-            scrollSection: viewContext.scroll || null,
+            scrollSection: scrollSection,
             onHome: () => setView('home'),
             onOpenList: () => setView(isKillerView ? 'killers' : 'survivors'),
             onOpenTimeline: () => setView('timeline'),
@@ -15098,7 +15134,7 @@ var App = () => {
             onViewLayout: setLayoutMap,
             noteValue: getEntityNote('realm', realm.id),
             onNoteChange: value => setEntityNote('realm', realm.id, value),
-            scrollSection: viewContext.scroll || null
+            scrollSection: scrollSection
           });
         }
       case 'release':
@@ -15130,7 +15166,7 @@ var App = () => {
             onOpenCharacter: openCharacterArticle,
             onOpenRelease: openReleaseArticle,
             onOpenRealm: openRealmArticle,
-            scrollSection: viewContext.scroll || null
+            scrollSection: scrollSection
           });
         }
       case 'perk':
@@ -15161,7 +15197,7 @@ var App = () => {
             noteValue: getEntityNote('perk', perk.id),
             onNoteChange: value => setEntityNote('perk', perk.id, value),
             settings: settings,
-            scrollSection: viewContext.scroll || null
+            scrollSection: scrollSection
           });
         }
       case 'killers':
@@ -15169,11 +15205,12 @@ var App = () => {
           allCharacters: [...killers, ...survivors],
           data: visibleKillers,
           type: "Killers",
+          onSearchChange: syncSearch,
           activeFilter: "All",
           setActiveFilter: () => {},
           allPerks: perks,
           setView: setView,
-          onPerkSelect: setPerkSearch,
+          onPerkSelect: changePerkSearch,
           initialSearch: viewContext.search || '',
           buildsByOwner: buildsByOwner,
           onCreateBuildSeed: setBuildSeed,
@@ -15190,11 +15227,12 @@ var App = () => {
           allCharacters: [...killers, ...survivors],
           data: visibleSurvivors,
           type: "Survivors",
+          onSearchChange: syncSearch,
           activeFilter: "All",
           setActiveFilter: () => {},
           allPerks: perks,
           setView: setView,
-          onPerkSelect: setPerkSearch,
+          onPerkSelect: changePerkSearch,
           initialSearch: viewContext.search || '',
           buildsByOwner: buildsByOwner,
           onCreateBuildSeed: setBuildSeed,
@@ -15214,7 +15252,7 @@ var App = () => {
           activeFilter: perkFilter,
           setActiveFilter: setPerkFilter,
           initialSearch: perkSearch,
-          onSearchChange: setPerkSearch,
+          onSearchChange: changePerkSearch,
           onBack: () => setView('home'),
           comparePerks: comparePerks,
           onPerkLongPress: togglePerkCompare,
@@ -15239,6 +15277,7 @@ var App = () => {
       case 'realms':
         return React.createElement(RealmsView, {
           onBack: () => setView('home'),
+          onSearchChange: syncSearch,
           maps: maps,
           realms: realms,
           onViewLayout: setLayoutMap,
@@ -15261,6 +15300,7 @@ var App = () => {
       case 'items':
         return React.createElement(ItemsView, {
           onBack: () => setView('home'),
+          onSearchChange: syncSearch,
           items: items,
           addons: visibleAddons,
           killers: visibleKillers,
@@ -15277,6 +15317,7 @@ var App = () => {
       case 'offerings':
         return React.createElement(OfferingsView, {
           onBack: () => setView('home'),
+          onSearchChange: syncSearch,
           offerings: offerings,
           initialSearch: viewContext.search || '',
           initialTargetId: viewContext.targetId || '',
@@ -15323,28 +15364,19 @@ var App = () => {
           onPerkTap: openPerkArticle
         });
       default:
-        return React.createElement(HomeView, {
-          setView: setView,
-          data: {
-            killers: visibleKillers,
-            survivors: visibleSurvivors,
-            perks: visiblePerks
-          },
-          theme: theme,
-          builds: builds,
-          maps: maps,
-          challenges: (progression === null || progression === void 0 ? void 0 : progression.challenges) || [],
-          setBuildSeed: setBuildSeed,
-          perks: visiblePerks,
-          items: items,
-          addons: visibleAddons,
-          offerings: offerings,
-          cosmeticsCatalog: cosmeticsCatalogForDisplay,
-          allCharacters: [...killers, ...survivors],
-          onOpenCharacterProfile: openCharacterArticle,
-          onPerkTap: openPerkArticle,
-          settings: settings
-        });
+        return React.createElement("div", {
+          className: "flex flex-col h-full overflow-y-auto custom-scrollbar"
+        }, React.createElement("div", {
+          className: "cx-article w-full max-w-[1280px] mx-auto min-h-full"
+        }, React.createElement("h1", {
+          className: "cx-title"
+        }, "Page not found"), React.createElement("p", {
+          className: "cx-hatnote"
+        }, "This address does not match any page on the wiki."), React.createElement("p", null, React.createElement("button", {
+          type: "button",
+          className: "cx-alink",
+          onClick: () => setView('home')
+        }, "Return to the Main page"), ".")));
     }
   };
   return React.createElement("div", {
@@ -15362,7 +15394,7 @@ var App = () => {
     currentView: currentView,
     setView: setView,
     onOpenDrawer: () => setDrawerOpen(true),
-    titleOverride: (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null
+    titleOverride: !KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null
   }), React.createElement("div", {
     className: "website-workspace relative z-10 flex-1 min-h-0 flex"
   }, !device.isMobile && React.createElement(Navigation, {
@@ -15370,13 +15402,13 @@ var App = () => {
     setView: setView,
     theme: theme,
     isMobile: false,
-    onPerksReset: () => setPerkSearch(''),
+    onPerksReset: () => changePerkSearch(''),
     customNavItems: DEFAULT_SETTINGS.navItems
   }), React.createElement("main", {
     ref: mainRef,
     className: "website-main relative flex-1 min-w-0 overflow-hidden"
   }, React.createElement("div", {
-    key: currentView,
+    key: route.key,
     className: "view-transition h-full"
   }, renderContent()))), device.isMobile && React.createElement(SectionDrawer, {
     open: drawerOpen,
