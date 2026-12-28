@@ -1,0 +1,223 @@
+{
+  "asOf": "2026-12-28",
+  "operations": [
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Legion",
+        "powerBlurb"
+      ],
+      "before": "Feral Frenzy runs 11 seconds at 5.6 m/s plus 0.24 m/s per chain hit, adding 8m of terror radius and extra field of view. Vaults take 0.9 seconds and slashes cool 1 second on hit or 0.225 on miss. Ending frenzy causes 2.5 seconds of fatigue at 2.3 m/s before a 13 second recharge. Deep Wound bleeds 20 seconds, needing 10 seconds self mend or 6 seconds helped.",
+      "value": "Feral Frenzy runs 11 seconds at 5.4 m/s plus 0.24 m/s per chain hit, adding 8m of terror radius and extra field of view. Vaults take 0.9 seconds and slashes cool 1 second on hit or 0.225 on miss. Ending frenzy causes 2.5 seconds of fatigue at 2.3 m/s before a 14 second recharge. Deep Wound bleeds 20 seconds, needing 10 seconds self mend or 6 seconds helped.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Legion",
+        "advancedAs"
+      ],
+      "before": "Path frenzies through generator pairs 15 to 25m apart so each hit adds 0.24 m/s toward the next target. Count hits: after tagging three survivors, save duration to return for the down rather than hunting a fresh fourth across the map. Use 0.9 second frenzy vaults at shack and jungle gyms to skip slow animations and keep speed. Run generator regression plus anti-heal so mending teams fall behind while you recharge 13 seconds. Do not double-tap early in one frenzy unless all nearby targets are tagged, since wasted time lets wounds get mended. Frenzy length and mend times came through 10.1.1 unchanged, so tempo play keeps working exactly as practiced.",
+      "value": "Path frenzies through generator pairs 15 to 25m apart so each hit adds 0.24 m/s toward the next target. Count hits: after tagging three survivors, save duration to return for the down rather than hunting a fresh fourth across the map. Use 0.9 second frenzy vaults at shack and jungle gyms to skip slow animations and keep speed. Run generator regression plus anti-heal so mending teams fall behind while you recharge 14 seconds. Do not double-tap early in one frenzy unless all nearby targets are tagged, since wasted time lets wounds get mended. Frenzy length and mend times came through 10.1.1 unchanged, so tempo play keeps working exactly as practiced.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Legion",
+        "verifiedPatch"
+      ],
+      "before": "10.3.2a",
+      "value": "10.3.2b",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Judgment",
+        "powerBlurb"
+      ],
+      "before": "Will of the Gods controls Divine Light that moves at 7-12 m/s while steered and fires at 12-35 m/s after commit, with a 0.6 metre radius and 48 metre survivor aura read. Longer control cuts cast delay and extends the 0.7-1 second burn. Hits add Heresy, and taunts or exit lingering also add Heresy. Heretics face regressing skill checks and can repent at two active Shrines. Exiling a downed Heretic grants 30 seconds of Zealous, while near misses still reveal Killer Instinct.",
+      "value": "Will of the Gods controls Divine Light that moves at 7-12 m/s while steered and fires at 12-35 m/s after commit, with a 0.6 metre radius and 48 metre survivor aura read. Longer control cuts cast delay and extends the 0.7-1 second burn. Hits add Heresy, and taunts or exit lingering also add Heresy. Heretics face regressing skill checks and can repent at two active Shrines. Exiling a downed Heretic grants 45 seconds of Zealous, while near misses still reveal Killer Instinct.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Judgment",
+        "killerTips"
+      ],
+      "before": "Cast down lanes survivors must use. Hold control to line the column on jungle gym exits and corridor mouths, since longer control shortens delay and lengthens burn. Aim for near misses to farm Killer Instinct info even without hits. Exile Heretics in dying state for 30 seconds Zealous, then spend it on the next chase. Watch Shrines to punish repents and block exits late.",
+      "value": "Cast down lanes survivors must use. Hold control to line the column on jungle gym exits and corridor mouths, since longer control shortens delay and lengthens burn. Aim for near misses to farm Killer Instinct info even without hits. Exile Heretics in dying state for 45 seconds Zealous, then spend it on the next chase. Watch Shrines to punish repents and block exits late.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Judgment",
+        "advancedAs"
+      ],
+      "before": "Treat each cast as lane denial. Pre aim at gen exits, hook approaches and shack windows, steer at 7-12 m/s to force a dodge, then commit so the 12-35 m/s fling catches the corrected path. Obstructed speed drops to 70 percent, so avoid firing through clutter. After Exile, take the 30 second Zealous window to chain corridor casts instead of camping Shrines. Leaving forces survivors to split between gens, cures and rescue. Run aura plus regression to find grouped targets. Timeless edge is required path control. Patch note: as of 10.1.1 curve window is 0.6 seconds while Zealous, so practice curved lane seals and short corridor snaps.",
+      "value": "Treat each cast as lane denial. Pre aim at gen exits, hook approaches and shack windows, steer at 7-12 m/s to force a dodge, then commit so the 12-35 m/s fling catches the corrected path. Obstructed speed drops to 70 percent, so avoid firing through clutter. After Exile, take the 45 second Zealous window to chain corridor casts instead of camping Shrines. Leaving forces survivors to split between gens, cures and rescue. Run aura plus regression to find grouped targets. Timeless edge is required path control. Patch note: as of 10.1.1 curve window is 0.6 seconds while Zealous, so practice curved lane seals and short corridor snaps.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Judgment",
+        "verifiedPatch"
+      ],
+      "before": "10.3.2a",
+      "value": "10.3.2b",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Mastermind",
+        "powerBlurb"
+      ],
+      "before": "Virulent Bound holds 2 tokens that recharge every 5 seconds, cut by 0.75 seconds per Uroboros infection, and fires a 15 m/s dash, with a 0.5-second first Bound near 7 meters and a 1-second chained second Bound near 14 meters inside a 2-second window. Grabs infect survivors with Uroboros at 20 charges plus 0.8 per second toward 100, where critical infection slows victims 4 percent. Six supply cases hold sprays that cure but scream your location.",
+      "value": "Virulent Bound holds 2 tokens that recharge every 5 seconds, cut by 0.55 seconds per Uroboros infection, and fires a 15 m/s dash, with a 0.5-second first Bound near 7 meters and a 1-second chained second Bound near 14 meters inside a 2-second window. Grabs infect survivors with Uroboros at 20 charges plus 0.8 per second toward 100, where critical infection slows victims 4 percent. Six supply cases hold sprays that cure but scream your location.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Mastermind",
+        "verifiedPatch"
+      ],
+      "before": "10.3.2a",
+      "value": "10.3.2b",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Skull Merchant",
+        "powerBlurb"
+      ],
+      "before": "Eyes in the Sky starts with 6 drones that sweep 10-meter zones at 120 degrees per second, with beams visible inside 16 meters. Three scans across the 2.5-second immunity gaps Lock On: healthy victims take damage while injured ones gain Deep Wound, Broken, and a 45-second Claw Trap. Trapped survivors scanned again suffer 10 percent Hindered for 3 seconds plus 3 seconds of Killer Instinct. Hacking disables drones for 20 seconds, Disabled drones can no longer be recalled, and recalling an active drone grants 8 seconds Undetectable.",
+      "value": "Eyes in the Sky starts with 6 drones that sweep 10-meter zones at 120 degrees per second, with beams visible inside 16 meters. Three scans across the 2.5-second immunity gaps Lock On: healthy victims take damage while injured ones gain Deep Wound, Broken, and a 45-second Claw Trap. Trapped survivors scanned again suffer 10 percent Hindered for 4 seconds plus 4 seconds of Killer Instinct. Hacking disables drones for 20 seconds, Disabled drones can no longer be recalled, and recalling an active drone grants 8 seconds Undetectable.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/killer-guides.json",
+      "path": [
+        "The Skull Merchant",
+        "verifiedPatch"
+      ],
+      "before": "10.3.2a",
+      "value": "10.3.2b",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/database.json",
+      "path": [
+        "items",
+        {
+          "id": "2f12bd4c-2557-4c53-bc92-a46b34938476"
+        },
+        "description"
+      ],
+      "before": "Inspired by the dark mangas created by her father, The Skull Merchant relentlessly hunts her prey using the latest in surveillance technology.\n\nThe Skull Merchant begins the match with six Drones. Press the Power button to deploy a Drone. Recalling a Drone grants Undetectable for 8 seconds. Once detected by a scan line, a Survivor gains scan immunity and cannot be detected by other scan lines for a few seconds.\n\nSurvivors can attempt to hack Drones. Failure partially fills their Lock On meter; Success disables the Drone for 20 seconds.\n\nSPECIAL ABILITY: RADAR\n\nPress the Ability Button to open a Radar to see the locations of Survivors detected by Drones and those with Claw Traps. The Radar can be used to change a Drone's rotation direction or to recall a Drone.\n\nWhen a Survivor is detected by a Drone shortly after its deployment or change in rotation, The Skull Merchant gains 5% Haste for 8 seconds.\n\nSPECIAL EFFECT: LOCK ON\n\nThe Lock On meter fills when scanned by a Drone and when failing to disable a Drone. When the meter is full, the Survivor receives a Claw Trap, becomes Injured, and suffers from the Broken status effect. Additional scans briefly apply a 10% Hindered status effect for 3 seconds.\n\nA Claw Trap broadcasts the Survivor’s location to the Killer and is only removed when its battery dies.",
+      "value": "Inspired by the dark mangas created by her father, The Skull Merchant relentlessly hunts her prey using the latest in surveillance technology.\n\nThe Skull Merchant begins the match with six Drones. Press the Power button to deploy a Drone. Recalling a Drone grants Undetectable for 8 seconds. Once detected by a scan line, a Survivor gains scan immunity and cannot be detected by other scan lines for a few seconds.\n\nSurvivors can attempt to hack Drones. Failure partially fills their Lock On meter; Success disables the Drone for 20 seconds.\n\nSPECIAL ABILITY: RADAR\n\nPress the Ability Button to open a Radar to see the locations of Survivors detected by Drones and those with Claw Traps. The Radar can be used to change a Drone's rotation direction or to recall a Drone.\n\nWhen a Survivor is detected by a Drone shortly after its deployment or change in rotation, The Skull Merchant gains 5% Haste for 8 seconds.\n\nSPECIAL EFFECT: LOCK ON\n\nThe Lock On meter fills when scanned by a Drone and when failing to disable a Drone. When the meter is full, the Survivor receives a Claw Trap, becomes Injured, and suffers from the Broken status effect. Additional scans briefly apply a 10% Hindered status effect for 4 seconds.\n\nA Claw Trap broadcasts the Survivor’s location to the Killer and is only removed when its battery dies.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/power-mechanics.json",
+      "path": [
+        "the_judgment_950",
+        "mechanics"
+      ],
+      "before": [
+        "Hold the Power button to control a column of Divine Light, then cast it forward to damage and inflict Heresy",
+        "The longer Divine Light is controlled, the shorter the cast delay and the longer the cast duration; near-misses reveal Killer Instinct; cast column control is retained for 0.6s while Zealous",
+        "Heretics (survivors with Heresy) suffer special skill checks while repairing and can be sent to the Exile from the Dying State; liberated Exiles respawn at least 32m away with 1s of Divine Light immunity",
+        "Exiling a Heretic triggers Zealous for 30 seconds, increasing Divine Light's size, cast duration, and control window",
+        "Survivors repent at Shrines of Judgment to remove Heresy or rescue the Exiled, and taunting The Judgment inflicts Heresy"
+      ],
+      "value": [
+        "Hold the Power button to control a column of Divine Light, then cast it forward to damage and inflict Heresy",
+        "The longer Divine Light is controlled, the shorter the cast delay and the longer the cast duration; near-misses reveal Killer Instinct; cast column control is retained for 0.6s while Zealous",
+        "Heretics (survivors with Heresy) suffer special skill checks while repairing and can be sent to the Exile from the Dying State; liberated Exiles respawn at least 32m away with 1s of Divine Light immunity",
+        "Exiling a Heretic triggers Zealous for 45 seconds, increasing Divine Light's size, cast duration, and control window",
+        "Survivors repent at Shrines of Judgment to remove Heresy or rescue the Exiled, and taunting The Judgment inflicts Heresy"
+      ],
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/glossary.json",
+      "path": [
+        15,
+        "items",
+        17,
+        "def"
+      ],
+      "before": "The Judgment's aimed beam (Will of the Gods): longer control means shorter cast delay and longer duration, 8s cooldown; near-misses reveal Survivors with Killer Instinct.",
+      "value": "The Judgment's aimed beam (Will of the Gods): longer control means shorter cast delay and longer duration, 7s cooldown; near-misses reveal Survivors with Killer Instinct.",
+      "source": {
+        "url": "https://store.steampowered.com/news/app/381210/view/716798261583677551",
+        "patch": "10.3.2b",
+        "channel": "live"
+      }
+    }
+  ],
+  "notes": [
+    "Live Balance Update of 2026-12-17 (wiki label 10.3.2b).",
+    "Exact values cross-checked in perfectly-nintendo.com, consolepcgaming.com and timesaver.gg.",
+    "Skull Merchant Drone Inspection angle 20 to 30 has no local field, so nothing to change."
+  ]
+}
