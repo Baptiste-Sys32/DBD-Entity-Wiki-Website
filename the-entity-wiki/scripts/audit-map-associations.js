@@ -8,11 +8,10 @@ const crypto = require('crypto');
 const { spawnSync } = require('child_process');
 const { getImageInfo } = require('./cosmetics-shared');
 const { fetchTextWithRetry, fetchBinaryWithRetry, fetchJsonWithRetry } = require('./network-resilience');
-const { parseHensCallouts, buildMapCandidates, normalizeKey, encodePathSegments } = require('./sync-map-layouts');
+const { parseHensCallouts, buildMapCandidates, normalizeKey, fetchHensImageUrl } = require('./sync-map-layouts');
 const ROOT = path.resolve(__dirname, '..');
 const WEB = path.join(ROOT, 'web');
 const SOURCE = 'https://hens333.com/callouts';
-const IMAGE_BASE = 'https://hens333.com/img/dbd/callouts/';
 const hash = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 
 async function main() {
@@ -62,12 +61,11 @@ async function main() {
       const candidateNames = buildMapCandidates(map.name).map(name => name + suffix);
       const source = candidateNames.map(name => byLabel.get(normalizeKey(name))).find(Boolean);
       if (!source) { row.status = 'source-association-missing'; continue; }
-      row.sourceLabel = source.rawLabel;
-      row.normalizedSourceLabel = source.label;
-      row.sourceUrl = IMAGE_BASE + encodePathSegments(source.dataPath);
+      row.sourceLabel = source.label;
+      row.sourcePage = source.pageUrl;
       row.status = 'pending-source-hash';
-      if (!remoteChecks.has(row.sourceUrl)) remoteChecks.set(row.sourceUrl, []);
-      remoteChecks.get(row.sourceUrl).push(row);
+      if (!remoteChecks.has(source.pageUrl)) remoteChecks.set(source.pageUrl, { source, rows: [] });
+      remoteChecks.get(source.pageUrl).rows.push(row);
     }
   }
   // Bound concurrency to three source requests; do not modify image assets.
@@ -77,13 +75,15 @@ async function main() {
     if (!info) { row.status = 'wiki-floor-source-missing'; continue; }
     row.sourceUrl = 'https://deadbydaylight.wiki.gg/wiki/' + encodeURIComponent(title.replace(/ /g, '_'));
     row.sourceFileUrl = info.url;
-    remoteChecks.set(info.url, [row]);
+    remoteChecks.set(info.url, { rows: [row] });
   }
   const pending = [...remoteChecks.entries()];
   const worker = async () => {
     while (pending.length) {
-      const [url, assigned] = pending.pop();
+      const [key, { source, rows: assigned }] = pending.pop();
       try {
+        const url = source ? await fetchHensImageUrl(source) : key;
+        if (source) for (const row of assigned) row.sourceUrl = url;
         const bytes = await fetchBinaryWithRetry(url, options);
         const image = bytes.subarray(0, 4).toString() === 'RIFF' && bytes.subarray(8, 12).toString() === 'WEBP' || bytes.subarray(0, 3).toString() === 'GIF' || bytes.subarray(0, 8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
         if (!image) throw new Error('Source did not return a valid map image');
@@ -128,7 +128,7 @@ async function main() {
       }
     }
   }
-  const sourceOnlyLabels = sources.filter(source => !catalogLabels.has(normalizeKey(source.label))).map(source => ({ label: source.label, sourcePath: source.dataPath }));
+  const sourceOnlyLabels = sources.filter(source => !catalogLabels.has(normalizeKey(source.label))).map(source => ({ label: source.label, sourcePage: source.pageUrl }));
   const mapKey = (name, realm) => [realm, name].map(value => normalizeKey(value).replace(/^the /, '')).join('::');
   const catalogKeys = new Set(database.maps.map(map => mapKey(map.name, map.realm)));
   const unresolvedApiMaps = [];

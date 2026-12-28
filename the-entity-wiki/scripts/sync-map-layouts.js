@@ -19,8 +19,8 @@ const INDEX_PATH = require('./web-source').UI_SOURCE_PATH;
 const OUTPUT_ROOT = path.join(ROOT, 'web', 'dbd_images');
 const REPORT_PATH = path.join(ROOT, 'review', 'map-layouts-audit.json');
 
-const HENS_CALLOUTS_URL = 'https://hens333.com/callouts';
-const HENS_BASE_URL = 'https://hens333.com/img/dbd/callouts';
+const HENS_ORIGIN = 'https://hens333.com';
+const HENS_CALLOUTS_URL = `${HENS_ORIGIN}/callouts`;
 
 const args = new Set(process.argv.slice(2));
 const dryRun = args.has('--dry-run') || args.has('--check');
@@ -121,11 +121,7 @@ function buildMapCandidates(mapName) {
   }
 
   if (/^Raccoon City Police Station\s+/i.test(normalized)) {
-    candidates.push(normalized.replace(/^Raccoon City\s+/i, ''));
-  }
-
-  if (/^Badham Preschool\s+/i.test(normalized)) {
-    candidates.push(normalized.replace(/^Badham\s+/i, ''));
+    candidates.push(normalized.replace(/^Raccoon City Police Station\s+/i, 'RPD '));
   }
 
   if (/Treatment Theater/i.test(normalized)) {
@@ -133,10 +129,6 @@ function buildMapCandidates(mapName) {
   }
   if (/Treatment Theatre/i.test(normalized)) {
     candidates.push(normalized.replace(/Treatment Theatre/gi, 'Treatment Theater'));
-  }
-
-  if (/Rancid Abattoir/i.test(normalized)) {
-    candidates.push(normalized.replace(/Abattoir/gi, 'Abbatoir'));
   }
 
   return [...new Set(candidates.map((value) => value.trim()).filter(Boolean))];
@@ -190,17 +182,14 @@ function buildHensLookup(entries) {
   return lookup;
 }
 
-function encodePathSegments(dataPath) {
-  return dataPath
-    .split('/')
-    .map((segment) => {
-      try {
-        return encodeURIComponent(decodeURIComponent(segment));
-      } catch (error) {
-        return encodeURIComponent(segment);
-      }
-    })
-    .join('/');
+function findHensEntry(lookup, mapName, label = '') {
+  if (/floor/i.test(label)) return null; // Floor plans come from the wiki.
+  const variation = /^Variation (II|III)$/.exec(label);
+  for (const candidate of buildMapCandidates(mapName)) {
+    const matched = lookup.get(normalizeKey(variation ? `${candidate} ${variation[1]}` : candidate));
+    if (matched?.length) return matched[0];
+  }
+  return null;
 }
 
 async function fetchText(url) {
@@ -238,30 +227,36 @@ async function fetchBinary(url) {
   return buffer;
 }
 
+// The callouts page lists one card per drawing. Variations have their own page,
+// such as /callouts/coal-tower-ii, so the address doubles as the label.
 function parseHensCallouts(html) {
   const $ = cheerio.load(html);
-  const entries = [];
-
-  $('button[data-path]').each((_, element) => {
-    const dataPath = String($(element).attr('data-path') || '').trim();
-    const rawLabel = String($(element).text() || '').trim();
-    // The source labels its fourth Badham file IIIV. Keep the raw evidence,
-    // but match the confirmed Preschool4 asset to the canonical IV name.
-    const label = rawLabel === 'Preschool IIIV' && dataPath === 'Badham/Preschool4.webp' ? 'Preschool IV' : rawLabel;
-    if (!dataPath || !label) return;
-    entries.push({ label, rawLabel, dataPath });
+  const entries = new Map();
+  $('a[href]').each((_, element) => {
+    const match = /^(?:https:\/\/hens333\.com)?\/callouts\/([a-z0-9-]+)\/?$/.exec(String($(element).attr('href')));
+    if (match && !entries.has(match[1])) {
+      entries.set(match[1], { label: match[1].replace(/-/g, ' '), slug: match[1], pageUrl: `${HENS_CALLOUTS_URL}/${match[1]}/` });
+    }
   });
+  return [...entries.values()];
+}
 
-  const deduped = [];
-  const seen = new Set();
-  for (const entry of entries) {
-    const key = `${entry.label}::${entry.dataPath}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
-    deduped.push(entry);
+// Image names carry a hash that changes with the picture, so the address has to
+// be read from the map's page. The zoom dialog holds the full-size version;
+// other copies on the page are smaller, or thumbnails of other maps.
+function parseHensImageUrl(html, slug) {
+  const $ = cheerio.load(html);
+  const sources = $('dialog.zoom img[data-style="classic"]').map((_, element) => $(element).attr('src')).get();
+  if (sources.length !== 1) throw new Error(`Expected one full-size drawing for ${slug}, found ${sources.length}`);
+  const url = new URL(sources[0], HENS_ORIGIN);
+  if (url.origin !== HENS_ORIGIN || !url.pathname.startsWith(`/_astro/${slug}.`) || !url.pathname.endsWith('.webp')) {
+    throw new Error(`Unexpected drawing address for ${slug}: ${sources[0]}`);
   }
+  return url.href;
+}
 
-  return deduped;
+async function fetchHensImageUrl(entry) {
+  return parseHensImageUrl(await fetchText(entry.pageUrl), entry.slug);
 }
 
 async function main() {
@@ -277,6 +272,7 @@ async function main() {
   }
 
   if (healthCheckOnly) {
+    await fetchHensImageUrl(hensEntries[0]);
     console.log(`sync-map-layouts: health-check ok callout_entries=${hensEntries.length}`);
     return;
   }
@@ -297,14 +293,7 @@ async function main() {
   for (const map of uniqueMaps) {
     const candidates = buildMapCandidates(map.name);
 
-    let matchedHens = null;
-    for (const candidate of candidates) {
-      const matched = hensLookup.get(normalizeKey(candidate));
-      if (matched && matched.length) {
-        matchedHens = matched[0];
-        break;
-      }
-    }
+    const matchedHens = findHensEntry(hensLookup, map.name);
 
     const currentEntries = resolveCurrentMapLayouts(mapLayouts, map.name);
     const hasMapLayoutKey = currentEntries.length > 0;
@@ -325,50 +314,67 @@ async function main() {
     const firstExistingEntry = existingResolvedPaths[0] || null;
     const hasExistingFile = existingResolvedPaths.length > 0 && existingResolvedPaths.every((entry) => entry.exists);
     const hasLegacyOnly = hasMapLayoutKey && existingPaths.length > 0 && existingPaths.every((value) => !value.startsWith('map_layouts_hens/'));
-    const sourceExt = path.extname(matchedHens?.dataPath || '').toLowerCase() || '.webp';
-    const generatedRelPath = `map_layouts_hens/${slugify(map.name)}${sourceExt}`;
+    const generatedRelPath = `map_layouts_hens/${slugify(map.name)}.webp`;
     const preferGeneratedForUpgrade = Boolean(upgradeLegacy && hasLegacyOnly);
     const targetRelPath = preferGeneratedForUpgrade
       ? generatedRelPath
       : (firstExistingEntry?.relPath || generatedRelPath);
-    const targetAbsPath = path.join(OUTPUT_ROOT, targetRelPath);
 
     let status = 'covered';
-    let sourceUrl = matchedHens ? `${HENS_BASE_URL}/${encodePathSegments(matchedHens.dataPath)}` : '';
+    let sourceUrl = '';
     let downloaded = false;
     let errorMessage = '';
+    const syncedFiles = [];
 
     const needsSyncBecauseMissing = !hasMapLayoutKey || !hasExistingFile;
     const needsSyncBecauseUpgrade = Boolean(upgradeLegacy && hasLegacyOnly);
     const shouldSync = needsSyncBecauseMissing || needsSyncBecauseUpgrade;
 
-    if (shouldSync && matchedHens) {
-      sourceUrl = `${HENS_BASE_URL}/${encodePathSegments(matchedHens.dataPath)}`;
+    // Each missing file is fetched from its own page, so a variation or floor
+    // never receives the map's main drawing.
+    const missingEntries = currentEntries.filter((entry) => entry?.path && !fs.existsSync(path.join(OUTPUT_ROOT, entry.path)));
+    const targets = hasMapLayoutKey && !needsSyncBecauseUpgrade
+      ? missingEntries.map((entry) => ({ relPath: entry.path, source: findHensEntry(hensLookup, map.name, entry.label) }))
+      : [{ relPath: targetRelPath, source: matchedHens }];
 
-      const targetExists = fs.existsSync(targetAbsPath);
-      if (targetExists && !refresh) {
+    for (const target of shouldSync ? targets : []) {
+      const absolutePath = path.join(OUTPUT_ROOT, target.relPath);
+      if (!target.source) {
+        status = 'missing-source';
+        if (matchedHens) {
+          failedCount += 1;
+          errorMessage = `No hens333.com drawing for ${target.relPath}`;
+        }
+        break;
+      }
+      if (fs.existsSync(absolutePath) && !refresh) {
         reusedCount += 1;
         status = needsSyncBecauseUpgrade ? 'ready-upgrade-alias' : 'ready-existing-file';
-      } else if (dryRun) {
-        skippedCount += 1;
-        status = 'dry-run';
-      } else {
-        try {
-          ensureDir(path.dirname(targetAbsPath));
-          const bytes = await fetchBinary(sourceUrl);
-          writeFileAtomic(targetAbsPath, bytes);
-          downloadedCount += 1;
-          downloaded = true;
-          status = needsSyncBecauseUpgrade ? 'downloaded-upgrade-alias' : 'downloaded';
-        } catch (error) {
-          failedCount += 1;
-          status = 'download-failed';
-          errorMessage = String(error?.message || error);
-        }
+        continue;
       }
-    } else if (shouldSync && !matchedHens) {
-      status = 'missing-source';
+      try {
+        sourceUrl = await fetchHensImageUrl(target.source);
+        syncedFiles.push({ path: target.relPath, sourceUrl });
+        if (dryRun) {
+          skippedCount += 1;
+          status = 'dry-run';
+          continue;
+        }
+        ensureDir(path.dirname(absolutePath));
+        writeFileAtomic(absolutePath, await fetchBinary(sourceUrl));
+        downloadedCount += 1;
+        downloaded = true;
+        status = needsSyncBecauseUpgrade ? 'downloaded-upgrade-alias' : 'downloaded';
+      } catch (error) {
+        failedCount += 1;
+        status = 'download-failed';
+        errorMessage = String(error?.message || error);
+        break;
+      }
     }
+
+    for (const file of syncedFiles) console.log(`sync-map-layouts: ${dryRun ? 'would fetch' : 'source'} ${file.path} <- ${file.sourceUrl}`);
+    if (errorMessage) console.error(`sync-map-layouts: ${map.name}: ${errorMessage}`);
 
     if (!hasMapLayoutKey && (status.startsWith('downloaded') || status.startsWith('ready-'))) {
       missingKeySuggestions[map.name] = [{ path: targetRelPath, label: '' }];
@@ -389,20 +395,21 @@ async function main() {
       currentPrimaryRelPath: firstExistingEntry?.relPath || '',
       candidates,
       matchedSourceLabel: matchedHens?.label || '',
-      matchedSourcePath: matchedHens?.dataPath || '',
+      matchedSourcePage: matchedHens?.pageUrl || '',
       matchedSourceUrl: sourceUrl,
       generatedRelPath,
       targetRelPath,
       status,
       downloaded,
+      syncedFiles,
       error: errorMessage
     });
   }
 
-  const missingSourceMaps = reportRows.filter((entry) => !entry.matchedSourcePath).map((entry) => entry.mapName);
+  const missingSourceMaps = reportRows.filter((entry) => !entry.matchedSourcePage).map((entry) => entry.mapName);
   const unresolvedMaps = reportRows.filter((entry) => !entry.hasMapLayoutKey || entry.missingLocalPaths.length).map((entry) => entry.mapName);
   const upgradeCandidates = reportRows
-    .filter((entry) => entry.hasLegacyOnly && entry.matchedSourcePath)
+    .filter((entry) => entry.hasLegacyOnly && entry.matchedSourcePage)
     .map((entry) => entry.mapName);
 
   const report = {
@@ -415,7 +422,6 @@ async function main() {
     },
     source: {
       calloutsPage: HENS_CALLOUTS_URL,
-      calloutsBase: HENS_BASE_URL,
       calloutEntryCount: hensEntries.length
     },
     stats: {
@@ -456,11 +462,11 @@ async function main() {
   }
 
   if (checkMode && unresolvedMaps.length > 0) {
-    fail(`check mode failed (unresolvedMaps=${unresolvedMaps.length}, missing UI source MAP_LAYOUTS keys: ${unresolvedMaps.join(', ')})`);
+    fail(`check mode failed (unresolvedMaps=${unresolvedMaps.length}, maps with a missing MAP_LAYOUTS key or file: ${unresolvedMaps.join(', ')})`);
   }
 }
 
-module.exports = { parseHensCallouts, buildMapCandidates, normalizeKey, encodePathSegments };
+module.exports = { parseHensCallouts, buildHensLookup, findHensEntry, buildMapCandidates, normalizeKey, parseHensImageUrl, fetchHensImageUrl };
 
 if (require.main === module) main().catch((error) => {
   fail(error.message || String(error));

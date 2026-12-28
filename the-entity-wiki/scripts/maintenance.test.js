@@ -8,7 +8,7 @@ const { stage, validateDocument } = require('./sync-approved-update');
 const { fetchTextWithRetry } = require('./network-resilience');
 const { parseCollectionOutfitRows, buildCharactersList } = require('./discover-cosmetics');
 const { buildCharacterLookup } = require('./cosmetics-shared');
-const { parseHensCallouts } = require('./sync-map-layouts');
+const { parseHensCallouts, buildHensLookup, findHensEntry, parseHensImageUrl, buildMapCandidates, normalizeKey } = require('./sync-map-layouts');
 const vm = require('vm');
 const { compile, buildRuntime, SOURCES, outputFor } = require('./build-runtime');
 
@@ -53,11 +53,33 @@ test('compiled classic scripts preserve shared globals and JSX rendering', () =>
   assert.deepEqual(JSON.parse(JSON.stringify(sandbox.rendered)), { type: 'span', props: null, children: ['visible'] });
 });
 
-test('known source typo maps Badham IV without rewriting unrelated labels', () => {
-  const rows = parseHensCallouts('<button data-path="Badham/Preschool4.webp">Preschool IIIV</button><button data-path="Elsewhere/Unknown.webp">Preschool IIIV</button>');
-  assert.equal(rows[0].label, 'Preschool IV');
-  assert.equal(rows[0].rawLabel, 'Preschool IIIV');
-  assert.equal(rows[1].label, 'Preschool IIIV');
+test('callout cards map each drawing and variation to its own page once', () => {
+  const card = slug => `<li><a href="/callouts/${slug}" class="map-card">Map</a></li>`;
+  const rows = parseHensCallouts(`<a href="/callouts">All</a><a href="/callouts/#top">Top</a>${card('coal-tower')}${card('coal-tower-ii')}${card('coal-tower')}<a href="/blog/coal-tower">Post</a>`);
+  assert.deepEqual(rows.map(row => row.label), ['coal tower', 'coal tower ii']);
+  assert.equal(rows[1].pageUrl, 'https://hens333.com/callouts/coal-tower-ii/');
+  const labels = new Set(['rpd east wing', 'badham preschool iv', 'treatment theatre', 'azarovs resting place', 'rancid abattoir']);
+  for (const name of ['Raccoon City Police Station East Wing', 'Badham Preschool IV', 'Treatment Theater', 'Azarov\u2019s Resting Place', 'Rancid Abattoir']) {
+    assert.ok(buildMapCandidates(name).some(candidate => labels.has(normalizeKey(candidate))), name);
+  }
+});
+
+test('a missing drawing is matched to its own variation, never to the main one', () => {
+  const lookup = buildHensLookup(['coal-tower', 'coal-tower-ii', 'midwich-elementary-school'].map(slug => ({ label: slug.replace(/-/g, ' '), slug })));
+  assert.equal(findHensEntry(lookup, 'Coal Tower', '').slug, 'coal-tower');
+  assert.equal(findHensEntry(lookup, 'Coal Tower', 'Variation I').slug, 'coal-tower');
+  assert.equal(findHensEntry(lookup, 'Coal Tower', 'Variation II').slug, 'coal-tower-ii');
+  assert.equal(findHensEntry(lookup, 'Coal Tower', 'Variation III'), null);
+  assert.equal(findHensEntry(lookup, 'Midwich Elementary School', 'Upper Floor'), null);
+});
+
+test('the full-size drawing comes from the zoom dialog and nowhere else', () => {
+  const thumb = '<img src="/_astro/coal-tower.B6Izm6ck_Z1abc.webp" data-style="classic">';
+  const zoom = src => `<dialog class="zoom"><img src="${src}" data-style="classic"><img src="/_astro/coal-tower.DRxuJFVh.webp" data-style="dark"></dialog>`;
+  assert.equal(parseHensImageUrl(thumb + zoom('/_astro/coal-tower.B6Izm6ck.webp'), 'coal-tower'), 'https://hens333.com/_astro/coal-tower.B6Izm6ck.webp');
+  assert.throws(() => parseHensImageUrl(thumb, 'coal-tower'), /found 0/);
+  assert.throws(() => parseHensImageUrl(zoom('/_astro/shelter-woods.B6Izm6ck.webp'), 'coal-tower'), /Unexpected/);
+  assert.throws(() => parseHensImageUrl(zoom('https://example.com/_astro/coal-tower.x.webp'), 'coal-tower'), /Unexpected/);
 });
 
 test('reviewed updates reject changed inputs and invalid templates before any write', () => {
