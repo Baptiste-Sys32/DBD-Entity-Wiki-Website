@@ -27,4 +27,18 @@ function mapContractIssues(database) {
   }
   return issues;
 }
-module.exports = { mapContractIssues };
+// One map per page. Mirrors buildMapCatalog in web/games/dbd/config.js: maps that
+// share a name within a realm use the first ID in the realm's list.
+function canonicalMaps(database) {
+  const maps = new Map((database.maps || []).map(map => [map.id, map]));
+  return (database.realms || []).flatMap(realm => {
+    const byName = new Map();
+    for (const id of realm.maps || []) {
+      const map = maps.get(id);
+      const key = map && map.name.toLowerCase().replace(/\u2019/g, "'").replace(/^the\s+/, '').trim();
+      if (map && !byName.has(key)) byName.set(key, map);
+    }
+    return [...byName.values()];
+  });
+}
+module.exports = { mapContractIssues, canonicalMaps };
