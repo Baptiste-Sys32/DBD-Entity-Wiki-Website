@@ -633,15 +633,10 @@
     };
     const normalizeUiState = (raw) => {
       const next = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
-      const allowedViews = new Set(['home', 'settings', ...ARTICLE_VIEWS, ...ALL_NAV_OPTIONS.map(option => option.id)]);
       const context = next.context && typeof next.context === 'object' && !Array.isArray(next.context) ? next.context : {};
-      const normalizedContext = {};
-      ['search', 'mode', 'tab', 'targetId', 'targetType', 'id', 'cosmeticId', 'scroll'].forEach((key) => {
-        if (context[key]) normalizedContext[key] = String(context[key]);
-      });
       return {
-        view: allowedViews.has(next.view) ? next.view : 'home',
-        context: normalizedContext,
+        view: KNOWN_VIEWS.has(next.view) ? next.view : 'home',
+        context: pickRouteContext(context),
         perkFilter: String(next.perkFilter || 'All'),
         perkSearch: String(next.perkSearch || '')
       };
@@ -1516,6 +1511,10 @@
         ? records.map(record => normalizeMatchRecord(record, lookups)).filter(Boolean)
         : []
     );
+    const toLocalDateTimeInput = (date = new Date()) => {
+      const pad = (value) => String(value).padStart(2, '0');
+      return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+    };
     const createMatchSnapshot = (form, lookups = {}) => {
       const charactersById = lookups.charactersById || {};
       const mapsById = lookups.mapsById || {};
@@ -1750,7 +1749,7 @@
       "Balanced Landing": ["Urban Evasion", "Lightweight", "Iron Will"],
       "Adrenaline": ["Hope", "Resilience", "We're Gonna Live Forever"],
       "Self-Care": ["Botany Knowledge", "Desperate Measures", "Built to Last"],
-      "Circle of Healing": ["Boon: Shadow Step", "Empathic Connection", "Botany Knowledge"],
+      "Boon: Circle of Healing": ["Boon: Shadow Step", "Empathic Connection", "Botany Knowledge"],
       "Solidarity": ["Empathy", "Desperate Measures", "We're Gonna Live Forever"],
       "Iron Will": ["Off the Record", "Calm Spirit", "Lightweight"],
       "Urban Evasion": ["Iron Will", "Calm Spirit", "Distortion"],
@@ -1761,19 +1760,19 @@
       "Will To Live": ["Off the Record", "Unbreakable", "Dead Hard"],
       "Off the Record": ["Will To Live", "Dead Hard", "Iron Will"],
       "Borrowed Time": ["We're Gonna Live Forever", "Guardian", "Desperate Measures"],
-      "A Place For Us": ["We'll Make It", "Empathy", "We're Gonna Live Forever"],
+      "A Place For Us": ["We'll make it", "Empathy", "We're Gonna Live Forever"],
       "Five Moves Ahead": ["Windows of Opportunity", "Lithe", "Dance With Me"],
-      "Flow State": ["Botany Knowledge", "We'll Make It", "A Place For Us"],
+      "Flow State": ["Botany Knowledge", "We'll make it", "A Place For Us"],
       "Hex: Ruin": ["Hex: Undying", "Corrupt Intervention", "Surveillance"],
       "Pop Goes the Weasel": ["Brutal Strength", "Nowhere to Hide", "Call of Brine"],
       "Call of Brine": ["Overcharge", "Eruption", "Nowhere to Hide"],
-      "Scourge Hook: Pain Resonance": ["Dead Man's Switch", "Grim Embrace", "Corrupt Intervention"],
+      "Scourge Hook: Pain Resonance": ["Dead Man’s Switch", "Grim Embrace", "Corrupt Intervention"],
       "Keep Them Waiting": ["Brutal Strength", "Enduring", "Spirit Fury"],
       "Enduring": ["Spirit Fury", "Brutal Strength", "Fire Up"],
-      "Bamboozle": ["Fire Up", "Brutal Strength", "Crowd Control"],
+      "Bamboozle": ["Fire Up", "Brutal Strength", "Hex: Crowd Control"],
       "I'm All Ears": ["Lethal Pursuer", "Nowhere to Hide", "A Nurse's Calling"],
-      "Lethal Pursuer": ["Barbecue & Chilli", "Nowhere to Hide", "I'm All Ears"],
-      "Barbecue & Chilli": ["Lethal Pursuer", "Hex: Retribution", "I'm All Ears"],
+      "Lethal Pursuer": ["Barbecue & Chili", "Nowhere to Hide", "I'm All Ears"],
+      "Barbecue & Chili": ["Lethal Pursuer", "Hex: Retribution", "I'm All Ears"],
       "A Nurse's Calling": ["Sloppy Butcher", "Coulrophobia", "Distressing"],
       "Hex: No One Escapes Death": ["Hex: Blood Favor", "Remember Me", "Blood Warden"],
       "Remember Me": ["Blood Warden", "No Way Out", "Hex: No One Escapes Death"],
@@ -2520,12 +2519,14 @@
           if (randomizePerks) {
             const ownedNames = characters.filter(c => ownedCharacters.has(c.id)).map(c => c.name);
             const previousPerkIds = new Set(previousPerks.map(p => p?.id).filter(Boolean));
-            const perkPool = perks.filter(p => {
-              if (p.type !== role || previousPerkIds.has(p.id)) return false;
+            const eligiblePerks = perks.filter(p => {
+              if (p.type !== role) return false;
               if (ownedOnlyGlobal) return true;
-              if (!p.owner) return true;
+              if (!p.owner || p.owner === 'All Killers' || p.owner === 'All Survivors') return true;
               return ownedNames.includes(p.owner);
             });
+            const freshPerks = eligiblePerks.filter(p => !previousPerkIds.has(p.id));
+            const perkPool = freshPerks.length >= 4 ? freshPerks : eligiblePerks;
             const shuffledPerks = [...perkPool].sort(() => 0.5 - Math.random());
             newResult.perks = [
               shuffledPerks[0] || null,
@@ -2552,9 +2553,9 @@
           } else {
             newResult.addons = [null, null];
           }
-          if (randomizeOffering) {
-            newResult.offering = roleOfferings[Math.floor(Math.random() * roleOfferings.length)] || null;
-          }
+          newResult.offering = randomizeOffering
+            ? roleOfferings[Math.floor(Math.random() * roleOfferings.length)] || null
+            : null;
           setResult(newResult);
           setIsSpinning(false);
         }, 800);
@@ -2904,9 +2905,11 @@
         </div>
       );
     };
-    const HomeView = ({ setView, data, theme, builds = [], maps = [], challenges = [], setBuildSeed, perks = [], setBuilds, items = [], addons = [], offerings = [], cosmeticsCatalog = { characterSwaps: [], fullSets: [] }, allCharacters = [], onOpenCharacterProfile, onPerkTap, settings = {} }) => {
+    const isListedItem = (item) => item.bloodweb === true && item.role === 'survivor';
+    const HomeView = ({ setView, initialSearch = '', onSearchChange, data, theme, builds = [], maps = [], challenges = [], setBuildSeed, perks = [], setBuilds, items = [], addons = [], offerings = [], cosmeticsCatalog = { characterSwaps: [], fullSets: [] }, allCharacters = [], onOpenCharacterProfile, onPerkTap, settings = {} }) => {
       const { killers = [], survivors = [] } = data || {};
-      const [searchTerm, setSearchTerm] = useState('');
+      const [searchTerm, setSearchTerm] = useState(initialSearch);
+      useEffect(() => { onSearchChange?.(searchTerm); }, [searchTerm]);
       const deferredSearchTerm = useDeferredValue(searchTerm);
       const [results, setResults] = useState([]);
       const [randomResult, setRandomResult] = useState(null);
@@ -2959,7 +2962,8 @@
           'toolbox': 'toolbox', 'tool box': 'toolbox', 'tool': 'toolbox',
           'key': 'key', 'keys': 'key',
           'map': 'map', 'maps': 'map',
-          'firecracker': 'firecracker', 'firecrackers': 'firecracker'
+          'firecracker': 'firecracker', 'firecrackers': 'firecracker',
+          'fogvial': 'fogvial', 'fog vial': 'fogvial', 'fog vials': 'fogvial', 'vial': 'fogvial'
         });
         return typeMap[q] || null;
       };
@@ -3613,8 +3617,9 @@
         builds.forEach(b => allItems.push({ ...b, _category: 'Build' }));
         maps.forEach(m => allItems.push({ ...m, _category: 'Map' }));
         (challenges || []).forEach(ch => allItems.push({ ...ch, _category: 'Challenge' }));
-        items.filter(isValidEntry).forEach(i => allItems.push({ ...i, _category: 'Item' }));
-        addons.filter(isValidEntry).forEach(a => allItems.push({ ...a, _category: 'Addon' }));
+        // Only list entries the Items & Addons page can open.
+        items.filter(isValidEntry).filter(isListedItem).forEach(i => allItems.push({ ...i, _category: 'Item' }));
+        addons.filter(isValidEntry).filter(a => a.role !== 'killer' || a.killerName).forEach(a => allItems.push({ ...a, _category: 'Addon' }));
         offerings.filter(o => !o.retired).forEach(o => allItems.push({ ...o, _category: 'Offering' }));
         GAME_ICONS.forEach(icon => allItems.push({ ...icon, iconCategory: icon.category, _category: 'GameIcon', name: icon.name }));
         GLOSSARY.forEach(section => {
@@ -3965,17 +3970,17 @@
                     if (item.category === 'GameIcon') {
                       return row(key, img('GameIcon', item.icon, <Icons.AlertCircle width={16} height={16} className="text-white/40" />),
                         item.name, `Game Icon • ${item.iconCategory || ''}`,
-                        () => setView('gameIcons'));
+                        () => setView('gameIcons', { search: item.name }));
                     }
                     if (item.category === 'Glossary') {
                       return row(key, glyph(<Icons.BookOpen width={18} height={18} className="text-white/40" />),
                         item.name, `Glossary • ${item.section || ''}`,
-                        () => setView('glossary'));
+                        () => setView('glossary', { search: item.name }));
                     }
                     if (item.category === 'Chapter') {
                       return row(key, glyph(<Icons.Clock width={18} height={18} className="text-white/40" />),
                         item.name, `${item.chapterNumber ? `Chapter ${item.chapterNumber}` : item.type === 'base' ? 'Base Game' : 'Release'} • ${item.displayDate || ''}`,
-                        () => setView('timeline'));
+                        () => setView('release', { id: item.id }));
                     }
                     return null;
                   };
@@ -4002,7 +4007,7 @@
                       { label: 'Killers', count: killers.length, open: () => setView('killers') },
                       { label: 'Survivors', count: survivors.length, open: () => setView('survivors') },
                       { label: 'Perk Finder', count: visiblePerks.length, open: () => setView('perks') },
-                      { label: 'Items & Addons', count: items.length, open: () => setView('items', { mode: 'survivor' }) },
+                      { label: 'Items & Addons', count: items.filter(isListedItem).length, open: () => setView('items', { mode: 'survivor' }) },
                       { label: 'Add-ons', count: addons.length, open: () => setView('items', { mode: 'killer' }) },
                       { label: 'Offerings', count: offerings.filter((offering) => !offering.retired).length, open: () => setView('offerings') },
                       { label: 'Cosmetics', count: (cosmeticsCatalog.fullSets || []).length + (cosmeticsCatalog.characterSwaps || []).length, open: () => setView('cosmetics') },
@@ -4440,14 +4445,23 @@
                 comparePress.current.firedId = null;
                 return true;
               };
-              const handleTouchStart = () => {
+              const handleTouchStart = (e) => {
                 if (!isPerk || !onPerkLongPress) return;
+                const point = e.touches?.[0] || e;
+                comparePress.current.x = point.clientX;
+                comparePress.current.y = point.clientY;
                 clearTimeout(comparePress.current.timer);
                 comparePress.current.firedId = null;
                 comparePress.current.timer = setTimeout(() => {
                   comparePress.current.firedId = item.id;
                   onPerkLongPress(item);
                 }, 500);
+              };
+              // Scrolling the list is not a long press.
+              const handleTouchMove = (e) => {
+                const point = e.touches?.[0];
+                if (!point) return;
+                if (Math.hypot(point.clientX - comparePress.current.x, point.clientY - comparePress.current.y) > 10) handleTouchEnd();
               };
               const handleTouchEnd = () => {
                 clearTimeout(comparePress.current.timer);
@@ -4519,6 +4533,7 @@
                   key={item.id}
                   onClick={onPerkTapFn ? handlePerkClick : undefined}
                   onTouchStart={isPerk ? handleTouchStart : undefined}
+                  onTouchMove={isPerk ? handleTouchMove : undefined}
                   onTouchEnd={isPerk ? handleTouchEnd : undefined}
                   onTouchCancel={isPerk ? handleTouchEnd : undefined}
                   onMouseDown={isPerk ? handleTouchStart : undefined}
@@ -4569,11 +4584,12 @@
         </div>
       );
     };
-    const RealmsView = ({ onBack, maps, realms: dbRealms = [], onViewLayout, onOpenRealm, initialSearch = '' }) => {
+    const RealmsView = ({ onBack, maps, realms: dbRealms = [], onViewLayout, onOpenRealm, initialSearch = '', onSearchChange }) => {
       const [mapSearch, setMapSearch] = useState(initialSearch || '');
       useEffect(() => {
         setMapSearch(initialSearch || '');
       }, [initialSearch]);
+      useEffect(() => { onSearchChange?.(mapSearch); }, [mapSearch]);
       const mapsById = useMemo(() => {
         const lookup = new Map();
         (maps || []).forEach(mp => {
@@ -4591,14 +4607,15 @@
         const out = [];
         (dbRealms || []).forEach(realm => {
           const seen = new Set();
+          const realmMatches = Boolean(term) && (realm.name || '').toLowerCase().includes(term);
           const realmMaps = ((realm.maps || []).map(id => mapsById.get(id)).filter(Boolean)).filter(mp => {
-            if (!matchedIds.has(mp.id)) return false;
+            if (!realmMatches && !matchedIds.has(mp.id)) return false;
             const key = (mp.name || '').trim().toLowerCase();
             if (seen.has(key)) return false;
             seen.add(key);
             return true;
           });
-          if (term && !(realm.name || '').toLowerCase().includes(term) && realmMaps.length === 0) return;
+          if (term && !realmMatches && realmMaps.length === 0) return;
           out.push({ key: realm.id, name: realm.name, realm, maps: realmMaps });
         });
         const placedIds = new Set();
@@ -4671,24 +4688,36 @@
     };
     const BuildForm = ({ draft, onSave, onCancel, perks = [], killers = [], survivors = [], items = [], addons = [], offerings = [] }) => {
       const empty = { id: null, name: '', role: 'Survivor', characterId: '', characterName: '', perks: [null, null, null, null], selectedAddons: [null, null], selectedItem: null, selectedOffering: null, tags: [], notes: '', favorite: false };
-      const [form, setForm] = useState(draft || empty);
+      // Shared builds, templates and shuffles carry names only; match them to wiki entries.
+      const hydrateDraft = (source) => {
+        const byName = (pool, name) => pool.find(entry => entry.name.toLowerCase() === String(name).toLowerCase());
+        const keepName = (name) => ({ id: `name:${name}`, name, rarity: '', description: '' });
+        const role = source.role || empty.role;
+        const selectedItem = source.selectedItem || (source.item
+          ? byName((items || []).filter(i => i.bloodweb === true), source.item) || byName(items || [], source.item) || keepName(source.item)
+          : null);
+        const addonPool = (addons || []).filter(a => role === 'Killer'
+          ? a.role === 'killer' && (!source.characterName || a.killerName === source.characterName)
+          : a.role === 'survivor' && (!selectedItem?.itemType || a.itemType === selectedItem.itemType));
+        const savedAddons = (source.selectedAddons || []).filter(Boolean);
+        const selectedAddons = savedAddons.length
+          ? savedAddons
+          : (source.addons || []).filter(Boolean).map(name => byName(addonPool, name) || keepName(name));
+        return {
+          ...empty,
+          ...source,
+          perks: [0, 1, 2, 3].map(slot => source.perks?.[slot] || null),
+          selectedItem,
+          selectedAddons: [selectedAddons[0] || null, selectedAddons[1] || null],
+          selectedOffering: source.selectedOffering || (source.offering ? byName(offerings || [], source.offering) || keepName(source.offering) : null)
+        };
+      };
+      const [form, setForm] = useState(() => (draft ? hydrateDraft(draft) : empty));
       const [tagInput, setTagInput] = useState((draft?.tags || []).join(', '));
       const [perkSearch, setPerkSearch] = useState('');
       const [addonSearch, setAddonSearch] = useState('');
       const [showCharacterGrid, setShowCharacterGrid] = useState(false);
     /* Moved to ./games/dbd/config.js (DBD adapter, loaded above). */
-      useEffect(() => {
-        if (draft) {
-          setForm({
-            ...empty,
-            ...draft,
-            selectedAddons: draft.selectedAddons || [null, null],
-            selectedItem: draft.selectedItem || null,
-            selectedOffering: draft.selectedOffering || null,
-          });
-          setTagInput((draft?.tags || []).join(', '));
-        }
-      }, [draft?.id]);
       const characters = form.role === 'Killer' ? killers : survivors;
       const perkPool = useMemo(() => {
         const term = perkSearch.toLowerCase();
@@ -4890,7 +4919,8 @@
                       className="themed-select w-full text-sm"
                     >
                       <option value="">Empty slot</option>
-                      {perkPool.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+                      {perk && !perkPool.some(p => p.id === perk.id) && <option value={perk.id}>{perk.name}</option>}
+                      {perkPool.filter(p => !form.perks.some((other, otherIdx) => otherIdx !== idx && other?.id === p.id)).map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
                     </select>
                     {perk?.name && (
                       <p className="text-[11px] text-zinc-400 mt-2 truncate">{perk.name}</p>
@@ -4949,7 +4979,10 @@
                         className="themed-select w-full text-sm"
                       >
                         <option value="">No addon</option>
-                        {availableAddons.map(a => (
+                        {form.selectedAddons[slot] && !availableAddons.some(a => a.id === form.selectedAddons[slot].id) && (
+                          <option value={form.selectedAddons[slot].id}>{form.selectedAddons[slot].name}</option>
+                        )}
+                        {availableAddons.filter(a => a.id !== form.selectedAddons[1 - slot]?.id).map(a => (
                           <option key={a.id} value={a.id} style={{ color: getRarityColor(a.rarity) }}>
                             {a.name}
                           </option>
@@ -5024,8 +5057,23 @@
       const [filters, setFilters] = useState({ role: 'All', character: 'All', tag: 'All', search: '', include: '', exclude: '' });
       const [editing, setEditing] = useState(null);
       const [showForm, setShowForm] = useState(false);
+      const [formKey, setFormKey] = useState(0);
+      const formRef = useRef(null);
+      // A new key gives every opened draft its own form, so no draft inherits another's fields.
+      const openForm = (draft) => {
+        setEditing(draft);
+        setFormKey(key => key + 1);
+        setShowForm(true);
+      };
       useEffect(() => {
-        if (seed) {
+        if (formKey > 0) formRef.current?.scrollIntoView({ block: 'start' });
+      }, [formKey]);
+      useEffect(() => {
+        const savedBuild = seed?.id ? builds.find(b => b.id === seed.id) : null;
+        if (savedBuild) {
+          openForm(savedBuild);
+          clearSeed && clearSeed();
+        } else if (seed) {
           const seedPerks = seed.perks || [];
           const perksArray = [
             seedPerks[0] || null,
@@ -5033,7 +5081,7 @@
             seedPerks[2] || null,
             seedPerks[3] || null
           ];
-          setEditing({
+          openForm({
             id: null,
             name: seed.name || `${seed.characterName || seed.role} Build`,
             role: seed.role || 'Survivor',
@@ -5047,7 +5095,6 @@
             notes: seed.notes || '',
             favorite: false
           });
-          setShowForm(true);
           clearSeed && clearSeed();
         }
       }, [seed, clearSeed]);
@@ -5099,7 +5146,7 @@
           const found = perks.find(p => perkMatchesName(p, name));
           return found ? { id: found.id, name: found.name } : { id: uuid(), name };
         });
-        setEditing({
+        openForm({
           id: null,
           name: tpl.title || tpl.name,
           role: roleFromString(tpl.role || 'Survivor'),
@@ -5113,7 +5160,6 @@
           notes: tpl.note || tpl.notes || '',
           favorite: false
         });
-        setShowForm(true);
       };
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
@@ -5124,7 +5170,7 @@
           <table className="cx-wikitable"><tbody>
             <tr><th scope="row">Builds</th><td>
               <div className="mb-4 flex flex-wrap gap-2 items-center">
-                <button onClick={() => { setEditing(null); setShowForm(true); }} className="cx-toolbtn cx-toolbtn--primary px-4 py-2 text-sm font-bold">New Build</button>
+                <button onClick={() => openForm(null)} className="cx-toolbtn cx-toolbtn--primary px-4 py-2 text-sm font-bold">New Build</button>
 <button type="button" onClick={() => setFilters(f => ({ ...f, role: filters.role === 'Killer' ? 'All' : 'Killer' }))} className={`mode-choice ${filters.role === 'Killer' ? 'mode-choice--active' : ''} px-4 py-2 text-xs font-bold`}>Killer</button>
 <button type="button" onClick={() => setFilters(f => ({ ...f, role: filters.role === 'Survivor' ? 'All' : 'Survivor' }))} className={`mode-choice ${filters.role === 'Survivor' ? 'mode-choice--active' : ''} px-4 py-2 text-xs font-bold`}>Survivor</button>
 <button type="button" onClick={() => setFilters({ role: 'All', character: 'All', tag: 'All', search: '', include: '', exclude: '' })} className="mode-choice px-4 py-2 text-xs font-bold">Reset</button>
@@ -5164,9 +5210,10 @@
             </td></tr>
           </tbody></table>
           {showForm && (
-            <div>
+            <div ref={formRef}>
               <h2 className="cx-sec">Build form</h2>
               <BuildForm
+                key={formKey}
                 draft={editing || undefined}
                 onSave={upsertBuild}
                 onCancel={() => { setShowForm(false); setEditing(null); }}
@@ -5197,7 +5244,7 @@
                     </div>
                   </div>
                   <div className="mt-1 flex flex-wrap items-center gap-x-1 gap-y-1 text-xs">
-                    <button type="button" className="cx-alink" onClick={() => { setEditing(build); setShowForm(true); }}>Edit</button>
+                    <button type="button" className="cx-alink" onClick={() => openForm(build)}>Edit</button>
                     <span style={{ color: 'var(--text-faint)' }}>·</span>
                     <button type="button" className="cx-alink" onClick={() => duplicateBuild(build)}>Duplicate</button>
                     <span style={{ color: 'var(--text-faint)' }}>·</span>
@@ -5257,14 +5304,15 @@
     };
 
 
-    const MatchLogView = ({ onBack, matches = [], setMatches, killers = [], survivors = [], builds = [], maps = [], prefs, setPrefs, onBuildUsed, onOpenAnalytics }) => {
-      const lookups = useMemo(() => buildDataLookups({ killers, survivors, builds, maps }), [killers, survivors, builds, maps]);
-      const blankForm = (role = prefs?.lastRole || 'Survivor') => ({
+    const MatchLogView = ({ onBack, matches = [], setMatches, killers = [], survivors = [], perks = [], builds = [], maps = [], prefs, setPrefs, onBuildUsed, onOpenAnalytics }) => {
+      const lookups = useMemo(() => buildDataLookups({ killers, survivors, perks, builds, maps }), [killers, survivors, perks, builds, maps]);
+      // Remembered picks only apply to the role they belong to.
+      const blankForm = (role = prefs?.lastRole || 'Survivor', remembered = prefs) => ({
         id: null,
         role,
-        date: new Date().toISOString().slice(0, 16),
-        characterId: prefs?.lastCharacterId || '',
-        buildId: prefs?.lastBuildId || '',
+        date: toLocalDateTimeInput(),
+        characterId: lookups.charactersById[remembered?.lastCharacterId]?.role === role ? remembered.lastCharacterId : '',
+        buildId: lookups.buildsById[remembered?.lastBuildId]?.role === role ? remembered.lastBuildId : '',
         mapId: '',
         mapNameSnapshot: '',
         outcome: role === 'Killer' ? '3 Kills' : 'Escaped Gate',
@@ -5354,6 +5402,20 @@
           date: current.date
         }));
       };
+      const changeOutcome = (outcome) => {
+        setForm((current) => {
+          const killCount = current.role === 'Killer' ? outcome.match(/^(\d) Kills?$/) : null;
+          return { ...current, outcome, dc: outcome === 'DC', kills: killCount ? Number(killCount[1]) : current.kills };
+        });
+      };
+      const changeKills = (value) => {
+        const kills = Math.min(4, Math.max(0, Number(value) || 0));
+        setForm((current) => ({
+          ...current,
+          kills,
+          outcome: current.role === 'Killer' && /^\d Kills?$/.test(current.outcome) ? `${kills} Kill${kills === 1 ? '' : 's'}` : current.outcome
+        }));
+      };
       const handleSubmit = () => {
         const now = new Date().toISOString();
         const payload = createMatchSnapshot({
@@ -5363,10 +5425,11 @@
           updatedAt: now
         }, lookups);
         setMatches(prev => editingId ? prev.map(match => match.id === editingId ? payload : match) : [payload, ...prev]);
-        setPrefs && setPrefs({ lastRole: payload.role, lastCharacterId: payload.characterId, lastBuildId: payload.buildId || null });
+        const remembered = { lastRole: payload.role, lastCharacterId: payload.characterId || null, lastBuildId: payload.buildId || null };
+        setPrefs && setPrefs(current => ({ ...current, ...remembered }));
         onBuildUsed && payload.buildId && onBuildUsed(payload.buildId);
         setEditingId(null);
-        setForm(blankForm(payload.role));
+        setForm(blankForm(payload.role, remembered));
       };
       const editMatch = (match) => {
         setEditingId(match.id);
@@ -5377,7 +5440,7 @@
           mapNameSnapshot: match.mapNameSnapshot || match.map || '',
           perkSnapshots: normalizePerkSnapshots(match.perkSnapshots)
         });
-        setPrefs && setPrefs({ lastRole: match.role, lastCharacterId: match.characterId, lastBuildId: match.buildId || null });
+        setPrefs && setPrefs(current => ({ ...current, lastRole: match.role, lastCharacterId: match.characterId || null, lastBuildId: match.buildId || null }));
       };
       const deleteMatch = (id) => {
         if (!confirm('Delete this match?')) return;
@@ -5409,25 +5472,26 @@
               <input type="datetime-local" value={form.date} onChange={e => setForm(f => ({ ...f, date: e.target.value }))} className="w-full bg-zinc-800/60 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
             </td></tr>
             <tr><th scope="row">Character</th><td>
-              <select value={form.characterId} onChange={e => setForm(f => ({ ...f, characterId: e.target.value }))} className="themed-select w-full text-sm">
+              <select value={form.characterId} onChange={e => setForm(f => ({ ...f, characterId: e.target.value, characterName: '', characterSnapshot: null }))} className="themed-select w-full text-sm">
                 <option value="">Any</option>
                 {characters.map(character => <option key={character.id} value={character.id}>{character.name}</option>)}
               </select>
             </td></tr>
             <tr><th scope="row">Build</th><td>
-              <select value={form.buildId || ''} onChange={e => setForm(f => ({ ...f, buildId: e.target.value }))} className="themed-select w-full text-sm">
+              <select value={form.buildId || ''} onChange={e => setForm(f => ({ ...f, buildId: e.target.value, buildSnapshot: null, perkSnapshots: [] }))} className="themed-select w-full text-sm">
                 <option value="">Unlinked</option>
+                {form.buildId && !buildsForRole.some(build => build.id === form.buildId) && <option value={form.buildId}>{form.buildSnapshot?.name || 'Deleted build'}</option>}
                 {buildsForRole.map(build => <option key={build.id} value={build.id}>{build.name}</option>)}
               </select>
             </td></tr>
             <tr><th scope="row">Map</th><td>
-              <select value={form.mapId || ''} onChange={e => setForm(f => ({ ...f, mapId: e.target.value }))} className="themed-select w-full text-sm">
+              <select value={form.mapId || ''} onChange={e => setForm(f => ({ ...f, mapId: e.target.value, map: '', mapNameSnapshot: '' }))} className="themed-select w-full text-sm">
                 <option value="">Unknown / not set</option>
                 {(maps || []).map((map) => <option key={map.id} value={map.id}>{map.name}</option>)}
               </select>
             </td></tr>
             <tr><th scope="row">Outcome</th><td>
-              <select value={form.outcome} onChange={e => setForm(f => ({ ...f, outcome: e.target.value }))} className="themed-select w-full text-sm">
+              <select value={form.outcome} onChange={e => changeOutcome(e.target.value)} className="themed-select w-full text-sm">
                 {form.role === 'Killer' ? (
                   ['0 Kills', '1 Kill', '2 Kills', '3 Kills', '4 Kills', 'DC', 'Early Surrender'].map(option => <option key={option} value={option}>{option}</option>)
                 ) : (
@@ -5436,7 +5500,7 @@
               </select>
             </td></tr>
             <tr><th scope="row">Kills / Extra</th><td>
-              <input type="number" min="0" max="4" value={form.kills} onChange={e => setForm(f => ({ ...f, kills: Number(e.target.value) }))} className="w-full bg-zinc-800/60 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
+              <input type="number" min="0" max="4" value={form.kills} onChange={e => changeKills(e.target.value)} className="w-full bg-zinc-800/60 border border-white/10 rounded-xl px-3 py-2 text-sm text-white" />
               <label className="mt-1 inline-flex items-center gap-2 text-[12px] text-zinc-400"><input type="checkbox" checked={form.dc} onChange={e => setForm(f => ({ ...f, dc: e.target.checked }))} /> DC / early quit</label>
             </td></tr>
             <tr><th scope="row">Self Perf</th><td>
@@ -5572,26 +5636,30 @@
       );
     };
     const ANALYTICS_FILTER_DEFAULTS = { role: 'All', character: 'All', build: 'All', map: 'All', from: '', to: '' };
+    const hasSelfScore = (match) => String(match.performance ?? '').trim() !== '' && Number.isFinite(Number(match.performance));
     const summarizeMatchesBy = (list, prefs, getKey, getLabel) => {
       const bucket = {};
       list.forEach((match) => {
         const key = getKey(match);
         const label = getLabel(match);
         if (!key || !label) return;
-        const entry = bucket[key] || { key, label, total: 0, wins: 0, perf: 0, last: null };
+        const entry = bucket[key] || { key, label, total: 0, wins: 0, rated: 0, perf: 0, last: null };
         entry.total += 1;
         entry.wins += isMatchWin(match, prefs) ? 1 : 0;
-        entry.perf += Number(match.performance) || 0;
+        if (hasSelfScore(match)) {
+          entry.rated += 1;
+          entry.perf += Number(match.performance);
+        }
         entry.last = entry.last && new Date(entry.last) > new Date(match.date) ? entry.last : match.date;
         bucket[key] = entry;
       });
       return Object.values(bucket).map((entry) => {
-        const avgPerfValue = entry.total ? entry.perf / entry.total : 0;
+        const avgPerfValue = entry.rated ? entry.perf / entry.rated : 0;
         return {
           ...entry,
           rate: entry.total ? Math.round((entry.wins / entry.total) * 100) : 0,
           avgPerfValue,
-          avgPerf: entry.total ? avgPerfValue.toFixed(1) : '-'
+          avgPerf: entry.rated ? avgPerfValue.toFixed(1) : '-'
         };
       });
     };
@@ -5601,21 +5669,24 @@
         normalizePerkSnapshots(match.perkSnapshots).forEach((perk) => {
           const key = perk.id || perk.name;
           if (!key) return;
-          const entry = bucket[key] || { key, label: perk.name, total: 0, wins: 0, perf: 0, last: null, owner: perk.owner || '', type: perk.type || '' };
+          const entry = bucket[key] || { key, label: perk.name, total: 0, wins: 0, rated: 0, perf: 0, last: null, owner: perk.owner || '', type: perk.type || '' };
           entry.total += 1;
           entry.wins += isMatchWin(match, prefs) ? 1 : 0;
-          entry.perf += Number(match.performance) || 0;
+          if (hasSelfScore(match)) {
+            entry.rated += 1;
+            entry.perf += Number(match.performance);
+          }
           entry.last = entry.last && new Date(entry.last) > new Date(match.date) ? entry.last : match.date;
           bucket[key] = entry;
         });
       });
       return Object.values(bucket).map((entry) => {
-        const avgPerfValue = entry.total ? entry.perf / entry.total : 0;
+        const avgPerfValue = entry.rated ? entry.perf / entry.rated : 0;
         return {
           ...entry,
           rate: entry.total ? Math.round((entry.wins / entry.total) * 100) : 0,
           avgPerfValue,
-          avgPerf: entry.total ? avgPerfValue.toFixed(1) : '-'
+          avgPerf: entry.rated ? avgPerfValue.toFixed(1) : '-'
         };
       });
     };
@@ -6445,7 +6516,8 @@
           };
         });
       };
-      const updateCharacterPrestige = (id, prestige) => {
+      const updateCharacterPrestige = (id, value) => {
+        const prestige = Math.min(100, Math.max(0, Math.floor(value)));
         setProgression(prev => {
           const existing = prev.characters?.[id] || {};
           return { ...prev, characters: { ...prev.characters, [id]: { ...existing, prestige } } };
@@ -6467,6 +6539,10 @@
       };
       const updateChallengeStatus = (id, status) => {
         setProgression(prev => ({ ...prev, challenges: prev.challenges.map(challenge => challenge.id === id ? { ...challenge, status } : challenge) }));
+      };
+      const deleteChallenge = (id) => {
+        if (!confirm('Delete this challenge?')) return;
+        setProgression(prev => ({ ...prev, challenges: (prev.challenges || []).filter(challenge => challenge.id !== id) }));
       };
       const characters = useMemo(() => {
         if (roleFilter === 'Killer') return killers;
@@ -6521,7 +6597,7 @@
         });
         return list;
       }, [achievementSearch, achievementSort, hideCompletedAchievements, achievementState]);
-      const completedCount = Object.values(achievementState).filter(Boolean).length;
+      const completedCount = DBD_ACHIEVEMENTS.filter(achievement => achievementState[achievement.id]).length;
       const challengeCounts = {
         planned: (progression.challenges || []).filter(challenge => challenge.status === 'planned').length,
         active: (progression.challenges || []).filter(challenge => challenge.status === 'active').length,
@@ -6640,10 +6716,8 @@
                 <tr><th scope="row">Owned Characters</th><td className="text-center"><p className="text-2xl font-bold text-white">{ownedCharacters.length}</p></td></tr>
                 <tr><th scope="row">Owned Killers</th><td className="text-center"><p className="text-2xl font-bold text-zinc-100">{ownedKillers.length}</p></td></tr>
                 <tr><th scope="row">Owned Survivors</th><td className="text-center"><p className="text-2xl font-bold text-zinc-100">{ownedSurvivors.length}</p></td></tr>
-                <tr><th scope="row">Favorites</th><td className="text-center"><p className="text-2xl font-bold text-zinc-200">{ownedCharacters.filter(character => progression.characters?.[character.id]?.favorite).length}</p></td></tr>
+                <tr><th scope="row">Favorites</th><td className="text-center"><p className="text-2xl font-bold text-zinc-200">{[...killers, ...survivors].filter(character => progression.characters?.[character.id]?.favorite).length}</p></td></tr>
                 <tr><th scope="row">Teachable Perks Unlocked</th><td className="text-center"><p className="text-2xl font-bold text-zinc-100">{unlockedTeachableTotal}</p></td></tr>
-                <tr><th scope="row">Coverage note</th><td>
-                </td></tr>
                 <tr><th scope="row">Role filter</th><td>
                   <div className="flex gap-2 flex-wrap items-center">
                     <select value={roleFilter} onChange={e => setRoleFilter(e.target.value)} className="themed-select compact text-sm">
@@ -6663,7 +6737,7 @@
                         <div key={character.id} className="p-3 rounded-2xl bg-zinc-900/60 border border-white/10">
                           <div className="flex justify-between items-center mb-2">
                             <span className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider ${isKiller ? 'bg-white/10 text-zinc-100' : 'bg-white/5 text-zinc-300'}`}>{isKiller ? 'Killer' : 'Survivor'}</span>
-                            <button onClick={() => toggleCharacter(character.id, 'favorite')} className="text-zinc-200 text-sm">{state.favorite ? '*' : ''}</button>
+                            <button type="button" onClick={() => toggleCharacter(character.id, 'favorite')} aria-label={`Favorite ${character.name}`} aria-pressed={!!state.favorite} className="text-zinc-200 text-lg leading-none px-1">{state.favorite ? '\u2605' : '\u2606'}</button>
                           </div>
                           <p className="text-white font-bold">{character.name}</p>
                           <div className="flex items-center gap-2 mt-2 text-sm text-zinc-300">
@@ -6726,11 +6800,14 @@
                             <p className="text-white font-semibold">{challenge.name}</p>
                             <p className="text-[11px] text-zinc-500 uppercase tracking-wider">{challenge.side}</p>
                           </div>
-                          <select value={challenge.status} onChange={e => updateChallengeStatus(challenge.id, e.target.value)} className="themed-select compact text-xs">
-                            <option value="planned">Planned</option>
-                            <option value="active">Active</option>
-                            <option value="completed">Completed</option>
-                          </select>
+                          <div className="flex items-center gap-3">
+                            <select value={challenge.status} onChange={e => updateChallengeStatus(challenge.id, e.target.value)} className="themed-select compact text-xs">
+                              <option value="planned">Planned</option>
+                              <option value="active">Active</option>
+                              <option value="completed">Completed</option>
+                            </select>
+                            <button type="button" className="cx-alink text-xs" onClick={() => deleteChallenge(challenge.id)}>Delete</button>
+                          </div>
                         </div>
                         {challenge.buildId && <p className="text-[11px] text-zinc-400 mt-1">Build: {buildName(challenge.buildId)}</p>}
                         <p className="text-sm text-zinc-300 mt-1">{challenge.description}</p>
@@ -6783,10 +6860,10 @@
       const accentSoft = theme.accentSoft || '#0f172a';
 
 
-      // Get timeline data sorted chronologically
+      // Get timeline data, most recent first
       const allReleases = useMemo(() => {
         if (typeof TIMELINE_DATA !== 'undefined' && TIMELINE_DATA.releases) {
-          return TIMELINE_DATA.getChronological();
+          return [...TIMELINE_DATA.getChronological()].reverse();
         }
         return [];
       }, []);
@@ -6819,7 +6896,7 @@
             // Match killer names
             if (r.killers?.some(k => k.name.toLowerCase().includes(term) || k.realName?.toLowerCase().includes(term))) return true;
             // Match survivor names
-            if (r.survivors?.some(s => s.name.toLowerCase().includes(term))) return true;
+            if (r.survivors?.some(s => s.name.toLowerCase().includes(term) || s.realName?.toLowerCase().includes(term))) return true;
             // Match map names
             if (r.maps?.some(m => m.name.toLowerCase().includes(term))) return true;
             return false;
@@ -6832,16 +6909,7 @@
       // Look up character from data.js to get correct image path
       const findCharacterData = React.useCallback((loreChar, type) => {
         const source = type === 'killers' ? killers : survivors;
-        // Try to match by ID patterns
-        const loreId = loreChar.id.toLowerCase();
-        return source.find(c => {
-          const dataId = c.id?.toLowerCase() || '';
-          const dataName = c.name?.toLowerCase() || '';
-          // Match patterns like "trapper" to "K01_TheTrapper" or name "The Trapper"
-          return dataId.includes(loreId) ||
-            dataName.includes(loreId) ||
-            dataName.includes(loreChar.name.toLowerCase().replace('the ', ''));
-        });
+        return source.find(c => c.name === loreChar.name);
       }, [killers, survivors]);
 
       // Toggle release expansion
@@ -7216,9 +7284,9 @@
     };
 
 
-    const GlossaryView = ({ onBack }) => {
+    const GlossaryView = ({ onBack, initialSearch = '' }) => {
       const scrollRef = useRef(null);
-      const [search, setSearch] = useState('');
+      const [search, setSearch] = useState(initialSearch);
 
       const allTerms = useMemo(() => {
         const terms = [];
@@ -7327,7 +7395,7 @@
         </div>
       );
     };
-    const ItemsView = ({ onBack, items = [], addons = [], killers = [], settings = {}, initialSearch = '', initialMode = 'survivor', initialTargetId = '', initialTargetType = '', favoriteItems = [], favoriteAddons = [], onToggleFavoriteItem, onToggleFavoriteAddon }) => {
+    const ItemsView = ({ onBack, onSearchChange, items = [], addons = [], killers = [], settings = {}, initialSearch = '', initialMode = 'survivor', initialTargetId = '', initialTargetType = '', favoriteItems = [], favoriteAddons = [], onToggleFavoriteItem, onToggleFavoriteAddon }) => {
       const [search, setSearch] = useState(initialSearch);
       const [expandedId, setExpandedId] = useState(null);
       const [mode, setMode] = useState(initialMode);
@@ -7410,6 +7478,7 @@
       useEffect(() => {
         setSearch(initialSearch || '');
       }, [initialSearch]);
+      useEffect(() => { onSearchChange?.(search); }, [search]);
       useEffect(() => {
         setMode(initialMode || 'survivor');
       }, [initialMode]);
@@ -7656,7 +7725,7 @@
         </div>
       );
     };
-    const OfferingsView = ({ onBack, offerings = [], initialSearch = '', initialTargetId = '', favoriteOfferings = [], onToggleFavoriteOffering }) => {
+    const OfferingsView = ({ onBack, onSearchChange, offerings = [], initialSearch = '', initialTargetId = '', favoriteOfferings = [], onToggleFavoriteOffering }) => {
       const [search, setSearch] = useState(initialSearch);
       const [filterRole, setFilterRole] = useState('All');
       const [filterSecret, setFilterSecret] = useState(false);
@@ -7691,10 +7760,11 @@
           result = result.slice().sort((a, b) => a.name.localeCompare(b.name));
         }
         return result;
-      }, [active, search, filterRole, sortBy]);
+      }, [active, search, filterRole, filterSecret, sortBy]);
       useEffect(() => {
         setSearch(initialSearch || '');
       }, [initialSearch]);
+      useEffect(() => { onSearchChange?.(search); }, [search]);
       useEffect(() => {
         if (!targetOffering) return;
         setExpandedId(targetOffering.id);
@@ -8500,8 +8570,8 @@
             {activeTab === 'builds' && (
               <div className="space-y-3">
                 <div className="flex flex-wrap gap-2 items-center">
-<button type="button" onClick={() =>  setBuildRole('killers') } className="px-4 py-2 text-xs rounded-lg border transition-colors {buildRole === 'killers' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}">Killers</button>
-<button type="button" onClick={() =>  setBuildRole('survivors') } className="px-4 py-2 text-xs rounded-lg border transition-colors {buildRole === 'survivors' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}">Survivors</button>
+<button type="button" onClick={() =>  setBuildRole('killers') } className={`px-4 py-2 text-xs rounded-lg border transition-colors ${buildRole === 'killers' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}`}>Killers</button>
+<button type="button" onClick={() =>  setBuildRole('survivors') } className={`px-4 py-2 text-xs rounded-lg border transition-colors ${buildRole === 'survivors' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}`}>Survivors</button>
                   <select value={selectedBuildProfileId} onChange={(event) => setSelectedBuildProfileId(event.target.value)} className="themed-select min-w-[220px] text-xs">
                     {buildProfiles.map((profile) => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
                   </select>
@@ -8568,8 +8638,8 @@
             {activeTab === 'characters' && (
               <div className="space-y-3">
                 <div className="flex flex-wrap gap-2 items-center">
-<button type="button" onClick={() =>  setCharacterRole('killer') } className="px-4 py-2 text-xs rounded-lg border transition-colors {characterRole === 'killer' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}">Killers</button>
-<button type="button" onClick={() =>  setCharacterRole('survivor') } className="px-4 py-2 text-xs rounded-lg border transition-colors {characterRole === 'survivor' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}">Survivors</button>
+<button type="button" onClick={() =>  setCharacterRole('killer') } className={`px-4 py-2 text-xs rounded-lg border transition-colors ${characterRole === 'killer' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}`}>Killers</button>
+<button type="button" onClick={() =>  setCharacterRole('survivor') } className={`px-4 py-2 text-xs rounded-lg border transition-colors ${characterRole === 'survivor' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}`}>Survivors</button>
                   <input
                     value={characterSearch}
                     onChange={(event) => setCharacterSearch(event.target.value)}
@@ -8943,8 +9013,11 @@
         favoriteOfferings: (settings.favoriteOfferings || []).length
       };
       const resetAllSettings = () => {
-        if (!confirm('Reset all website preferences to defaults?')) return;
-        setSettings({ ...DEFAULT_SETTINGS, settingsVersion: 2 });
+        if (!confirm('Reset all website preferences to defaults? Your favorites are kept.')) return;
+        setSettings((prev) => ({
+          ...DEFAULT_SETTINGS,
+          ...Object.fromEntries(Object.keys(favoriteCounts).map((key) => [key, prev[key] || []]))
+        }));
       };
       const [backupDraft, setBackupDraft] = useState('');
       const [backupPreview, setBackupPreview] = useState(null);
@@ -9319,8 +9392,8 @@
       const levelProgress = Math.max(0, Math.min(50, currentLevel - 1)) / 50;
       const bpAlreadySpent = levelProgress * costPerPrestige;
       const totalBPNeeded = Math.max(0, (prestigesNeeded * costPerPrestige) - bpAlreadySpent);
-      const matchesNeeded = Math.ceil(totalBPNeeded / bpPerMatch);
-      const hoursNeeded = (matchesNeeded * matchLength) / 60;
+      const matchesNeeded = Math.ceil(totalBPNeeded / Math.max(1000, Number(bpPerMatch) || 30000));
+      const hoursNeeded = (matchesNeeded * Math.max(1, Number(matchLength) || 12)) / 60;
       const progressPercent = targetPrestige > 0 ? Math.min(100, ((currentPrestige + levelProgress) / targetPrestige) * 100) : 0;
       useEffect(() => {
         const duration = 1000;
@@ -9517,9 +9590,9 @@
         </div>, document.body
       );
     };
-    const GameIconsView = ({ onBack, theme }) => {
+    const GameIconsView = ({ onBack, theme, initialSearch = '' }) => {
       const scrollRef = useRef(null);
-      const [search, setSearch] = useState('');
+      const [search, setSearch] = useState(initialSearch);
       const [filter, setFilter] = useState('All');
       const [expandedId, setExpandedId] = useState(null);
       const [viewMode, setViewMode] = useState('glossary'); // 'glossary' | 'grid'
@@ -9837,7 +9910,7 @@
             ) : null}
             <div className="cx-leadgrid">
               <div className="cx-leadmain">
-                <p><b>{perk.name}</b> is a {(perk.type || '').toLowerCase()} perk in <i>Dead by Daylight</i>{ownerChar ? <span> belonging to <button type="button" className="cx-alink" onClick={() => onOpenCharacter && onOpenCharacter(ownerChar)}>{perk.owner}</button></span> : <span> available to all Survivors</span>}.</p>
+                <p><b>{perk.name}</b> is a {(perk.type || '').toLowerCase()} perk in <i>Dead by Daylight</i>{ownerChar ? <span> belonging to <button type="button" className="cx-alink" onClick={() => onOpenCharacter && onOpenCharacter(ownerChar)}>{perk.owner}</button></span> : <span> available to all {perk.type === 'Killer' ? 'Killers' : 'Survivors'}</span>}.</p>
                 <nav className="cx-toc" aria-label="Contents">
                   <p className="cx-toc-title">Contents</p>
                   <ol>
@@ -10678,31 +10751,36 @@
       );
       const launchContext = useMemo(() => readLaunchContext(), []);
       const initialUiState = useMemo(() => normalizeUiState(loadFromStorage(STORAGE_KEYS.uiState, {})), []);
-      const initialView = launchContext.hasRoute ? (launchContext.view || 'home') : initialUiState.view;
-      const initialViewContext = launchContext.hasRoute ? (launchContext.context || {}) : (initialUiState.context || {});
-      const [currentView, setViewRaw] = useState(initialView || 'home');
-      const [viewContext, setViewContext] = useState(initialViewContext || {});
-      const viewHistoryRef = useRef([{ view: initialView || 'home', context: initialViewContext || {} }]);
+      /* On the web the address decides the page, so "/" is always the main page.
+         The Android app has no address bar and resumes where it was left. */
+      const resumeSaved = isAndroidNative && !launchContext.hasRoute;
       const mainRef = useRef(null);
-      const setView = (view, context = {}) => {
-        setViewContext(context);
-        setViewRaw(view);
-        const history = viewHistoryRef.current;
-        if (history.length === 0 || history[history.length - 1].view !== view) {
-          history.push({ view, context });
-          if (history.length > 50) history.splice(0, history.length - 50);
+      const { route, routeRef, navigate, syncSearch } = useWikiRouter({
+        initialView: resumeSaved ? initialUiState.view : launchContext.view,
+        initialContext: resumeSaved ? initialUiState.context : launchContext.context,
+        keepAddress: !resumeSaved,
+        mainRef,
+        onRouteChange: (next) => {
+          setLayoutMap(null);
+          setPreviewPerk(null);
+          setShowCompareModal(false);
+          setDrawerOpen(false);
+          if (next.view === 'perks') applyPerkSearch(next.context.search || '');
         }
-      };
+      });
+      /* The perk list keeps its last search between visits. */
+      const setView = (view, context = {}, options) => navigate(
+        view,
+        view === 'perks' && !context.search ? { ...context, search: perkSearchRef.current } : context,
+        options
+      );
+      const currentView = route.view;
+      const viewContext = route.context;
+      /* Back and Forward return to the saved position instead of the section. */
+      const scrollSection = route.restored ? null : (viewContext.scroll || null);
       const goBack = () => {
-        const history = viewHistoryRef.current;
-        if (history.length > 1) {
-          history.pop();
-          const prev = history[history.length - 1];
-          setViewContext(prev.context || {});
-          setViewRaw(prev.view);
-        } else if (window.Capacitor?.Plugins?.App) {
-          window.Capacitor.Plugins.App.exitApp();
-        }
+        if (routeRef.current.index > 0) window.history.back();
+        else window.Capacitor?.Plugins?.App?.exitApp();
       };
       useEffect(() => {
         try {
@@ -10710,9 +10788,9 @@
           const viewLabels = SEO_VIEW_LABELS;
           let title = SEO_DEFAULT_TITLE;
           const id = viewContext.id;
+          let entry = null;
           if (id) {
             const pools = [killers, survivors, perks, maps, realms, items, offerings];
-            let entry = null;
             for (const pool of pools) {
               entry = (pool || []).find(e => e && e.id === id) || null;
               if (entry) break;
@@ -10725,7 +10803,20 @@
           } else if (viewLabels[currentView]) {
             title = `${viewLabels[currentView]}${suffix}`;
           }
+          const missing = !KNOWN_VIEWS.has(currentView) || (ARTICLE_VIEWS.includes(currentView) && !entry);
+          if (missing) title = `Page not found${suffix}`;
           document.title = title;
+          /* The server answers 200 for every ?view= address, so missing pages
+             ask search engines not to index them. */
+          let robotsTag = document.querySelector('meta[name="robots"]');
+          if (missing && !robotsTag) {
+            robotsTag = document.createElement('meta');
+            robotsTag.setAttribute('name', 'robots');
+            robotsTag.setAttribute('content', 'noindex');
+            document.head.appendChild(robotsTag);
+          } else if (!missing && robotsTag) {
+            robotsTag.remove();
+          }
           /* Self-referencing canonical per deep link so search engines can
              index ?view= / ?id= pages individually (the sitemap lists these
              URLs). Volatile params (search, tab, scroll, ...) are stripped
@@ -10745,7 +10836,16 @@
         } catch (e) { /* keep default title */ }
       }, [currentView, viewContext]);
       const [perkFilter, setPerkFilter] = useState(initialUiState.perkFilter || 'All');
-      const [perkSearch, setPerkSearch] = useState(initialUiState.perkSearch || '');
+      const [perkSearch, setPerkSearch] = useState(currentView === 'perks' ? (viewContext.search || '') : initialUiState.perkSearch);
+      const perkSearchRef = useRef(perkSearch);
+      const applyPerkSearch = (value) => {
+        perkSearchRef.current = value;
+        setPerkSearch(value);
+      };
+      const changePerkSearch = (value) => {
+        applyPerkSearch(value);
+        if (routeRef.current.view === 'perks') syncSearch(value);
+      };
       const [buildSeed, setBuildSeed] = useState(null);
       const [comparePerks, setComparePerks] = useState([]);
       const [showCompareModal, setShowCompareModal] = useState(false);
@@ -10919,7 +11019,7 @@
         const target = allCharactersById.get(launchContext.profileId);
         if (!target) return;
         const view = (target.type === 'Killer' || target.power) ? 'killer' : 'survivor';
-        setView(view, { id: target.id, ...(launchContext.cosmeticId ? { cosmeticId: launchContext.cosmeticId } : {}) });
+        setView(view, { id: target.id, ...(launchContext.cosmeticId ? { cosmeticId: launchContext.cosmeticId } : {}) }, { replace: true });
       }, [launchContext, allCharactersById]);
       useEffect(() => {
         let cancelled = false;
@@ -11132,7 +11232,7 @@
       };
       const renderContent = () => {
         switch (currentView) {
-          case 'home': return <HomeView setView={setView} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} onOpenCharacterProfile={openCharacterArticle} onPerkTap={openPerkArticle} settings={settings} />;
+          case 'home': return <HomeView setView={setView} initialSearch={viewContext.search || ''} onSearchChange={syncSearch} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} onOpenCharacterProfile={openCharacterArticle} onPerkTap={openPerkArticle} settings={settings} />;
           case 'progression':
             return (
               <ProgressionView
@@ -11176,7 +11276,7 @@
               />
             );
           case 'matches':
-            return <MatchLogView onBack={() => setView('home')} matches={matches} setMatches={setMatches} killers={killers} survivors={survivors} builds={builds} maps={maps} prefs={matchPrefs} setPrefs={setMatchPrefs} onBuildUsed={markBuildUsed} onOpenAnalytics={() => setView('progression', { tab: 'analytics' })} />;
+            return <MatchLogView onBack={() => setView('home')} matches={matches} setMatches={setMatches} killers={killers} survivors={survivors} perks={perks} builds={builds} maps={maps} prefs={matchPrefs} setPrefs={setMatchPrefs} onBuildUsed={markBuildUsed} onOpenAnalytics={() => setView('progression', { tab: 'analytics' })} />;
           case 'killer':
           case 'survivor': {
             const isKillerView = currentView === 'killer';
@@ -11191,7 +11291,7 @@
                 </div>
               </div>
             );
-            return <CharacterArticleView character={article} roleCount={articleList.length} cosmeticFocusId={viewContext.cosmeticId || null} scrollSection={viewContext.scroll || null} onHome={() => setView('home')} onOpenList={() => setView(isKillerView ? 'killers' : 'survivors')} onOpenTimeline={() => setView('timeline')} onOpenCommunity={() => setView('communityContent')} allPerks={perks} onPerkTap={openPerkArticle} theme={theme} settings={settings} noteValue={isKillerView ? getEntityNote('killer', article.id) : ''} onNoteChange={(value) => { if (isKillerView) setEntityNote('killer', article.id, value); }} cosmeticsByBaseId={cosmeticsByBaseId} allAddons={addons} />;
+            return <CharacterArticleView character={article} roleCount={articleList.length} cosmeticFocusId={viewContext.cosmeticId || null} scrollSection={scrollSection} onHome={() => setView('home')} onOpenList={() => setView(isKillerView ? 'killers' : 'survivors')} onOpenTimeline={() => setView('timeline')} onOpenCommunity={() => setView('communityContent')} allPerks={perks} onPerkTap={openPerkArticle} theme={theme} settings={settings} noteValue={isKillerView ? getEntityNote('killer', article.id) : ''} onNoteChange={(value) => { if (isKillerView) setEntityNote('killer', article.id, value); }} cosmeticsByBaseId={cosmeticsByBaseId} allAddons={addons} />;
           }
           case 'realm': {
             const realm = (realms || []).find(r => r.id === viewContext.id) || null;
@@ -11204,7 +11304,7 @@
                 </div>
               </div>
             );
-            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} onHome={() => setView('home')} onOpenList={() => setView('realms')} onOpenTimeline={() => setView('timeline')} onOpenRelease={openReleaseArticle} onOpenCharacter={openCharacterArticle} onViewLayout={setLayoutMap} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={viewContext.scroll || null} />;
+            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} onHome={() => setView('home')} onOpenList={() => setView('realms')} onOpenTimeline={() => setView('timeline')} onOpenRelease={openReleaseArticle} onOpenCharacter={openCharacterArticle} onViewLayout={setLayoutMap} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={scrollSection} />;
           }
           case 'release': {
             const release = (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) || null;
@@ -11217,7 +11317,7 @@
                 </div>
               </div>
             );
-            return <ReleaseArticleView release={release} releases={TIMELINE_DATA.releases} realms={realms} killers={killers} survivors={survivors} perks={perks} maps={maps} onHome={() => setView('home')} onOpenList={() => setView('timeline')} onOpenCharacter={openCharacterArticle} onOpenRelease={openReleaseArticle} onOpenRealm={openRealmArticle} scrollSection={viewContext.scroll || null} />;
+            return <ReleaseArticleView release={release} releases={TIMELINE_DATA.releases} realms={realms} killers={killers} survivors={survivors} perks={perks} maps={maps} onHome={() => setView('home')} onOpenList={() => setView('timeline')} onOpenCharacter={openCharacterArticle} onOpenRelease={openReleaseArticle} onOpenRealm={openRealmArticle} scrollSection={scrollSection} />;
           }
           case 'perk': {
             const perk = (perks || []).find(x => x.id === viewContext.id) || null;
@@ -11230,25 +11330,33 @@
                 </div>
               </div>
             );
-            return <PerkArticleView perk={perk} perks={perks} killers={killers} survivors={survivors} onHome={() => setView('home')} onOpenList={() => setView('perks')} onOpenCharacter={openCharacterArticle} onOpenPerk={openPerkArticle} noteValue={getEntityNote('perk', perk.id)} onNoteChange={(value) => setEntityNote('perk', perk.id, value)} settings={settings} scrollSection={viewContext.scroll || null} />;
+            return <PerkArticleView perk={perk} perks={perks} killers={killers} survivors={survivors} onHome={() => setView('home')} onOpenList={() => setView('perks')} onOpenCharacter={openCharacterArticle} onOpenPerk={openPerkArticle} noteValue={getEntityNote('perk', perk.id)} onNoteChange={(value) => setEntityNote('perk', perk.id, value)} settings={settings} scrollSection={scrollSection} />;
           }
-          case 'killers': return <ListView allCharacters={[...killers, ...survivors]} data={visibleKillers} type="Killers" activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={setPerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} onShowPower={openCharacterArticle} favoritePerks={settings.favoriteKillers || []} onToggleFavorite={(id) => toggleFavorite('Killer', id)} onViewProfile={openCharacterArticle} settings={settings} />;
-          case 'survivors': return <ListView allCharacters={[...killers, ...survivors]} data={visibleSurvivors} type="Survivors" activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={setPerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterArticle} settings={settings} />;
-          case 'perks': return <ListView allCharacters={[...killers, ...survivors]} data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={setPerkSearch} onBack={() => setView('home')} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkArticle} onPerkPreview={setPreviewPerk} settings={settings} />;
+          case 'killers': return <ListView allCharacters={[...killers, ...survivors]} data={visibleKillers} type="Killers" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} onShowPower={openCharacterArticle} favoritePerks={settings.favoriteKillers || []} onToggleFavorite={(id) => toggleFavorite('Killer', id)} onViewProfile={openCharacterArticle} settings={settings} />;
+          case 'survivors': return <ListView allCharacters={[...killers, ...survivors]} data={visibleSurvivors} type="Survivors" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterArticle} settings={settings} />;
+          case 'perks': return <ListView allCharacters={[...killers, ...survivors]} data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={changePerkSearch} onBack={() => setView('home')} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkArticle} onPerkPreview={setPreviewPerk} settings={settings} />;
           case 'roulette': return <ChaosShuffleView onBack={() => setView('home')} perks={visiblePerks} killers={visibleKillers} survivors={visibleSurvivors} items={items} addons={visibleAddons} offerings={offerings} settings={settings} ownedOnlyGlobal={settings.ownedOnlyGlobal === true} />;
-          case 'realms': return <RealmsView onBack={() => setView('home')} maps={maps} realms={realms} onViewLayout={setLayoutMap} onOpenRealm={openRealmArticle} initialSearch={viewContext.search || ''} />;
-          case 'glossary': return <GlossaryView onBack={() => setView('home')} />;
+          case 'realms': return <RealmsView onBack={() => setView('home')} onSearchChange={syncSearch} maps={maps} realms={realms} onViewLayout={setLayoutMap} onOpenRealm={openRealmArticle} initialSearch={viewContext.search || ''} />;
+          case 'glossary': return <GlossaryView onBack={() => setView('home')} initialSearch={viewContext.search || ''} />;
           case 'prestige': return <PrestigeCalculatorView onBack={() => setView('home')} />;
-          case 'gameIcons': return <GameIconsView onBack={() => setView('home')} theme={theme} />;
-          case 'items': return <ItemsView onBack={() => setView('home')} items={items} addons={visibleAddons} killers={visibleKillers} settings={settings} initialSearch={viewContext.search || ''} initialMode={viewContext.mode || 'survivor'} initialTargetId={viewContext.targetId || ''} initialTargetType={viewContext.targetType || ''} favoriteItems={settings.favoriteItems || []} favoriteAddons={settings.favoriteAddons || []} onToggleFavoriteItem={(id) => toggleFavorite('Item', id)} onToggleFavoriteAddon={(id) => toggleFavorite('Addon', id)} />;
-          case 'offerings': return <OfferingsView onBack={() => setView('home')} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
+          case 'gameIcons': return <GameIconsView onBack={() => setView('home')} theme={theme} initialSearch={viewContext.search || ''} />;
+          case 'items': return <ItemsView onBack={() => setView('home')} onSearchChange={syncSearch} items={items} addons={visibleAddons} killers={visibleKillers} settings={settings} initialSearch={viewContext.search || ''} initialMode={viewContext.mode || 'survivor'} initialTargetId={viewContext.targetId || ''} initialTargetType={viewContext.targetType || ''} favoriteItems={settings.favoriteItems || []} favoriteAddons={settings.favoriteAddons || []} onToggleFavoriteItem={(id) => toggleFavorite('Item', id)} onToggleFavoriteAddon={(id) => toggleFavorite('Addon', id)} />;
+          case 'offerings': return <OfferingsView onBack={() => setView('home')} onSearchChange={syncSearch} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
           case 'communityContent':
           case 'quotes':
             return <CommunityContentView onBack={() => setView('home')} communityContent={communityContent} />;
           case 'timeline': return <TimelineView onBack={() => setView('home')} setView={setView} killers={killers} survivors={survivors} theme={theme} />;
           case 'settings': return <SettingsView onBack={() => setView('home')} settings={settings} setSettings={setSettings} backupSummary={websiteBackupSummary} onCopyBackup={copyWebsiteBackup} onDownloadBackup={downloadWebsiteBackup} onRestoreBackup={restoreWebsiteBackup} isMobile={device.isMobile} />;
           case 'favorites': return <FavoritesView onBack={() => setView('home')} settings={settings} killers={killers} survivors={survivors} perks={perks} items={items} addons={addons} offerings={offerings} toggleFavorite={toggleFavorite} setView={setView} onPerkTap={openPerkArticle} />;
-          default: return <HomeView setView={setView} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} onOpenCharacterProfile={openCharacterArticle} onPerkTap={openPerkArticle} settings={settings} />;
+          default: return (
+            <div className="flex flex-col h-full overflow-y-auto custom-scrollbar">
+              <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
+                <h1 className="cx-title">Page not found</h1>
+                <p className="cx-hatnote">This address does not match any page on the wiki.</p>
+                <p><button type="button" className="cx-alink" onClick={() => setView('home')}>Return to the Main page</button>.</p>
+              </div>
+            </div>
+          );
         }
       };
       return (
@@ -11261,10 +11369,10 @@
         >
           {!device.isMobile && <WikiHeader currentView={currentView} setView={setView} />}
           <SiteFooter currentView={currentView} />
-          {device.isMobile && <WebsiteHeader currentView={currentView} setView={setView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={(currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
+          {device.isMobile && <WebsiteHeader currentView={currentView} setView={setView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={!KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
           <div className="website-workspace relative z-10 flex-1 min-h-0 flex">
-            {!device.isMobile && <Navigation currentView={currentView} setView={setView} theme={theme} isMobile={false} onPerksReset={() => setPerkSearch('')} customNavItems={DEFAULT_SETTINGS.navItems} />}
-            <main ref={mainRef} className="website-main relative flex-1 min-w-0 overflow-hidden"><div key={currentView} className="view-transition h-full">{renderContent()}</div></main>
+            {!device.isMobile && <Navigation currentView={currentView} setView={setView} theme={theme} isMobile={false} onPerksReset={() => changePerkSearch('')} customNavItems={DEFAULT_SETTINGS.navItems} />}
+            <main ref={mainRef} className="website-main relative flex-1 min-w-0 overflow-hidden"><div key={route.key} className="view-transition h-full">{renderContent()}</div></main>
           </div>
           {device.isMobile && (
             <SectionDrawer open={drawerOpen} currentView={currentView} onBrowse={(id) => { setDrawerOpen(false); setView(id); }} onClose={() => setDrawerOpen(false)} />

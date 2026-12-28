@@ -329,6 +329,7 @@ var SEO_VIEW_LABELS = {
   matches: 'Matches',
   favorites: 'Favorites'
 };
+var KNOWN_VIEWS = new Set(['home', 'quotes', ...ARTICLE_VIEWS, ...Object.keys(SEO_VIEW_LABELS)]);
 var DEFAULT_IMAGES = {
   Killer: './assets/default-killer.png',
   Survivor: './assets/default-survivor.png',
