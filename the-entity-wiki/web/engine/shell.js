@@ -10,26 +10,31 @@
         </div>
       );
     };
-    const AppToolbar = ({ currentView, drawerOpen, onSearch, onSections, onSaved, onSettings }) => {
+    const AppToolbar = ({ currentView, drawerOpen, onSections }) => {
       const tabs = [
-        { id: 'search', label: 'Search', Icon: Icons.Search, active: currentView === 'home', onTap: onSearch },
+        { id: 'search', label: 'Search', Icon: Icons.Search, active: currentView === 'home', to: 'home' },
         { id: 'sections', label: 'Sections', Icon: Icons.List, active: drawerOpen, onTap: onSections },
-        { id: 'saved', label: 'Saved', Icon: Icons.Bookmark, active: currentView === 'favorites', onTap: onSaved },
-        { id: 'settings', label: 'Settings', Icon: Icons.Gear, active: currentView === 'settings', onTap: onSettings },
+        { id: 'saved', label: 'Saved', Icon: Icons.Bookmark, active: currentView === 'favorites', to: 'favorites' },
+        { id: 'settings', label: 'Settings', Icon: Icons.Gear, active: currentView === 'settings', to: 'settings' },
       ];
       return (
         <nav className="apptoolbar" aria-label="App">
-          {tabs.map(({ id, label, Icon, active, onTap }) => (
-            <button key={id} type="button" onClick={onTap} aria-label={label} className={active ? 'active' : ''}>
-              <Icon width={22} height={22} strokeWidth={active ? 2.3 : 2} />
-              {label}
-              <span className="tb-dot" aria-hidden="true" />
-            </button>
-          ))}
+          {tabs.map(({ id, label, Icon, active, onTap, to }) => {
+            const content = (
+              <React.Fragment>
+                <Icon width={22} height={22} strokeWidth={active ? 2.3 : 2} />
+                {label}
+                <span className="tb-dot" aria-hidden="true" />
+              </React.Fragment>
+            );
+            return to
+              ? <RouteLink key={id} to={to} aria-label={label} className={active ? 'active' : ''}>{content}</RouteLink>
+              : <button key={id} type="button" onClick={onTap} aria-label={label} className={active ? 'active' : ''}>{content}</button>;
+          })}
         </nav>
       );
     };
-    const SectionDrawer = ({ open, currentView, onBrowse, onClose }) => {
+    const SectionDrawer = ({ open, currentView, onClose }) => {
       const closeRef = useRef(null);
       useEffect(() => {
         if (!open) return undefined;
@@ -49,15 +54,15 @@
             </div>
             <div className="cx-drawer-list">
               {rows.map((row) => (
-                <button
+                <RouteLink
                   key={row.id}
-                  type="button"
+                  to={row.id}
                   className={currentView === row.id ? 'current' : ''}
-                  onClick={() => onBrowse(row.id)}
+                  onClick={onClose}
                 >
                   <span className="n">{row.num}</span>
                   <span className="lbl">{row.label}</span>
-                </button>
+                </RouteLink>
               ))}
             </div>
             <div className="cx-drawer-foot">Browse the wiki indexes.</div>
@@ -89,14 +94,13 @@
         <nav className="cx-crumbs flex items-center flex-wrap gap-x-1.5 gap-y-1 px-0.5 pb-1 text-[11.5px] leading-relaxed" aria-label="Breadcrumb">
           {trail.map((crumb, index) => (
             <span key={`cx-crumb-${index}`} className="cx-crumbs__item inline-flex items-center gap-1.5 min-w-0">
-              {typeof crumb.onClick === 'function' ? (
-                <button
-                  type="button"
-                  onClick={crumb.onClick}
+              {crumb.to ? (
+                <RouteLink
+                  to={crumb.to}
                   className="cx-crumbs__link text-zinc-500 hover:text-zinc-200 transition-colors font-medium truncate"
                 >
                   {crumb.label}
-                </button>
+                </RouteLink>
               ) : (
                 <span className="cx-crumbs__link text-zinc-500 font-medium truncate">{crumb.label}</span>
               )}

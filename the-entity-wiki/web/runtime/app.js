@@ -2645,8 +2645,7 @@ var resolveAsyncImageSource = function () {
 }();
 var WikiHeader = _ref16 => {
   var {
-    currentView,
-    setView
+    currentView
   } = _ref16;
   useEffect(() => {
     var onKey = e => {
@@ -2667,9 +2666,8 @@ var WikiHeader = _ref16 => {
   var hasSearch = !['home'].includes(currentView);
   return React.createElement("header", {
     className: "wiki-header sticky top-0 z-30 flex items-center justify-between gap-4 px-4"
-  }, React.createElement("button", {
-    type: "button",
-    onClick: () => setView('home'),
+  }, React.createElement(RouteLink, {
+    to: "home",
     className: "flex items-center gap-3 shrink-0",
     "aria-label": "Main page"
   }, React.createElement("img", {
@@ -2705,9 +2703,8 @@ var WikiHeader = _ref16 => {
       pointerEvents: hasSearch ? 'auto' : 'none',
       overflow: hasSearch ? 'visible' : 'hidden'
     }
-  }), React.createElement("button", {
-    type: "button",
-    onClick: () => setView('settings'),
+  }), React.createElement(RouteLink, {
+    to: "settings",
     className: "shrink-0 w-9 h-9 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center",
     "aria-label": "Settings"
   }, React.createElement(Icons.Gear, {
@@ -2782,7 +2779,6 @@ var SiteFooterContent = () => {
 var WebsiteHeader = _ref18 => {
   var {
     currentView,
-    setView,
     titleOverride,
     onOpenDrawer
   } = _ref18;
@@ -2802,8 +2798,8 @@ var WebsiteHeader = _ref18 => {
     "aria-hidden": "true"
   }), React.createElement("span", {
     "aria-hidden": "true"
-  })), React.createElement("button", {
-    onClick: () => setView('home'),
+  })), React.createElement(RouteLink, {
+    to: "home",
     className: "group flex items-center gap-3 min-w-0 text-left",
     "aria-label": "Open search"
   }, React.createElement("div", {
@@ -2832,8 +2828,8 @@ var WebsiteHeader = _ref18 => {
       textTransform: 'uppercase',
       color: 'var(--faint, var(--muted))'
     }
-  }, "Patch ", META.gameVersion, " \xB7 synced ", META.lastSynced)), React.createElement("button", {
-    onClick: () => setView('settings'),
+  }, "Patch ", META.gameVersion, " \xB7 synced ", META.lastSynced)), React.createElement(RouteLink, {
+    to: "settings",
     className: "shrink-0 w-10 h-10 border border-white/10 bg-white/[0.035] text-zinc-400 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center",
     "aria-label": "Open settings"
   }, React.createElement(Icons.Gear, {
@@ -2911,7 +2907,6 @@ var SiteLegalFooter = _ref20 => {
 var Navigation = _ref21 => {
   var {
     currentView,
-    setView,
     theme,
     isMobile = false,
     onPerksReset,
@@ -2977,8 +2972,8 @@ var Navigation = _ref21 => {
       className: "website-sidebar cx-side relative z-10 hidden md:flex h-full shrink-0 flex-col"
     }, React.createElement("nav", {
       className: "website-sidebar-scroll flex-1 overflow-y-auto cx-side-nav"
-    }, React.createElement("button", {
-      onClick: () => setView('home'),
+    }, React.createElement(RouteLink, {
+      to: "home",
       className: "cx-side-link ".concat(currentView === 'home' ? 'cx-side-link--active' : '', " cx-side-mainpage")
     }, React.createElement("span", {
       className: "truncate"
@@ -2989,9 +2984,9 @@ var Navigation = _ref21 => {
     }, section.label), section.ids.map(id => {
       var isActive = currentView === id;
       var count = navCounts[id];
-      return React.createElement("button", {
+      return React.createElement(RouteLink, {
         key: id,
-        onClick: () => setView(id),
+        to: id,
         onDoubleClick: () => id === 'perks' && (onPerksReset === null || onPerksReset === void 0 ? void 0 : onPerksReset()),
         className: "cx-side-link ".concat(isActive ? 'cx-side-link--active' : '')
       }, React.createElement("span", {
@@ -3036,9 +3031,9 @@ var Navigation = _ref21 => {
     var isActive = currentView === item.id;
     var labelVisibility = isMobile || hasMany ? isActive ? '' : 'hidden' : '';
     var IconComponent = Icons[NAV_ICON_MAP[item.id]] || Icons.Zap;
-    return React.createElement("button", {
+    return React.createElement(RouteLink, {
       key: item.id,
-      onClick: () => setView(item.id),
+      to: item.id,
       onDoubleClick: () => item.id === 'perks' && (onPerksReset === null || onPerksReset === void 0 ? void 0 : onPerksReset()),
       "aria-label": item.label,
       className: "nav-item ".concat(isMobile ? 'shrink-0 flex items-center justify-center gap-2 rounded-xl px-3 py-2' : "flex-1 flex items-center justify-center gap-2 rounded-xl sm:rounded-full py-2.5 ".concat(hasMany ? 'px-3' : ''), " transition-all duration-200 ").concat(isActive ? 'nav-item--active' : 'hover:text-white'),
@@ -3276,7 +3271,6 @@ var GlassCard = _ref22 => {
 var ChaosShuffleView = _ref23 => {
   var _characters$find;
   var {
-    onBack,
     perks,
     killers = [],
     survivors = [],
@@ -3543,7 +3537,7 @@ var ChaosShuffleView = _ref23 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Chaos Shuffle"
   }), React.createElement("h1", {
@@ -3817,8 +3811,6 @@ var HomeView = _ref24 => {
       fullSets: []
     },
     allCharacters = [],
-    onOpenCharacterProfile,
-    onPerkTap,
     settings = {}
   } = _ref24;
   var {
@@ -3996,14 +3988,6 @@ var HomeView = _ref24 => {
     var fullSets = Array.isArray(cosmeticsCatalog.fullSets) ? cosmeticsCatalog.fullSets.filter(entry => entry.status === 'ready') : [];
     return [...characterSwaps, ...fullSets];
   }, [cosmeticsCatalog]);
-  var openCosmeticProfile = cosmetic => {
-    if (!cosmetic || !onOpenCharacterProfile) return;
-    var baseCharacter = allCharactersById[cosmetic.baseCharacterId];
-    if (!baseCharacter) return;
-    onOpenCharacterProfile(_objectSpread(_objectSpread({}, baseCharacter), {}, {
-      cosmeticFocusId: cosmetic.id
-    }));
-  };
   var handleImportBuild = () => {
     if (!importCode.trim()) {
       setImportError('Please paste shared build text.');
@@ -4927,22 +4911,30 @@ var HomeView = _ref24 => {
       }
       byCat[c].push(item);
     });
-    var row = (key, thumb, name, tag, onTap) => React.createElement("button", {
-      key: key,
-      type: "button",
-      className: "cx-result-row",
-      onClick: onTap
-    }, thumb, React.createElement("span", {
-      style: {
-        minWidth: 0
-      }
-    }, React.createElement("span", {
-      className: "nm"
-    }, name), React.createElement("br", null), React.createElement("span", {
-      className: "tag"
-    }, tag)), React.createElement("span", {
-      className: "chev"
-    }, "\u203A"));
+    var row = (key, thumb, name, tag, open) => {
+      var content = React.createElement(React.Fragment, null, thumb, React.createElement("span", {
+        style: {
+          minWidth: 0
+        }
+      }, React.createElement("span", {
+        className: "nm"
+      }, name), React.createElement("br", null), React.createElement("span", {
+        className: "tag"
+      }, tag)), React.createElement("span", {
+        className: "chev"
+      }, "\u203A"));
+      return Array.isArray(open) ? React.createElement(RouteLink, {
+        key: key,
+        className: "cx-result-row",
+        to: open[0],
+        context: open[1]
+      }, content) : React.createElement("button", {
+        key: key,
+        type: "button",
+        className: "cx-result-row",
+        onClick: open
+      }, content);
+    };
     var img = (type, imageUrl, fallback) => React.createElement("span", {
       className: "thumb"
     }, React.createElement(AssetFrame, {
@@ -4974,17 +4966,25 @@ var HomeView = _ref24 => {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, "".concat(item.category).concat(item.realName && item.realName !== item.name ? " \xB7 ".concat(item.realName) : ''), () => onOpenCharacterProfile && onOpenCharacterProfile(item));
+        })), item.name, "".concat(item.category).concat(item.realName && item.realName !== item.name ? " \xB7 ".concat(item.realName) : ''), [resolveCharacterView(item), {
+          id: item.id
+        }]);
       }
       if (item.category === 'Perk') {
-        return row(key, diamond(item.image), item.name, "".concat(item.type ? "".concat(item.type, " perk") : 'Perk').concat(item.owner ? " \xB7 ".concat(item.owner) : ''), () => onPerkTap && onPerkTap(item));
+        return row(key, diamond(item.image), item.name, "".concat(item.type ? "".concat(item.type, " perk") : 'Perk').concat(item.owner ? " \xB7 ".concat(item.owner) : ''), ['perk', {
+          id: item.id
+        }]);
       }
       if (item.category === 'Cosmetic') {
+        var baseCharacter = allCharactersById[item.baseCharacterId];
         return row(key, img(item.baseCharacterType, item.image, React.createElement(Icons.User, {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, "".concat(item.isCharacterSwap ? 'Character swap' : "".concat(item.pieceType || 'Cosmetic', " Cosmetic"), " \u2022 ").concat(item.baseCharacterName || ''), () => openCosmeticProfile(item));
+        })), item.name, "".concat(item.isCharacterSwap ? 'Character swap' : "".concat(item.pieceType || 'Cosmetic', " Cosmetic"), " \u2022 ").concat(item.baseCharacterName || ''), baseCharacter ? [resolveCharacterView(baseCharacter), {
+          id: baseCharacter.id,
+          cosmeticId: item.id
+        }] : undefined);
       }
       if (item.category === 'Build') {
         return row(key, glyph(React.createElement(Icons.Wrench, {
@@ -5001,30 +5001,30 @@ var HomeView = _ref24 => {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, 'Map', () => setView('realms', {
+        })), item.name, 'Map', ['realms', {
           search: item.name
-        }));
+        }]);
       }
       if (item.category === 'Challenge') {
         return row(key, glyph(React.createElement(Icons.Target, {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, 'Challenge', () => setView('progression', {
+        })), item.name, 'Challenge', ['progression', {
           tab: 'challenges'
-        }));
+        }]);
       }
       if (item.category === 'Item') {
         return row(key, img('Item', item.image, React.createElement(Icons.Package, {
           width: 16,
           height: 16,
           className: "text-white/40"
-        })), item.name, "Item \u2022 ".concat(item.itemType || 'Unknown'), () => setView('items', {
+        })), item.name, "Item \u2022 ".concat(item.itemType || 'Unknown'), ['items', {
           search: item.name,
           mode: 'survivor',
           targetId: item.id,
           targetType: 'item'
-        }));
+        }]);
       }
       if (item.category === 'Addon') {
         var isKillerAddon = item.role === 'killer';
@@ -5033,50 +5033,50 @@ var HomeView = _ref24 => {
           width: 16,
           height: 16,
           className: "text-white/40"
-        })), item.name, "".concat(isKillerAddon ? 'Killer' : 'Survivor', " Addon").concat(item.killerName ? " \u2022 ".concat(item.killerName) : item.itemType ? " \u2022 ".concat(item.itemType) : ''), () => setView('items', {
+        })), item.name, "".concat(isKillerAddon ? 'Killer' : 'Survivor', " Addon").concat(item.killerName ? " \u2022 ".concat(item.killerName) : item.itemType ? " \u2022 ".concat(item.itemType) : ''), ['items', {
           search: searchQuery,
           mode: isKillerAddon ? 'killer' : 'survivor',
           targetId: item.id,
           targetType: 'addon'
-        }));
+        }]);
       }
       if (item.category === 'Offering') {
         return row(key, img('Offering', item.image, React.createElement(Icons.Flame, {
           width: 16,
           height: 16,
           className: "text-white/40"
-        })), item.name, "Offering".concat(item.type ? " \u2022 ".concat(item.type) : ''), () => setView('offerings', {
+        })), item.name, "Offering".concat(item.type ? " \u2022 ".concat(item.type) : ''), ['offerings', {
           search: item.name,
           targetId: item.id,
           targetType: 'offering'
-        }));
+        }]);
       }
       if (item.category === 'GameIcon') {
         return row(key, img('GameIcon', item.icon, React.createElement(Icons.AlertCircle, {
           width: 16,
           height: 16,
           className: "text-white/40"
-        })), item.name, "Game Icon \u2022 ".concat(item.iconCategory || ''), () => setView('gameIcons', {
+        })), item.name, "Game Icon \u2022 ".concat(item.iconCategory || ''), ['gameIcons', {
           search: item.name
-        }));
+        }]);
       }
       if (item.category === 'Glossary') {
         return row(key, glyph(React.createElement(Icons.BookOpen, {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, "Glossary \u2022 ".concat(item.section || ''), () => setView('glossary', {
+        })), item.name, "Glossary \u2022 ".concat(item.section || ''), ['glossary', {
           search: item.name
-        }));
+        }]);
       }
       if (item.category === 'Chapter') {
         return row(key, glyph(React.createElement(Icons.Clock, {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, "".concat(item.chapterNumber ? "Chapter ".concat(item.chapterNumber) : item.type === 'base' ? 'Base Game' : 'Release', " \u2022 ").concat(item.displayDate || ''), () => setView('release', {
+        })), item.name, "".concat(item.chapterNumber ? "Chapter ".concat(item.chapterNumber) : item.type === 'base' ? 'Base Game' : 'Release', " \u2022 ").concat(item.displayDate || ''), ['release', {
           id: item.id
-        }));
+        }]);
       }
       return null;
     };
@@ -5109,61 +5109,63 @@ var HomeView = _ref24 => {
   }, [{
     label: 'Killers',
     count: killers.length,
-    open: () => setView('killers')
+    to: 'killers'
   }, {
     label: 'Survivors',
     count: survivors.length,
-    open: () => setView('survivors')
+    to: 'survivors'
   }, {
     label: 'Perk Finder',
     count: visiblePerks.length,
-    open: () => setView('perks')
+    to: 'perks'
   }, {
     label: 'Items & Addons',
     count: items.filter(isListedItem).length,
-    open: () => setView('items', {
+    to: 'items',
+    context: {
       mode: 'survivor'
-    })
+    }
   }, {
     label: 'Add-ons',
     count: addons.length,
-    open: () => setView('items', {
+    to: 'items',
+    context: {
       mode: 'killer'
-    })
+    }
   }, {
     label: 'Offerings',
     count: offerings.filter(offering => !offering.retired).length,
-    open: () => setView('offerings')
+    to: 'offerings'
   }, {
     label: 'Cosmetics',
     count: (cosmeticsCatalog.fullSets || []).length + (cosmeticsCatalog.characterSwaps || []).length,
-    open: () => setView('cosmetics')
+    to: 'cosmetics'
   }, {
     label: 'Realms',
     count: new Set(maps.map(m => m.realm)).size,
-    open: () => setView('realms')
+    to: 'realms'
   }, {
     label: 'Chronicle',
     count: typeof TIMELINE_DATA !== 'undefined' && TIMELINE_DATA.releases ? TIMELINE_DATA.releases.length : 0,
-    open: () => setView('timeline')
+    to: 'timeline'
   }, {
     label: 'Glossary',
     count: GLOSSARY.reduce((n, sec) => n + sec.items.length, 0),
-    open: () => setView('glossary')
+    to: 'glossary'
   }, {
     label: 'My Favorites',
     count: null,
-    open: () => setView('favorites')
+    to: 'favorites'
   }, {
     label: 'Community Content',
     count: null,
-    open: () => setView('communityContent')
+    to: 'communityContent'
   }].map(entry => React.createElement("div", {
     key: entry.label
-  }, React.createElement("button", {
-    type: "button",
+  }, React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: entry.open
+    to: entry.to,
+    context: entry.context
   }, entry.label), typeof entry.count === 'number' && entry.count > 0 ? React.createElement("span", {
     className: "cx-cnt"
   }, " ", entry.count) : null)))), React.createElement("section", {
@@ -5191,13 +5193,16 @@ var HomeView = _ref24 => {
       style: {
         cursor: 'pointer'
       }
-    }, React.createElement("td", null, React.createElement("button", {
+    }, React.createElement("td", null, tile.id === 'import' ? React.createElement("button", {
       type: "button",
       className: "cx-alink",
       onClick: e => {
         e.stopPropagation();
         openTile();
       }
+    }, tile.label) : React.createElement(RouteLink, {
+      className: "cx-alink",
+      to: tile.id
     }, tile.label)), React.createElement("td", {
       style: {
         color: 'var(--text-soft)'
@@ -5226,40 +5231,40 @@ var HomeView = _ref24 => {
       className: "whitespace-nowrap"
     }, rel.displayDate), React.createElement("td", null, React.createElement("span", {
       className: "block text-xs text-zinc-400 line-clamp-2"
-    }, rel.description)), React.createElement("td", null, React.createElement("button", {
-      onClick: () => setView('timeline'),
-      className: "px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white whitespace-nowrap"
+    }, rel.description)), React.createElement("td", null, React.createElement(RouteLink, {
+      to: "timeline",
+      className: "inline-block text-center px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white whitespace-nowrap"
     }, "Open timeline"))))));
   })()), React.createElement("nav", {
     className: "cx-cats",
     "aria-label": "Categories"
-  }, React.createElement("span", null, "Categories:"), React.createElement("button", {
-    onClick: () => setView('killers'),
+  }, React.createElement("span", null, "Categories:"), React.createElement(RouteLink, {
+    to: "killers",
     style: {
       color: 'var(--link)'
     }
-  }, "Killers"), React.createElement("span", null, " \xB7 "), React.createElement("button", {
-    onClick: () => setView('survivors'),
+  }, "Killers"), React.createElement("span", null, " \xB7 "), React.createElement(RouteLink, {
+    to: "survivors",
     style: {
       color: 'var(--link)'
     }
-  }, "Survivors"), React.createElement("span", null, " \xB7 "), React.createElement("button", {
-    onClick: () => setView('perks'),
+  }, "Survivors"), React.createElement("span", null, " \xB7 "), React.createElement(RouteLink, {
+    to: "perks",
     style: {
       color: 'var(--link)'
     }
-  }, "Perks"), React.createElement("span", null, " \xB7 "), React.createElement("button", {
-    onClick: () => setView('realms'),
+  }, "Perks"), React.createElement("span", null, " \xB7 "), React.createElement(RouteLink, {
+    to: "realms",
     style: {
       color: 'var(--link)'
     }
-  }, "Realms"), React.createElement("span", null, " \xB7 "), React.createElement("button", {
-    onClick: () => setView('timeline'),
+  }, "Realms"), React.createElement("span", null, " \xB7 "), React.createElement(RouteLink, {
+    to: "timeline",
     style: {
       color: 'var(--link)'
     }
-  }, "Timeline"), React.createElement("span", null, " \xB7 "), React.createElement("button", {
-    onClick: () => setView('glossary'),
+  }, "Timeline"), React.createElement("span", null, " \xB7 "), React.createElement(RouteLink, {
+    to: "glossary",
     style: {
       color: 'var(--link)'
     }
@@ -5400,13 +5405,11 @@ var ListView = _ref26 => {
     activeFilter,
     setActiveFilter,
     allPerks = [],
-    setView,
     onPerkSelect,
     initialSearch = '',
     onSearchChange,
     buildsByOwner = {},
     onCreateBuildSeed,
-    onBack,
     comparePerks = [],
     onPerkLongPress,
     favoritePerks = [],
@@ -5593,7 +5596,7 @@ var ListView = _ref26 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: type
   }), React.createElement("h1", {
@@ -5709,6 +5712,7 @@ var ListView = _ref26 => {
     var handleTouchStart = e => {
       var _e$touches;
       if (!isPerk || !onPerkLongPress) return;
+      if (e.type === 'mousedown' && e.button !== 0) return;
       var point = ((_e$touches = e.touches) === null || _e$touches === void 0 ? void 0 : _e$touches[0]) || e;
       comparePress.current.x = point.clientX;
       comparePress.current.y = point.clientY;
@@ -5767,19 +5771,17 @@ var ListView = _ref26 => {
         imageUrl: item.image,
         fallbackIcon: fallbackIcon,
         size: "fill"
-      })), React.createElement("span", null, React.createElement("button", {
-        type: "button",
+      })), React.createElement("span", null, React.createElement(RouteLink, {
         className: "cx-alink",
-        onClick: e => {
-          e.stopPropagation();
-          handleCharacterClick();
+        to: resolveCharacterView(item),
+        context: {
+          id: item.id
         }
-      }, item.name), category === 'Killer' && item.realName && item.realName !== item.name ? React.createElement("small", null, item.realName) : null))), category === 'Killer' ? React.createElement("td", null, guide && guide.powerName ? React.createElement("button", {
-        type: "button",
+      }, item.name), category === 'Killer' && item.realName && item.realName !== item.name ? React.createElement("small", null, item.realName) : null))), category === 'Killer' ? React.createElement("td", null, guide && guide.powerName ? React.createElement(RouteLink, {
         className: "cx-alink",
-        onClick: e => {
-          e.stopPropagation();
-          handleCharacterClick();
+        to: resolveCharacterView(item),
+        context: {
+          id: item.id
         }
       }, guide.powerName) : '\u2014') : null, React.createElement("td", null, chapterLabel), React.createElement("td", null, category === 'Killer' ? stats && stats.speed ? stats.speed : fmtDiff(item.difficulty) : perksByOwner[item.name] && perksByOwner[item.name].length > 0 ? perksByOwner[item.name].map((perk, perkIdx) => React.createElement("span", {
         key: perk.id
@@ -5787,15 +5789,12 @@ var ListView = _ref26 => {
         style: {
           color: 'var(--text-faint)'
         }
-      }, " \xB7 "), React.createElement("button", {
-        type: "button",
+      }, " \xB7 "), React.createElement(RouteLink, {
         className: "cx-alink",
-        onClick: e => {
-          e.stopPropagation();
-          setView && setView('survivor', {
-            id: item.id,
-            scroll: 'perks'
-          });
+        to: "survivor",
+        context: {
+          id: item.id,
+          scroll: 'perks'
         },
         title: "Open ".concat(item.name, " \u2014 ").concat(perk.name)
       }, perk.name))) : '\u2014'), React.createElement("td", {
@@ -5856,12 +5855,18 @@ var ListView = _ref26 => {
       imageUrl: item.image,
       fallbackIcon: fallbackIcon,
       size: "fill"
-    })), onPerkTapFn ? React.createElement("button", {
-      type: "button",
-      className: "cx-alink",
+    })), onPerkTapFn ? React.createElement(RouteLink, {
+      className: "cx-alink cx-presslink",
+      to: "perk",
+      context: {
+        id: item.id
+      },
+      draggable: false,
       onClick: e => {
-        e.stopPropagation();
-        handlePerkClick();
+        if (consumeComparePress()) e.preventDefault();
+      },
+      onContextMenu: e => {
+        if (onPerkLongPress && e.nativeEvent.pointerType === 'touch') e.preventDefault();
       }
     }, item.name) : React.createElement("span", {
       className: "font-semibold text-zinc-100"
@@ -5882,14 +5887,11 @@ var ListView = _ref26 => {
         textAlign: 'center',
         verticalAlign: 'middle'
       }
-    }, ownerChar ? React.createElement("button", {
-      type: "button",
+    }, ownerChar ? React.createElement(RouteLink, {
       className: "cx-alink",
-      onClick: e => {
-        e.stopPropagation();
-        setView && setView(ownerChar.power || ownerChar.type === 'Killer' ? 'killer' : 'survivor', {
-          id: ownerChar.id
-        });
+      to: resolveCharacterView(ownerChar),
+      context: {
+        id: ownerChar.id
       }
     }, item.owner) : item.owner || 'Universal'), React.createElement("td", {
       style: {
@@ -5920,11 +5922,9 @@ var ListView = _ref26 => {
 };
 var RealmsView = _ref27 => {
   var {
-    onBack,
     maps,
     realms: dbRealms = [],
     onViewLayout,
-    onOpenRealm,
     initialSearch = '',
     onSearchChange
   } = _ref27;
@@ -5995,7 +5995,7 @@ var RealmsView = _ref27 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Realms"
   }), React.createElement("h1", {
@@ -6032,10 +6032,12 @@ var RealmsView = _ref27 => {
     }
   }, "Realm"), React.createElement("th", null, "Maps"))), React.createElement("tbody", null, rows.map(row => React.createElement("tr", {
     key: row.key
-  }, React.createElement("td", null, row.realm ? React.createElement(React.Fragment, null, React.createElement("button", {
-    type: "button",
+  }, React.createElement("td", null, row.realm ? React.createElement(React.Fragment, null, React.createElement(RouteLink, {
     className: "cx-alink font-semibold",
-    onClick: () => onOpenRealm && onOpenRealm(row.realm)
+    to: "realm",
+    context: {
+      id: row.realm.id
+    }
   }, row.name), React.createElement("small", {
     style: {
       display: 'block',
@@ -6493,7 +6495,6 @@ var BuildPlannerView = _ref29 => {
     addons = [],
     offerings = [],
     templates = [],
-    onBack,
     seed,
     clearSeed,
     setRoleContext
@@ -6629,7 +6630,7 @@ var BuildPlannerView = _ref29 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Build & Loadout Lab"
   }), React.createElement("h1", {
@@ -6887,7 +6888,6 @@ var BuildPlannerView = _ref29 => {
 var MatchLogView = _ref30 => {
   var _form$buildSnapshot3, _prefs$killerWinThres2;
   var {
-    onBack,
     matches = [],
     setMatches,
     killers = [],
@@ -6897,8 +6897,7 @@ var MatchLogView = _ref30 => {
     maps = [],
     prefs,
     setPrefs,
-    onBuildUsed,
-    onOpenAnalytics
+    onBuildUsed
   } = _ref30;
   var lookups = useMemo(() => buildDataLookups({
     killers,
@@ -7091,7 +7090,7 @@ var MatchLogView = _ref30 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Match Log"
   }), React.createElement("h1", {
@@ -7392,9 +7391,12 @@ var MatchLogView = _ref30 => {
     className: "text-[9px] text-zinc-600 mt-1"
   }, "Survivor: Escaped = Win"))), React.createElement("tr", null, React.createElement("th", {
     scope: "row"
-  }, "Analytics"), React.createElement("td", null, React.createElement("button", {
-    onClick: onOpenAnalytics,
-    className: "w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-200 hover:bg-white/10 transition-colors"
+  }, "Analytics"), React.createElement("td", null, React.createElement(RouteLink, {
+    to: "progression",
+    context: {
+      tab: 'analytics'
+    },
+    className: "block text-center w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-200 hover:bg-white/10 transition-colors"
   }, "Open Progression Analytics"), React.createElement("div", {
     className: "text-xs text-zinc-400 mt-2"
   }, "Showing ", filteredMatches.length, " / ", matches.length, " logged matches."))))), React.createElement("h2", {
@@ -7533,8 +7535,7 @@ var MatchAnalyticsPanel = _ref31 => {
     killers = [],
     survivors = [],
     builds = [],
-    maps = [],
-    onOpenMatches
+    maps = []
   } = _ref31;
   var [filters, setFilters] = useState(ANALYTICS_FILTER_DEFAULTS);
   var characterOptions = useMemo(() => {
@@ -7695,9 +7696,9 @@ var MatchAnalyticsPanel = _ref31 => {
     className: "flex items-center justify-between gap-3 mb-3 flex-wrap"
   }, React.createElement("p", {
     className: "text-xs text-zinc-400 font-bold uppercase tracking-wider"
-  }, "Analytics Filters"), React.createElement("button", {
-    onClick: onOpenMatches,
-    className: "px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-zinc-200 hover:bg-white/10 transition-colors"
+  }, "Analytics Filters"), React.createElement(RouteLink, {
+    to: "matches",
+    className: "inline-block text-center px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-zinc-200 hover:bg-white/10 transition-colors"
   }, "Open Match Log")), React.createElement("div", {
     className: "grid grid-cols-1 md:grid-cols-3 gap-3"
   }, React.createElement("select", {
@@ -7822,7 +7823,6 @@ var MatchAnalyticsPanel = _ref31 => {
 var WorldleView = _ref33 => {
   var _WORLDLE_MODE_META$mo, _worldleState$daily, _worldleState$practic, _worldleState$stats, _worldleState$history;
   var {
-    onBack,
     killers = [],
     perks = [],
     worldleState,
@@ -8207,7 +8207,7 @@ var WorldleView = _ref33 => {
     }, React.createElement(ViewCrumbs, {
       trail: [{
         label: 'Main page',
-        onClick: onBack
+        to: 'home'
       }],
       current: "Wordle"
     }), React.createElement("h1", {
@@ -8227,7 +8227,7 @@ var WorldleView = _ref33 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Wordle"
   }), React.createElement("h1", {
@@ -8550,8 +8550,6 @@ var WorldleView = _ref33 => {
 };
 var ProgressionView = _ref35 => {
   var {
-    onBack,
-    onGoTo,
     killers = [],
     survivors = [],
     perks = [],
@@ -8753,7 +8751,7 @@ var ProgressionView = _ref35 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Progression Hub"
   }), React.createElement("h1", {
@@ -9146,14 +9144,12 @@ var ProgressionView = _ref35 => {
     killers: killers,
     survivors: survivors,
     builds: builds,
-    maps: maps,
-    onOpenMatches: () => onGoTo && onGoTo('matches')
+    maps: maps
   })))))));
 };
 var ProgressionTrackerView = () => null;
 var TimelineView = _ref36 => {
   var {
-    onBack,
     setView,
     killers = [],
     survivors = [],
@@ -9320,13 +9316,10 @@ var TimelineView = _ref36 => {
       }
     }, "How they entered the fog"), React.createElement("p", {
       className: "text-sm text-zinc-300 leading-relaxed"
-    }, loreChar.fogEntry), fullData && React.createElement("button", {
-      onClick: e => {
-        e.stopPropagation();
-        var full = findCharacterData(loreChar, type);
-        if (full) setView(type === 'killers' ? 'killer' : 'survivor', {
-          id: full.id
-        });
+    }, loreChar.fogEntry), fullData && React.createElement(RouteLink, {
+      to: type === 'killers' ? 'killer' : 'survivor',
+      context: {
+        id: fullData.id
       },
       className: "mt-4 w-full py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 border",
       style: {
@@ -9346,7 +9339,7 @@ var TimelineView = _ref36 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Chronicle"
   }), React.createElement("h1", {
@@ -9456,14 +9449,11 @@ var TimelineView = _ref36 => {
         whiteSpace: 'nowrap',
         color: 'var(--dim)'
       }
-    }, release.displayDate), React.createElement("td", null, React.createElement("button", {
-      type: "button",
+    }, release.displayDate), React.createElement("td", null, React.createElement(RouteLink, {
       className: "cx-alink font-semibold",
-      onClick: e => {
-        e.stopPropagation();
-        setView('release', {
-          id: release.id
-        });
+      to: "release",
+      context: {
+        id: release.id
       }
     }, release.name), release.chapterNumber ? React.createElement("small", {
       style: {
@@ -9629,7 +9619,6 @@ var TimelineView = _ref36 => {
 };
 var GlossaryView = _ref38 => {
   var {
-    onBack,
     initialSearch = ''
   } = _ref38;
   var scrollRef = useRef(null);
@@ -9678,7 +9667,7 @@ var GlossaryView = _ref38 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Glossary"
   }), React.createElement("h1", {
@@ -9744,7 +9733,6 @@ var GlossaryView = _ref38 => {
 };
 var ItemsView = _ref39 => {
   var {
-    onBack,
     onSearchChange,
     items = [],
     addons = [],
@@ -9895,7 +9883,7 @@ var ItemsView = _ref39 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Items & Addons"
   }), React.createElement("h1", {
@@ -10207,7 +10195,6 @@ var ItemsView = _ref39 => {
 };
 var OfferingsView = _ref40 => {
   var {
-    onBack,
     onSearchChange,
     offerings = [],
     initialSearch = '',
@@ -10276,7 +10263,7 @@ var OfferingsView = _ref40 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Offerings"
   }), React.createElement("h1", {
@@ -10544,7 +10531,6 @@ var CosmeticCard = _ref41 => {
 };
 var CosmeticsView = _ref42 => {
   var {
-    onBack,
     cosmeticsCatalog = {
       characterSwaps: [],
       fullSets: []
@@ -10656,7 +10642,7 @@ var CosmeticsView = _ref42 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Cosmetics"
   }), React.createElement("h1", {
@@ -10833,7 +10819,6 @@ var COMMUNITY_LINKS = [{
 }];
 var CommunityContentView = _ref45 => {
   var {
-    onBack,
     communityContent
   } = _ref45;
   var [activeTab, setActiveTab] = useState('addons');
@@ -11119,7 +11104,7 @@ var CommunityContentView = _ref45 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Community Content"
   }), React.createElement("h1", {
@@ -11492,7 +11477,6 @@ var CommunityContentView = _ref45 => {
 };
 var FavoritesView = _ref47 => {
   var {
-    onBack,
     settings,
     killers = [],
     survivors = [],
@@ -11621,8 +11605,12 @@ var FavoritesView = _ref47 => {
         height: 20,
         className: "text-white/40"
       })
-    })), React.createElement("span", null, React.createElement("span", {
-      className: "font-semibold text-zinc-100"
+    })), React.createElement("span", null, React.createElement(RouteLink, {
+      className: "font-semibold text-zinc-100",
+      to: category === 'Killer' ? 'killer' : 'survivor',
+      context: {
+        id: item.id
+      }
     }, item.name), item.realName && item.realName !== item.name ? React.createElement("small", null, item.realName) : null))), React.createElement("td", {
       style: {
         color: 'var(--dim)'
@@ -11669,8 +11657,12 @@ var FavoritesView = _ref47 => {
         height: 16,
         className: "text-white/40"
       })
-    })), React.createElement("span", {
-      className: "font-semibold text-zinc-100"
+    })), React.createElement(RouteLink, {
+      className: "font-semibold text-zinc-100",
+      to: "perk",
+      context: {
+        id: item.id
+      }
     }, item.name), React.createElement("small", null, item.type, " Perk", item.name.startsWith('Hex:') ? ' · Hex' : ''))), React.createElement("td", {
       style: {
         color: 'var(--dim)'
@@ -11749,7 +11741,7 @@ var FavoritesView = _ref47 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "My Favorites"
   }), React.createElement("h1", {
@@ -11779,9 +11771,9 @@ var FavoritesView = _ref47 => {
     className: "text-lg font-bold text-white mb-2 [font-family:var(--font-display)]"
   }, "No Favorites Yet"), React.createElement("p", {
     className: "text-zinc-500 text-sm max-w-xs"
-  }, "Star any killer, survivor, perk, item, addon, or offering to see them here for quick access."), React.createElement("button", {
-    onClick: () => setView('home'),
-    className: "mt-6 px-6 py-3 rounded-xl bg-[var(--panel)] border border-[var(--stroke)] text-zinc-300 text-sm font-semibold transition-colors"
+  }, "Star any killer, survivor, perk, item, addon, or offering to see them here for quick access."), React.createElement(RouteLink, {
+    to: "home",
+    className: "inline-block text-center mt-6 px-6 py-3 rounded-xl bg-[var(--panel)] border border-[var(--stroke)] text-zinc-300 text-sm font-semibold transition-colors"
   }, "Browse Content")) : React.createElement("div", {
     className: "animate-in fade-in slide-in-from-bottom-4 duration-500"
   }, showSection('Killers') && React.createElement(FavSection, {
@@ -11887,7 +11879,6 @@ var SettingsToggleRow = _ref52 => {
 var SettingsView = _ref53 => {
   var _restorePreview$meta, _restorePreview$meta2, _META$contact, _META$contact2, _META$contact3;
   var {
-    onBack,
     settings,
     setSettings,
     backupSummary,
@@ -11953,7 +11944,7 @@ var SettingsView = _ref53 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Settings"
   }), React.createElement("h1", {
@@ -12340,10 +12331,7 @@ var SettingsView = _ref53 => {
     className: "font-semibold text-white"
   }, ((_META$contact3 = META.contact) === null || _META$contact3 === void 0 ? void 0 : _META$contact3.discord) || 'Coming soon')))))))));
 };
-var PrestigeCalculatorView = _ref54 => {
-  var {
-    onBack
-  } = _ref54;
+var PrestigeCalculatorView = () => {
   var [currentPrestige, setCurrentPrestige] = useState(0);
   var [currentLevel, setCurrentLevel] = useState(1);
   var [targetPrestige, setTargetPrestige] = useState(100);
@@ -12400,7 +12388,7 @@ var PrestigeCalculatorView = _ref54 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "The Entity's Offering"
   }), React.createElement("h1", {
@@ -12555,7 +12543,7 @@ var PrestigeCalculatorView = _ref54 => {
     className: "text-zinc-500"
   }, "P25/50/75/100"), " Character badge reward tiers"))))))));
 };
-var WikiDialog = _ref55 => {
+var WikiDialog = _ref54 => {
   var {
     title,
     eyebrow,
@@ -12564,7 +12552,7 @@ var WikiDialog = _ref55 => {
     children,
     footer,
     className = ''
-  } = _ref55;
+  } = _ref54;
   var panelRef = useRef(null);
   var closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -12651,12 +12639,11 @@ var WikiDialog = _ref55 => {
     className: "cx-dialog-footer"
   }, footer))), document.body);
 };
-var GameIconsView = _ref56 => {
+var GameIconsView = _ref55 => {
   var {
-    onBack,
     theme,
     initialSearch = ''
-  } = _ref56;
+  } = _ref55;
   var scrollRef = useRef(null);
   var [search, setSearch] = useState(initialSearch);
   var [filter, setFilter] = useState('All');
@@ -12748,7 +12735,7 @@ var GameIconsView = _ref56 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onBack
+      to: 'home'
     }],
     current: "Game icons"
   }), React.createElement("h1", {
@@ -12913,12 +12900,12 @@ var GameIconsView = _ref56 => {
     className: "cx-sec"
   }, "In the Trial"), React.createElement("p", null, getQuickTip(flashcardIcon)))));
 };
-var FloatingCompareBadge = _ref57 => {
+var FloatingCompareBadge = _ref56 => {
   var {
     count,
     onClick,
     onClear
-  } = _ref57;
+  } = _ref56;
   if (!count) return null;
   return React.createElement("div", {
     className: "cx-compare-bar",
@@ -12941,13 +12928,13 @@ var FloatingCompareBadge = _ref57 => {
     height: 16
   })));
 };
-var MapLayoutModal = _ref58 => {
+var MapLayoutModal = _ref57 => {
   var {
     map,
     onClose,
     noteValue = '',
     onNoteChange
-  } = _ref58;
+  } = _ref57;
   var [currentIndex, setCurrentIndex] = useState(0);
   var [layoutBroken, setLayoutBroken] = useState(false);
   var [zoom, setZoom] = useState(1);
@@ -13066,14 +13053,14 @@ var MapLayoutModal = _ref58 => {
     className: "cx-reference-caption"
   }, "Saved on this device.")))));
 };
-var PerkCompareModal = _ref59 => {
+var PerkCompareModal = _ref58 => {
   var {
     perks,
     onClose,
     onRemove,
     theme,
     settings = {}
-  } = _ref59;
+  } = _ref58;
   if (!(perks !== null && perks !== void 0 && perks.length)) return null;
   return React.createElement(WikiDialog, {
     title: "Compare perks",
@@ -13119,12 +13106,12 @@ var PerkCompareModal = _ref59 => {
     lineClassName: "leading-relaxed"
   })))));
 };
-var WikiTable = _ref60 => {
+var WikiTable = _ref59 => {
   var {
     caption,
     headers,
     rows
-  } = _ref60;
+  } = _ref59;
   return React.createElement("table", {
     className: "cx-wikitable w-full"
   }, caption ? React.createElement("caption", null, caption) : null, headers && headers.length > 0 ? React.createElement("thead", null, React.createElement("tr", null, headers.map((h, i) => React.createElement("th", {
@@ -13140,7 +13127,7 @@ var WikiTable = _ref60 => {
   }, cell))))));
 };
 var normRealmName = v => (v || '').trim().toLowerCase().replace(/^the\s+/, '');
-var CxSection = _ref61 => {
+var CxSection = _ref60 => {
   var {
     id,
     view,
@@ -13148,7 +13135,7 @@ var CxSection = _ref61 => {
     title,
     children,
     collapsible = true
-  } = _ref61;
+  } = _ref60;
   var narrow = useNarrowTier();
   var storeKey = "cx-sec:".concat(view, ":").concat(id);
   var [open, setOpen] = useState(() => {
@@ -13203,21 +13190,17 @@ var CxSection = _ref61 => {
     "aria-hidden": "true"
   }, open ? '▾' : '▸')), open ? children : null);
 };
-var PerkArticleView = _ref62 => {
+var PerkArticleView = _ref61 => {
   var {
     perk,
     perks = [],
     killers = [],
     survivors = [],
-    onHome,
-    onOpenList,
-    onOpenCharacter,
-    onOpenPerk,
     noteValue = '',
     onNoteChange,
     settings = {},
     scrollSection = null
-  } = _ref62;
+  } = _ref61;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var ownerChar = useMemo(() => {
@@ -13289,28 +13272,32 @@ var PerkArticleView = _ref62 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onHome
+      to: 'home'
     }, {
       label: 'Perks',
-      onClick: onOpenList
+      to: 'perks'
     }],
     current: perk.name
   }), React.createElement("h1", {
     className: "cx-title"
   }, perk.name), ownerChar ? React.createElement("p", {
     className: "cx-hatnote"
-  }, "For the owner of this perk, see ", React.createElement("button", {
-    type: "button",
+  }, "For the owner of this perk, see ", React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenCharacter && onOpenCharacter(ownerChar)
+    to: resolveCharacterView(ownerChar),
+    context: {
+      id: ownerChar.id
+    }
   }, ownerChar.name), ".") : null, React.createElement("div", {
     className: "cx-leadgrid"
   }, React.createElement("div", {
     className: "cx-leadmain"
-  }, React.createElement("p", null, React.createElement("b", null, perk.name), " is a ", (perk.type || '').toLowerCase(), " perk in ", React.createElement("i", null, "Dead by Daylight"), ownerChar ? React.createElement("span", null, " belonging to ", React.createElement("button", {
-    type: "button",
+  }, React.createElement("p", null, React.createElement("b", null, perk.name), " is a ", (perk.type || '').toLowerCase(), " perk in ", React.createElement("i", null, "Dead by Daylight"), ownerChar ? React.createElement("span", null, " belonging to ", React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenCharacter && onOpenCharacter(ownerChar)
+    to: resolveCharacterView(ownerChar),
+    context: {
+      id: ownerChar.id
+    }
   }, perk.owner)) : React.createElement("span", null, " available to all ", perk.type === 'Killer' ? 'Killers' : 'Survivors'), "."), React.createElement("nav", {
     className: "cx-toc",
     "aria-label": "Contents"
@@ -13344,10 +13331,12 @@ var PerkArticleView = _ref62 => {
       height: 40,
       className: "text-zinc-500"
     })
-  })), React.createElement("table", null, React.createElement("tbody", null, React.createElement("tr", null, React.createElement("th", null, "Owner"), React.createElement("td", null, ownerChar ? React.createElement("button", {
-    type: "button",
+  })), React.createElement("table", null, React.createElement("tbody", null, React.createElement("tr", null, React.createElement("th", null, "Owner"), React.createElement("td", null, ownerChar ? React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenCharacter && onOpenCharacter(ownerChar)
+    to: resolveCharacterView(ownerChar),
+    context: {
+      id: ownerChar.id
+    }
   }, perk.owner) : perk.owner || 'Universal')), React.createElement("tr", null, React.createElement("th", null, "Type"), React.createElement("td", null, perk.type)))))), React.createElement(CxSection, {
     id: "overview",
     view: "perk",
@@ -13365,14 +13354,16 @@ var PerkArticleView = _ref62 => {
     title: "Works Well With"
   }, React.createElement("div", {
     className: "flex flex-wrap gap-2"
-  }, synergies.map(s => s.full ? React.createElement("button", {
+  }, synergies.map(s => s.full ? React.createElement(RouteLink, {
     key: s.name,
-    type: "button",
     className: "cx-chip text-xs font-semibold",
     style: {
       cursor: 'pointer'
     },
-    onClick: () => onOpenPerk && onOpenPerk(s.full)
+    to: "perk",
+    context: {
+      id: s.full.id
+    }
   }, s.name) : React.createElement("span", {
     key: s.name,
     className: "cx-chip text-xs font-semibold"
@@ -13388,10 +13379,9 @@ var PerkArticleView = _ref62 => {
     placeholder: "Matchups, builds, or reminders for this perk..."
   })), React.createElement("div", {
     className: "cx-cats"
-  }, React.createElement("span", null, "Categories:"), React.createElement("button", {
-    type: "button",
+  }, React.createElement("span", null, "Categories:"), React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenList
+    to: "perks"
   }, "Perks"), React.createElement("span", null, React.createElement("span", {
     className: "cx-sep"
   }, " \xB7 "), perk.type, " Perks"), tags.map(t => React.createElement("span", {
@@ -13400,7 +13390,7 @@ var PerkArticleView = _ref62 => {
     className: "cx-sep"
   }, " \xB7 "), t, " Perks")))));
 };
-var ReleaseArticleView = _ref63 => {
+var ReleaseArticleView = _ref62 => {
   var {
     release,
     releases = [],
@@ -13408,13 +13398,8 @@ var ReleaseArticleView = _ref63 => {
     maps = [],
     killers = [],
     survivors = [],
-    onHome,
-    onOpenList,
-    onOpenCharacter,
-    onOpenRelease,
-    onOpenRealm,
     scrollSection = null
-  } = _ref63;
+  } = _ref62;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var norm = v => (v || '').trim().toLowerCase();
@@ -13530,10 +13515,12 @@ var ReleaseArticleView = _ref63 => {
       objectFit: 'cover'
     },
     loading: "lazy"
-  })) : null, React.createElement("div", null, row.full ? React.createElement("button", {
-    type: "button",
+  })) : null, React.createElement("div", null, row.full ? React.createElement(RouteLink, {
     className: "cx-alink font-semibold",
-    onClick: () => onOpenCharacter && onOpenCharacter(row.full)
+    to: resolveCharacterView(row.full),
+    context: {
+      id: row.full.id
+    }
   }, row.entry.name) : React.createElement("span", {
     className: "font-semibold"
   }, row.entry.name), row.entry.realName ? React.createElement("small", {
@@ -13562,20 +13549,19 @@ var ReleaseArticleView = _ref63 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onHome
+      to: 'home'
     }, {
       label: 'Chronicle',
-      onClick: onOpenList
+      to: 'timeline'
     }],
     current: release.name
   }), React.createElement("h1", {
     className: "cx-title"
   }, release.name), React.createElement("p", {
     className: "cx-hatnote"
-  }, typeLabel, " released ", release.displayDate, ". See also the full ", React.createElement("button", {
-    type: "button",
+  }, typeLabel, " released ", release.displayDate, ". See also the full ", React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenList
+    to: "timeline"
   }, "Chronicle"), "."), React.createElement("div", {
     className: "cx-leadgrid"
   }, React.createElement("div", {
@@ -13629,26 +13615,31 @@ var ReleaseArticleView = _ref63 => {
     key: "".concat(row.entry.name, "-").concat(row.entry.realm)
   }, React.createElement("td", null, React.createElement("span", {
     className: "font-semibold"
-  }, row.entry.name)), React.createElement("td", null, row.realm && onOpenRealm ? React.createElement("button", {
-    type: "button",
+  }, row.entry.name)), React.createElement("td", null, row.realm ? React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenRealm(row.realm)
+    to: "realm",
+    context: {
+      id: row.realm.id
+    }
   }, row.entry.realm) : React.createElement("span", null, row.entry.realm))))))), React.createElement("div", {
     className: "flex justify-between gap-2 mt-6"
-  }, prev ? React.createElement("button", {
-    type: "button",
+  }, prev ? React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenRelease && onOpenRelease(prev)
-  }, "\u2190 ", prev.name) : React.createElement("span", null), next ? React.createElement("button", {
-    type: "button",
+    to: "release",
+    context: {
+      id: prev.id
+    }
+  }, "\u2190 ", prev.name) : React.createElement("span", null), next ? React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenRelease && onOpenRelease(next)
+    to: "release",
+    context: {
+      id: next.id
+    }
   }, next.name, " \u2192") : React.createElement("span", null)), React.createElement("div", {
     className: "cx-cats"
-  }, React.createElement("span", null, "Categories:"), React.createElement("button", {
-    type: "button",
+  }, React.createElement("span", null, "Categories:"), React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenList
+    to: "timeline"
   }, "Chronicle"), /^\d{4}$/.test(year) ? React.createElement("span", null, React.createElement("span", {
     className: "cx-sep"
   }, " \xB7 "), year, " releases") : null, React.createElement("span", null, React.createElement("span", {
@@ -13659,23 +13650,18 @@ var ReleaseArticleView = _ref63 => {
     className: "cx-sep"
   }, " \xB7 "), "Original releases"))));
 };
-var RealmArticleView = _ref64 => {
+var RealmArticleView = _ref63 => {
   var {
     realm,
     maps = [],
     killers = [],
     survivors = [],
     releases = [],
-    onHome,
-    onOpenList,
-    onOpenTimeline,
-    onOpenRelease,
-    onOpenCharacter,
     onViewLayout,
     noteValue = '',
     onNoteChange,
     scrollSection = null
-  } = _ref64;
+  } = _ref63;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var norm = v => (v || '').trim().toLowerCase();
@@ -13802,10 +13788,10 @@ var RealmArticleView = _ref64 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onHome
+      to: 'home'
     }, {
       label: 'Realms',
-      onClick: onOpenList
+      to: 'realms'
     }],
     current: realm.name
   }), React.createElement("h1", {
@@ -13814,10 +13800,12 @@ var RealmArticleView = _ref64 => {
     className: "cx-hatnote"
   }, "For the ", matchedReleases.length === 1 ? 'release' : 'releases', " featuring this realm, see ", matchedReleases.map((rel, idx) => React.createElement("span", {
     key: rel.id
-  }, idx > 0 && ', ', React.createElement("button", {
-    type: "button",
+  }, idx > 0 && ', ', React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenRelease && onOpenRelease(rel)
+    to: "release",
+    context: {
+      id: rel.id
+    }
   }, rel.name))), "."), React.createElement("div", {
     className: "cx-leadgrid"
   }, React.createElement("div", {
@@ -13856,10 +13844,12 @@ var RealmArticleView = _ref64 => {
     loading: "lazy"
   })), React.createElement("table", null, React.createElement("tbody", null, React.createElement("tr", null, React.createElement("th", null, "Maps"), React.createElement("td", null, mapCount)), matchedReleases.length > 0 && React.createElement("tr", null, React.createElement("th", null, "Releases"), React.createElement("td", null, matchedReleases.map((rel, idx) => React.createElement("span", {
     key: rel.id
-  }, idx > 0 && ', ', React.createElement("button", {
-    type: "button",
+  }, idx > 0 && ', ', React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenRelease && onOpenRelease(rel)
+    to: "release",
+    context: {
+      id: rel.id
+    }
   }, rel.name))))))))), React.createElement(CxSection, {
     id: "overview",
     view: "realm",
@@ -13868,10 +13858,12 @@ var RealmArticleView = _ref64 => {
     collapsible: false
   }, React.createElement("p", null, realm.name, " is one of the realms of the Entity's world in ", React.createElement("i", null, "Dead by Daylight"), ". It contains ", mapCount, " playable map", mapCount === 1 ? '' : 's', matchedReleases.length > 0 ? React.createElement("span", null, ", first appearing alongside ", matchedReleases.map((rel, idx) => React.createElement("span", {
     key: rel.id
-  }, idx > 0 && ', ', React.createElement("button", {
-    type: "button",
+  }, idx > 0 && ', ', React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: () => onOpenRelease && onOpenRelease(rel)
+    to: "release",
+    context: {
+      id: rel.id
+    }
   }, rel.name)))) : null, ".")), realmMaps.length > 0 && React.createElement(CxSection, {
     id: "maps",
     view: "realm",
@@ -13932,10 +13924,12 @@ var RealmArticleView = _ref64 => {
     }
   }, "Character"), React.createElement("th", null, "How they entered the Fog"))), React.createElement("tbody", null, alongsideRows.map(row => React.createElement("tr", {
     key: "".concat(row.role, "-").concat(row.entry.name)
-  }, React.createElement("td", null, row.full ? React.createElement("button", {
-    type: "button",
+  }, React.createElement("td", null, row.full ? React.createElement(RouteLink, {
     className: "cx-alink font-semibold",
-    onClick: () => onOpenCharacter && onOpenCharacter(row.full)
+    to: resolveCharacterView(row.full),
+    context: {
+      id: row.full.id
+    }
   }, row.entry.name) : React.createElement("span", {
     className: "font-semibold"
   }, row.entry.name), row.entry.realName ? React.createElement("small", {
@@ -13961,10 +13955,12 @@ var RealmArticleView = _ref64 => {
     }
   }, "Release"), React.createElement("th", null, "Date"))), React.createElement("tbody", null, matchedReleases.map(rel => React.createElement("tr", {
     key: rel.id
-  }, React.createElement("td", null, React.createElement("button", {
-    type: "button",
+  }, React.createElement("td", null, React.createElement(RouteLink, {
     className: "cx-alink font-semibold",
-    onClick: () => onOpenRelease && onOpenRelease(rel)
+    to: "release",
+    context: {
+      id: rel.id
+    }
   }, rel.name), rel.chapterNumber ? React.createElement("small", {
     style: {
       display: 'block',
@@ -13983,10 +13979,9 @@ var RealmArticleView = _ref64 => {
     placeholder: "Loop routes, tile notes, or personal reminders for this realm..."
   })), React.createElement("div", {
     className: "cx-cats"
-  }, React.createElement("span", null, "Categories:"), React.createElement("button", {
-    type: "button",
+  }, React.createElement("span", null, "Categories:"), React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenList
+    to: "realms"
   }, "Realms"), years.map(y => React.createElement("span", {
     key: y
   }, React.createElement("span", {
@@ -14007,14 +14002,10 @@ var guideSourceLabel = url => {
   if (u.includes('deadbydaylight.com') || u.includes('bhvr')) return 'Behaviour';
   return 'Source';
 };
-var CharacterArticleView = _ref65 => {
+var CharacterArticleView = _ref64 => {
   var {
     character,
     roleCount = 0,
-    onHome,
-    onOpenList,
-    onOpenTimeline,
-    onOpenCommunity,
     allPerks = [],
     onPerkTap,
     theme,
@@ -14025,7 +14016,7 @@ var CharacterArticleView = _ref65 => {
     allAddons = [],
     cosmeticFocusId = null,
     scrollSection = null
-  } = _ref65;
+  } = _ref64;
   if (!character) return null;
   var isKiller = character.type === 'Killer' || character.power;
   var roleNoun = isKiller ? 'Killer' : 'Survivor';
@@ -14248,20 +14239,19 @@ var CharacterArticleView = _ref65 => {
   }, React.createElement(ViewCrumbs, {
     trail: [{
       label: 'Main page',
-      onClick: onHome
+      to: 'home'
     }, {
       label: rolePlural,
-      onClick: onOpenList
+      to: isKiller ? 'killers' : 'survivors'
     }],
     current: character.name
   }), React.createElement("h1", {
     className: "cx-title"
   }, character.name), (releaseChapter || isKiller && character.power) && React.createElement("p", {
     className: "cx-hatnote"
-  }, releaseChapter ? React.createElement("span", null, "For the chapter this ", roleNoun, " was introduced in, see ", React.createElement("button", {
-    type: "button",
+  }, releaseChapter ? React.createElement("span", null, "For the chapter this ", roleNoun, " was introduced in, see ", React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenTimeline
+    to: "timeline"
   }, releaseChapter), ". ") : null, isKiller && character.power ? React.createElement("span", null, "For ", isKiller ? 'its' : 'their', " power, see ", React.createElement("button", {
     type: "button",
     className: "cx-alink",
@@ -14270,10 +14260,9 @@ var CharacterArticleView = _ref65 => {
     className: "cx-leadgrid"
   }, React.createElement("div", {
     className: "cx-leadmain"
-  }, React.createElement("p", null, React.createElement("b", null, character.name), " is one of ", React.createElement("b", null, roleCount, " ", rolePlural), " featured in ", React.createElement("i", null, "Dead by Daylight"), ". ", isKiller ? 'It was' : 'They were', " introduced as the ", roleNoun, " of ", chapterNumber ? React.createElement("span", null, "CHAPTER ", chapterNumber, ": ") : null, React.createElement("button", {
-    type: "button",
+  }, React.createElement("p", null, React.createElement("b", null, character.name), " is one of ", React.createElement("b", null, roleCount, " ", rolePlural), " featured in ", React.createElement("i", null, "Dead by Daylight"), ". ", isKiller ? 'It was' : 'They were', " introduced as the ", roleNoun, " of ", chapterNumber ? React.createElement("span", null, "CHAPTER ", chapterNumber, ": ") : null, React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenTimeline
+    to: "timeline"
   }, releaseChapter), releaseDesc && releaseDesc.includes('community-created') ? ', a community-created Chapter' : '', " released on ", releaseDate, "."), leadP2 ? React.createElement("p", null, leadP2) : null, leadP3 ? React.createElement("p", null, leadP3.split(new RegExp("(".concat(teachables.map(t => t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), ")"), 'g')).map((part, idx) => {
     var hit = teachables.find(t => t.name === part);
     return hit ? React.createElement("button", {
@@ -14325,10 +14314,9 @@ var CharacterArticleView = _ref65 => {
     type: "button",
     className: "cx-alink",
     onClick: () => scrollToSection('power')
-  }, (guide === null || guide === void 0 ? void 0 : guide.powerName) || 'Power'))), releaseChapter && React.createElement("tr", null, React.createElement("th", null, "Chapter"), React.createElement("td", null, React.createElement("button", {
-    type: "button",
+  }, (guide === null || guide === void 0 ? void 0 : guide.powerName) || 'Power'))), releaseChapter && React.createElement("tr", null, React.createElement("th", null, "Chapter"), React.createElement("td", null, React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenTimeline
+    to: "timeline"
   }, releaseChapter), chapterNumber ? " (".concat(chapterNumber, ")") : '')), releaseDate && React.createElement("tr", null, React.createElement("th", null, "Released"), React.createElement("td", null, releaseDate)), isLicensed && React.createElement("tr", null, React.createElement("th", null, "Licensed"), React.createElement("td", null, "Yes")), React.createElement("tr", null, React.createElement("th", null, "Teachable perks"), React.createElement("td", null, teachables.length)), isKiller && React.createElement("tr", null, React.createElement("th", null, "Add-ons"), React.createElement("td", null, killerAddons.length)))), release && release.entry && release.entry.realName && release.entry.realName !== character.name && React.createElement("p", {
     className: "cx-ib-note"
   }, "Real name: ", release.entry.realName, "."))), React.createElement(CxSection, {
@@ -14405,12 +14393,11 @@ var CharacterArticleView = _ref65 => {
       height: 24,
       className: "text-zinc-600"
     })
-  })), React.createElement("button", {
-    type: "button",
+  })), React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: e => {
-      e.stopPropagation();
-      onPerkTap && onPerkTap(perk);
+    to: "perk",
+    context: {
+      id: perk.id
     }
   }, perk.name), React.createElement("small", null, perk.type, " Perk", perk.name.startsWith('Hex:') ? ' · Hex' : ''))), React.createElement("td", null, React.createElement(PerkDescriptionBlock, {
     perk: perk,
@@ -14460,10 +14447,9 @@ var CharacterArticleView = _ref65 => {
     view: "character",
     setRef: setSectionRef,
     title: "Chronicle"
-  }, React.createElement("p", null, character.name, " entered the fog on ", React.createElement("b", null, releaseDate), " with ", chapterNumber ? React.createElement("span", null, "CHAPTER ", chapterNumber, ": ") : null, React.createElement("button", {
-    type: "button",
+  }, React.createElement("p", null, character.name, " entered the fog on ", React.createElement("b", null, releaseDate), " with ", chapterNumber ? React.createElement("span", null, "CHAPTER ", chapterNumber, ": ") : null, React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenTimeline
+    to: "timeline"
   }, releaseChapter), ", ", releaseDesc.charAt(0).toLowerCase() + releaseDesc.slice(1))), cosmeticsEntries.length > 0 && React.createElement(CxSection, {
     id: "cosmetics",
     view: "character",
@@ -14505,16 +14491,14 @@ var CharacterArticleView = _ref65 => {
     placeholder: "Matchups, addon ideas, macro notes, or personal reminders for this killer..."
   })), React.createElement("div", {
     className: "cx-cats"
-  }, React.createElement("span", null, "Categories:"), React.createElement("button", {
-    type: "button",
+  }, React.createElement("span", null, "Categories:"), React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenList
+    to: isKiller ? 'killers' : 'survivors'
   }, rolePlural), releaseChapter && React.createElement("span", null, React.createElement("span", {
     className: "cx-sep"
-  }, " \xB7 "), React.createElement("button", {
-    type: "button",
+  }, " \xB7 "), React.createElement(RouteLink, {
     className: "cx-alink",
-    onClick: onOpenTimeline
+    to: "timeline"
   }, chapterNumber ? "Chapter ".concat(chapterNumber, " ") : '', rolePlural)), character.difficulty && (character.difficulty || '').toLowerCase() !== 'none' && React.createElement("span", null, React.createElement("span", {
     className: "cx-sep"
   }, " \xB7 "), fmtDiff(character.difficulty), " ", rolePlural), isLicensed ? React.createElement("span", null, React.createElement("span", {
@@ -14612,7 +14596,12 @@ var App = () => {
         if (id) canonical += '&id=' + encodeURIComponent(id);
       }
       var canonicalLink = document.querySelector('link[rel="canonical"]');
-      if (canonicalLink) canonicalLink.setAttribute('href', canonical);
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.setAttribute('rel', 'canonical');
+        document.head.appendChild(canonicalLink);
+      }
+      canonicalLink.setAttribute('href', canonical);
       var ogUrlTag = document.querySelector('meta[property="og:url"]');
       if (ogUrlTag) ogUrlTag.setAttribute('content', canonical);
       var ogTitleTag = document.querySelector('meta[property="og:title"]');
@@ -14697,18 +14686,6 @@ var App = () => {
       cosmeticId: character.cosmeticFocusId
     } : {}));
   }, []);
-  var openRealmArticle = useCallback(realm => {
-    if (!realm) return;
-    setView('realm', {
-      id: realm.id
-    });
-  }, []);
-  var openReleaseArticle = useCallback(release => {
-    if (!release) return;
-    setView('release', {
-      id: release.id
-    });
-  }, []);
   var openPerkArticle = useCallback(perk => {
     if (!perk) return;
     setView('perk', {
@@ -14792,13 +14769,13 @@ var App = () => {
     if (!(plugin !== null && plugin !== void 0 && plugin.addListener)) return undefined;
     var listenerHandle;
     var setup = function () {
-      var _ref67 = _asyncToGenerator(function* () {
+      var _ref66 = _asyncToGenerator(function* () {
         listenerHandle = yield plugin.addListener('resume', () => {
           refreshCosmeticsFullSetPack();
         });
       });
       return function setup() {
-        return _ref67.apply(this, arguments);
+        return _ref66.apply(this, arguments);
       };
     }();
     setup();
@@ -14872,7 +14849,7 @@ var App = () => {
   useEffect(() => {
     var listenerHandle;
     var setup = function () {
-      var _ref68 = _asyncToGenerator(function* () {
+      var _ref67 = _asyncToGenerator(function* () {
         var _window$Capacitor9;
         if ((_window$Capacitor9 = window.Capacitor) !== null && _window$Capacitor9 !== void 0 && (_window$Capacitor9 = _window$Capacitor9.Plugins) !== null && _window$Capacitor9 !== void 0 && _window$Capacitor9.App) {
           listenerHandle = yield window.Capacitor.Plugins.App.addListener('backButton', () => {
@@ -14881,7 +14858,7 @@ var App = () => {
         }
       });
       return function setup() {
-        return _ref68.apply(this, arguments);
+        return _ref67.apply(this, arguments);
       };
     }();
     setup();
@@ -15097,14 +15074,10 @@ var App = () => {
           offerings: offerings,
           cosmeticsCatalog: cosmeticsCatalogForDisplay,
           allCharacters: [...killers, ...survivors],
-          onOpenCharacterProfile: openCharacterArticle,
-          onPerkTap: openPerkArticle,
           settings: settings
         });
       case 'progression':
         return React.createElement(ProgressionView, {
-          onBack: () => setView('home'),
-          onGoTo: setView,
           killers: killers,
           survivors: survivors,
           perks: perks,
@@ -15120,7 +15093,6 @@ var App = () => {
         });
       case 'worldle':
         return React.createElement(WorldleView, {
-          onBack: () => setView('home'),
           killers: killers,
           perks: perks,
           worldleState: worldleState,
@@ -15129,7 +15101,6 @@ var App = () => {
         });
       case 'cosmetics':
         return React.createElement(CosmeticsView, {
-          onBack: () => setView('home'),
           cosmeticsCatalog: cosmeticsCatalogForDisplay,
           onOpenCosmetic: openCosmeticProfile,
           fullSetPackState: cosmeticsFullSetPackState,
@@ -15149,7 +15120,6 @@ var App = () => {
           addons: visibleAddons,
           offerings: offerings,
           templates: settings.showTemplates ? PREMADE_BUILDS : [],
-          onBack: () => setView('home'),
           seed: buildSeed,
           clearSeed: () => setBuildSeed(null),
           setRoleContext: role => setMatchPrefs(p => _objectSpread(_objectSpread({}, p), {}, {
@@ -15158,7 +15128,6 @@ var App = () => {
         });
       case 'matches':
         return React.createElement(MatchLogView, {
-          onBack: () => setView('home'),
           matches: matches,
           setMatches: setMatches,
           killers: killers,
@@ -15168,10 +15137,7 @@ var App = () => {
           maps: maps,
           prefs: matchPrefs,
           setPrefs: setMatchPrefs,
-          onBuildUsed: markBuildUsed,
-          onOpenAnalytics: () => setView('progression', {
-            tab: 'analytics'
-          })
+          onBuildUsed: markBuildUsed
         });
       case 'killer':
       case 'survivor':
@@ -15187,20 +15153,15 @@ var App = () => {
             className: "cx-title"
           }, "Unknown article"), React.createElement("p", {
             className: "cx-hatnote"
-          }, "The requested character could not be found."), React.createElement("p", null, React.createElement("button", {
-            type: "button",
+          }, "The requested character could not be found."), React.createElement("p", null, React.createElement(RouteLink, {
             className: "cx-alink",
-            onClick: () => setView('home')
+            to: "home"
           }, "Return to the Main page"), ".")));
           return React.createElement(CharacterArticleView, {
             character: article,
             roleCount: articleList.length,
             cosmeticFocusId: viewContext.cosmeticId || null,
             scrollSection: scrollSection,
-            onHome: () => setView('home'),
-            onOpenList: () => setView(isKillerView ? 'killers' : 'survivors'),
-            onOpenTimeline: () => setView('timeline'),
-            onOpenCommunity: () => setView('communityContent'),
             allPerks: perks,
             onPerkTap: openPerkArticle,
             theme: theme,
@@ -15224,10 +15185,9 @@ var App = () => {
             className: "cx-title"
           }, "Unknown article"), React.createElement("p", {
             className: "cx-hatnote"
-          }, "The requested realm could not be found."), React.createElement("p", null, React.createElement("button", {
-            type: "button",
+          }, "The requested realm could not be found."), React.createElement("p", null, React.createElement(RouteLink, {
             className: "cx-alink",
-            onClick: () => setView('home')
+            to: "home"
           }, "Return to the Main page"), ".")));
           return React.createElement(RealmArticleView, {
             realm: realm,
@@ -15236,11 +15196,6 @@ var App = () => {
             survivors: survivors,
             perks: perks,
             releases: TIMELINE_DATA.releases,
-            onHome: () => setView('home'),
-            onOpenList: () => setView('realms'),
-            onOpenTimeline: () => setView('timeline'),
-            onOpenRelease: openReleaseArticle,
-            onOpenCharacter: openCharacterArticle,
             onViewLayout: setLayoutMap,
             noteValue: getEntityNote('realm', realm.id),
             onNoteChange: value => setEntityNote('realm', realm.id, value),
@@ -15258,10 +15213,9 @@ var App = () => {
             className: "cx-title"
           }, "Unknown article"), React.createElement("p", {
             className: "cx-hatnote"
-          }, "The requested release could not be found."), React.createElement("p", null, React.createElement("button", {
-            type: "button",
+          }, "The requested release could not be found."), React.createElement("p", null, React.createElement(RouteLink, {
             className: "cx-alink",
-            onClick: () => setView('home')
+            to: "home"
           }, "Return to the Main page"), ".")));
           return React.createElement(ReleaseArticleView, {
             release: release,
@@ -15271,11 +15225,6 @@ var App = () => {
             survivors: survivors,
             perks: perks,
             maps: maps,
-            onHome: () => setView('home'),
-            onOpenList: () => setView('timeline'),
-            onOpenCharacter: openCharacterArticle,
-            onOpenRelease: openReleaseArticle,
-            onOpenRealm: openRealmArticle,
             scrollSection: scrollSection
           });
         }
@@ -15290,20 +15239,15 @@ var App = () => {
             className: "cx-title"
           }, "Unknown article"), React.createElement("p", {
             className: "cx-hatnote"
-          }, "The requested perk could not be found."), React.createElement("p", null, React.createElement("button", {
-            type: "button",
+          }, "The requested perk could not be found."), React.createElement("p", null, React.createElement(RouteLink, {
             className: "cx-alink",
-            onClick: () => setView('home')
+            to: "home"
           }, "Return to the Main page"), ".")));
           return React.createElement(PerkArticleView, {
             perk: perk,
             perks: perks,
             killers: killers,
             survivors: survivors,
-            onHome: () => setView('home'),
-            onOpenList: () => setView('perks'),
-            onOpenCharacter: openCharacterArticle,
-            onOpenPerk: openPerkArticle,
             noteValue: getEntityNote('perk', perk.id),
             onNoteChange: value => setEntityNote('perk', perk.id, value),
             settings: settings,
@@ -15319,12 +15263,10 @@ var App = () => {
           activeFilter: "All",
           setActiveFilter: () => {},
           allPerks: perks,
-          setView: setView,
           onPerkSelect: changePerkSearch,
           initialSearch: viewContext.search || '',
           buildsByOwner: buildsByOwner,
           onCreateBuildSeed: setBuildSeed,
-          onBack: () => setView('home'),
           onShowLore: openCharacterArticle,
           onShowPower: openCharacterArticle,
           favoritePerks: settings.favoriteKillers || [],
@@ -15341,12 +15283,10 @@ var App = () => {
           activeFilter: "All",
           setActiveFilter: () => {},
           allPerks: perks,
-          setView: setView,
           onPerkSelect: changePerkSearch,
           initialSearch: viewContext.search || '',
           buildsByOwner: buildsByOwner,
           onCreateBuildSeed: setBuildSeed,
-          onBack: () => setView('home'),
           onShowLore: openCharacterArticle,
           favoritePerks: settings.favoriteSurvivors || [],
           onToggleFavorite: id => toggleFavorite('Survivor', id),
@@ -15363,7 +15303,6 @@ var App = () => {
           setActiveFilter: setPerkFilter,
           initialSearch: perkSearch,
           onSearchChange: changePerkSearch,
-          onBack: () => setView('home'),
           comparePerks: comparePerks,
           onPerkLongPress: togglePerkCompare,
           favoritePerks: settings.favoritePerks || [],
@@ -15374,7 +15313,6 @@ var App = () => {
         });
       case 'roulette':
         return React.createElement(ChaosShuffleView, {
-          onBack: () => setView('home'),
           perks: visiblePerks,
           killers: visibleKillers,
           survivors: visibleSurvivors,
@@ -15386,32 +15324,25 @@ var App = () => {
         });
       case 'realms':
         return React.createElement(RealmsView, {
-          onBack: () => setView('home'),
           onSearchChange: syncSearch,
           maps: maps,
           realms: realms,
           onViewLayout: setLayoutMap,
-          onOpenRealm: openRealmArticle,
           initialSearch: viewContext.search || ''
         });
       case 'glossary':
         return React.createElement(GlossaryView, {
-          onBack: () => setView('home'),
           initialSearch: viewContext.search || ''
         });
       case 'prestige':
-        return React.createElement(PrestigeCalculatorView, {
-          onBack: () => setView('home')
-        });
+        return React.createElement(PrestigeCalculatorView, null);
       case 'gameIcons':
         return React.createElement(GameIconsView, {
-          onBack: () => setView('home'),
           theme: theme,
           initialSearch: viewContext.search || ''
         });
       case 'items':
         return React.createElement(ItemsView, {
-          onBack: () => setView('home'),
           onSearchChange: syncSearch,
           items: items,
           addons: visibleAddons,
@@ -15428,7 +15359,6 @@ var App = () => {
         });
       case 'offerings':
         return React.createElement(OfferingsView, {
-          onBack: () => setView('home'),
           onSearchChange: syncSearch,
           offerings: offerings,
           initialSearch: viewContext.search || '',
@@ -15439,12 +15369,10 @@ var App = () => {
       case 'communityContent':
       case 'quotes':
         return React.createElement(CommunityContentView, {
-          onBack: () => setView('home'),
           communityContent: communityContent
         });
       case 'timeline':
         return React.createElement(TimelineView, {
-          onBack: () => setView('home'),
           setView: setView,
           killers: killers,
           survivors: survivors,
@@ -15452,7 +15380,6 @@ var App = () => {
         });
       case 'settings':
         return React.createElement(SettingsView, {
-          onBack: () => setView('home'),
           settings: settings,
           setSettings: setSettings,
           backupSummary: websiteBackupSummary,
@@ -15463,7 +15390,6 @@ var App = () => {
         });
       case 'favorites':
         return React.createElement(FavoritesView, {
-          onBack: () => setView('home'),
           settings: settings,
           killers: killers,
           survivors: survivors,
@@ -15484,34 +15410,32 @@ var App = () => {
           className: "cx-title"
         }, "Page not found"), React.createElement("p", {
           className: "cx-hatnote"
-        }, "This address does not match any page on the wiki."), React.createElement("p", null, React.createElement("button", {
-          type: "button",
+        }, "This address does not match any page on the wiki."), React.createElement("p", null, React.createElement(RouteLink, {
           className: "cx-alink",
-          onClick: () => setView('home')
+          to: "home"
         }, "Return to the Main page"), ".")));
     }
   };
-  return React.createElement("div", {
+  return React.createElement(WikiNavContext.Provider, {
+    value: setView
+  }, React.createElement("div", {
     "data-smoke-ready": "true",
     "data-smoke-view": currentView,
     className: "site-shell website-shell flex flex-col h-screen w-full text-slate-100 overflow-hidden relative ".concat(device.isMobile && settings.googlePlayCtaHidden !== true ? 'mobile-app-cta-visible' : ''),
     onTouchStart: handleTouchStart,
     onTouchEnd: handleTouchEnd
   }, !device.isMobile && React.createElement(WikiHeader, {
-    currentView: currentView,
-    setView: setView
+    currentView: currentView
   }), React.createElement(SiteFooter, {
     currentView: currentView
   }), device.isMobile && React.createElement(WebsiteHeader, {
     currentView: currentView,
-    setView: setView,
     onOpenDrawer: () => setDrawerOpen(true),
     titleOverride: !KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null
   }), React.createElement("div", {
     className: "website-workspace relative z-10 flex-1 min-h-0 flex"
   }, !device.isMobile && React.createElement(Navigation, {
     currentView: currentView,
-    setView: setView,
     theme: theme,
     isMobile: false,
     onPerksReset: () => changePerkSearch(''),
@@ -15525,10 +15449,6 @@ var App = () => {
   }, renderContent()))), device.isMobile && React.createElement(SectionDrawer, {
     open: drawerOpen,
     currentView: currentView,
-    onBrowse: id => {
-      setDrawerOpen(false);
-      setView(id);
-    },
     onClose: () => setDrawerOpen(false)
   }), React.createElement(ScrollToTopFAB, {
     mainRef: mainRef,
@@ -15543,13 +15463,10 @@ var App = () => {
   }), React.createElement(AppToolbar, {
     currentView: currentView,
     drawerOpen: drawerOpen,
-    onSearch: () => setView('home'),
     onSections: () => {
       setDrawerOpen(true);
       triggerHaptic('Light');
-    },
-    onSaved: () => setView('favorites'),
-    onSettings: () => setView('settings')
+    }
   })), React.createElement(FloatingCompareBadge, {
     count: comparePerks.length,
     onClick: () => setShowCompareModal(true),
@@ -15572,7 +15489,7 @@ var App = () => {
     meta: [previewPerk.owner, previewPerk.type].filter(Boolean).join(' · '),
     fit: "icon",
     onClose: () => setPreviewPerk(null)
-  }));
+  })));
 };
 class ErrorBoundary extends React.Component {
   constructor(props) {
