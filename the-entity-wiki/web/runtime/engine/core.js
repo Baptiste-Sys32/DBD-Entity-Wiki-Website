@@ -226,8 +226,10 @@ var useWikiRouter = _ref3 => {
     var frame = 0;
     var stop = () => window.cancelAnimationFrame(frame);
     var step = () => {
+      var _mainRef$current2;
       var scroller = getScroller();
       if (scroller) scroller.scrollTop = top;
+      if ((_mainRef$current2 = mainRef.current) !== null && _mainRef$current2 !== void 0 && _mainRef$current2.querySelector('[data-lazy-state="loading"]')) deadline = Date.now() + 1500;
       var reached = scroller && Math.abs(scroller.scrollTop - top) < 2;
       if (!reached && Date.now() < deadline) frame = window.requestAnimationFrame(step);
     };
@@ -272,5 +274,86 @@ var RouteLink = _ref4 => {
     className: "cx-route ".concat(className),
     onClick: handleClick
   }), children);
+};
+var lazyScripts = new Map();
+var loadLazyScript = src => {
+  if (!lazyScripts.has(src)) {
+    lazyScripts.set(src, new Promise((resolve, reject) => {
+      var tag = document.createElement('script');
+      tag.src = src;
+      tag.onload = resolve;
+      tag.onerror = () => {
+        tag.remove();
+        lazyScripts.delete(src);
+        reject(new Error("".concat(src, " failed to load")));
+      };
+      document.head.appendChild(tag);
+    }));
+  }
+  return lazyScripts.get(src);
+};
+var useLazyData = function useLazyData(src, read) {
+  var wanted = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
+  var [attempt, setAttempt] = useState(0);
+  var [settled, setSettled] = useState({
+    src: null,
+    failed: false
+  });
+  var data = src ? read() : null;
+  var needed = Boolean(src) && wanted && !data;
+  useEffect(() => {
+    if (!needed) return undefined;
+    var cancelled = false;
+    var settle = failed => {
+      if (!cancelled) setSettled({
+        src,
+        failed
+      });
+    };
+    setSettled({
+      src: null,
+      failed: false
+    });
+    loadLazyScript(src).then(() => {
+      var missing = !read();
+      if (missing) lazyScripts.delete(src);
+      settle(missing);
+    }, error => {
+      console.error('[lazy-data]', error.message);
+      settle(true);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [src, needed, attempt]);
+  var retry = useCallback(() => setAttempt(count => count + 1), []);
+  var failed = needed && settled.failed && settled.src === src;
+  return {
+    data,
+    loading: needed && !failed,
+    failed,
+    retry
+  };
+};
+var LazyDataNotice = _ref5 => {
+  var {
+    source,
+    label
+  } = _ref5;
+  if (source.failed) return React.createElement("p", {
+    className: "cx-hatnote",
+    role: "alert",
+    "data-lazy-state": "failed"
+  }, label, " could not load. Check your connection, then ", React.createElement("button", {
+    type: "button",
+    className: "cx-alink",
+    onClick: source.retry
+  }, "try again"), ".");
+  if (source.loading) return React.createElement("p", {
+    className: "cx-hatnote",
+    role: "status",
+    "data-lazy-state": "loading"
+  }, "Loading ", label.toLowerCase(), "\u2026");
+  return null;
 };
 var getNoteKey = (type, id) => "".concat(type, ":").concat(id);

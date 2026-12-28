@@ -11,8 +11,8 @@
     {
       "source": "engine/core.js",
       "output": "runtime/engine/core.js",
-      "sourceSha256": "15b92f2ca0fd0578841adbe9fd51d77d8e869962e418abc24ee848310151d3bb",
-      "outputSha256": "803b3734e1db15ce11770a47fb75043d1124da114eb0a0a09f130518327b5437"
+      "sourceSha256": "d21ed24d56fcae606db0b5ae6fdf48334f5ccd1267474a2435d2c4be61ae1074",
+      "outputSha256": "7bdbe9acb5fedf1443b1a2baa7fbff76027097c4a884706257fa18d3fa9255ba"
     },
     {
       "source": "engine/theme.js",
@@ -59,8 +59,8 @@
     {
       "source": "app.jsx",
       "output": "runtime/app.js",
-      "sourceSha256": "c62cddb54606559e3510738849c54affff095f0181d9115e0b28f993f9510cd8",
-      "outputSha256": "6b2d9954a731a0d8bab86cb6faa713bcf0edf8cbc59674c18a5068075a7036dd"
+      "sourceSha256": "f01923ca935375bd75bf57c5561a4661fea8406514e02e152c30c935c6ee6991",
+      "outputSha256": "02886121d007fd32d87cf51f7a19731dd30d53cd06554243004b5fdb56ea08b8"
     }
   ]
 }
