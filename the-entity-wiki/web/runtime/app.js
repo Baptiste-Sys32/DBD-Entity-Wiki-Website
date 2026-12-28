@@ -1736,6 +1736,30 @@ var formatDate = iso => {
   });
 };
 var roleFromString = role => role && role.toLowerCase().includes('kill') ? 'Killer' : 'Survivor';
+var mapCatalog = null;
+var getMapCatalog = () => {
+  if (!mapCatalog) mapCatalog = buildMapCatalog(DATABASE, TIMELINE_DATA.releases);
+  return mapCatalog;
+};
+var getMapArticle = id => getMapCatalog().byId.get(id) || null;
+var ReleaseMapLinks = _ref14 => {
+  var {
+    entry
+  } = _ref14;
+  var found = getMapCatalog().articles.filter(article => mapMatchesReleaseEntry(article.map.name, entry.name));
+  if (found.length === 0) return React.createElement("span", {
+    className: "font-semibold"
+  }, entry.name);
+  return found.map((article, idx) => React.createElement("span", {
+    key: article.id
+  }, idx > 0 && ', ', React.createElement(RouteLink, {
+    className: "cx-alink font-semibold",
+    to: "map",
+    context: {
+      id: article.id
+    }
+  }, found.length === 1 ? entry.name : article.map.name)));
+};
 var MAP_LAYOUTS = {
   "Coal Tower": [{
     path: "map_layouts_hens/coal_tower.webp",
@@ -2605,7 +2629,7 @@ var resolveExtraImageSource = normalized => {
   return undefined;
 };
 var resolveAsyncImageSource = function () {
-  var _ref14 = _asyncToGenerator(function* (normalized) {
+  var _ref15 = _asyncToGenerator(function* (normalized) {
     if (!isCosmeticsFullSetImagePath(normalized)) return undefined;
     if (!isNativeAndroidPlatform()) {
       return "./".concat(normalized);
@@ -2640,13 +2664,13 @@ var resolveAsyncImageSource = function () {
     return resolved;
   });
   return function resolveAsyncImageSource(_x) {
-    return _ref14.apply(this, arguments);
+    return _ref15.apply(this, arguments);
   };
 }();
-var WikiHeader = _ref16 => {
+var WikiHeader = _ref17 => {
   var {
     currentView
-  } = _ref16;
+  } = _ref17;
   useEffect(() => {
     var onKey = e => {
       if (e.key !== '/') return;
@@ -2712,11 +2736,11 @@ var WikiHeader = _ref16 => {
     height: 16
   })));
 };
-var SiteFooter = _ref17 => {
+var SiteFooter = _ref18 => {
   var {
     currentView,
     pending = false
-  } = _ref17;
+  } = _ref18;
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     if (!window.matchMedia('(min-width: 768px)').matches) return undefined;
@@ -2777,12 +2801,12 @@ var SiteFooterContent = () => {
     href: "./privacy-policy#disclaimer"
   }, "Legal & Disclaimer"), React.createElement("span", null, "Community data \xA9 Otzdarva")));
 };
-var WebsiteHeader = _ref18 => {
+var WebsiteHeader = _ref19 => {
   var {
     currentView,
     titleOverride,
     onOpenDrawer
-  } = _ref18;
+  } = _ref19;
   var headerTitle = currentView === 'home' ? 'Search' : titleOverride || getNavDisplayLabel(currentView);
   return React.createElement("header", {
     className: "website-topbar shrink-0 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4"
@@ -2838,12 +2862,12 @@ var WebsiteHeader = _ref18 => {
     height: 18
   })));
 };
-var PlayStoreFooter = _ref19 => {
+var PlayStoreFooter = _ref20 => {
   var {
     compact = false,
     onDismiss = null,
     className = ''
-  } = _ref19;
+  } = _ref20;
   var locale = typeof navigator !== 'undefined' && (navigator.language || '').toLowerCase().startsWith('fr') ? 'fr' : 'en';
   var href = PLAY_STORE_LINKS[locale] || PLAY_STORE_LINKS.en;
   var badge = GOOGLE_PLAY_BADGES[locale] || GOOGLE_PLAY_BADGES.en;
@@ -2891,10 +2915,10 @@ var PlayStoreFooter = _ref19 => {
     loading: "lazy"
   })));
 };
-var SiteLegalFooter = _ref20 => {
+var SiteLegalFooter = _ref21 => {
   var {
     className = ''
-  } = _ref20;
+  } = _ref21;
   return React.createElement("div", {
     className: "flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-zinc-500 ".concat(className)
   }, React.createElement("a", {
@@ -2905,7 +2929,7 @@ var SiteLegalFooter = _ref20 => {
     className: "hover:text-zinc-300 transition-colors"
   }, "Legal & Disclaimer"), React.createElement("span", null, "Community data \xA9 Otzdarva"));
 };
-var Navigation = _ref21 => {
+var Navigation = _ref22 => {
   var {
     currentView,
     theme,
@@ -2914,7 +2938,7 @@ var Navigation = _ref21 => {
     customNavItems = [],
     hideAppCta = false,
     onHideAppCta = null
-  } = _ref21;
+  } = _ref22;
   var navItems = useMemo(() => {
     var items = [{
       id: 'home',
@@ -3051,7 +3075,7 @@ var Navigation = _ref21 => {
   }))));
 };
 var VIEW_TIPS = {};
-var GlassCard = _ref22 => {
+var GlassCard = _ref23 => {
   var {
     item,
     category,
@@ -3071,7 +3095,7 @@ var GlassCard = _ref22 => {
     onViewProfile,
     allCharacters = [],
     settings = {}
-  } = _ref22;
+  } = _ref23;
   var subtext = '';
   var accentTone = 'var(--accent)';
   var fallbackIcon = React.createElement(Icons.Zap, {
@@ -3269,7 +3293,7 @@ var GlassCard = _ref22 => {
     className: "text-zinc-500 text-xs mt-1 leading-relaxed"
   })))))));
 };
-var ChaosShuffleView = _ref23 => {
+var ChaosShuffleView = _ref24 => {
   var _characters$find;
   var {
     perks,
@@ -3280,7 +3304,7 @@ var ChaosShuffleView = _ref23 => {
     offerings = [],
     settings = {},
     ownedOnlyGlobal = false
-  } = _ref23;
+  } = _ref24;
   var [role, setRole] = useState('Survivor');
   var [isSpinning, setIsSpinning] = useState(false);
   var [randomizeCharacter, setRandomizeCharacter] = useState(true);
@@ -3790,7 +3814,7 @@ var ChaosShuffleView = _ref23 => {
   }, React.createElement(StandardView, null)));
 };
 var isListedItem = item => item.bloodweb === true && item.role === 'survivor';
-var HomeView = _ref24 => {
+var HomeView = _ref25 => {
   var _randomResult$item, _randomResult$item2, _importPreview$perks, _importPreview$addons;
   var {
     setView,
@@ -3815,7 +3839,7 @@ var HomeView = _ref24 => {
     onNeedCosmetics,
     allCharacters = [],
     settings = {}
-  } = _ref24;
+  } = _ref25;
   var {
     killers = [],
     survivors = []
@@ -4503,7 +4527,10 @@ var HomeView = _ref24 => {
     builds.forEach(b => allItems.push(_objectSpread(_objectSpread({}, b), {}, {
       _category: 'Build'
     })));
-    maps.forEach(m => allItems.push(_objectSpread(_objectSpread({}, m), {}, {
+    maps.filter(m => {
+      var _getMapArticle;
+      return ((_getMapArticle = getMapArticle(m.id)) === null || _getMapArticle === void 0 ? void 0 : _getMapArticle.id) === m.id;
+    }).forEach(m => allItems.push(_objectSpread(_objectSpread({}, m), {}, {
       _category: 'Map'
     })));
     (challenges || []).forEach(ch => allItems.push(_objectSpread(_objectSpread({}, ch), {}, {
@@ -5009,8 +5036,8 @@ var HomeView = _ref24 => {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, 'Map', ['realms', {
-          search: item.name
+        })), item.name, "Map".concat(item.realm ? " \u2022 ".concat(item.realm) : ''), ['map', {
+          id: item.id
         }]);
       }
       if (item.category === 'Challenge') {
@@ -5381,7 +5408,7 @@ var HomeView = _ref24 => {
     className: "flex-1 px-4 py-3 rounded-xl bg-zinc-100 text-black font-semibold hover:bg-zinc-300 transition-colors"
   }, "Save Build"))))));
 };
-var SortTh = _ref25 => {
+var SortTh = _ref26 => {
   var {
     label,
     sortKey,
@@ -5389,7 +5416,7 @@ var SortTh = _ref25 => {
     dir,
     defaultDir = 'asc',
     onSort
-  } = _ref25;
+  } = _ref26;
   var isActive = activeKey === sortKey;
   var shownDir = isActive ? dir : defaultDir;
   return React.createElement("th", {
@@ -5408,7 +5435,7 @@ var SortTh = _ref25 => {
     "aria-hidden": "true"
   }, defaultDir === 'asc' ? '▲' : '▼')));
 };
-var ListView = _ref26 => {
+var ListView = _ref27 => {
   var {
     data,
     type,
@@ -5432,7 +5459,7 @@ var ListView = _ref26 => {
     onViewProfile,
     allCharacters = [],
     settings = {}
-  } = _ref26;
+  } = _ref27;
   var comparePress = useRef({
     timer: null,
     firedId: null
@@ -5931,14 +5958,13 @@ var ListView = _ref26 => {
     }, '\u25cf')));
   })))));
 };
-var RealmsView = _ref27 => {
+var RealmsView = _ref28 => {
   var {
     maps,
     realms: dbRealms = [],
-    onViewLayout,
     initialSearch = '',
     onSearchChange
-  } = _ref27;
+  } = _ref28;
   var [mapSearch, setMapSearch] = useState(initialSearch || '');
   useEffect(() => {
     setMapSearch(initialSearch || '');
@@ -6064,7 +6090,7 @@ var RealmsView = _ref27 => {
       fontSize: '11px'
     }
   }, row.maps.length, " map", row.maps.length === 1 ? '' : 's'))), React.createElement("td", null, row.maps.map((mp, idx) => {
-    var hasLayout = MAP_LAYOUTS[mp.name] && MAP_LAYOUTS[mp.name].length > 0;
+    var _getMapArticle2;
     return React.createElement("span", {
       key: mp.id
     }, idx > 0 && React.createElement("span", {
@@ -6072,11 +6098,12 @@ var RealmsView = _ref27 => {
       style: {
         color: 'var(--text-faint)'
       }
-    }, " \xB7 "), React.createElement("button", {
-      type: "button",
+    }, " \xB7 "), React.createElement(RouteLink, {
       className: "cx-alink",
-      onClick: () => onViewLayout && onViewLayout(mp),
-      title: hasLayout ? 'Open details + layout' : 'Open details'
+      to: "map",
+      context: {
+        id: ((_getMapArticle2 = getMapArticle(mp.id)) === null || _getMapArticle2 === void 0 ? void 0 : _getMapArticle2.id) || mp.id
+      }
     }, mp.name));
   }), row.maps.length === 0 && React.createElement("span", {
     style: {
@@ -6084,7 +6111,7 @@ var RealmsView = _ref27 => {
     }
   }, "No maps found"))))))));
 };
-var BuildForm = _ref28 => {
+var BuildForm = _ref29 => {
   var _characters$find3, _form$selectedItem2, _form$selectedOfferin2;
   var {
     draft,
@@ -6096,7 +6123,7 @@ var BuildForm = _ref28 => {
     items = [],
     addons = [],
     offerings = []
-  } = _ref28;
+  } = _ref29;
   var empty = {
     id: null,
     name: '',
@@ -6495,7 +6522,7 @@ var BuildForm = _ref28 => {
     className: "cx-toolbtn cx-toolbtn--primary px-5 py-2.5 text-sm font-bold"
   }, "Save Build")))))));
 };
-var BuildPlannerView = _ref29 => {
+var BuildPlannerView = _ref30 => {
   var {
     builds = [],
     setBuilds,
@@ -6509,7 +6536,7 @@ var BuildPlannerView = _ref29 => {
     seed,
     clearSeed,
     setRoleContext
-  } = _ref29;
+  } = _ref30;
   var [filters, setFilters] = useState({
     role: 'All',
     character: 'All',
@@ -6896,7 +6923,7 @@ var BuildPlannerView = _ref29 => {
     className: "cx-toolbtn mt-3 w-full py-2 text-sm font-bold"
   }, "Clone into Build"))))))));
 };
-var MatchLogView = _ref30 => {
+var MatchLogView = _ref31 => {
   var _form$buildSnapshot3, _prefs$killerWinThres2;
   var {
     matches = [],
@@ -6909,7 +6936,7 @@ var MatchLogView = _ref30 => {
     prefs,
     setPrefs,
     onBuildUsed
-  } = _ref30;
+  } = _ref31;
   var lookups = useMemo(() => buildDataLookups({
     killers,
     survivors,
@@ -7539,7 +7566,7 @@ var summarizePerksAcrossMatches = (list, prefs) => {
     });
   });
 };
-var MatchAnalyticsPanel = _ref31 => {
+var MatchAnalyticsPanel = _ref32 => {
   var {
     matches = [],
     prefs = {},
@@ -7547,7 +7574,7 @@ var MatchAnalyticsPanel = _ref31 => {
     survivors = [],
     builds = [],
     maps = []
-  } = _ref31;
+  } = _ref32;
   var [filters, setFilters] = useState(ANALYTICS_FILTER_DEFAULTS);
   var characterOptions = useMemo(() => {
     var seen = new Set();
@@ -7655,13 +7682,13 @@ var MatchAnalyticsPanel = _ref31 => {
   var mapStats = summarizeMatchesBy(filteredMatches, prefs, match => match.mapId || getMatchMapLabel(match), getMatchMapLabel);
   var perkStats = summarizePerksAcrossMatches(filteredMatches, prefs);
   var sortRows = rows => rows.slice().sort((a, b) => b.rate - a.rate || b.total - a.total || b.avgPerfValue - a.avgPerfValue).slice(0, 8);
-  var AnalyticsBoard = _ref32 => {
+  var AnalyticsBoard = _ref33 => {
     var {
       title,
       rows,
       empty,
       subtitle
-    } = _ref32;
+    } = _ref33;
     return React.createElement("div", {
       className: "p-4 rounded-3xl bg-zinc-900/50 border border-white/10"
     }, React.createElement("div", {
@@ -7831,7 +7858,7 @@ var MatchAnalyticsPanel = _ref31 => {
     subtitle: "Based on saved loadouts"
   }))));
 };
-var WorldleView = _ref33 => {
+var WorldleView = _ref34 => {
   var _WORLDLE_MODE_META$mo, _worldleState$daily, _worldleState$practic, _worldleState$stats, _worldleState$history;
   var {
     killers = [],
@@ -7839,7 +7866,7 @@ var WorldleView = _ref33 => {
     worldleState,
     setWorldleState,
     isCompactLayout = false
-  } = _ref33;
+  } = _ref34;
   var [mode, setMode] = useState('classic');
   var [queueType, setQueueType] = useState('daily');
   var [guessInput, setGuessInput] = useState('');
@@ -8521,8 +8548,8 @@ var WorldleView = _ref33 => {
     scope: "row"
   }, "Histogram"), React.createElement("td", null, React.createElement("div", {
     className: "space-y-2"
-  }, Object.entries(statsBucket.histogram || {}).map(_ref34 => {
-    var [bucket, value] = _ref34;
+  }, Object.entries(statsBucket.histogram || {}).map(_ref35 => {
+    var [bucket, value] = _ref35;
     return React.createElement("div", {
       key: bucket,
       className: "grid grid-cols-[40px,1fr,28px] items-center gap-2"
@@ -8559,7 +8586,7 @@ var WorldleView = _ref33 => {
     className: "text-sm text-zinc-500"
   }, "No recorded runs for this mode yet.")))))));
 };
-var ProgressionView = _ref35 => {
+var ProgressionView = _ref36 => {
   var {
     killers = [],
     survivors = [],
@@ -8573,7 +8600,7 @@ var ProgressionView = _ref35 => {
     setSettings,
     initialTab = 'achievements',
     maps = []
-  } = _ref35;
+  } = _ref36;
   var [tab, setTab] = useState(PROGRESSION_TABS.includes(initialTab) ? initialTab : 'achievements');
   var [roleFilter, setRoleFilter] = useState('All');
   var [showOwnedOnly, setShowOwnedOnly] = useState(false);
@@ -9159,13 +9186,13 @@ var ProgressionView = _ref35 => {
   })))))));
 };
 var ProgressionTrackerView = () => null;
-var TimelineView = _ref36 => {
+var TimelineView = _ref37 => {
   var {
     setView,
     killers = [],
     survivors = [],
     theme = {}
-  } = _ref36;
+  } = _ref37;
   var scrollRef = useRef(null);
   var [expandedRelease, setExpandedRelease] = useState(null);
   var [expandedCharacter, setExpandedCharacter] = useState(null);
@@ -9259,12 +9286,12 @@ var TimelineView = _ref36 => {
         };
     }
   };
-  var CharacterRow = _ref37 => {
+  var CharacterRow = _ref38 => {
     var {
       loreChar,
       type,
       charKey
-    } = _ref37;
+    } = _ref38;
     var isExpanded = expandedCharacter === charKey;
     var fullData = findCharacterData(loreChar, type);
     var imageUrl = fullData === null || fullData === void 0 ? void 0 : fullData.image;
@@ -9540,9 +9567,9 @@ var TimelineView = _ref36 => {
         margin: '2px 0',
         color: 'var(--text-soft)'
       }
-    }, React.createElement("span", {
-      className: "font-semibold text-zinc-100"
-    }, map.name), map.realm ? React.createElement("span", {
+    }, React.createElement(ReleaseMapLinks, {
+      entry: map
+    }), map.realm ? React.createElement("span", {
       style: {
         color: 'var(--text-faint)'
       }
@@ -9628,10 +9655,10 @@ var TimelineView = _ref36 => {
     }
   }, "View All ", selectedCharacter.type === 'Killer' ? 'Killers' : 'Survivors')))));
 };
-var GlossaryView = _ref38 => {
+var GlossaryView = _ref39 => {
   var {
     initialSearch = ''
-  } = _ref38;
+  } = _ref39;
   var scrollRef = useRef(null);
   var [search, setSearch] = useState(initialSearch);
   var allTerms = useMemo(() => {
@@ -9742,7 +9769,7 @@ var GlossaryView = _ref38 => {
     }, letter);
   })));
 };
-var ItemsView = _ref39 => {
+var ItemsView = _ref40 => {
   var {
     onSearchChange,
     items = [],
@@ -9757,7 +9784,7 @@ var ItemsView = _ref39 => {
     favoriteAddons = [],
     onToggleFavoriteItem,
     onToggleFavoriteAddon
-  } = _ref39;
+  } = _ref40;
   var [search, setSearch] = useState(initialSearch);
   var [expandedId, setExpandedId] = useState(null);
   var [mode, setMode] = useState(initialMode);
@@ -10204,7 +10231,7 @@ var ItemsView = _ref39 => {
     }, "No addons found for this killer's power."))));
   }))))));
 };
-var OfferingsView = _ref40 => {
+var OfferingsView = _ref41 => {
   var {
     onSearchChange,
     offerings = [],
@@ -10212,7 +10239,7 @@ var OfferingsView = _ref40 => {
     initialTargetId = '',
     favoriteOfferings = [],
     onToggleFavoriteOffering
-  } = _ref40;
+  } = _ref41;
   var [search, setSearch] = useState(initialSearch);
   var [filterRole, setFilterRole] = useState('All');
   var [filterSecret, setFilterSecret] = useState(false);
@@ -10473,7 +10500,7 @@ var sortCosmeticsByRarity = function sortCosmeticsByRarity() {
     return raritySortRank(left.rarity) - raritySortRank(right.rarity) || compareUiText(left.rarity, right.rarity) || compareUiText(left.name, right.name) || compareUiText(left.baseCharacterName, right.baseCharacterName);
   });
 };
-var CosmeticCard = _ref41 => {
+var CosmeticCard = _ref42 => {
   var {
     entry,
     accentColor = 'var(--accent)',
@@ -10481,7 +10508,7 @@ var CosmeticCard = _ref41 => {
     onOpen,
     assetRevision = 0,
     eagerImage = false
-  } = _ref41;
+  } = _ref42;
   if (!entry) return null;
   var isCharacterSwap = entry.isCharacterSwap === true || String(entry.outfitLinkMode || '').toLowerCase() === 'character_swap';
   var outfitLinkMode = String(entry.outfitLinkMode || (isCharacterSwap ? 'character_swap' : 'unlinked')).toLowerCase();
@@ -10556,11 +10583,11 @@ var useCharacterCosmetics = (characterId, catalogEntries) => {
     source
   };
 };
-var LazyPage = _ref42 => {
+var LazyPage = _ref43 => {
   var {
     title,
     source
-  } = _ref42;
+  } = _ref43;
   return React.createElement("div", {
     className: "flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar"
   }, React.createElement(ViewCrumbs, {
@@ -10576,7 +10603,7 @@ var LazyPage = _ref42 => {
     label: title
   }));
 };
-var CosmeticsView = _ref43 => {
+var CosmeticsView = _ref44 => {
   var {
     cosmeticsCatalog = {
       characterSwaps: [],
@@ -10587,7 +10614,7 @@ var CosmeticsView = _ref43 => {
     fullSetCatalogCount = 0,
     onRefreshFullSetPack = null,
     cosmeticsAssetRevision = 0
-  } = _ref43;
+  } = _ref44;
   var [search, setSearch] = useState('');
   var [roleFilter, setRoleFilter] = useState('Killer');
   var [characterFilter, setCharacterFilter] = useState('__all__');
@@ -10608,8 +10635,8 @@ var CosmeticsView = _ref43 => {
       if (!acc[entry.baseCharacterId]) acc[entry.baseCharacterId] = entry.baseCharacterName;
       return acc;
     }, {});
-    return Object.entries(grouped).map(_ref44 => {
-      var [id, name] = _ref44;
+    return Object.entries(grouped).map(_ref45 => {
+      var [id, name] = _ref45;
       return {
         id,
         name
@@ -10642,8 +10669,8 @@ var CosmeticsView = _ref43 => {
       acc[key].push(entry);
       return acc;
     }, {});
-    return Object.entries(buckets).map(_ref45 => {
-      var [label, entries] = _ref45;
+    return Object.entries(buckets).map(_ref46 => {
+      var [label, entries] = _ref46;
       return {
         label,
         entries: sortCosmeticsByRarity(entries)
@@ -10864,12 +10891,12 @@ var COMMUNITY_LINKS = [{
   url: 'https://dbdguide.com/',
   sourceType: 'guides'
 }];
-var CommunityContentView = _ref46 => {
+var CommunityContentView = _ref47 => {
   var {
     communityContent,
     allPerks = [],
     settings = {}
-  } = _ref46;
+  } = _ref47;
   var [activeTab, setActiveTab] = useState('addons');
   var [addonSearch, setAddonSearch] = useState('');
   var [selectedKillerKey, setSelectedKillerKey] = useState('');
@@ -10969,8 +10996,8 @@ var CommunityContentView = _ref46 => {
       accumulator[categoryLabel].push(entry);
       return accumulator;
     }, {});
-    return Object.entries(grouped).map(_ref47 => {
-      var [categoryLabel, entries] = _ref47;
+    return Object.entries(grouped).map(_ref48 => {
+      var [categoryLabel, entries] = _ref48;
       var ordered = [...entries].sort((a, b) => {
         if (a.dateIso && b.dateIso) return b.dateIso.localeCompare(a.dateIso);
         if (a.dateIso) return -1;
@@ -11534,7 +11561,7 @@ var CommunityContentView = _ref46 => {
     className: "px-3 py-1.5 rounded-xl bg-[var(--panel)] border border-[var(--stroke)] text-[11px] text-zinc-300 hover:text-white transition-colors"
   }, link.label || link.url))))));
 };
-var FavoritesView = _ref48 => {
+var FavoritesView = _ref49 => {
   var {
     settings,
     killers = [],
@@ -11546,7 +11573,7 @@ var FavoritesView = _ref48 => {
     toggleFavorite,
     setView,
     onPerkTap
-  } = _ref48;
+  } = _ref49;
   var [activeTab, setActiveTab] = useState('All');
   var tabs = ['All', 'Killers', 'Survivors', 'Perks', 'Items', 'Addons', 'Offerings'];
   var resolve = (ids, pool) => (ids || []).map(id => pool.find(x => x.id === id)).filter(Boolean);
@@ -11590,13 +11617,13 @@ var FavoritesView = _ref48 => {
         return '#71717a';
     }
   };
-  var FavSection = _ref49 => {
+  var FavSection = _ref50 => {
     var {
       title,
       items: sectionItems,
       columns,
       renderItem
-    } = _ref49;
+    } = _ref50;
     if (sectionItems.length === 0) return null;
     return React.createElement("div", {
       className: "mb-8"
@@ -11627,11 +11654,11 @@ var FavoritesView = _ref48 => {
   }, {
     label: 'Chapter'
   }];
-  var CharRow = _ref50 => {
+  var CharRow = _ref51 => {
     var {
       item,
       category
-    } = _ref50;
+    } = _ref51;
     var rel = releaseByChar.get(item.name);
     return React.createElement("tr", {
       key: item.id,
@@ -11691,10 +11718,10 @@ var FavoritesView = _ref48 => {
   }, {
     label: 'Owner'
   }];
-  var PerkRow = _ref51 => {
+  var PerkRow = _ref52 => {
     var {
       item
-    } = _ref51;
+    } = _ref52;
     return React.createElement("tr", {
       key: item.id,
       onClick: () => onPerkTap && onPerkTap(item),
@@ -11746,12 +11773,12 @@ var FavoritesView = _ref48 => {
     label: 'Rarity'
   }];
   var fmtRaritySm = r => (r || '').replace('veryrare', 'Very Rare').replace('ultrarare', 'Ultra Rare');
-  var SmallRow = _ref52 => {
+  var SmallRow = _ref53 => {
     var {
       item,
       category,
       subtitle
-    } = _ref52;
+    } = _ref53;
     return React.createElement("tr", {
       key: item.id
     }, React.createElement("td", {
@@ -11899,13 +11926,13 @@ var FavoritesView = _ref48 => {
     })
   }))));
 };
-var SettingsToggleRow = _ref53 => {
+var SettingsToggleRow = _ref54 => {
   var {
     checked,
     onChange,
     label,
     description
-  } = _ref53;
+  } = _ref54;
   return React.createElement("button", {
     type: "button",
     role: "switch",
@@ -11935,7 +11962,7 @@ var SettingsToggleRow = _ref53 => {
     className: "mt-1 block text-xs leading-relaxed text-zinc-400"
   }, description)));
 };
-var SettingsView = _ref54 => {
+var SettingsView = _ref55 => {
   var _restorePreview$meta, _restorePreview$meta2, _META$contact, _META$contact2, _META$contact3;
   var {
     settings,
@@ -11945,7 +11972,7 @@ var SettingsView = _ref54 => {
     onDownloadBackup,
     onRestoreBackup,
     isMobile = false
-  } = _ref54;
+  } = _ref55;
   var updateSetting = (field, value) => setSettings(prev => {
     return _objectSpread(_objectSpread({}, prev), {}, {
       [field]: value
@@ -12602,7 +12629,7 @@ var PrestigeCalculatorView = () => {
     className: "text-zinc-500"
   }, "P25/50/75/100"), " Character badge reward tiers"))))))));
 };
-var WikiDialog = _ref55 => {
+var WikiDialog = _ref56 => {
   var {
     title,
     eyebrow,
@@ -12611,7 +12638,7 @@ var WikiDialog = _ref55 => {
     children,
     footer,
     className = ''
-  } = _ref55;
+  } = _ref56;
   var panelRef = useRef(null);
   var closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -12698,11 +12725,11 @@ var WikiDialog = _ref55 => {
     className: "cx-dialog-footer"
   }, footer))), document.body);
 };
-var GameIconsView = _ref56 => {
+var GameIconsView = _ref57 => {
   var {
     theme,
     initialSearch = ''
-  } = _ref56;
+  } = _ref57;
   var scrollRef = useRef(null);
   var [search, setSearch] = useState(initialSearch);
   var [filter, setFilter] = useState('All');
@@ -12959,12 +12986,12 @@ var GameIconsView = _ref56 => {
     className: "cx-sec"
   }, "In the Trial"), React.createElement("p", null, getQuickTip(flashcardIcon)))));
 };
-var FloatingCompareBadge = _ref57 => {
+var FloatingCompareBadge = _ref58 => {
   var {
     count,
     onClick,
     onClear
-  } = _ref57;
+  } = _ref58;
   if (!count) return null;
   return React.createElement("div", {
     className: "cx-compare-bar",
@@ -12987,22 +13014,22 @@ var FloatingCompareBadge = _ref57 => {
     height: 16
   })));
 };
-var MapLayoutModal = _ref58 => {
+var MapLayoutModal = _ref59 => {
   var {
     map,
     onClose,
     noteValue = '',
     onNoteChange
-  } = _ref58;
-  var [currentIndex, setCurrentIndex] = useState(0);
+  } = _ref59;
+  var [currentIndex, setCurrentIndex] = useState((map === null || map === void 0 ? void 0 : map.layoutIndex) || 0);
   var [layoutBroken, setLayoutBroken] = useState(false);
   var [zoom, setZoom] = useState(1);
   var stageRef = useRef(null);
   useEffect(() => {
-    setCurrentIndex(0);
+    setCurrentIndex((map === null || map === void 0 ? void 0 : map.layoutIndex) || 0);
     setZoom(1);
     setLayoutBroken(false);
-  }, [map === null || map === void 0 ? void 0 : map.id]);
+  }, [map === null || map === void 0 ? void 0 : map.id, map === null || map === void 0 ? void 0 : map.layoutIndex]);
   useEffect(() => {
     var _stageRef$current;
     setLayoutBroken(false);
@@ -13112,14 +13139,14 @@ var MapLayoutModal = _ref58 => {
     className: "cx-reference-caption"
   }, "Saved on this device.")))));
 };
-var PerkCompareModal = _ref59 => {
+var PerkCompareModal = _ref60 => {
   var {
     perks,
     onClose,
     onRemove,
     theme,
     settings = {}
-  } = _ref59;
+  } = _ref60;
   if (!(perks !== null && perks !== void 0 && perks.length)) return null;
   return React.createElement(WikiDialog, {
     title: "Compare perks",
@@ -13165,12 +13192,12 @@ var PerkCompareModal = _ref59 => {
     lineClassName: "leading-relaxed"
   })))));
 };
-var WikiTable = _ref60 => {
+var WikiTable = _ref61 => {
   var {
     caption,
     headers,
     rows
-  } = _ref60;
+  } = _ref61;
   return React.createElement("table", {
     className: "cx-wikitable w-full"
   }, caption ? React.createElement("caption", null, caption) : null, headers && headers.length > 0 ? React.createElement("thead", null, React.createElement("tr", null, headers.map((h, i) => React.createElement("th", {
@@ -13186,7 +13213,7 @@ var WikiTable = _ref60 => {
   }, cell))))));
 };
 var normRealmName = v => (v || '').trim().toLowerCase().replace(/^the\s+/, '');
-var CxSection = _ref61 => {
+var CxSection = _ref62 => {
   var {
     id,
     view,
@@ -13194,7 +13221,7 @@ var CxSection = _ref61 => {
     title,
     children,
     collapsible = true
-  } = _ref61;
+  } = _ref62;
   var narrow = useNarrowTier();
   var storeKey = "cx-sec:".concat(view, ":").concat(id);
   var [open, setOpen] = useState(() => {
@@ -13249,7 +13276,7 @@ var CxSection = _ref61 => {
     "aria-hidden": "true"
   }, open ? '▾' : '▸')), open ? children : null);
 };
-var PerkArticleView = _ref62 => {
+var PerkArticleView = _ref63 => {
   var {
     perk,
     perks = [],
@@ -13259,7 +13286,7 @@ var PerkArticleView = _ref62 => {
     onNoteChange,
     settings = {},
     scrollSection = null
-  } = _ref62;
+  } = _ref63;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var ownerChar = useMemo(() => {
@@ -13449,7 +13476,7 @@ var PerkArticleView = _ref62 => {
     className: "cx-sep"
   }, " \xB7 "), t, " Perks")))));
 };
-var ReleaseArticleView = _ref63 => {
+var ReleaseArticleView = _ref64 => {
   var {
     release,
     releases = [],
@@ -13458,7 +13485,7 @@ var ReleaseArticleView = _ref63 => {
     killers = [],
     survivors = [],
     scrollSection = null
-  } = _ref63;
+  } = _ref64;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var norm = v => (v || '').trim().toLowerCase();
@@ -13672,9 +13699,9 @@ var ReleaseArticleView = _ref63 => {
     }
   }, "Map"), React.createElement("th", null, "Realm"))), React.createElement("tbody", null, mapRows.map(row => React.createElement("tr", {
     key: "".concat(row.entry.name, "-").concat(row.entry.realm)
-  }, React.createElement("td", null, React.createElement("span", {
-    className: "font-semibold"
-  }, row.entry.name)), React.createElement("td", null, row.realm ? React.createElement(RouteLink, {
+  }, React.createElement("td", null, React.createElement(ReleaseMapLinks, {
+    entry: row.entry
+  })), React.createElement("td", null, row.realm ? React.createElement(RouteLink, {
     className: "cx-alink",
     to: "realm",
     context: {
@@ -13709,18 +13736,17 @@ var ReleaseArticleView = _ref63 => {
     className: "cx-sep"
   }, " \xB7 "), "Original releases"))));
 };
-var RealmArticleView = _ref64 => {
+var RealmArticleView = _ref65 => {
   var {
     realm,
     maps = [],
     killers = [],
     survivors = [],
     releases = [],
-    onViewLayout,
     noteValue = '',
     onNoteChange,
     scrollSection = null
-  } = _ref64;
+  } = _ref65;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var norm = v => (v || '').trim().toLowerCase();
@@ -13934,41 +13960,47 @@ var RealmArticleView = _ref64 => {
     style: {
       width: '320px'
     }
-  }, "Map"), React.createElement("th", null, "Description"))), React.createElement("tbody", null, realmMaps.map(mp => React.createElement("tr", {
-    key: mp.id
-  }, React.createElement("td", null, React.createElement("button", {
-    type: "button",
-    onClick: () => setPreviewMap(mp),
-    style: {
-      display: 'block',
-      width: '100%',
-      maxWidth: '320px',
-      padding: 0,
-      border: 0,
-      background: 'none',
-      cursor: 'zoom-in'
-    },
-    "aria-label": "Preview ".concat(mp.name)
-  }, React.createElement("img", {
-    src: "./".concat(mp.image),
-    alt: mp.name,
-    loading: "lazy",
-    style: {
-      display: 'block',
-      width: '100%'
-    }
-  })), React.createElement("button", {
-    type: "button",
-    className: "cx-alink font-semibold",
-    style: {
-      marginTop: '6px'
-    },
-    onClick: () => onViewLayout && onViewLayout(mp)
-  }, mp.name)), React.createElement("td", {
-    style: {
-      color: 'var(--text-soft)'
-    }
-  }, mp.description || '-')))))), alongsideRows.length > 0 && React.createElement(CxSection, {
+  }, "Map"), React.createElement("th", null, "Description"))), React.createElement("tbody", null, realmMaps.map(mp => {
+    var _getMapArticle3;
+    return React.createElement("tr", {
+      key: mp.id
+    }, React.createElement("td", null, React.createElement("button", {
+      type: "button",
+      onClick: () => setPreviewMap(mp),
+      style: {
+        display: 'block',
+        width: '100%',
+        maxWidth: '320px',
+        padding: 0,
+        border: 0,
+        background: 'none',
+        cursor: 'zoom-in'
+      },
+      "aria-label": "Preview ".concat(mp.name)
+    }, React.createElement("img", {
+      src: "./".concat(mp.image),
+      alt: mp.name,
+      loading: "lazy",
+      style: {
+        display: 'block',
+        width: '100%'
+      }
+    })), React.createElement(RouteLink, {
+      className: "cx-alink font-semibold",
+      style: {
+        display: 'inline-block',
+        marginTop: '6px'
+      },
+      to: "map",
+      context: {
+        id: ((_getMapArticle3 = getMapArticle(mp.id)) === null || _getMapArticle3 === void 0 ? void 0 : _getMapArticle3.id) || mp.id
+      }
+    }, mp.name)), React.createElement("td", {
+      style: {
+        color: 'var(--text-soft)'
+      }
+    }, mp.description || '-'));
+  })))), alongsideRows.length > 0 && React.createElement(CxSection, {
     id: "characters",
     view: "realm",
     setRef: setSectionRef,
@@ -14051,6 +14083,267 @@ var RealmArticleView = _ref64 => {
     onClose: () => setPreviewMap(null)
   })));
 };
+var MapArticleView = _ref66 => {
+  var {
+    article,
+    killers = [],
+    survivors = [],
+    onOpenLayout,
+    noteValue = '',
+    onNoteChange,
+    scrollSection = null
+  } = _ref66;
+  var {
+    map,
+    realm,
+    releases,
+    siblings
+  } = article;
+  var scrollRef = useRef(null);
+  var sectionEls = useRef({});
+  var [previewOpen, setPreviewOpen] = useState(false);
+  var layouts = getMapLayoutsForName(map.name);
+  var paragraphs = String(map.description || '').split(/\n+/).map(text => text.trim()).filter(Boolean);
+  var isCallout = layouts.some(layout => layout.path.startsWith('map_layouts_hens/'));
+  var characters = useMemo(() => releases.flatMap(_ref67 => {
+    var {
+      release
+    } = _ref67;
+    return [...(release.killers || []).map(entry => ({
+      entry,
+      role: 'Killer',
+      full: killers.find(c => c.name === entry.name) || null
+    })), ...(release.survivors || []).map(entry => ({
+      entry,
+      role: 'Survivor',
+      full: survivors.find(c => c.name === entry.name) || null
+    }))];
+  }), [releases, killers, survivors]);
+  var tocEntries = [{
+    id: 'layouts',
+    label: layouts.length > 1 ? 'Layouts' : 'Layout'
+  }, ...(paragraphs.length > 0 ? [{
+    id: 'overview',
+    label: 'Overview'
+  }] : []), ...(siblings.length > 0 ? [{
+    id: 'related',
+    label: "Other maps in ".concat(realm.name)
+  }] : []), ...(characters.length > 0 ? [{
+    id: 'characters',
+    label: 'Introduced alongside'
+  }] : []), {
+    id: 'notes',
+    label: 'Notes'
+  }];
+  var scrollToSection = function scrollToSection(id) {
+    var delay = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 60;
+    try {
+      window.dispatchEvent(new CustomEvent('cx-expand-section', {
+        detail: id
+      }));
+    } catch (e) {}
+    return window.setTimeout(() => {
+      var _sectionEls$current$i;
+      return (_sectionEls$current$i = sectionEls.current[id]) === null || _sectionEls$current$i === void 0 ? void 0 : _sectionEls$current$i.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }, delay);
+  };
+  var setSectionRef = id => node => {
+    if (node) sectionEls.current[id] = node;else delete sectionEls.current[id];
+  };
+  useEffect(() => {
+    if (!scrollSection) return undefined;
+    var timer = scrollToSection(scrollSection, 300);
+    return () => window.clearTimeout(timer);
+  }, [scrollSection, article.id]);
+  var releaseLinks = releases.map((_ref68, idx) => {
+    var {
+      release
+    } = _ref68;
+    return React.createElement("span", {
+      key: release.id
+    }, idx > 0 && ', ', React.createElement(RouteLink, {
+      className: "cx-alink",
+      to: "release",
+      context: {
+        id: release.id
+      }
+    }, release.name));
+  });
+  var releasedAs = releases.map(item => item.releasedAs).find(Boolean);
+  return React.createElement("div", {
+    className: "flex flex-col h-full overflow-y-auto custom-scrollbar",
+    ref: scrollRef
+  }, React.createElement("div", {
+    className: "cx-article w-full max-w-[1280px] mx-auto min-h-full",
+    "data-smoke-profile": article.id
+  }, React.createElement(ViewCrumbs, {
+    trail: [{
+      label: 'Main page',
+      to: 'home'
+    }, {
+      label: 'Realms',
+      to: 'realms'
+    }, {
+      label: realm.name,
+      to: 'realm',
+      context: {
+        id: realm.id
+      }
+    }],
+    current: map.name
+  }), React.createElement("h1", {
+    className: "cx-title"
+  }, map.name), React.createElement("p", {
+    className: "cx-hatnote"
+  }, "For the realm this map belongs to, see ", React.createElement(RouteLink, {
+    className: "cx-alink",
+    to: "realm",
+    context: {
+      id: realm.id
+    }
+  }, realm.name), "."), React.createElement("div", {
+    className: "cx-leadgrid"
+  }, React.createElement("div", {
+    className: "cx-leadmain"
+  }, React.createElement("p", null, React.createElement("b", null, map.name), " is a map in ", React.createElement("i", null, "Dead by Daylight"), ", set in ", /^the /i.test(realm.name) ? '' : 'the ', React.createElement(RouteLink, {
+    className: "cx-alink",
+    to: "realm",
+    context: {
+      id: realm.id
+    }
+  }, realm.name), /^the /i.test(realm.name) ? '' : ' realm', ".", releases.length > 0 ? React.createElement("span", null, " ", releases[0].release.type === 'base' ? React.createElement("span", null, "It is part of the base game, released on ", releases[0].release.displayDate) : React.createElement("span", null, releasedAs ? "It belongs to ".concat(releasedAs, ", which") : 'It', " arrived with ", releaseLinks, " on ", releases[0].release.displayDate), ".") : null), React.createElement("nav", {
+    className: "cx-toc",
+    "aria-label": "Contents"
+  }, React.createElement("p", {
+    className: "cx-toc-title"
+  }, "Contents"), React.createElement("ol", null, tocEntries.map(entry => React.createElement("li", {
+    key: entry.id
+  }, React.createElement("button", {
+    type: "button",
+    className: "cx-alink",
+    onClick: () => scrollToSection(entry.id)
+  }, entry.label)))))), React.createElement("aside", {
+    className: "cx-infobox",
+    "aria-label": "".concat(map.name, " infobox")
+  }, React.createElement("p", {
+    className: "cx-ib-title"
+  }, map.name), React.createElement("p", {
+    className: "cx-ib-sub"
+  }, "Map"), React.createElement("div", {
+    className: "cx-ib-media"
+  }, React.createElement("button", {
+    type: "button",
+    className: "cx-map-photo",
+    onClick: () => setPreviewOpen(true),
+    "aria-label": "Enlarge the picture of ".concat(map.name)
+  }, React.createElement("img", {
+    src: "./".concat(map.image),
+    alt: map.name
+  }))), React.createElement("table", null, React.createElement("tbody", null, React.createElement("tr", null, React.createElement("th", null, "Realm"), React.createElement("td", null, React.createElement(RouteLink, {
+    className: "cx-alink",
+    to: "realm",
+    context: {
+      id: realm.id
+    }
+  }, realm.name))), releases.length > 0 && React.createElement("tr", null, React.createElement("th", null, "Release"), React.createElement("td", null, releaseLinks)), releases.length > 0 && React.createElement("tr", null, React.createElement("th", null, "Released"), React.createElement("td", null, releases[0].release.displayDate)), layouts.length > 1 && React.createElement("tr", null, React.createElement("th", null, "Layouts"), React.createElement("td", null, layouts.length)))))), React.createElement(CxSection, {
+    id: "layouts",
+    view: "map",
+    setRef: setSectionRef,
+    title: layouts.length > 1 ? 'Layouts' : 'Layout'
+  }, layouts.length === 0 ? React.createElement("p", null, "No layout drawing is available for this map yet.") : React.createElement(React.Fragment, null, React.createElement("p", null, isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : '', "Select a drawing to zoom in."), React.createElement("div", {
+    className: "cx-map-layouts"
+  }, layouts.map((layout, index) => React.createElement("figure", {
+    key: layout.path
+  }, React.createElement("button", {
+    type: "button",
+    className: "cx-map-photo",
+    onClick: () => onOpenLayout(_objectSpread(_objectSpread({}, map), {}, {
+      layoutIndex: index
+    })),
+    "aria-label": "Zoom in on ".concat(map.name).concat(layout.label ? ", ".concat(layout.label) : '')
+  }, React.createElement("img", {
+    src: "./dbd_images/".concat(layout.path),
+    alt: "".concat(map.name, " map layout").concat(layout.label ? ", ".concat(layout.label) : ''),
+    loading: "lazy"
+  })), layout.label ? React.createElement("figcaption", null, layout.label) : null))))), paragraphs.length > 0 && React.createElement(CxSection, {
+    id: "overview",
+    view: "map",
+    setRef: setSectionRef,
+    title: "Overview"
+  }, paragraphs.map((text, idx) => React.createElement("p", {
+    key: idx
+  }, text))), siblings.length > 0 && React.createElement(CxSection, {
+    id: "related",
+    view: "map",
+    setRef: setSectionRef,
+    title: "Other maps in ".concat(realm.name)
+  }, React.createElement("div", {
+    className: "cx-map-related"
+  }, siblings.map(other => React.createElement(RouteLink, {
+    key: other.id,
+    to: "map",
+    context: {
+      id: other.id
+    }
+  }, React.createElement("img", {
+    src: "./".concat(other.map.image),
+    alt: "",
+    loading: "lazy"
+  }), React.createElement("span", {
+    className: "cx-alink"
+  }, other.map.name))))), characters.length > 0 && React.createElement(CxSection, {
+    id: "characters",
+    view: "map",
+    setRef: setSectionRef,
+    title: "Introduced alongside"
+  }, React.createElement("table", {
+    className: "cx-wikitable"
+  }, React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Character"), React.createElement("th", null, "Role"))), React.createElement("tbody", null, characters.map(row => React.createElement("tr", {
+    key: "".concat(row.role, "-").concat(row.entry.name)
+  }, React.createElement("td", null, row.full ? React.createElement(RouteLink, {
+    className: "cx-alink font-semibold",
+    to: resolveCharacterView(row.full),
+    context: {
+      id: row.full.id
+    }
+  }, row.entry.name) : React.createElement("span", {
+    className: "font-semibold"
+  }, row.entry.name)), React.createElement("td", {
+    style: {
+      color: 'var(--text-soft)'
+    }
+  }, row.role)))))), React.createElement(CxSection, {
+    id: "notes",
+    view: "map",
+    setRef: setSectionRef,
+    title: "Notes"
+  }, React.createElement(NotesEditor, {
+    title: "Map Notes",
+    value: noteValue,
+    onChange: onNoteChange,
+    placeholder: "Loops, spawns, tiles and callouts for this map..."
+  })), React.createElement("div", {
+    className: "cx-cats"
+  }, React.createElement("span", null, "Categories:"), React.createElement(RouteLink, {
+    className: "cx-alink",
+    to: "realms"
+  }, "Realms"), React.createElement("span", null, React.createElement("span", {
+    className: "cx-sep"
+  }, " \xB7 "), React.createElement(RouteLink, {
+    className: "cx-alink",
+    to: "realm",
+    context: {
+      id: realm.id
+    }
+  }, realm.name))), previewOpen && React.createElement(ImageLightbox, {
+    src: "./".concat(map.image),
+    alt: map.name,
+    onClose: () => setPreviewOpen(false)
+  })));
+};
 var guideSourceLabel = url => {
   var u = String(url || '');
   if (u.includes('wiki.gg')) return 'Official DBD Wiki';
@@ -14061,7 +14354,7 @@ var guideSourceLabel = url => {
   if (u.includes('deadbydaylight.com') || u.includes('bhvr')) return 'Behaviour';
   return 'Source';
 };
-var CharacterArticleView = _ref65 => {
+var CharacterArticleView = _ref69 => {
   var {
     character,
     roleCount = 0,
@@ -14075,7 +14368,7 @@ var CharacterArticleView = _ref65 => {
     allAddons = [],
     cosmeticFocusId = null,
     scrollSection = null
-  } = _ref65;
+  } = _ref69;
   if (!character) return null;
   var isKiller = character.type === 'Killer' || character.power;
   var roleNoun = isKiller ? 'Killer' : 'Survivor';
@@ -14663,8 +14956,10 @@ var App = () => {
       var siteBase = SEO_SITE_BASE;
       var canonical = siteBase + '/';
       if (currentView && currentView !== 'home') {
+        var _getMapArticle4;
         canonical = siteBase + '/?view=' + encodeURIComponent(currentView);
-        if (id) canonical += '&id=' + encodeURIComponent(id);
+        var pageId = currentView === 'map' ? ((_getMapArticle4 = getMapArticle(id)) === null || _getMapArticle4 === void 0 ? void 0 : _getMapArticle4.id) || id : id;
+        if (pageId) canonical += '&id=' + encodeURIComponent(pageId);
       }
       var canonicalLink = document.querySelector('link[rel="canonical"]');
       if (!canonicalLink) {
@@ -14840,13 +15135,13 @@ var App = () => {
     if (!(plugin !== null && plugin !== void 0 && plugin.addListener)) return undefined;
     var listenerHandle;
     var setup = function () {
-      var _ref67 = _asyncToGenerator(function* () {
+      var _ref71 = _asyncToGenerator(function* () {
         listenerHandle = yield plugin.addListener('resume', () => {
           refreshCosmeticsFullSetPack();
         });
       });
       return function setup() {
-        return _ref67.apply(this, arguments);
+        return _ref71.apply(this, arguments);
       };
     }();
     setup();
@@ -14920,7 +15215,7 @@ var App = () => {
   useEffect(() => {
     var listenerHandle;
     var setup = function () {
-      var _ref68 = _asyncToGenerator(function* () {
+      var _ref72 = _asyncToGenerator(function* () {
         var _window$Capacitor9;
         if ((_window$Capacitor9 = window.Capacitor) !== null && _window$Capacitor9 !== void 0 && (_window$Capacitor9 = _window$Capacitor9.Plugins) !== null && _window$Capacitor9 !== void 0 && _window$Capacitor9.App) {
           listenerHandle = yield window.Capacitor.Plugins.App.addListener('backButton', () => {
@@ -14929,7 +15224,7 @@ var App = () => {
         }
       });
       return function setup() {
-        return _ref68.apply(this, arguments);
+        return _ref72.apply(this, arguments);
       };
     }();
     setup();
@@ -15015,6 +15310,14 @@ var App = () => {
       }
       return next;
     });
+  };
+  var getMapNote = id => {
+    var _getMapArticle5;
+    return [...new Set((((_getMapArticle5 = getMapArticle(id)) === null || _getMapArticle5 === void 0 ? void 0 : _getMapArticle5.ids) || [id]).map(mapId => getEntityNote('map', mapId)).filter(Boolean))].join('\n\n');
+  };
+  var setMapNote = (id, value) => {
+    var article = getMapArticle(id);
+    ((article === null || article === void 0 ? void 0 : article.ids) || [id]).forEach(mapId => setEntityNote('map', mapId, mapId === ((article === null || article === void 0 ? void 0 : article.id) || id) ? value : ''));
   };
   var markBuildUsed = id => setBuilds(prev => prev.map(b => b.id === id ? _objectSpread(_objectSpread({}, b), {}, {
     lastUsedAt: new Date().toISOString()
@@ -15273,9 +15576,33 @@ var App = () => {
             survivors: survivors,
             perks: perks,
             releases: TIMELINE_DATA.releases,
-            onViewLayout: setLayoutMap,
             noteValue: getEntityNote('realm', realm.id),
             onNoteChange: value => setEntityNote('realm', realm.id, value),
+            scrollSection: scrollSection
+          });
+        }
+      case 'map':
+        {
+          var _article = getMapArticle(viewContext.id);
+          if (!_article) return React.createElement("div", {
+            className: "flex flex-col h-full overflow-y-auto custom-scrollbar"
+          }, React.createElement("div", {
+            className: "cx-article w-full max-w-[1280px] mx-auto min-h-full"
+          }, React.createElement("h1", {
+            className: "cx-title"
+          }, "Unknown article"), React.createElement("p", {
+            className: "cx-hatnote"
+          }, "The requested map could not be found."), React.createElement("p", null, React.createElement(RouteLink, {
+            className: "cx-alink",
+            to: "realms"
+          }, "See all realms and maps"), ".")));
+          return React.createElement(MapArticleView, {
+            article: _article,
+            killers: killers,
+            survivors: survivors,
+            onOpenLayout: setLayoutMap,
+            noteValue: getMapNote(_article.id),
+            onNoteChange: value => setMapNote(_article.id, value),
             scrollSection: scrollSection
           });
         }
@@ -15404,7 +15731,6 @@ var App = () => {
           onSearchChange: syncSearch,
           maps: maps,
           realms: realms,
-          onViewLayout: setLayoutMap,
           initialSearch: viewContext.search || ''
         });
       case 'glossary':
@@ -15515,7 +15841,7 @@ var App = () => {
   }), device.isMobile && React.createElement(WebsiteHeader, {
     currentView: currentView,
     onOpenDrawer: () => setDrawerOpen(true),
-    titleOverride: !KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null
+    titleOverride: !KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : currentView === 'map' && getMapArticle(viewContext.id) ? getMapArticle(viewContext.id).map.name : currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null
   }), React.createElement("div", {
     className: "website-workspace relative z-10 flex-1 min-h-0 flex"
   }, !device.isMobile && React.createElement(Navigation, {
@@ -15565,8 +15891,8 @@ var App = () => {
   }), layoutMap && React.createElement(MapLayoutModal, {
     map: layoutMap,
     onClose: () => setLayoutMap(null),
-    noteValue: getEntityNote('map', layoutMap === null || layoutMap === void 0 ? void 0 : layoutMap.id),
-    onNoteChange: value => setEntityNote('map', layoutMap === null || layoutMap === void 0 ? void 0 : layoutMap.id, value)
+    noteValue: getMapNote(layoutMap.id),
+    onNoteChange: value => setMapNote(layoutMap.id, value)
   }), previewPerk && React.createElement(ImageLightbox, {
     src: "./".concat(previewPerk.image),
     alt: previewPerk.name,

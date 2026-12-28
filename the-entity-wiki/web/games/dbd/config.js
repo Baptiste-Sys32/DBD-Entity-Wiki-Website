@@ -150,7 +150,45 @@
         default: return r.charAt(0).toUpperCase() + r.slice(1);
       }
     };
-    const ARTICLE_VIEWS = ['killer', 'survivor', 'realm', 'release', 'perk'];
+    const ARTICLE_VIEWS = ['killer', 'survivor', 'realm', 'map', 'release', 'perk'];
+    const normMapName = (value) => String(value || '').toLowerCase().replace(/\u2019/g, "'").replace(/theatre/g, 'theater').replace(/^the\s+/, '').trim();
+    /* Releases name some maps as a group: "Badham Preschool" covers I to V. */
+    const mapMatchesReleaseEntry = (mapName, entryName) => {
+      const name = normMapName(mapName);
+      const entry = normMapName(entryName);
+      return Boolean(entry) && (name === entry || name.startsWith(`${entry} `));
+    };
+    /* The game data repeats some maps under several IDs, one per variation. They
+       share one page, whose address uses the first ID in the realm's list.
+       scripts/map-contracts.js applies the same rule for the sitemap. */
+    const buildMapCatalog = ({ maps = [], realms = [] }, releases = []) => {
+      const mapsById = new Map(maps.map(map => [map.id, map]));
+      const articles = [];
+      const byId = new Map();
+      realms.forEach(realm => {
+        const inRealm = new Map();
+        (realm.maps || []).forEach(id => {
+          const map = mapsById.get(id);
+          if (!map) return;
+          const key = normMapName(map.name);
+          if (!inRealm.has(key)) inRealm.set(key, { id, map, realm, ids: [], releases: [], siblings: [] });
+          inRealm.get(key).ids.push(id);
+          byId.set(id, inRealm.get(key));
+        });
+        const group = [...inRealm.values()];
+        group.forEach(article => {
+          article.siblings = group.filter(other => other !== article);
+          releases.forEach(release => {
+            const entry = (release.maps || []).find(item => mapMatchesReleaseEntry(article.map.name, item.name));
+            if (!entry) return;
+            const grouped = normMapName(entry.name) !== normMapName(article.map.name);
+            article.releases.push({ release, releasedAs: grouped ? entry.name : '' });
+          });
+        });
+        articles.push(...group);
+      });
+      return { articles, byId };
+    };
     const resolveCharacterView = (entity) => ((entity && (entity.type === 'Killer' || entity.power)) ? 'killer' : 'survivor');
     const SEO_SUFFIX = " - The Entity's Wiki";
     const SEO_DEFAULT_TITLE = "The Entity's Wiki - Dead by Daylight Database";
