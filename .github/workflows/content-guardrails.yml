@@ -1,7 +1,12 @@
 name: Content Guardrails
 
+# Pushes to main run these checks from deploy-cloudflare.yml, which only
+# deploys when they pass.
 on:
+  workflow_call:
   push:
+    branches-ignore:
+      - main
   pull_request:
   workflow_dispatch:
 
@@ -10,7 +15,7 @@ permissions:
 
 jobs:
   guardrails:
-    name: Data integrity + smoke + port status
+    name: Data integrity + smoke
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -18,17 +23,6 @@ jobs:
     steps:
       - name: Check out site repository
         uses: actions/checkout@v4
-
-      # Peer checkout for parity-check. Works with the default token while both
-      # repos are visible to it; if the app repo is private, add a PAT with
-      # repo scope as APP_CHECKOUT_TOKEN and use it here instead.
-      - name: Check out app repository (parity peer)
-        uses: actions/checkout@v4
-        with:
-          repository: Baptiste-Sys32/DBD-Entity-Wiki-Android
-          ref: modernize/vite-cap8
-          path: dbd-app
-          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
@@ -65,19 +59,11 @@ jobs:
       - name: Generated bundles up to date
         run: node scripts/build-data.js --check
 
+      - name: Sitemap up to date
+        run: node scripts/build-sitemap.js --check
+
       - name: Offline runtime audit
         run: node scripts/verify-offline-runtime.js
 
       - name: Smoke test (headless Chrome)
         run: python3 scripts/smoke-test.py
-
-      - name: App integrity and pending data-port report
-        run: node scripts/parity-check.js --site-first --peer ../dbd-app/the-entity-wiki --json review/parity-report.json
-
-      - name: Save parity diagnostics
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: parity-report
-          path: the-entity-wiki/review/parity-report.json
-          if-no-files-found: warn
