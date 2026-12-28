@@ -1,0 +1,132 @@
+{
+  "Item_Camper_K36MagicItem_Boots": {
+    "killerPage": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/Vecna",
+      "revision": 195211,
+      "text": "SPECIAL TREASURE CHESTS: MAGIC ITEMS\n6 Treasure Chests containing special Magic Items for Survivors to equip spawn in the environment.\nThese include Boots or Gauntlets of:\n- All Magic Items reveal the Aura of The Lich for 2 seconds, when he casts their associated Spell.\n- The Skyguard: The Aura of The Lich is revealed during flight.\n- This effect lingers for 0.25 seconds.\n- The Nightwatch: The Auras of the Flying Entities are revealed once cast.\n- The Archivist: The Dispelling Sphere itself is visible while it traverses the environment.\n- The Interloper: The Auras of Pallets affected by Mage Hand are revealed once cast.\n- This also grants the Survivor a +7 % Haste Status Effect for 4 seconds.\nBeware of Mimics though, they may bite.\nSurvivors can have both a Boot and a Gauntlet equipped at the same time.\nUnlucky Survivors may only find a regular Item inside a Treasure Chest that is either depleted or half-depleted."
+    },
+    "icons": [
+      {
+        "title": "File:SurvivorMagicItems Boots.png",
+        "file": "item-icons/SurvivorMagicItems_Boots.png",
+        "url": "https://deadbydaylight.wiki.gg/images/SurvivorMagicItems_Boots.png?5980d5"
+      },
+      {
+        "title": "File:T UI hud umg survivorMagicItems Boots.png",
+        "file": "item-icons/T_UI_hud_umg_survivorMagicItems_Boots.png",
+        "url": "https://deadbydaylight.wiki.gg/images/T_UI_hud_umg_survivorMagicItems_Boots.png?5980d5"
+      }
+    ],
+    "api": {
+      "type": "none",
+      "item_type": null,
+      "name": "Boots of {0}",
+      "description": null,
+      "role": "survivor",
+      "modifiers": null,
+      "bloodweb": 0,
+      "event": null,
+      "rarity": "rare",
+      "image": "/Game/UI/UMGAssets/Icons/Items/MagicItems/Churros/T_UI_hud_umg_survivorMagicItems_Boots"
+    }
+  },
+  "Item_Camper_K36MagicItem_Bracers": {
+    "note": "The wiki calls this slot Gauntlets. The API name is an unresolved key; no in-game name was found.",
+    "killerPage": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/Vecna",
+      "revision": 195211,
+      "text": "SPECIAL TREASURE CHESTS: MAGIC ITEMS\n6 Treasure Chests containing special Magic Items for Survivors to equip spawn in the environment.\nThese include Boots or Gauntlets of:\n- All Magic Items reveal the Aura of The Lich for 2 seconds, when he casts their associated Spell.\n- The Skyguard: The Aura of The Lich is revealed during flight.\n- This effect lingers for 0.25 seconds.\n- The Nightwatch: The Auras of the Flying Entities are revealed once cast.\n- The Archivist: The Dispelling Sphere itself is visible while it traverses the environment.\n- The Interloper: The Auras of Pallets affected by Mage Hand are revealed once cast.\n- This also grants the Survivor a +7 % Haste Status Effect for 4 seconds.\nBeware of Mimics though, they may bite.\nSurvivors can have both a Boot and a Gauntlet equipped at the same time.\nUnlucky Survivors may only find a regular Item inside a Treasure Chest that is either depleted or half-depleted."
+    },
+    "icons": [
+      {
+        "title": "File:SurvivorMagicItems Bracers.png",
+        "file": "item-icons/SurvivorMagicItems_Bracers.png",
+        "url": "https://deadbydaylight.wiki.gg/images/SurvivorMagicItems_Bracers.png?9890d2"
+      },
+      {
+        "title": "File:T UI hud umg survivorMagicItems Bracers.png",
+        "file": "item-icons/T_UI_hud_umg_survivorMagicItems_Bracers.png",
+        "url": "https://deadbydaylight.wiki.gg/images/T_UI_hud_umg_survivorMagicItems_Bracers.png?9890d2"
+      }
+    ],
+    "api": {
+      "type": "none",
+      "item_type": null,
+      "name": "@#K36_MagicItem_Bracers_NAME",
+      "description": null,
+      "role": "survivor",
+      "modifiers": null,
+      "bloodweb": 0,
+      "event": null,
+      "rarity": "rare",
+      "image": "/Game/UI/UMGAssets/Icons/Items/MagicItems/Churros/T_UI_hud_umg_survivorMagicItems_Bracers"
+    }
+  },
+  "Item_Camper_K32Emp": {
+    "killerPage": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/HUX-A7-13",
+      "revision": 196558,
+      "text": "SPECIAL ITEM: ELECTROMAGNETIC PULSE DEVICE\nA total of 4 Supply Cases are placed throughout the environment, each containing an EMP.\nThe Auras of Supply Cases are revealed to all Survivors within 28 metres, who are not already carrying an EMP:\n- The Aura is revealed in white while printing.\n- The Aura is revealed in yellow when reaching the Printing limit.\nUsing an EMP has the following effects within its Area of Effect of 10 metres:\n- Removes Temporal Slipstream from all nearby Survivors.\n- Disables all nearby Biopods for 45 seconds."
+    },
+    "itemPage": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/EMP",
+      "revision": 159795,
+      "text": "EMP is a Limited Item.\nIcon\nDescription\nCost\nLimited Item\nAn electromagnetic pulse device that is printed by Supply Cases when facing The Singularity.\nThe Auras of Supply Cases are visible when within 28 metres:\n- Takes 100 Charges to be printed.\n- Passive printing charges at a rate of +1 c/s, but is limited to 97 Charges, requiring the final 3 Charges to be actively printed by a Survivor.\n- Active printing charges at a rate of +4 c/s while a Survivor interacts with the Supply Case.\n- Takes 2.5 seconds to charge.\n- Incurs a -10 % Hindered Status Effect while charging and holding.\n- Has an Area of Effect of 10 metres.\n- Removes Temporal Slipstream from anyone within its Area of Effect upon detonation.\n- The Auras of other Slipstreamed Survivors are revealed to you in yellow when within the Area of Effect.\n- Disables all Biopods within the Area of Effect for 45 seconds upon detonation and grants immunity to Temporal Slipstream for 1 second.\nLimited Items are consumed on use.\nThey cannot be brought back to the Campfire after a Trial and are removed by The Entity upon exiting the Trial.\n -"
+    },
+    "icons": [
+      {
+        "title": "File:IconItems emp.png",
+        "file": "item-icons/IconItems_emp.png",
+        "url": "https://deadbydaylight.wiki.gg/images/IconItems_emp.png?d9bba8"
+      }
+    ],
+    "api": {
+      "type": "item",
+      "item_type": null,
+      "name": "EMP",
+      "description": null,
+      "role": "survivor",
+      "modifiers": null,
+      "bloodweb": 0,
+      "event": null,
+      "rarity": "common",
+      "image": "/Game/UI/UMGAssets/Icons/items/Limited/iconItems_LimitedEMP"
+    }
+  },
+  "Item_Camper_K33Turret": {
+    "killerPage": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/The_Xenomorph",
+      "revision": 196562,
+      "text": "SPECIAL ITEM: REMOTE FLAME TURRET\nSurvivors can interact with a Control Station to retrieve up to 4 Remote Flame Turrets in total and deploy them in the environment to counteract The Xenomorph\nTurrets can also be undeployed, carried to a new location, and be redeployed.\nWhile carrying a Turret, Survivors experience the following effects:\n- Causes them to suffer from a -35 % Hindered Status Effect and the Exhausted and Incapacitated Status Effects.\n- Grants immunity from being detected by The Xenomorph when it is inside the Tunnels.\n- Reveals their Aura and that of the Turret to other Survivors.\nWhenever The Xenomorph comes within 10 metres of a Turret while in Crawler Mode and has Line of Sight with it, the Turret attacks, staggering The Xenomorph and inflicting fire damage, indicated by the Power gauge filling in red.\nOnce the Power gauge is full at 125 Charges, The Xenomorph is stunned and knocked out of Crawler Mode.\nThe Xenomorph can destroy deployed Turrets by attacking them, causing them to return to Control Stations after 60 seconds.\nControl Stations have a cool-down of 30 seconds, before another Turret can be retrieved from the same one."
+    },
+    "itemPage": {
+      "url": "https://deadbydaylight.wiki.gg/wiki/Remote_Flame_Turret",
+      "revision": 165946,
+      "text": "Remote Flame Turret is a Limited Item.\nIcon\nDescription\nCost\nLimited Item\nA flamethrower turret that Survivors can retrieve from Control Stations and placed in the environment.\n- Tracks the presence of The Xenomorph within 41 metres of its location.\n- This ability is briefly disabled whenever The Xenomorph exits the Tunnels.\n- Grants immunity from Detection by The Xenomorph when it is inside the Tunnels while carrying the Turret.\n- Survivors suffer from a -35 % Hindered Status Effect, and the Exhausted and Incapacitated Status Effects, while carrying the Turret.\n- The Auras of Survivors carrying a Turret are revealed to all other Survivors.\n- Shoots flames at a Crawler Mode The Xenomorph when within 10 metres and established Line of Sight.\n- This slows The Xenomorph and knocks it out of Crawler Mode after filling the Power gauge.\n- Overheats after doing so or when firing consecutively for 4 seconds.\n- Overheated Turrets can be repaired and reactivated by Survivors.\n- Multiple Turrets firing simultaneously do not stack their damage output.\n- Dropping a Turret on the ground instead of deploying it destroys it after 30 seconds, unless at least one Survivor remains within 6 metres of where it was dropped.\n- Can be destroyed by an attack from The Xenomorph.\nLimited Items are consumed on use.\nThey cannot be brought back to the Campfire after a Trial and are removed by The Entity upon exiting the Trial.\n -"
+    },
+    "icons": [
+      {
+        "title": "File:IconItems remoteFlameTurret.png",
+        "file": "item-icons/IconItems_remoteFlameTurret.png",
+        "url": "https://deadbydaylight.wiki.gg/images/IconItems_remoteFlameTurret.png?f9f60b"
+      },
+      {
+        "title": "File:IconItems LimitedTurret.png",
+        "file": "item-icons/IconItems_LimitedTurret.png",
+        "url": "https://deadbydaylight.wiki.gg/images/IconItems_LimitedTurret.png?f9f60b"
+      }
+    ],
+    "api": {
+      "type": "none",
+      "item_type": null,
+      "name": "Remote Flame Turret",
+      "description": null,
+      "role": "survivor",
+      "modifiers": null,
+      "bloodweb": 0,
+      "event": null,
+      "rarity": "common",
+      "image": "/Game/UI/UMGAssets/Icons/items/Limited/iconItems_LimitedTurret"
+    }
+  }
+}

@@ -519,6 +519,9 @@ function inferRarityFromClassName(className = '') {
     4: 'Very Rare',
     5: 'Ultra Rare',
     6: 'Ultra Rare',
+    7: 'Legendary',
+    12: 'Ascended',
+    13: 'Visceral',
     14: 'Event'
   };
   return map[code] || '';

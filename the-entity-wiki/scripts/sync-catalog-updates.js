@@ -5,6 +5,7 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 const { fetchJsonWithRetry, fetchBinaryWithRetry, formatFetchError } = require('./network-resilience');
 const { writeJsonAtomic } = require('./atomic-write');
+const { separateSentences } = require('./text-format');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATABASE_PATH = path.join(ROOT, 'content', 'database.json');
@@ -98,11 +99,11 @@ function stripHtml(text) {
 }
 
 function cleanInlineText(text) {
-  return stripHtml(text)
+  return separateSentences(stripHtml(text)
     .replace(/\s+/g, ' ')
     .replace(/\s+([,.;:!?])/g, '$1')
     .replace(/\s*\/\s*/g, '/')
-    .replace(/([0-9])\s*%/g, '$1%')
+    .replace(/([0-9])\s*%/g, '$1%'))
     .trim();
 }
 

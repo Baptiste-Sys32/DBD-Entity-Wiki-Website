@@ -1,0 +1,97 @@
+Live Balance Update | December 10, 2026
+Published: 2026-12-10T16:03:39.000Z
+Source: https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1851729137115177
+
+It’s time once again to activate the Backend Tunables system, albeit with a slightly new name for the updates themselves; say hello to Live Balance Updates! This time, we're tackling a few different areas that have been on our radar. From a previously teased nerf to The Judgment, to some buffs to Killers with high pick rates who are underperforming, to a suite of adjustments for The Skull Merchant, there’s a lot to dig into here! 
+
+As a reminder, this update doesn’t require a download and is applied to all platforms, but players will need to restart their game for the changes to take effect. We’re keeping a close eye on these changes, so please share any and all feedback with us! 
+
+ 
+
+The Judgment 
+
+- 
+Decreased Zealous duration to 30s (was 60s) 
+
+- 
+Increased Divine Light cooldown to 8s (was 6) 
+
+Dev note: The Judgment has been a top performer since its release. The Zealous state grants the ability to redirect Divine Light, making it even more powerful than it already is. By decreasing Zealous' duration, players will need to prioritize quicker follow ups to keep it active. Additionally, Divine Light has a very low cooldown for how strong it is, so we're increasing that to give Survivors more breathing room. 
+
+ 
+
+The Legion 
+
+- 
+Increased movement speed during Feral Frenzy to 5.6 m/s (was 5.2 m/s) 
+
+- 
+Decreased time for Feral Frenzy gauge to fully recharge to 13 (was 15s) 
+
+Dev note: The Legion is among the most used Killers, but among the lowest performers (of the most used). Feral Frenzy's excitement comes from going fast and slashing, so we're bumping its speed a little bit, while also reducing the time it takes to recharge so they can re-enter those high-speed chases more quickly. 
+
+ 
+
+The Mastermind 
+
+- 
+Increased Virulent Bound movement speed to 15 m/s (was 14 m/s) 
+
+- 
+Increased Virulent Bound cooldown reduction per Uroboros Infection to 0.75s (was 0.5s) 
+
+Dev note: The Mastermind is consistently among the most used Killers. However, his performance is on the lower end. To that effect, we’re increasing the Virulent Bound movement speed to give him an edge around loops and increasing the cooldown reduction per infection to reward its spread. 
+
+ 
+
+The Wraith 
+
+- 
+Decreased Terror Radius to 24m (was 32m) 
+
+- 
+Increased post-Uncloak movement speed bonus duration to 1.1s (was 1s) 
+
+Dev note: A while ago, we updated the Terror Radii for various Killers, including some stealth Killers. The Wraith was cloaked at the time and didn't get the same treatment, so we’ve decreased his Terror Radius to match those changes. Even further back, we had also increased his post-Uncloak speed to 1.25s - that was a bit strong - so we're splitting the difference to help him reach his targets more easily post-Uncloak. 
+
+ 
+
+The Skull Merchant 
+
+- 
+Decreased Drone deployment cooldown to 6s (was 7s) 
+
+- 
+Decreased Drone initialization time to 0.1s (was 0.3s) 
+
+- 
+Decreased maximum time to Hack a Drone to 10s (was 30s) 
+
+- 
+Decreased Drone's Disabled state duration to 20s (was 45s) 
+
+- 
+Decreased time to bring up Radar to 0.3s (was 0.5s) 
+
+- 
+Decreased the cooldown to actions while Inspecting a Drone to 0.5s (was 1s) 
+
+- 
+Increased base Drone rotation to 120 (was 105) 
+
+- 
+Increased Scanned Survivor visibility on the Radar to 30s (was 12s) 
+
+- 
+Decreased Drone targeting angle to 20 (was 45 - more precision when targeting!) 
+
+- 
+Removed the ability to recall Disabled Drones 
+
+- 
+Decreased the Hindered status effect duration to 3s (was 6s) 
+
+Dev note: The Skull Merchant has been underperforming for a while, so we’re expanding her kit's depth by making it faster and increasing her lethality. Some dedicated players developed a strategy called "Laser Tag", and we're leaning into that. For those of you who don't know, Laser Tagging is the preemptive deployment of a Drone facing in the direction a Survivor will be to Scan them as soon as the Drone is ready. On the flip side, her Hindered is among the strongest. We've lowered its duration, as Survivors often slow down when dodging scan lines, making the original duration feel like a double-whammy. Of course, a bigger update is still in the works and we’re excited to share more when the time is right!
+
+--- raw body ---
+[p][img src="{STEAM_CLAN_IMAGE}/11814497/7c7a3b83c14c5fc32239c459d941e1840ff2be4d.png"][/img][/p][p]It’s time once again to activate the Backend Tunables system, albeit with a slightly new name for the updates themselves; say hello to [b]Live Balance Updates[/b]! This time, we're tackling a few different areas that have been on our radar. From a previously teased nerf to The Judgment, to some buffs to Killers with high pick rates who are underperforming, to a suite of adjustments for The Skull Merchant, there’s a lot to dig into here! [/p][p]As a reminder, this update doesn’t require a download and is applied to [b]all [/b]platforms, but players will need to restart their game for the changes to take effect. We’re keeping a close eye on these changes, so please share any and all feedback with us! [/p][p] [/p][p][b]The Judgment[/b] [/p][list][*][p]Decreased Zealous duration to 30s [i](was 60s)[/i] [/p][/*][/list][list][*][p]Increased Divine Light cooldown to 8s [i](was 6)[/i] [/p][/*][/list][p][i]Dev note: The Judgment has been a top performer since its release. The Zealous state grants the ability to redirect Divine Light, making it even more powerful than it already is. By decreasing Zealous' duration, players will need to prioritize quicker follow ups to keep it active. Additionally, Divine Light has a very low cooldown for how strong it is, so we're increasing that to give Survivors more breathing room.[/i] [/p][p] [/p][p][b]The Legion[/b] [/p][list][*][p]Increased movement speed during Feral Frenzy to 5.6 m/s [i](was 5.2 m/s)[/i] [/p][/*][/list][list][*][p]Decreased time for Feral Frenzy gauge to fully recharge to 13 [i](was 15s)[/i] [/p][/*][/list][p][i]Dev note: The Legion is among the most used Killers, but among the lowest performers (of the most used). Feral Frenzy's excitement comes from going fast and slashing, so we're bumping its speed a little bit, while also reducing the time it takes to recharge so they can re-enter those high-speed chases more quickly.[/i] [/p][p] [/p][p][b]The Mastermind[/b] [/p][list][*][p]Increased Virulent Bound movement speed to 15 m/s [i](was 14 m/s)[/i] [/p][/*][/list][list][*][p]Increased Virulent Bound cooldown reduction per Uroboros Infection to 0.75s [i](was 0.5s)[/i] [/p][/*][/list][p][i]Dev note: The Mastermind is consistently among the most used Killers. However, his performance is on the lower end. To that effect, we’re increasing the Virulent Bound movement speed to give him an edge around loops and increasing the cooldown reduction per infection to reward its spread.[/i] [/p][p] [/p][p][b]The Wraith[/b] [/p][list][*][p]Decreased Terror Radius to 24m [i](was 32m)[/i] [/p][/*][/list][list][*][p]Increased post-Uncloak movement speed bonus duration to 1.1s [i](was 1s)[/i] [/p][/*][/list][p][i]Dev note: A while ago, we updated the Terror Radii for various Killers, including some stealth Killers. The Wraith was cloaked at the time and didn't get the same treatment, so we’ve decreased his Terror Radius to match those changes. Even further back, we had also increased his post-Uncloak speed to 1.25s - that was a bit strong - so we're splitting the difference to help him reach his targets more easily post-Uncloak.[/i] [/p][p] [/p][p][b]The Skull Merchant[/b] [/p][list][*][p]Decreased Drone deployment cooldown to 6s [i](was 7s)[/i] [/p][/*][/list][list][*][p]Decreased Drone initialization time to 0.1s [i](was 0.3s)[/i] [/p][/*][/list][list][*][p]Decreased maximum time to Hack a Drone to 10s [i](was 30s)[/i] [/p][/*][/list][list][*][p]Decreased Drone's Disabled state duration to 20s [i](was 45s)[/i] [/p][/*][/list][list][*][p]Decreased time to bring up Radar to 0.3s [i](was 0.5s)[/i] [/p][/*][/list][list][*][p]Decreased the cooldown to actions while Inspecting a Drone to 0.5s [i](was 1s)[/i] [/p][/*][/list][list][*][p]Increased base Drone rotation to 120 [i](was 105)[/i] [/p][/*][/list][list][*][p]Increased Scanned Survivor visibility on the Radar to 30s [i](was 12s)[/i] [/p][/*][/list][list][*][p]Decreased Drone targeting angle to 20 [i](was 45 - more precision when targeting!)[/i] [/p][/*][/list][list][*][p]Removed the ability to recall Disabled Drones [/p][/*][/list][list][*][p]Decreased the Hindered status effect duration to 3s [i](was 6s)[/i] [/p][/*][/list][p][i]Dev note: The Skull Merchant has been underperforming for a while, so we’re expanding her kit's depth by making it faster and increasing her lethality. Some dedicated players developed a strategy called "Laser Tag", and we're leaning into that. For those of you who don't know, Laser Tagging is the preemptive deployment of a Drone facing in the direction a Survivor [b]will be[/b] to Scan them as soon as the Drone is ready. On the flip side, her Hindered is among the strongest. We've lowered its duration, as Survivors often slow down when dodging scan lines, making the original duration feel like a double-whammy. Of course, a bigger update is still in the works and we’re excited to share more when the time is right![/i] [/p]
