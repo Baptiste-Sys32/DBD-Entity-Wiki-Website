@@ -9,6 +9,7 @@ const {
   AUDIT_PATH,
   readJson
 } = require('./cosmetics-shared');
+const { dedupeCosmetics } = require('./dedupe-cosmetics');
 
 function fail(message) {
   console.error(`audit-cosmetics: ${message}`);
@@ -32,6 +33,9 @@ function main() {
   let readyCount = 0;
   let blockedCount = 0;
   const blockedEntries = [];
+
+  const extraCopies = cosmetics.fullSets.length - dedupeCosmetics(cosmetics.fullSets).length;
+  if (extraCopies) fail(`${extraCopies} cosmetics are listed twice. Run: node scripts/dedupe-cosmetics.js`);
 
   groups.forEach((group) => {
     const entries = Array.isArray(cosmetics[group.key]) ? cosmetics[group.key] : [];

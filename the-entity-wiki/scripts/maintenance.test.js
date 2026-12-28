@@ -163,3 +163,40 @@ test('joined sentences are separated without touching names or decimals', () => 
   assert.equal(separateSentences('auras revealed.5 charges.'), 'auras revealed. 5 charges.');
   assert.equal(separateSentences('S.T.A.R.S. moves 0.5 meters'), 'S.T.A.R.S. moves 0.5 meters');
 });
+
+test('cosmetics found on several wiki pages are listed once', () => {
+  const { dedupeCosmetics } = require('./dedupe-cosmetics');
+  const entry = (overrides) => ({
+    id: 'the-blight--true-blight--outfit--k21-outfit-007',
+    name: 'True Blight',
+    baseCharacterName: 'The Blight',
+    pieceType: 'Outfit',
+    image: 'first.png',
+    rarity: 'Event',
+    sourceKind: 'wiki-template-featured',
+    assetFileTitleCandidates: ['File:K21 outfit 007.png'],
+    description: 'Outfit cosmetic for The Blight',
+    aliases: ['the eternal blight event featured'],
+    ...overrides
+  });
+  const copy = entry({
+    id: 'the-blight--true-blight--outfit--k21-outfit-007-2',
+    image: 'second.png',
+    rarity: 'Very Rare',
+    sourceKind: 'wiki-collection-page',
+    assetFileTitleCandidates: ['File:K21_outfit_007.png'],
+    description: 'An extreme overdose of putrid serum.',
+    aliases: ['hallowed curse']
+  });
+  const [merged, ...rest] = dedupeCosmetics([entry({}), copy]);
+  assert.equal(rest.length, 0);
+  assert.equal(merged.id, 'the-blight--true-blight--outfit--k21-outfit-007');
+  assert.equal(merged.image, 'first.png');
+  assert.equal(merged.rarity, 'Very Rare');
+  assert.equal(merged.description, 'An extreme overdose of putrid serum.');
+  assert.ok(merged.aliases.includes('hallowed curse') && merged.aliases.includes('the eternal blight event featured'));
+
+  // Different cosmetics that share one icon file stay separate.
+  const crowns = ['Frank', 'Julie'].map((who) => entry({ id: `crown-${who}`, name: `5th Anniversary Crown (${who})` }));
+  assert.equal(dedupeCosmetics(crowns).length, 2);
+});
