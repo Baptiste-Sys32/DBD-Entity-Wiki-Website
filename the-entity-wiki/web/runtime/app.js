@@ -1841,7 +1841,7 @@ var MAP_LAYOUTS = {
     label: ""
   }],
   "Disturbed Ward": [{
-    path: "map_layouts_hens/disturbed_ward.webp",
+    path: "map_layouts_hens/disturbed_ward-203ad841a2a0.webp",
     label: ""
   }],
   "Father Campbell's Chapel": [{
@@ -1983,11 +1983,15 @@ var MAP_LAYOUTS = {
     label: ""
   }],
   "Freddy Fazbear's Pizza": [{
-    path: "map_layouts_hens/freddy_fazbears_pizza.webp",
+    path: "map_layouts_hens/freddy_fazbears_pizza-af34049cbfbf.webp",
     label: ""
   }],
   "Fallen Refuge": [{
-    path: "map_layouts_hens/fallen_refuge.webp",
+    path: "map_layouts_hens/fallen_refuge-04f32187c69a.webp",
+    label: ""
+  }],
+  "Hartshorne Mall": [{
+    path: "map_layouts_hens/hartshorne_mall-dd4b700f0129.webp",
     label: ""
   }],
   "Dead Sands": [{
@@ -14302,7 +14306,12 @@ var MapArticleView = _ref67 => {
     view: "map",
     setRef: setSectionRef,
     title: layouts.length > 1 ? 'Layouts' : 'Layout'
-  }, layouts.length === 0 ? React.createElement("p", null, "No layout drawing is available for this map yet.") : React.createElement(React.Fragment, null, React.createElement("p", null, isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : '', "Select a drawing to zoom in."), React.createElement("div", {
+  }, layouts.length === 0 ? React.createElement("p", null, "No layout drawing is available for this map yet.") : React.createElement(React.Fragment, null, React.createElement("p", null, isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : '', "Select a drawing to zoom in.", isCallout ? React.createElement("span", null, " Drawings from ", React.createElement("a", {
+    className: "cx-alink",
+    href: "https://hens333.com/callouts",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, "hens333.com"), ".") : null), React.createElement("div", {
     className: "cx-map-layouts"
   }, layouts.map((layout, index) => React.createElement("figure", {
     key: layout.path

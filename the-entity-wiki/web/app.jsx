@@ -1624,7 +1624,7 @@
       "Rotten Fields": [{ path: "map_layouts_hens/rotten_fields.webp", label: "" }],
       "The Thompson House": [{ path: "map_layouts_hens/the_thompson_house.webp", label: "" }],
       "Torment Creek": [{ path: "map_layouts_hens/torment_creek.webp", label: "" }],
-      "Disturbed Ward": [{ path: "map_layouts_hens/disturbed_ward.webp", label: "" }],
+      "Disturbed Ward": [{ path: "map_layouts_hens/disturbed_ward-203ad841a2a0.webp", label: "" }],
       "Father Campbell's Chapel": [{ path: "map_layouts_hens/father_campbells_chapel.webp", label: "" }],
       "Grim Pantry": [{ path: "map_layouts_hens/grim_pantry.webp", label: "" }],
       "The Pale Rose": [{ path: "map_layouts_hens/pale_rose.webp", label: "" }],
@@ -1671,8 +1671,9 @@
       "Toba Landing": [{ path: "map_layouts_hens/toba_landing.webp", label: "" }],
       "Nostromo Wreckage": [{ path: "map_layouts_hens/nostromo_wreckage.webp", label: "" }],
       "Forgotten Ruins": [{ path: "map_layouts_hens/forgotten_ruins.webp", label: "" }],
-      "Freddy Fazbear's Pizza": [{ path: "map_layouts_hens/freddy_fazbears_pizza.webp", label: "" }],
-      "Fallen Refuge": [{ path: "map_layouts_hens/fallen_refuge.webp", label: "" }],
+      "Freddy Fazbear's Pizza": [{ path: "map_layouts_hens/freddy_fazbears_pizza-af34049cbfbf.webp", label: "" }],
+      "Fallen Refuge": [{ path: "map_layouts_hens/fallen_refuge-04f32187c69a.webp", label: "" }],
+      "Hartshorne Mall": [{ path: "map_layouts_hens/hartshorne_mall-dd4b700f0129.webp", label: "" }],
       "Dead Sands": [{ path: "map_layouts_hens/dead_sands.webp", label: "" }],
       "The Underground Complex": [{ path: "map_layouts_hens/the_underground_complex.webp", label: "" }],
       "Trickster's Delusion": [{ path: "map_layouts_hens/tricksters_delusion.webp", label: "" }]
@@ -10559,7 +10560,7 @@
             <CxSection id="layouts" view="map" setRef={setSectionRef} title={layouts.length > 1 ? 'Layouts' : 'Layout'}>
               {layouts.length === 0 ? <p>No layout drawing is available for this map yet.</p> : (
                 <>
-                  <p>{isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : ''}Select a drawing to zoom in.</p>
+                  <p>{isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : ''}Select a drawing to zoom in.{isCallout ? <span> Drawings from <a className="cx-alink" href="https://hens333.com/callouts" target="_blank" rel="noopener noreferrer">hens333.com</a>.</span> : null}</p>
                   <div className="cx-map-layouts">
                     {layouts.map((layout, index) => (
                       <figure key={layout.path}>

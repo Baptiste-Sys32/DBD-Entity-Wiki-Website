@@ -59,8 +59,8 @@
     {
       "source": "app.jsx",
       "output": "runtime/app.js",
-      "sourceSha256": "2b648377066954925be18d72a141bdcc4a2f2b8cf5ee04845225a35134c19cf6",
-      "outputSha256": "2c7a5959c3ebe173121711583df5797ba75cee7ef3fc73f4d63d6120d35d2461"
+      "sourceSha256": "df4a0f76625623c3db87ec0a28d3eb893916b1b3407fc1d0c50719b464dc5532",
+      "outputSha256": "3c781900ed0e4f3e992d3e8e958aac82bd153e6a08f68b85f720bc2cc929ba91"
     }
   ]
 }
