@@ -1,10 +1,10 @@
 var LAZY_DATA = {
-  "cosmetics": "cosmetics.js?v=263f2e7d1da0",
+  "cosmetics": "cosmetics.js?v=1831ea13733d",
   "communityContent": "community-content.js?v=873a1b92f5d5",
-  "characterCosmeticsVersion": "549253d31b90",
+  "characterCosmeticsVersion": "e3765e21c0ba",
   "charactersWithoutCosmetics": [],
   "counts": {
-    "cosmetics": 4515,
+    "cosmetics": 7607,
     "communityContent": 64
   }
 };

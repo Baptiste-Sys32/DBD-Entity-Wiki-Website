@@ -228462,10 +228462,10 @@
       "rarity": "Common",
       "outfitLinkMode": "unlinked",
       "boundSlots": [
-        "Weapon",
-        "Body"
+        "Body",
+        "Weapon"
       ],
-      "bindSummary": "Weapon + Body",
+      "bindSummary": "Body + Weapon",
       "isLinkedSet": false,
       "isCharacterSwap": false,
       "pieceType": "Outfit",
@@ -228503,10 +228503,10 @@
       "rarity": "Common",
       "outfitLinkMode": "unlinked",
       "boundSlots": [
-        "Weapon",
-        "Body"
+        "Body",
+        "Weapon"
       ],
-      "bindSummary": "Weapon + Body",
+      "bindSummary": "Body + Weapon",
       "isLinkedSet": false,
       "isCharacterSwap": false,
       "pieceType": "Outfit",
@@ -228544,10 +228544,10 @@
       "rarity": "Common",
       "outfitLinkMode": "unlinked",
       "boundSlots": [
-        "Weapon",
-        "Body"
+        "Body",
+        "Weapon"
       ],
-      "bindSummary": "Weapon + Body",
+      "bindSummary": "Body + Weapon",
       "isLinkedSet": false,
       "isCharacterSwap": false,
       "pieceType": "Outfit",
@@ -228585,10 +228585,10 @@
       "rarity": "Common",
       "outfitLinkMode": "unlinked",
       "boundSlots": [
-        "Weapon",
-        "Body"
+        "Body",
+        "Weapon"
       ],
-      "bindSummary": "Weapon + Body",
+      "bindSummary": "Body + Weapon",
       "isLinkedSet": false,
       "isCharacterSwap": false,
       "pieceType": "Outfit",

@@ -7930,7 +7930,9 @@
         </div>
       );
     };
-    const compareUiText = (left, right) => String(left || '').localeCompare(String(right || ''), undefined, { sensitivity: 'base' });
+    // One shared collator: localeCompare with options builds a new one on every call.
+    const uiTextCollator = new Intl.Collator(undefined, { sensitivity: 'base' });
+    const compareUiText = (left, right) => uiTextCollator.compare(String(left || ''), String(right || ''));
     const getOutfitLinkModeLabel = (mode) => {
       switch (String(mode || '').toLowerCase()) {
         case 'linked': return 'Linked Outfit';
