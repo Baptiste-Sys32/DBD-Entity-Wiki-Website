@@ -10834,7 +10834,9 @@ var COMMUNITY_LINKS = [{
 var CommunityContentView = _ref45 => {
   var {
     onBack,
-    communityContent
+    communityContent,
+    allPerks = [],
+    settings = {}
   } = _ref45;
   var [activeTab, setActiveTab] = useState('addons');
   var [addonSearch, setAddonSearch] = useState('');
@@ -10996,6 +10998,11 @@ var CommunityContentView = _ref45 => {
   }, [buildRole, selectedBuildProfileId]);
   var activeBuildProfile = useMemo(() => buildProfiles.find(profile => profile.id === selectedBuildProfileId) || null, [buildProfiles, selectedBuildProfileId]);
   var selectedBuildPerkDetails = useMemo(() => activePerkDetailsLookup.get(toLookupKey(selectedBuildPerkName)) || null, [activePerkDetailsLookup, selectedBuildPerkName]);
+  var selectedSitePerk = useMemo(() => {
+    var key = toLookupKey(selectedBuildPerkName);
+    if (!key) return null;
+    return allPerks.find(perk => [perk.name].concat(perk.aliases || []).some(label => toLookupKey(label) === key)) || null;
+  }, [allPerks, selectedBuildPerkName]);
   var characterEntries = useMemo(() => {
     var _communityContent$cha2;
     if (characterRole === 'survivor') {
@@ -11281,7 +11288,12 @@ var CommunityContentView = _ref45 => {
     className: "text-white font-semibold text-sm"
   }, selectedBuildPerkDetails.name), React.createElement("p", {
     className: "text-[11px] text-zinc-500"
-  }, "Obtained from: ", selectedBuildPerkDetails.obtainedFrom || 'Unknown'), React.createElement("p", {
+  }, "Obtained from: ", selectedBuildPerkDetails.obtainedFrom || 'Unknown'), selectedSitePerk ? React.createElement(PerkDescriptionBlock, {
+    perk: selectedSitePerk,
+    settings: settings,
+    className: "space-y-1",
+    lineClassName: "text-xs text-zinc-300 leading-relaxed break-words whitespace-normal"
+  }) : React.createElement("p", {
     className: "text-xs text-zinc-300 leading-relaxed break-words whitespace-normal"
   }, selectedBuildPerkDetails.descriptionText || 'No perk description available in this saved record.'), (selectedBuildPerkDetails.links || []).length > 0 && React.createElement("div", {
     className: "flex flex-wrap gap-2 pt-1"
@@ -15440,7 +15452,9 @@ var App = () => {
       case 'quotes':
         return React.createElement(CommunityContentView, {
           onBack: () => setView('home'),
-          communityContent: communityContent
+          communityContent: communityContent,
+          allPerks: perks,
+          settings: settings
         });
       case 'timeline':
         return React.createElement(TimelineView, {
