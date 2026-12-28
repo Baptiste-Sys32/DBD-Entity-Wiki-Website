@@ -1,0 +1,1295 @@
+{
+  "generatedFrom": "raw/*.json (API 10.3.2) against content/database.json at f86843c",
+  "note": "numbersDiffer marks descriptions whose set of numbers differs from the site; other text differences are often wording or formatting only. Perks have no internalId on the site, so they are matched by name. Site perks are compared with description and descriptionPost95.",
+  "summary": {
+    "items": {
+      "api": 99,
+      "site": 101,
+      "onlyInApi": 5,
+      "onlyOnSite": 7,
+      "name": 35,
+      "rarity": 6,
+      "description": 31,
+      "descriptionNumbers": 10
+    },
+    "offerings": {
+      "api": 125,
+      "site": 123,
+      "onlyInApi": 2,
+      "onlyOnSite": 0,
+      "name": 2,
+      "rarity": 1,
+      "description": 1,
+      "descriptionNumbers": 0
+    },
+    "addons": {
+      "api": 966,
+      "site": 966,
+      "onlyInApi": 0,
+      "onlyOnSite": 0,
+      "name": 7,
+      "rarity": 2,
+      "description": 3,
+      "descriptionNumbers": 2
+    },
+    "perks": {
+      "api": 327,
+      "site": 327,
+      "onlyInApi": 4,
+      "onlyOnSite": 4,
+      "name": 51,
+      "rarity": 0,
+      "description": 51,
+      "descriptionNumbers": 4
+    },
+    "characters": {
+      "api": 100,
+      "site": 100
+    },
+    "maps": {
+      "api": 59,
+      "site": 59,
+      "apiNamesNotOnSite": [
+        "Lampkin Lane",
+        "@#MAP_swamp_III_NAME"
+      ]
+    }
+  },
+  "onlyInApi": {
+    "items": [
+      {
+        "internalId": "Item_Camper_Flashlight_Anniversary2026",
+        "type": "item",
+        "item_type": "flashlight",
+        "name": "Banquet Flashlight",
+        "description": "It’s time to burn calories...and retinas. <b>8 seconds</b> of use.",
+        "role": "survivor",
+        "modifiers": null,
+        "bloodweb": 1,
+        "event": "Anniversary2026",
+        "rarity": "rare",
+        "image": "/Game/UI/UMGAssets/Icons/items/Anniversary/T_UI_iconItems_flashlight_anniversary2026"
+      },
+      {
+        "internalId": "Item_Camper_Medkit_Anniversary2026",
+        "type": "item",
+        "item_type": "medkit",
+        "name": "Banquet Med-Kit",
+        "description": "Does it heal indigestion? There’s only one way to find out.<br><br><b>24</b> charges.<b>Increases</b> the speed that you heal others by <b>40%</b>.Unlocks the <b>self-healing</b> action.<b>Decreases</b> the speed and efficiency when healing yourself by <b>33%.</b><br><br><i>A full heal requires <b>16</b> charges.</i><br>",
+        "role": "survivor",
+        "modifiers": null,
+        "bloodweb": 1,
+        "event": "Anniversary2026",
+        "rarity": "rare",
+        "image": "/Game/UI/UMGAssets/Icons/items/Anniversary/T_UI_iconItems_medkit_anniversary2026"
+      },
+      {
+        "internalId": "Item_Camper_OnryoTape",
+        "type": "item",
+        "item_type": null,
+        "name": null,
+        "description": null,
+        "role": null,
+        "modifiers": null,
+        "bloodweb": 0,
+        "event": null,
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/items/Limited/iconItems_LimitedVhsTape"
+      },
+      {
+        "internalId": "Item_Camper_Toolbox_Anniversary2026",
+        "type": "item",
+        "item_type": "toolbox",
+        "name": "Banquet Toolbox",
+        "description": "Nothing settles the stomach like manual labor.<br><br><b>32 charges</b>.<b>Increases</b> repair speed by <b>50%.</b>Unlocks the <b>sabotage</b> action.<b>Increases</b> sabotage speed by <b>50%</b>",
+        "role": "survivor",
+        "modifiers": null,
+        "bloodweb": 1,
+        "event": "Anniversary2026",
+        "rarity": "rare",
+        "image": "/Game/UI/UMGAssets/Icons/items/Anniversary/T_UI_iconItems_toolbox_anniversary2026"
+      },
+      {
+        "internalId": "Item_Survivor_K044Artifact",
+        "type": "item",
+        "item_type": null,
+        "name": "Searcher's Pendant",
+        "description": "An artifact from another place, where the night sky held answers.<br><br><i>Use Item button:</i> Collect Exiled Souls.For each Exiled Soul collected (up to 10), gives an extra <b>0.5</b> seconds of Endurance, Haste, and Elusive when Liberated from Exile.Exiled Souls do not provide additional bonuses once all Generators are completed.<br><br><i>Limited items are consumed by The Entity at the trial's end.</i>",
+        "role": "survivor",
+        "modifiers": null,
+        "bloodweb": 0,
+        "event": null,
+        "rarity": "common",
+        "image": "/Game/UI/UMGAssets/Icons/items/Limited/T_UI_iconItems_LimitedExileArtifact"
+      }
+    ],
+    "offerings": [
+      {
+        "internalId": "Anniversary2026Offering",
+        "type": "points",
+        "tags": [
+          "notavailableinpartymode",
+          "stack"
+        ],
+        "name": "Toothy Torte",
+        "description": "Puts the icing in sacrificing.Grants <b>110%</b> bonus Bloodpoints in all categories for all players this trial.Reveals the aura of Tables within <b>16 meters.</b>Survivors start the Trial with a Morsel in hand, and Killers start with maximum Poison charges.",
+        "role": null,
+        "rarity": "common",
+        "retired": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Favors/Anniversary/T_UI_iconsFavors_10thAnniversary"
+      },
+      {
+        "internalId": "QuicheThemeOffering",
+        "type": "world",
+        "tags": [
+          "stack",
+          "theme",
+          "mystery"
+        ],
+        "name": "VIP Wristband",
+        "description": "<b>Tremendously increases</b> the chance to be sent to Trickster's Delusion when burned.Secret.Does not stack.",
+        "role": null,
+        "rarity": "rare",
+        "retired": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Favors/Quiche/T_UI_iconsFavors_vipWristband"
+      }
+    ],
+    "addons": [],
+    "perks": [
+      {
+        "internalId": "DecisiveStrike",
+        "categories": [
+          "adaptation"
+        ],
+        "name": "Decisive Strike",
+        "description": "Until all Generators are completed, whenever you are unhooked, for the next {Tunable.S06P02.EffectDuration}s: when the Killer picks you up, once per trial, hit a Special Skill check:<ul><li>Stun the Killer for {Tunable.S06P02.StunDuration}s.</li><li>Become the Obsession.</li></ul><br><br>This is disabled by conspicuous actions. At the start of the trial, you are more likely to be the Obsession.",
+        "role": "survivor",
+        "character": 5,
+        "tunables": {
+          "effectduration": [
+            40,
+            50,
+            60
+          ],
+          "skillcheckbuffer%": [
+            5
+          ],
+          "skillcheckdelay%": [
+            70
+          ],
+          "stunduration": [
+            4
+          ]
+        },
+        "teachable": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_decisiveStrike"
+      },
+      {
+        "internalId": "Dying_Light",
+        "categories": [
+          "hinderance"
+        ],
+        "name": "Dying Light",
+        "description": "Whenever you hook a Survivor that is not the Obsession, earn {Tunable.K06P02.TokensPerHook} token.<br><br>While the Obsession is alive, for each Token:<ul><li>Other Survivors heal {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.</li><li>Other Survivors repair {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.</li><li>Other Survivors sabotage Hooks {Tunable.K06P02.ActionSpeedPenaltyPerToken%}% slower.</li></ul><br><br>The Obsession:<ul><li>Heals other Survivors {Tunable.K06P02.ObsessionActionSpeedBonus%}% faster.</li><li>Unhooks other Survivors {Tunable.K06P02.ObsessionActionSpeedBonus%}% faster.</li></ul>",
+        "role": "killer",
+        "character": 268435461,
+        "tunables": {
+          "actionspeedpenaltypertoken%": [
+            2,
+            2.5,
+            3
+          ],
+          "obsessionactionspeedbonus%": [
+            33
+          ],
+          "tokensperhook": [
+            1
+          ]
+        },
+        "teachable": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_dyingLight"
+      },
+      {
+        "internalId": "Play_With_Your_Food",
+        "categories": [
+          "chasing"
+        ],
+        "name": "Play With Your Food",
+        "description": "Whenever you stop chasing the Obsession, you earn {Tunable.K06P03.TokensGained} Token, up to {Tunable.K06P03.MaxTokens}. Cooldown: {Tunable.K06P03.ChargeGainedCooldown}s.<br><br><br>For each Token, gain {Tunable.K06P03.Haste%}% {Keyword.Haste}.<br><br><br>Whenever you attack, lose {Tunable.K06P03.TokensLostOnAction} Token.",
+        "role": "killer",
+        "character": 268435461,
+        "tunables": {
+          "chargegainedcooldown": [
+            10
+          ],
+          "haste%": [
+            3,
+            4,
+            5
+          ],
+          "maxtokens": [
+            3
+          ],
+          "tokensgained": [
+            1
+          ],
+          "tokenslostonaction": [
+            1
+          ],
+          "tokensminimum": [
+            1
+          ]
+        },
+        "teachable": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_playWithYourFood"
+      },
+      {
+        "internalId": "Save_The_Best_For_Last",
+        "categories": [
+          "cruelty"
+        ],
+        "name": "Save the best for last",
+        "description": "Whenever you damage a Survivor who is not the Obsession with a basic-attack, you earn {Tunable.K06P01.TokensGainedOnHit} Token, up to {Tunable.K06P01.MaxTokens}.<br><br>For each Token, your successful basic-attack cooldown is {Tunable.K06P01.AttackReductionPerToken%}% shorter.<br><br>Whenever the Obsession takes damage, lose {Tunable.K06P01.TokensLostOnHit} Tokens.<br><br>While the Obsession is dead, you cannot earn Tokens.",
+        "role": "killer",
+        "character": 268435461,
+        "tunables": {
+          "attackreductionpertoken%": [
+            5
+          ],
+          "maxtokens": [
+            6,
+            7,
+            8
+          ],
+          "tokensgainedonhit": [
+            1
+          ],
+          "tokenslostonhit": [
+            2
+          ]
+        },
+        "teachable": 0,
+        "image": "/Game/UI/UMGAssets/Icons/Perks/DLC2/iconPerks_saveTheBestForLast"
+      }
+    ]
+  },
+  "onlyOnSite": {
+    "items": [
+      {
+        "id": "06b5618b-0a05-4326-a0ae-3a2131b332be",
+        "internalId": "FireflyLantern",
+        "name": "Candelabra"
+      },
+      {
+        "id": "70ec6194-2881-4d06-b195-52f09c75778c",
+        "internalId": "Item_Camper_Flashlight_Random",
+        "name": "Flashlight"
+      },
+      {
+        "id": "678336c0-9a5b-44d4-a934-c7943f3a72d1",
+        "internalId": "Item_Camper_Key_Random",
+        "name": "Skeleton Key"
+      },
+      {
+        "id": "d9e1b1a1-9301-4723-a03b-979c944e25fa",
+        "internalId": "Item_Camper_Map_Random",
+        "name": "Cryptic Map"
+      },
+      {
+        "id": "de277062-106e-4a10-a34b-5da3bf833a27",
+        "internalId": "Item_Camper_MedKit_Random",
+        "name": "Camping Aid Kit"
+      },
+      {
+        "id": "099134fb-7ac5-489e-9b4d-eeb42b829357",
+        "internalId": "Item_Camper_Toolbox_Random",
+        "name": "Toolbox"
+      },
+      {
+        "id": "da1b97a1-30dc-4801-b290-5a956916ac70",
+        "internalId": "Item_Survivor_CalamariContaminationAntidote",
+        "name": "Antidote"
+      }
+    ],
+    "offerings": [],
+    "addons": [],
+    "perks": [
+      {
+        "id": "3ae77ce7-8f08-419c-b6f7-c972fc47b184",
+        "name": "Will To Live"
+      },
+      {
+        "id": "c0b52a61-266f-4e7c-827d-2668bf91f94b",
+        "name": "Cull The Weak"
+      },
+      {
+        "id": "223a4acf-7db9-4c9b-9b3c-c185af95faf3",
+        "name": "See How They Run"
+      },
+      {
+        "id": "2061f4a0-b04f-4d76-890c-e8e27e673855",
+        "name": "Keep Them Waiting"
+      }
+    ]
+  },
+  "differences": {
+    "items": [
+      {
+        "id": "082baf0c-1722-421d-b523-4823a692695b",
+        "internalId": "Item_Camper_BeigeMap",
+        "name": "Scribbled Map",
+        "description": {
+          "site": "Peering at the parchment, a path appears in your mind. Moments later, you feel lost again.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 32 meters for 12 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light are revealed with red auras.5 charges.",
+          "api": "Peering at the parchment, a path appears in your mind. Moments later, you feel lost again. Press the Use Item Button to reveal auras of all pallets and vaults within 32 meters for 12 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.5 charges.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "8affc1f6-df4c-493f-acdf-43ceab37ab08",
+        "internalId": "Item_Camper_ContaminationSerum",
+        "name": "Vaccine",
+        "rarity": {
+          "site": "none",
+          "api": "common"
+        }
+      },
+      {
+        "id": "0c0ad057-ea05-4461-9818-be8d47646978",
+        "internalId": "Item_Camper_FadedMap",
+        "name": "Cryptic Map",
+        "description": {
+          "site": "Looking at it, the directions make no sense. But merely holding it grants you an uncanny intuition.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 24 meters for 10 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light are revealed with red auras.4 charges.",
+          "api": "Looking at it, the directions make no sense. But merely holding it grants you an uncanny intuition. Press the Use Item Button to reveal auras of all pallets and vaults within 24 meters for 10 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.4 charges.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "93ac6e25-a50d-4230-b316-b7349c547201",
+        "internalId": "Item_Camper_Firecracker_Flashbang",
+        "name": "Flash Grenade",
+        "rarity": {
+          "site": "none",
+          "api": "common"
+        }
+      },
+      {
+        "id": "e2a959d0-0458-41c9-bc77-c83dd7e454c6",
+        "internalId": "Item_Camper_K29InfectionRemover",
+        "name": "First Aid Spray",
+        "rarity": {
+          "site": "none",
+          "api": "common"
+        }
+      },
+      {
+        "id": "0d4899f2-b7fd-42b8-8bce-2eb8ce880942",
+        "internalId": "Item_Camper_K33Turret",
+        "name": "Remote Flame Turret",
+        "rarity": {
+          "site": "none",
+          "api": "common"
+        }
+      },
+      {
+        "id": "72088032-214a-4f6e-8619-377c5107d812",
+        "internalId": "Item_Camper_K36MagicItem_VecnaEye",
+        "name": "Eye Of Vecna",
+        "description": {
+          "site": "When doing a Fast Locker Exit, you cannot be seen by The Lich and gains Haste for the duration of the effect.",
+          "api": "When doing a Fast Locker Exit, you cannot be seen by The Lich and gains Haste for the duration of the effect. Limited items are consumed by The Entity at the trial's end.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "0859a7f0-d0f0-4e73-bac2-6111631144c9",
+        "internalId": "Item_Camper_K36MagicItem_VecnaHand",
+        "name": "Hand Of Vecna",
+        "description": {
+          "site": "When doing a Fast Locker Entry, the Survivor is teleported to a further locker.",
+          "api": "When doing a Fast Locker Entry, the Survivor is teleported to a further locker. Limited items are consumed by The Entity at the trial's end.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "71552f62-da1b-42e8-841b-60ab0145dcb3",
+        "internalId": "Item_Camper_Map_Spring2024",
+        "name": "Bloodsense Map",
+        "rarity": {
+          "site": "common",
+          "api": "rare"
+        },
+        "description": {
+          "site": "A bloodstained piece of parchment, hastily rolled and burning with a strange power.\n\nPress the Use Item Button to reveal auras of all pallets, vaults and injured Survivors within 48 meters for 14 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light are revealed with red auras.Causes Pools of Blood to spawn beneath you while being used.8 charges.",
+          "api": "A bloodstained piece of parchment, hastily rolled and burning with a strange power. Press the Use Item Button to reveal auras of all pallets, vaults and injured Survivors within 48 meters for 14 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.Causes pools of blood to spawn beneath you while being used.8 charges.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "b5b0b700-044c-4a96-a72e-af72ce8c4917",
+        "internalId": "Item_Camper_RainbowMap",
+        "name": "Annotated Map",
+        "description": {
+          "site": "The sketch is clear and detailed. Strange knowledge flows into you, followed by dread uncertainty.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 40 meters for 14 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light are revealed with red auras.6 charges.",
+          "api": "The sketch is clear and detailed. Strange knowledge flows into you, followed by dread uncertainty. Press the Use Item Button to reveal auras of all pallets and vaults within 40 meters for 14 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.6 charges.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "59d2f094-5fc5-49d2-a732-a9d00873f15a",
+        "internalId": "Item_Camper_VoidBomb_Halloween2024",
+        "name": "Void Crystal",
+        "description": {
+          "site": "Haunted by Daylight 2026 event item. Survivors start with a reusable Void Crystal. Spend 4 Void Energy to create vision-obscuring smoke, or 8 to place it on a non-regressing Generator for remote repair at 0.8 charges per second for 30 seconds. The Crystal returns after repair completes or the Killer destroys it. While deployed, it cannot be used and Void Energy cannot be collected.",
+          "api": "Cold to the touch, the crystal vibrates from the force contained within.Use 4 charges to release thick smoke with an expanding radius of 4 meters for 3 seconds.Survivors within 6 meters of the smoke do not leave scratch marks. Place on a Generator to use 8 charges and automatically repair some of it for 30 seconds.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "e069f10d-4f3c-4055-ab6d-aa49d8561931",
+        "internalId": "Item_K43Power",
+        "name": "Omnipresent Evil",
+        "description": {
+          "site": "POWER: Omnipresent Evil Press the Active Ability button to activate Omnipresent Evil. The Slasher becomes invisible and gains Undetectable, but cannot see Survivors or their Scratch Marks. Mist Clouds reveal the location of Survivors who are not moving. Footprints reveal the path of Survivors who are walking or running. Omnipresent Evil is deactivated by using Jump Scare. SPECIAL ABILITY: Jump Scare While Omnipresent Evil is activated, look at a Pallet, Breakable Wall, or Window to quickly move to it and perform a special-break or special-vault action. The Secondary Action button switches the side you will face when performing Jump Scare. Jump Scare exits Omnipresent Evil mode, grants Haste, and reveals detected Survivors with Killer Instinct. SPECIAL ABILITY: Throwing Spikes Grab a Spike from Scrap Piles or Hooks. Hold the Secondary Action button to ready the Spike and tap the Attack button to throw. Spikes are replenished throughout the map when Omnipresent Evil is activated. A Spike knocks back a Survivor and damages them for one health state. Survivors will be Impaled if they are hit with a Hook Spike. They cannot heal past the injured state and the embedded Hook Spike will have an Aura visible to the Killer. Injured Survivors will be both Impaled and Immobilized if they are hit with a Spike and knocked into a wall.",
+          "api": "POWER: Omnipresent Evil Press the Active Ability button to activate Omnipresent Evil. The Slasher becomes invisible and gains Undetectable, but cannot see Survivors or their Scratch Marks. Mist Clouds reveal the location of Survivors who are not moving. Footprints reveal the path of Survivors who are walking or running. Omnipresent Evil is deactivated by using Jump Scare. SPECIAL ABILITY: Jump Scare While Omnipresent Evil is activated, look at a Pallet, Breakable Wall, or Window to quickly move to it and perform a special-break or special-vault action. The Secondary Action button switches the side you will face when performing Jump Scare. Jump Scare exits Omnipresent Evil mode, temporarily grants Haste, and reveals detected Survivors with Killer Instinct. Haste is removed if The Slasher directly downs a Survivor. SPECIAL ABILITY: Throwing Spikes Grab a Spike from Scrap Piles or Hooks. Hold the Secondary Action button to ready the Spike and tap the Attack button to throw. Spikes are replenished throughout the map when Omnipresent Evil is activated. A Spike knocks back a Survivor and damages them for one health state. Survivors will be Impaled if they are hit with a Hook Spike. They cannot heal past the injured state and the embedded Hook Spike will have an Aura visible to the Killer. Injured Survivors will be both Impaled and Immobilized if they are hit with a Spike and knocked into a wall.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "poweritem-item-k45power",
+        "internalId": "Item_K45Power",
+        "name": "Bag of Toys",
+        "description": {
+          "site": "Hold the Ability button to open your Bag of Toys and select one of two random Toys. The Bag of Toys enters a cooldown state and cannot be opened again until it expires. Special Items: Toys Toys damage healthy Survivors and inflict injured Survivors with a Torture effect. Hold the Power button to ready a Toy and tap the Attack button to use it. Each Toy is single-use. Acid Bottle: Throw Acid Bottles at Survivors or create Acid Puddles. Causes the Acid Torture effect. Flail: Perform a sweeping attack that can hit multiple Survivors and strike over certain obstacles; obstructions do not end the swing. Causes the Flayed Torture effect. Handgun: Fire a bullet. Causes the Gunshot Torture effect. Flamethrower: Shoot a stream of fire that can inflame Pallets, Windows, and Generators. Causes the Burning Torture effect. Bike Horn: Reveal Survivors with Killer Instinct and apply Oblivious for X seconds. Reset the timer on any active Torture effects. A Survivor afflicted with a Torture effect is downed when struck by a different Torture effect. They are also afflicted with the Terrified status effect. Special Action: Taunt Press the Ability button to Taunt. Taunting a Terrified Survivor who is hooked or downed grants 1 point of Deadliness to all Toys. This removes the Survivor's Terrified status effect. Deadliness When a Toy applies the Torture status effect, it gains one point of Deadliness. Upon reaching maximum Deadliness, the Toy can down injured Survivors. When the Bike Horn reaches maximum Deadliness it will interrupt any Survivors repairing a Generator or healing, and instantly regress their progress.",
+          "api": "Power: Bag of Toys Hold the Ability button to open your Bag of Toys and select one of two random Toys. The Bag of Toys enters a cooldown state and cannot be opened again until it expires. Special Items: Toys Toys damage healthy Survivors and inflict injured Survivors with a Torture effect. Hold the Power button to ready a Toy and tap the Attack button to use it. Each Toy is single-use. Acid Bottle: Throw Acid Bottles at Survivors or create Acid Puddles. Causes the Acid Torture effect. Flail: Perform a sweeping attack that can strike over certain obstacles. Causes the Flayed Torture effect. Handgun: Fire a bullet. Causes the Gunshot Torture effect. Flamethrower: Shoot a stream of fire that can inflame Pallets, Windows, and Generators. Causes the Burning Torture effect. Bike Horn: Reveal Survivors with Killer Instinct and apply Oblivious for X seconds. Reset the timer on any active Torture effects. A Survivor afflicted with a Torture effect is downed when struck by a different Torture effect. They are also afflicted with the Terrified status effect. Special Action: Taunt Press the Ability button to Taunt. Taunting a Terrified Survivor who is hooked or downed grants 1 point of Deadliness to all Toys. This removes the Survivor's Terrified status effect. Deadliness When a Toy applies the Torture status effect, it gains one point of Deadliness. Upon reaching maximum Deadliness, the Toy can down injured Survivors. When the Bike Horn reaches maximum Deadliness it will interrupt any Survivors repairing a Generator or healing, and instantly regress their progress.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "5945416c-8c53-4c3d-ae9a-e7558a987631",
+        "internalId": "Item_Slasher_Chainsaw",
+        "name": "Chainsaw",
+        "description": {
+          "site": "The machine gave him a new life, one where the power was in his hands.\n\nPress and hold the Power button to break into a Chainsaw Sprint. Survivors hit during a Chainsaw Sprint are put into the dying state.\n\nRevving the chainsaw, and sprinting each cause the Overdrive meter to increase. The meter decreases when the chainsaw is not in use.\n\nWhen the meter is full, the chainsaw goes into Overdrive.\n\nSPECIAL STATE: OVERDRIVE\n\nWhile in Overdrive, the chainsaw is enhanced. Chainsaw Charge and Sprint speeds are increased, and Chainsaw Sprint cooldowns are reduced.\n\nOverdrive lasts for 20 seconds.",
+          "api": "The machine gave him a new life, one where the power was in his hands. Press and hold the Power button to break into a Chainsaw Sprint. Survivors hit during a Chainsaw Sprint are put into the dying state. Hitting a dropped pallet or breakable wall will special-break it. Revving the chainsaw, and sprinting each cause the Overdrive meter to increase. The meter decreases when the chainsaw is not in use. When the meter is full, the chainsaw goes into Overdrive. SPECIAL STATE: OVERDRIVE While in Overdrive, the chainsaw is enhanced. Chainsaw Charge and Sprint speeds are increased, and Chainsaw Sprint cooldowns are reduced. Overdrive lasts for 20 seconds.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "bfd32856-453b-4afa-b936-da51567b9603",
+        "internalId": "Item_Slasher_CloakBell",
+        "name": "Wailing Bell",
+        "description": {
+          "site": "A heavy cast iron bell imbued with ancient powers. Allows its user to enter and walk the spirit world when rung.\n\nWAILING BELL\n\nPress and hold the Power button to Cloak. Press and hold the Power button again while Cloaked to Uncloak, granting a 1.1 second burst of speed upon reappearing. The Wailing Bell can be heard up to a distance of 24 meters.\n\nCloak:\n\nWhile Cloaked, The Wraith is granted increased movement speed, near total invisibility, and the Undetectable status effect. The Wraith may not attack while Cloaked, but can interact with environmental objects.",
+          "api": "A heavy cast iron bell imbued with ancient powers. Allows its user to enter and walk the spirit world when rung. WAILING BELL Press and hold the Power button to Cloak. Press and hold the Power button again while Cloaked to Uncloak, granting a 1 second burst of speed upon reappearing. The Wailing Bell can be heard up to a distance of 24 meters. Cloak: While Cloaked, The Wraith is granted increased movement speed, near total invisibility, and the Undetectable status effect. The Wraith may not attack while Cloaked, but can interact with environmental objects.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "c5ba8e33-f05f-45d0-bb54-1a407cc0868f",
+        "internalId": "Item_Slasher_Frenzy",
+        "name": "Feral Frenzy",
+        "description": {
+          "site": "They were a plain group of friends until Frank formed them into a Legion. Now they draw power from the thrilling freedom of not abiding by any rule but their own.\n\nFERAL FRENZY\n\nTrigger Feral Frenzy to run at a high speed and chain attacks between multiple Survivors. When your power gauge is full, press the Power button to initiate Feral Frenzy. While Feral Frenzy is active, The Legion moves faster and gains access to additional abilities: Pallet Vault and Feral Slash.\n\nSPECIAL ABILITY: PALLET VAULT\n\nPress the Interaction button while Feral Frenzy is active, to perform a Pallet Vault at a dropped pallet.\n\nSPECIAL ATTACK: FERAL SLASH\n\nPress the Attack button while Feral Frenzy is active to perform a Feral Slash. Hitting a Survivor with Feral Slash puts the Survivor into the injured state, inflicts the Deep Wound status effect, and refills The Legion’s power gauge. Additionally, any Survivors within the Terror Radius not afflicted by the Deep Wound status effect are indicated by Killer Instinct. If a Survivor hit by Feral Slash is already afflicted by the Deep Wound status effect, Feral Frenzy ends immediately. Each successful Feral Slash that does not end Feral Frenzy increases The Legion’s movement speed by 0.2m/s for the remainder of Feral Frenzy. The fifth consecutive Feral Slash will put any Survivor into the dying state. The fifth successful Feral Slash always ends Feral Frenzy.",
+          "api": "They were a plain group of friends until Frank formed them into a Legion. Now they draw power from the thrilling freedom of not abiding by any rule but their own. FERAL FRENZY Trigger Feral Frenzy to run at a high speed and chain attacks between multiple Survivors. When your power gauge is full, press the Power button to initiate Feral Frenzy. While Feral Frenzy is active, The Legion moves faster and gains access to additional abilities: Pallet Vault and Feral Slash. SPECIAL ABILITY: PALLET VAULT Press the Interaction button while Feral Frenzy is active, to special-vault a dropped pallet. SPECIAL ATTACK: FERAL SLASH Press the Attack button while Feral Frenzy is active to perform a Feral Slash. Hitting a Survivor with Feral Slash puts the Survivor into the injured state, inflicts the Deep Wound status effect, and refills The Legion's power gauge. Additionally, any Survivors within the Terror Radius not afflicted by the Deep Wound status effect are indicated by Killer Instinct. If a Survivor hit by Feral Slash is already afflicted by the Deep Wound status effect, Feral Frenzy ends immediately. Each successful Feral Slash that does not end Feral Frenzy increases The Legion's movement speed by 0.24m/s for the remainder of Feral Frenzy. The fifth consecutive Feral Slash will put any Survivor into the dying state. The fifth successful Feral Slash always ends Feral Frenzy.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "97f04ba0-b263-4cb1-b3d1-aa3e54beae5f",
+        "internalId": "Item_Slasher_K21Power",
+        "name": "Blighted Corruption",
+        "description": {
+          "site": "Pustula serum courses through his veins, corrupting his mind and body, yet granting him unnatural physical abilities.\n\nSPECIAL ABILITY: RUSH\n\nPress the Power button to quickly Rush forward. Doing so consumes a Rush token. While performing Rush, The Blight cannot launch an attack.\n\nRush into a wall or obstacle in the environment to Slam onto it. If the Rush fails to connect with a wall or obstacle, or if The Blight is out of Rush tokens, he will enter a short fatigue state and begin recharging the tokens.\n\nSPECIAL ATTACK: LETHAL RUSH\n\nFollowing a Slam, press the Power button to launch a Lethal Rush. Doing so consumes a Rush token. A Lethal Rush behaves the same as a Rush, except that The Blight may launch an attack by pressing the Attack button.",
+          "api": "Pustula serum courses through his veins, corrupting his mind and body, yet granting him unnatural physical abilities. SPECIAL ABILITY: RUSH Press the Power button to quickly Rush forward. Doing so consumes a Rush token. While performing Rush, The Blight cannot launch an attack. Rush into a wall or obstacle in the environment to Slam onto it. If the Rush fails to connect with a wall or obstacle, or if The Blight is out of Rush tokens, he will enter a short fatigue state and begin recharging the tokens. SPECIAL ATTACK: LETHAL RUSH Following a Slam, press the Power button to launch a Lethal Rush. Doing so consumes a Rush token. A Lethal Rush behaves the same as a Rush, except that The Blight may launch an attack by pressing the Attack button. Hitting a dropped pallet or breakable wall will special-break it. Breaking a dropped pallet consumes up to 2 Rush tokens.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "ac377e0a-5d59-465f-aafa-e4b362b9c9ec",
+        "internalId": "Item_Slasher_K24Power",
+        "name": "T-VIRUS",
+        "description": {
+          "site": "A virus that causes extreme mutations and can be transferred to others. Heightens aggression and strength within The Nemesis.\n\nSPECIAL ATTACK: Tentacle Strike\n\nPress and hold the Power button to charge an attack. Once charged, tap the Attack button. Hitting a Survivor with Tentacle Strike afflicts them with the Contaminated status effect and increases your Mutation Rate. If a Survivor is already Contaminated, Tentacle Strike damages their health and increases Mutation Rate.\n\nVaccine found in Supply Cases cures Contamination. Their availability is limited. After using a Vaccine, the Survivor’s location is revealed by Killer Instinct.\n\nMutation Rate: Your power expands as your Mutation Rate grows. At Mutation Rate 2, Tentacle Strike can destroy pallets and breakable walls. At Mutation Rate 3, Tentacle Strike’s range and movement speed increase when it's fully charged. The T-Virus icon displays the current Mutation Rate.\n\nSPECIAL ENEMY: Zombies\n\nIf a zombie hits a Survivor, they inflict them with the Contaminated effect. If already Contaminated, their health will be damaged.\n\nZombies can be destroyed by a Tentacle Strike to increase your Mutation Rate, and Survivors can destroy them with pallets. Destroyed zombies eventually respawn.",
+          "api": "A virus that causes extreme mutations and can be transferred to others. Heightens aggression and strength within The Nemesis. SPECIAL ATTACK: Tentacle Strike Press and hold the Power button to charge an attack. Once charged, tap the Attack button. Hitting a Survivor with Tentacle Strike afflicts them with the Contaminated status effect and increases your Mutation Rate. If a Survivor is already Contaminated, Tentacle Strike damages their health and increases Mutation Rate. Vaccine found in Supply Cases cures Contamination. Their availability is limited. After using a Vaccine, the Survivor's location is revealed by Killer Instinct. Mutation Rate: Your power expands as your Mutation Rate grows. At Mutation Rate 2, hitting a dropped pallet or breakable wall will special-break it. At Mutation Rate 3, Tentacle Strike's range and movement speed increase when it's fully charged. The T-Virus icon displays the current Mutation Rate. SPECIAL ENEMY: Zombies If a zombie hits a Survivor, they inflict them with the Contaminated effect. If already Contaminated, their health will be damaged. Zombies can be destroyed by a Tentacle Strike to increase your Mutation Rate, and Survivors can destroy them with pallets. Destroyed zombies eventually respawn.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "0d3b4756-3f72-44ae-9f70-0c8135308a14",
+        "internalId": "Item_Slasher_K29Power",
+        "name": "Virulent Bound",
+        "description": {
+          "site": "The Mastermind can barrel forward, Infecting Survivors with the Uroboros virus or leaping over obstacles.\n\nPress and hold the Power button to charge a Bound attack. While charging, The Mastermind moves slightly slower as he prepares his strike. When charged, press the Attack button to Bound. If The Mastermind hits a Survivor, that Survivor becomes Infected (or furthers their Infection). Should The Mastermind crash into something during this Bound, he will slam the Survivor, causing damage; if not, the Survivor is thrown, losing a health state if they are thrown into any solid object.\n\nIf Virulent Bound hits a dropped pallet or vault location, The Mastermind vaults over the obstacle.\n\nSPECIAL EFFECT: UROBOROS INFECTION\n\nUpon being hit by Virulent Bound, Survivors become Infected. Infected builds over time, and when fully Infected, the Survivor suffers from a 4% Hindered status effect. If a Virulent Bound grabs and slams a Survivor while they are fully Infected, The Mastermind will automatically carry them.\n\nSPECIAL INTERACTION: FIRST AID SPRAY\n\nAt the beginning of each trial, several Supply Crates spawn. Each contains a First Aid Spray. When Infected, a Survivor can use the First Aid Spray on themselves or another, removing the Infection. Each First Aid Spray has a set number of charges. After using a First Aid Spray, the Survivor's location is briefly revealed by Killer Instinct.",
+          "api": "The Mastermind can barrel forward, Infecting Survivors with the Uroboros virus or leaping over obstacles. Press and hold the Power button to charge a Bound attack. While charging, The Mastermind moves slightly slower as he prepares his strike. When charged, press the Attack button to Bound. If The Mastermind hits a Survivor, that Survivor becomes Infected (or furthers their Infection). Should The Mastermind crash into something during this Bound, he will slam the Survivor, causing damage; if not, the Survivor is thrown, losing a health state if they are thrown into any solid object. If Virulent Bound hits a window or dropped pallet, The Mastermind will special-vault the obstacle. SPECIAL EFFECT: UROBOROS INFECTION Upon being hit by Virulent Bound, Survivors become Infected. Infected builds over time, and when fully Infected, the Survivor suffers from a 4% Hindered status effect. If a Virulent Bound grabs and slams a Survivor while they are fully Infected, The Mastermind will automatically carry them. SPECIAL INTERACTION: FIRST AID SPRAY At the beginning of each trial, several Supply Crates spawn. Each contains a First Aid Spray. When Infected, a Survivor can use the First Aid Spray on themselves or another, removing the Infection. Each First Aid Spray has a set number of charges. After using a First Aid Spray, the Survivor's location is briefly revealed by Killer Instinct.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "013ee0cf-7099-46b5-87c2-49629aab0bc0",
+        "internalId": "Item_Slasher_K30Power",
+        "name": "Guardia Compagnia",
+        "description": {
+          "site": "The Knight alone is a terrifying monster on the battlefield, but with his loyal Guards, he is nearly unstoppable. Together, the Guardia Compagnia fights for their own freedom, killing anyone who gets in their way.\n\nSPECIAL ABILITY: GUARD SUMMON\n\nTap the Power button to activate Guard Summon mode. Once activated, move around to create a Patrol Path. While in Guard Summon mode, you can aim at a generator in progress, a downed pallet or a breakable wall and tap the Attack button. This will summon a Guard to complete a break action on the selected object. You can also tap the Power button or drain the Power Gauge completely to end the Guard Summon mode. This will summon a Guard who will follow and Patrol the created Path. The longer the Patrol Path, the longer the Guard's Hunt Timer will be. There are three Guards that can be summoned one at a time: The Carnifex, who can break or damage objects faster; The Assassin, who moves faster during the Hunt; and The Jailer, who patrols and hunts longer, and is better at detection.\n\nGUARD SPECIAL ABILITY: THE HUNT\n\nWhile a Guard is patrolling, he can spot and detect Survivors. If a Survivor is detected, the Guard will move to their location, leave a Standard on the ground, and start Hunting the Survivor for a set amount of time. The Survivor can escape a Guard by unhooking another Survivor, grabbing the Standard, or surviving until the Hunt timer ends. If the Survivor is successfully attacked by the Guard or The Knight, the Guard will disappear. When a Guard downs a Survivor, The Knight receives a Killer Instinct notification.",
+          "api": "The Knight alone is a terrifying monster on the battlefield, but with his loyal Guards, he is nearly unstoppable. Together, the Guardia Compagnia fights for their own freedom, killing anyone who gets in their way. SPECIAL ABILITY: GUARD SUMMON Tap the Power button to activate Guard Summon mode. Once activated, move around to create a Patrol Path. While in Guard Summon mode, you can aim at a generator in progress, a dropped pallet or a breakable wall and tap the Attack button. This will summon a Guard to damage or special-break the selected object. You can also tap the Power button or drain the Power Gauge completely to end the Guard Summon mode. This will summon a Guard who will follow and Patrol the created Path. The longer the Patrol Path, the longer the Guard's Hunt Timer will be. There are three Guards that can be summoned one at a time: The Carnifex, who can damage or special-break objects faster; The Assassin, who moves faster during the Hunt; and The Jailer, who patrols and hunts longer, and is better at detection. GUARD SPECIAL ABILITY: THE HUNT While a Guard is patrolling, he can spot and detect Survivors. If a Survivor is detected, the Guard will move to their location, leave a Standard on the ground, and start Hunting the Survivor for a set amount of time. The Survivor can escape a Guard by unhooking another Survivor, grabbing the Standard, or surviving until the Hunt timer ends. If the Survivor is successfully attacked by the Guard or The Knight, the Guard will disappear. When a Guard downs a Survivor, The Knight receives a Killer Instinct notification.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "2f12bd4c-2557-4c53-bc92-a46b34938476",
+        "internalId": "Item_Slasher_K31Power",
+        "name": "Eyes In The Sky",
+        "description": {
+          "site": "Inspired by the dark mangas created by her father, The Skull Merchant relentlessly hunts her prey using the latest in surveillance technology.\n\nThe Skull Merchant begins the match with six Drones. Press the Power button to deploy a Drone. Recalling a Drone grants Undetectable for 8 seconds. Once detected by a scan line, a Survivor gains scan immunity and cannot be detected by other scan lines for a few seconds.\n\nSurvivors can attempt to hack Drones. Failure partially fills their Lock On meter; Success disables the Drone for 20 seconds.\n\nSPECIAL ABILITY: RADAR\n\nPress the Ability Button to open a Radar to see the locations of Survivors detected by Drones and those with Claw Traps. The Radar can be used to change a Drone's rotation direction or to recall a Drone.\n\nWhen a Survivor is detected by a Drone shortly after its deployment or change in rotation, The Skull Merchant gains 5% Haste for 8 seconds.\n\nSPECIAL EFFECT: LOCK ON\n\nThe Lock On meter fills when scanned by a Drone and when failing to disable a Drone. When the meter is full, the Survivor receives a Claw Trap, becomes Injured, and suffers from the Broken status effect. Additional scans briefly apply a 10% Hindered status effect for 3 seconds.\n\nA Claw Trap broadcasts the Survivor’s location to the Killer and is only removed when its battery dies.",
+          "api": "Inspired by the dark mangas created by her father, The Skull Merchant relentlessly hunts her prey using the latest in surveillance technology. The Skull Merchant begins the match with six Drones. Press the Power button to deploy a Drone. Recalling a Drone grants Undetectable for 8 seconds. Once detected by a scan line, a Survivor gains scan immunity and cannot be detected by other scan lines for a few seconds. Survivors can attempt to hack Drones. Failure partially fills their Lock On meter; Success disables the Drone for 45 seconds. SPECIAL ABILITY: RADAR Press the Ability Button to open a Radar to see the locations of Survivors detected by Drones and those with Claw Traps. The Radar can be used to change a Drone's rotation direction or to recall a Drone. When a Survivor is detected by a Drone shortly after its deployment or change in rotation, The Skull Merchant gains 5% Haste for 8 seconds. SPECIAL EFFECT: LOCK ON The Lock On meter fills when scanned by a Drone and when failing to disable a Drone. When the meter is full, the Survivor receives a Claw Trap, becomes Injured, and suffers from the Broken status effect. Additional scans briefly apply a 10% Hindered status effect. A Claw Trap broadcasts the Survivor's location to the Killer and is only removed when its battery dies.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "47cc9521-2bb5-4ee5-a30d-6dbe9f75ebff",
+        "internalId": "Item_Slasher_K32Power",
+        "name": "Quantum Instantiation",
+        "description": {
+          "site": "A dark crystalline structure in an ancient ruin gifted - or perhaps cursed - Hux with sentience. He built a new body, and with it, a terrifying way to bend the rules of physics to his benefit.\n\nThe Singularity can shoot and spawn Biopods around the map; these Biopods can attach to any vertical surface they land on. The Singularity can control a Biopod remotely and look through it, and tag Survivors, afflicting them with a Temporal Slipstream. When Slipstreamed, The Singularity can teleport next to the Slipstreamed Survivor either by using the Biopods to tag them, or by shooting them. When a Slipstreamed Survivor is in proximity to another Survivor, the Slipstream can spread. All Slipstreamed Survivors are briefly revealed with Killer Instinct.\n\nSPECIAL STATE: OVERCLOCK MODE\n\nAfter a successful Slipstream teleport, The Singularity enters Overclock Mode. In this state, The Singularity gains 3% movement speed for 5.7 seconds, walls and pallets can be destroyed faster, vaulting speed is faster, and he cannot be stunned. Attempts to stun merely remove Overclock Mode and The Singularity is afflicted with 50% Hindered for 3 seconds.\n\nSPECIAL INTERACTION: ELECTROMAGNETIC PULSE\n\nAt the beginning of each Trial, several Supply Cases spawn, each containing an EMP. Survivors can use these EMPs to remove the Slipstream from themselves or others, or to briefly disable a Biopod. Once used, the EMP is destroy",
+          "api": "A dark crystalline structure in an ancient ruin gifted - or perhaps cursed - Hux with sentience. He built a new body, and with it, a terrifying way to bend the rules of physics to his benefit. The Singularity can shoot and spawn Biopods around the map; these Biopods can attach to any vertical surface they land on. The Singularity can control a Biopod remotely and look through it, and tag Survivors, afflicting them with a Temporal Slipstream. When Slipstreamed, The Singularity can teleport next to the Slipstreamed Survivor either by using the Biopods to tag them, or by shooting them. When a Slipstreamed Survivor is in proximity to another Survivor, the Slipstream can spread. All Slipstreamed Survivors are briefly revealed with Killer Instinct. SPECIAL STATE: OVERCLOCK MODE After a successful Slipstream teleport, The Singularity enters Overclock Mode. In this state, The Singularity gains 3% movement speed for 5.7 seconds, can basic-break dropped pallets or breakable walls and basic-vault windows faster, and cannot be stunned. Attempts to stun remove Overclock Mode and The Singularity is afflicted with 50% Hindered for 3 seconds. SPECIAL INTERACTION: ELECTROMAGNETIC PULSE At the beginning of each Trial, several Supply Cases spawn, each containing an EMP. Survivors can use these EMPs to remove the Slipstream from themselves or others, or to briefly disable a Biopod. Once used, the EMP is destroy",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "fa838bcd-02f8-4407-9a3b-792ffa8e5052",
+        "internalId": "Item_Slasher_K34Power",
+        "name": "Playtime's Over",
+        "description": {
+          "site": "After the rage of being trapped in the body of a doll subsided, the Lakeshore Strangler realized this new body was the perfect host to disorient and surprise his kills.\n\nSPECIAL ABILITY: HIDEY-HO MODE\n\nChucky can enter Hidey-Ho Mode at any time, provided the cooldown is over. When in Hidey-Ho Mode, Chucky becomes Undetectable and generates map-wide Footfalls, disorienting Survivors with sounds and footprints coming from many directions.\n\nSPECIAL ABILITY: SLICE & DICE\n\nWhile in Hidey-Ho Mode, Chucky gets access to the charged Slice & Dice ability, allowing him to rush unsuspecting Survivors before leaping forward and performing a Slice & Dice attack.\n\nAdditionally, Chucky can quickly chain a Scamper while using a Slice & Dice.\n\nSPECIAL ABILITY: SCAMPER\n\nWhile performing a Slice & Dice in Hidey-Ho Mode, Chucky can perform a Scamper through windows or under downed pallets, allowing him to close on his unsuspecting prey.\n\n“I'm one of the most notorious slashers in history. And I don't want to give that up. I am Chucky, the killer doll! And I dig it!” - Chucky",
+          "api": "After the rage of being trapped in the body of a doll subsided, the Lakeshore Strangler realized this new body was the perfect host to disorient and surprise his kills. SPECIAL ABILITY: HIDEY-HO MODE Chucky can enter Hidey-Ho Mode at any time, provided the cooldown is over. When in Hidey-Ho Mode, Chucky becomes Undetectable and generates map-wide Footfalls, disorienting Survivors with sounds and footprints coming from many directions. SPECIAL ABILITY: SLICE & DICE While in Hidey-Ho Mode, Chucky gets access to the charged Slice & Dice ability, allowing him to rush unsuspecting Survivors before leaping forward and performing a Slice & Dice attack. Additionally, Chucky can quickly chain a Scamper while using a Slice & Dice. SPECIAL ABILITY: SCAMPER While performing a Slice & Dice in Hidey-Ho Mode, Chucky can perform a Scamper and special-vault over a window or under a downed pallet, allowing him to close on his unsuspecting prey. \"I'm one of the most notorious slashers in history. And I don't want to give that up. I am Chucky, the killer doll! And I dig it!\" - Chucky",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "3e5c70b1-4402-4bf2-bbca-343d9358cf2d",
+        "internalId": "Item_Slasher_K37Power",
+        "name": "Vampiric Shift",
+        "description": {
+          "site": "His dark power allows him to exact revenge on humans, taking many forms to terrorize and slaughter them.\n\nSPECIAL ABILITY: SHAPESHIFT\n\nThe Dark Lord has access to three Forms and can freely change between them. Each Form has unique abilities and strengths.\n\nVampire Form: In his default state, The Dark Lord can use the powerful Hellfire spell, which creates 8 pillars of flame that erupt from the ground in front of him and can be cast across low obstacles.\n\nWolf Form: In Wolf Form, The Dark Lord has access to several abilities that allow for more effective tracking. Blood pools and scratch marks are more apparent, and running Survivors leave a trail of Scent Orbs behind them. The Dark Lord can collect these Scent Orbs to charge a powerful Pounce attack and gain a short non-stacking haste buff.\n\nBat Form: While in Bat Form, The Dark Lord gains the Undetectable status effect. Additionally, he moves faster, ignores vault points, and can Teleport to any vault points within 32 meters. Survivors become invisible, but scratch marks can be s",
+          "api": "His dark power allows him to exact revenge on humans, taking many forms to terrorize and slaughter them. SPECIAL ABILITY: SHAPESHIFT The Dark Lord has access to three Forms and can freely change between them. Each Form has unique abilities and strengths. Vampire Form: In his default state, The Dark Lord can use the powerful Hellfire spell, which creates 8 pillars of flame that erupt from the ground in front of him and can be cast across low obstacles. Wolf Form: In Wolf Form, The Dark Lord has access to several abilities that allow for more effective tracking. Pools of blood and scratch marks are brighter and running Survivors leave a trail of Scent Orbs behind them. The Dark Lord can collect these Scent Orbs to gain Haste, and charge a powerful Pounce attack to damage Survivors. Hitting a dropped pallet or breakable wall will special-break it. Bat Form: While in Bat Form, The Dark Lord gains the Undetectable status effect. Additionally, he moves faster, ignores vault points, and can Teleport to any vault points within 32 meters. Survivors become invisible, but scratch marks can be se",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "41352bd5-1671-4d13-b510-7e75dea7ff3f",
+        "internalId": "Item_Slasher_K39Power",
+        "name": "One-Eyed Terror",
+        "description": {
+          "site": "SPECIAL ABILITY: Kagune Leap\n\nUse the Power button to charge and launch the Kagune, tentacles that attach to any vertical surface within range and quickly pull The Ghoul forward.\n\nAfter completing a leap, The Ghoul has a window to perform a second consecutive Kagune Leap or put Kagune Leap into cooldown by using the Active Ability button.\n\nKagune Leap enters cooldown once The Ghoul has consumed their leaps, if they leap over a vault or downed pallet, or if the Kagune grabs and leaps at a Survivor.\n\nIf The Ghoul's second consecutive leap targets a Survivor, they will perform a grab-attack. Grab-attacks damage Survivors if they are healthy; inflict Deep Wounds; and leave a Kagune Mark.\n\nPerforming a grab-attack also triggers Enraged Mode.\n\nSPECIAL ABILITY: Enraged Mode\n\nWhile Enraged, The Ghoul can perform up to three consecutive Kagune Leaps and can leap over vaults more quickly if they launch their Kagune at a Survivor.\n\nEnraged Mode remains active while there are Survivors afflicted with Kagune Mark. Marked Survivors will lose their mark if they are fully mended, or if they are downed.\n\nThe Ghoul cannot grab-attack marked Survivors.\n\nOnce no marked Survivors remain, a Countdown begins. When the Countdown depletes, Enraged Mode ends. A perfectly timed grab-attack - tapping the attack button when the attack icon is displayed - will add extra time to the Countdown. The Countdown is paused while carrying Survivors.",
+          "api": "SPECIAL ABILITY: Kagune Leap Use the Power button to charge and launch the Kagune, tentacles that attach to any vertical surface within range and quickly pull The Ghoul forward. After completing a leap, The Ghoul has a window to perform a second consecutive Kagune Leap or put Kagune Leap into cooldown by using the Active Ability button. Kagune Leap enters cooldown once The Ghoul has consumed their leaps, if they leap and special-vault a window or dropped pallet, or if the Kagune grabs and leaps at a Survivor. If The Ghoul's second consecutive leap targets a Survivor, they will perform a grab-attack. Grab-attacks damage Survivors if they are healthy; inflict Deep Wounds; and leave a Kagune Mark. Performing a grab-attack also triggers Enraged Mode. SPECIAL ABILITY: Enraged Mode While Enraged, The Ghoul can perform up to three consecutive Kagune Leaps and can special-vault faster if they launch their Kagune at a Survivor. Enraged Mode remains active while there are Survivors afflicted with Kagune Mark. Marked Survivors will lose their mark if they are fully mended, or if they are downed. The Ghoul cannot grab-attack marked Survivors. Once no marked Survivors remain, a Countdown begins. When the Countdown depletes, Enraged Mode ends. A perfectly timed grab-attack - tapping the attack button when the attack icon is displayed - will add extra time to the Countdown. The Countdown is paused while carrying Survivors.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "9e3ccfcc-85b0-4532-ab3c-cc39744c717e",
+        "internalId": "Item_Slasher_K41Power",
+        "name": "Unbodied Flesh",
+        "description": {
+          "site": "SPECIAL ABILITY: CORPOREAL WEAVE\n\nThe Krasue can shift between Body and Head Forms at will.\n\nBody Form has a 32 meter Terror Radius. Head Form has a 40 meter Terror Radius. It is slightly faster but cannot break pallets and is not granted Bloodlust.\n\nSPECIAL EFFECT: LEECHED\n\nHitting a Survivor with Intestinal Whip or a Leeching Gland adds to their Leech Meter. When the meter is filled, the Survivor is afflicted with Leeched I.Leeched I: The Leech Meter fills automatically.Leeched II: The Survivor is afflicted with Broken. If healthy, they become injured.\n\nSPECIAL ABILITY: INTESTINAL WHIP\n\nIn Head Form, press the Attack button to lash out with your internal organs.\n\nSurvivors afflicted with Leeched can be damaged by Intestinal Whip.Intestinal Whip partially fills a Survivor’s Leech Meter, up to Leech I.\n\nSPECIAL ABILITY: REGURGITATE\n\nIn Body Form, press and hold the Power button to charge Regurgitate. When charged, tap the Attack button to spew a Leeching Gland.Leeching Gland completely fills a Survivor’s Leech Meter, up to Leech I.\n\nSPECIAL ITEM: GLOWING FUNGUS\n\nSurvivors can eat Glowing Fungus to decrease the Leech Meter over time. Being hit ends the effect.\n\nSPECIAL ABILITY: HEADLONG FLIGHT\n\nIn Head Form, press and hold the Power button to speed through the air.",
+          "api": "SPECIAL ABILITY: CORPOREAL WEAVE The Krasue can shift between Body and Head Forms at will. Body Form has a 32-meter Terror Radius. Head Form has a 40-meter Terror Radius. It is slightly faster, can special-vault, but cannot break dropped pallets or gain Bloodlust in chase. SPECIAL EFFECT: LEECHED Hitting a Survivor with Intestinal Whip or a Leeching Gland adds to their Leech Meter. When the meter is filled, the Survivor is afflicted with Leeched I.Leeched I: The Leech Meter fills automatically.Leeched II: The Survivor is afflicted with Broken. If healthy, they become injured. SPECIAL ABILITY: INTESTINAL WHIP In Head Form, press the Attack button to lash out with your internal organs. Survivors afflicted with Leeched can be damaged by Intestinal Whip.Intestinal Whip partially fills a Survivor's Leech Meter, up to Leech I. SPECIAL ABILITY: REGURGITATE In Body Form, press and hold the Power button to charge Regurgitate. When charged, tap the Attack button to spew a Leeching Gland.Leeching Gland completely fills a Survivor's Leech Meter, up to Leech I. SPECIAL ITEM: GLOWING FUNGUS Survivors can eat Glowing Fungus to decrease the Leech Meter over time. Being hit ends the effect. SPECIAL ABILITY: HEADLONG FLIGHT In Head Form, press and hold the Power button to speed through the air.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "ec5f38e5-ad11-456e-a10f-8de53db8dcc1",
+        "internalId": "Item_Slasher_Kanobo",
+        "name": "Yamaoka's Wrath",
+        "description": {
+          "site": "The desire to destroy weaker bloodlines shaped into a literal force.\n\nYAMAOKA'S WRATH\n\nAbsorb Blood Orbs left by your injured foes. Press and hold the Power button to absorb Blood Orbs in the environment and fill your power gauge. When your power gauge is full, press and hold the Active Ability button to initiate Blood Fury.\n\nBlood Fury: While Blood Fury is active, The Oni becomes lethal and gains access to additional abilities: Demon Dash and Demon Strike.\n\nSPECIAL ABILITY: Demon Dash\n\nPress and hold the Power button while Blood Fury is active to perform a Demon Dash. This ability allows The Oni to cover large distances at high speed.\n\nSPECIAL ATTACK: Demon Strike\n\nPress and hold the Attack button while Blood Fury is active to perform a Demon Strike in the direction you are facing. Demon Strike has an extended lunge range and successful hits immediately put healthy Survivors into the dying state.",
+          "api": "The desire to destroy weaker bloodlines shaped into a literal force. YAMAOKA'S WRATH Absorb Blood Orbs left by your injured foes. Press and hold the Power button to absorb Blood Orbs in the environment and fill your power gauge. When your power gauge is full, press and hold the Active Ability button to initiate Blood Fury. Blood Fury: While Blood Fury is active, The Oni becomes lethal and gains access to additional abilities: Demon Dash and Demon Strike. SPECIAL ABILITY: Demon Dash Press and hold the Power button while Blood Fury is active to perform a Demon Dash. This ability allows The Oni to cover large distances at high speed. SPECIAL ATTACK: Demon Strike Press and hold the Attack button while Blood Fury is active to perform a Demon Strike in the direction you are facing. Demon Strike has an extended lunge range and successful hits immediately put healthy Survivors into the dying state. Hitting a dropped pallet or breakable wall will special-break it.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "aa53adc4-585d-4d40-af03-0bcffdb700f1",
+        "internalId": "Item_Slasher_LFChainsaw",
+        "name": "Bubba's Chainsaw",
+        "description": {
+          "site": "The Cannibal starts the trial with 3 charges. Press and hold the Power button to consume one charge and perform a Chainsaw Sweep attack that can hit multiple targets. Survivors hit during a Chainsaw Sweep are put into the dying state.\n\nUse a charge to extend the length of the Chainsaw Sweep. Doing this incurs a slightly longer cooldown. Chainsaw charges replenish when the chainsaw is not in use.\n\nThe Tantrum Meter slowly fills when revving the Chainsaw. Once the meter is full, or after hitting an object during a Chainsaw Sweep, The Cannibal unleashes a Tantrum. The Tantrum damages any Survivor’s around him and puts them into the dying state.\n\nThe Tantrum duration increases for each charge that had been used during the Chainsaw Sweep. Any remaining charges are lost. During a Tantrum, movement speed is decreased.The Tantrum Meter decreases when the Chainsaw is not in use and completely depletes during a Chainsaw Sweep.",
+          "api": "The Cannibal starts the trial with 3 charges. Press and hold the Power button to consume one charge and perform a Chainsaw Sweep attack that can hit multiple targets. Survivors hit during a Chainsaw Sweep are put into the dying state. Hitting a dropped pallet or breakable wall will special-break it. Use a charge to extend the length of the Chainsaw Sweep. Doing this incurs a slightly longer cooldown. Chainsaw charges replenish when the chainsaw is not in use. The Tantrum Meter slowly fills when revving the Chainsaw. Once the meter is full, or after hitting an object during a Chainsaw Sweep, The Cannibal unleashes a Tantrum. The Tantrum damages any Survivor's around him and puts them into the dying state. The Tantrum duration increases for each charge that had been used during the Chainsaw Sweep. Any remaining charges are lost. During a Tantrum, movement speed is decreased.The Tantrum Meter decreases when the Chainsaw is not in use and completely depletes during a Chainsaw Sweep.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "726662a2-070b-4d90-a249-baa6c36132de",
+        "internalId": "Item_Slasher_QatarKillerPower",
+        "name": "Of the Abyss",
+        "description": {
+          "site": "An unknown and otherworldly power surged through its body. Suddenly the ground ripped open, swallowing The Demogorgon whole.\n\nOF THE ABYSS\n\nPress and hold the Power button to fully charge and activate Of the Abyss. All Survivors within a close proximity to an activated Portal will be indicated by Killer Instinct.\n\nSPECIAL ATTACK: SHRED\n\nPress the Attack button while charging or holding Of the Abyss to dive forward and unleash a vicious slash.\n\nSPECIAL ABILITY: PORTALS\n\nPress the Active Ability button to open a Portal on the ground in front of you.\n\nTraverse Upside Down:\n\nWhile standing on a placed Portal with a different Portal highlighted, press the Active Ability button again to travel through the Upside Down to arrive at the targeted Portal.\n\nActivated Portals:\n\nPortals become 'activated' when they are first traversed to or from. Only activated Portals may be sealed by Survivors. Activated Portal auras are highlighted in yellow.",
+          "api": "An unknown and otherworldly power surged through its body. Suddenly the ground ripped open, swallowing The Demogorgon whole. OF THE ABYSS Press and hold the Power button to fully charge and activate Of the Abyss. All Survivors within a close proximity to an activated Portal will be indicated by Killer Instinct. SPECIAL ATTACK: SHRED Press the Attack button while charging or holding Of the Abyss to dive forward and unleash a vicious slash. Hitting a dropped pallet or breakable wall will special-break it. SPECIAL ABILITY: PORTALS Press the Active Ability button to open a Portal on the ground in front of you. Traverse Upside Down: While standing on a placed Portal with a different Portal highlighted, press the Active Ability button again to travel through the Upside Down to arrive at the targeted Portal. Emerging from a Portal grants Undetectable. Activated Portals: Portals become 'activated' when they are first traversed to or from. Only activated Portals may be sealed by Survivors. Activated Portal auras are highlighted in yellow.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "3c1ec7d5-4ae3-4bc5-be02-d92bf74c6b0a",
+        "internalId": "Item_Slasher_Stalker",
+        "name": "Evil Within",
+        "description": {
+          "site": "The Shape stalks his prey, adapting to the pursuit, waiting for the perfect moment to unleash evil.\n\nThe Shape can switch between three modes of hunting his prey. Each mode has different strengths and weaknesses.\n\nSPECIAL MODE: STALKER\n\nThe Shape moves slowly and is Undetectable.\n\nIn Stalker mode, press and hold the Power button to Stalk a nearby Survivor and fill the Stalk Meter.\n\nWhen the Stalk Meter is full, Evil Incarnate mode is unlocked.\n\nSPECIAL MODE: PURSUER\n\nThe Shape moves quickly and has a 16 meter Terror Radius. Vault, break, lunge, and stun recovery speeds are increased.\n\nSPECIAL MODE: EVIL INCARNATE\n\nThe Shape’s Terror Radius is increased to 32 meters. Vault, break, and stun recovery speeds are increased.\n\nSurvivors who have reached the second hook stage can be killed.\n\nEvil Incarnate mode ends after 60 seconds.\n\nSPECIAL ABILITY: SLAUGHTERING STRIKE\n\nIn Evil Incarnate mode, hold the Power button to charge Slaughtering Strike and press the Attack button to unleash it. The longer the Power button is held, the more distance on the attack.\n\nSurvivors hit by Slaughtering Strike are downed, even if healthy.",
+          "api": "The Shape stalks his prey, adapting to the pursuit, waiting for the perfect moment to unleash evil. The Shape can switch between three modes of hunting his prey. Each mode has different strengths and weaknesses. SPECIAL MODE: STALKER The Shape moves slowly and is Undetectable. In Stalker mode, press and hold the Power button to Stalk a nearby Survivor and fill the Stalk Meter. When the Stalk Meter is full, Evil Incarnate mode is unlocked. SPECIAL MODE: PURSUER The Shape moves quickly and has a 16 meter Terror Radius. Vault, basic-break, lunge, and stun recovery speeds are increased. SPECIAL MODE: EVIL INCARNATE The Shape's Terror Radius is increased to 32 meters. Vault, basic-break, and stun recovery speeds are increased. Survivors who have reached the second hook stage can be killed.Evil Incarnate mode ends after 60 seconds. SPECIAL ABILITY: SLAUGHTERING STRIKE In Evil Incarnate mode, hold the Power button to charge Slaughtering Strike and press the Attack button to unleash it. The longer the Power button is held, the more distance on the attack. Survivors hit by Slaughtering Strike are downed, even if healthy. Hitting a dropped pallet or breakable wall will special-break it.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "a37591b1-049f-41ea-b879-34ce750684f0",
+        "internalId": "Item_Slasher_ThrowingKnives",
+        "name": "Showstopper",
+        "description": {
+          "site": "A mesmerizing skill honed through a lifetime of practice, Ji-Woon Hak turns each attack into a performance.\n\nSHOWSTOPPER\n\nStart the Trial with 36 Blades. Press and hold the Power button to enter the Throw State, then tap or hold the Attack button to throw Blades. Restock Blades at lockers.\n\nLaceration Meter: Blades build Laceration on Survivors. At 6 Laceration, they lose a health state. Laceration begins decaying after 12 seconds and then decays over 4.4 seconds.\n\nSTYLE RANKS\n\nDistinct back-to-back actions earn Style Points. Style Points raise The Trickster from E-Rank to S-Rank, improving Blade throw speed and locker restock speed at higher ranks.\n\nAt S-Rank, Survivors within 44 meters are revealed by Killer Instinct for 4.4 seconds, Laceration decays 50% slower, and Main Event becomes available.\n\nMAIN EVENT\n\nPress the Secondary Ability button at S-Rank to activate Main Event for 10 seconds. During Main Event, The Trickster throws Blades at 1.67x the default speed while moving at 3.92 m/s. The power then enters a 4-second cooldown when Main Event ends.",
+          "api": "SPECIAL ABILITY: BLADE THROW Press and hold the Power button to enter the Throw State. Tap the Attack button to throw a single Blade, or hold down to unleash a flurry of Blades. Restock Blades at Lockers. SPECIAL EFFECT: LACERATION Survivors' Laceration Meter increases when hit by Blades. When the meter is filled, they lose a health state. Laceration decreases after a delay if Survivors are not hit by Blades. Injuring Survivors with basic attacks decreases Laceration. SPECIAL ABILITY: STYLE POINTS & STYLE RANKS By throwing Blades, injuring Survivors and performing distinct actions back-to-back, The Trickster earns Style Points. Regular actions give few Style Points, while skillful actions give more. Earning Style Points causes The Trickster to go up in Style Ranks. Each Style Rank improves his Blade throw and restocking speed. Earning Style Points refreshes the current Style Rank timer. SPECIAL CONDITION/ABILITY: S-RANK & MAIN EVENT At S-Rank, The Trickster gains a 44-meter Terror radius, the Lullaby is disabled, Laceration Meters decay blocked, Blade throw and restock speeds increase further, and he can trigger Main Event. Main Event is activated by pressing the Ability button, causing The Trickster to throw unlimited Blades at high speed. Each Blade hitting Survivors awards bonus Style Points. End Main Event early by pressing the Ability button. Main Event ending triggers fatigue. Main Event cannot be activated near hooked Survivors.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "77b6931e-647d-4689-9233-a3ef4a596e1b",
+        "internalId": "Item_Survivor_K41Mushroom",
+        "name": "Glowing Fungus",
+        "rarity": {
+          "site": "visceral",
+          "api": "common"
+        },
+        "description": {
+          "site": "@#ITEM_K41Mushroom_DESC",
+          "api": "A mushroom that decreases Leeched over time. Limited items are consumed by The Entity at the trial's end.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "4406dac2-5952-44dd-a198-4e7d282af028",
+        "internalId": "Item_Survivor_MakeshiftFogVial",
+        "name": "Apprentice's Fog Vial",
+        "description": {
+          "site": "Made by the hands of a diligent but timid novice.\n\nReleases concentrated Fog.Fog Cloud lasts for 8 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 2 charges.Recharges over 70 seconds.",
+          "api": "Made by the hands of a diligent but timid novice. Releases concentrated Fog.Fog Cloud lasts for 8 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 4 charges.Recharges over 70 seconds.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "e848b422-5c55-4d48-92bd-3facaeb3b668",
+        "internalId": "Item_Survivor_PrototypeFogVial",
+        "name": "Artisan's Fog Vial",
+        "description": {
+          "site": "Crafted by an experienced glazier with a love for her craft.Releases concentrated Fog.Fog Cloud lasts for 10 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 2 charges.Recharges over 65 seconds.",
+          "api": "Crafted by an experienced glazier with a love for her craft.Releases concentrated Fog.Fog Cloud lasts for 10 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 4 charges.Recharges over 65 seconds.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "f8508e0d-6682-4d78-b1bf-bfe9f247b990",
+        "internalId": "Item_Survivor_VigosFogVial",
+        "name": "Vigo's Fog Vial",
+        "description": {
+          "site": "From the man’s own collection. Impeccable. Unparalleled.Releases concentrated Fog.Fog Cloud lasts for 12 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 2 charges.Recharges over 60 seconds.",
+          "api": "From the man's own collection. Impeccable. Unparalleled.Releases concentrated Fog.Fog Cloud lasts for 12 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 4 charges.Recharges over 60 seconds.",
+          "numbersDiffer": true
+        }
+      }
+    ],
+    "offerings": [
+      {
+        "id": "2eed68c2-f7c9-4c4c-a1f7-37ad5a723d4a",
+        "internalId": "Jigsawpiece",
+        "name": "Jigsaw Piece",
+        "description": {
+          "site": "Tremendously increases the chances of being sent to Gideon Meat Packing Plant when burnt.Secret.Does not stack.",
+          "api": "Tremendously increases the chances of being sent to Gideon Meat Plant when burnt.Secret.Does not stack.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "45c1b053-148b-4636-b3d4-2aba8ec2d234",
+        "internalId": "Spring2024Offering",
+        "name": "Bloodshot Eye",
+        "rarity": {
+          "site": "common",
+          "api": "veryrare"
+        }
+      }
+    ],
+    "addons": [
+      {
+        "id": "4ee877c1-bcf9-4527-a61d-9f4725b3797a",
+        "internalId": "Addon_K29_14",
+        "name": "Egg (Gold)",
+        "description": {
+          "site": "A highly coveted foodstuff. The cash worth is second only to its regenerative effects. Increases the Chain Bound window by 20%.",
+          "api": "A highly coveted foodstuff. The cash worth is second only to its regenerative effects.Increases the duration of the additional Virulent Bound window by 20%.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "addon-addon-k45-15",
+        "internalId": "Addon_K45_15",
+        "name": "Duct Tape",
+        "description": {
+          "site": "Made for restraining victims but could probably be used to keep things in place. Equipping a Toy within 0.5 seconds of opening the Bag of Toys reduces its cooldown by 3 seconds.",
+          "api": "Made for restraining victims but could probably be used to keep things in place. Equipping a Toy within 0.5 seconds of opening the Bag of Toys reduces its cooldown by 4 seconds.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "c37dd130-a8b8-480c-b9db-947283c0a5e7",
+        "internalId": "Addon_Medkit_BlightedSyringe",
+        "name": "Refined Serum",
+        "description": {
+          "site": "A refined version of the putrid serum that’s mostly safe for human consumption. Mostly.\n\nPress the Secondary Action button while healing with the Med-kit to use the Refined Serum.Grants the Survivor 5% Haste and increases their field of view by 10 degrees for 20 seconds.Creates a blight trail behind the Survivor.Consumes the Med-kit on use.",
+          "api": "A refined version of the putrid serum that's mostly safe for human consumption. Mostly. Press the Secondary Action button while healing with the Med-kit to use the Refined Serum.Grants the Survivor 5% Haste for 20 seconds.Consumes the Med-kit on use.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "113b50c8-2669-4aea-bb56-4d3595feeb85",
+        "internalId": "Addon_PhantomTrap_GranmasHeart",
+        "name": {
+          "site": "Granma's Heart",
+          "api": "Grandma's Heart"
+        }
+      },
+      {
+        "id": "8c036691-f299-4a6a-9bda-34b35f66a2c5",
+        "internalId": "Addon_Trickster_05",
+        "name": {
+          "site": "Ji-Woon's Autograph",
+          "api": "Ji-woon's Autograph"
+        }
+      },
+      {
+        "id": "43633561-19fe-40f3-a307-2b7c937231f2",
+        "internalId": "Addon_Trickster_06",
+        "name": "On Target Single",
+        "rarity": {
+          "site": "uncommon",
+          "api": "rare"
+        }
+      },
+      {
+        "id": "fe8d2585-3242-4527-9ad1-7f6a581f652e",
+        "internalId": "Addon_Trickster_10",
+        "name": "Bloody Boa",
+        "rarity": {
+          "site": "rare",
+          "api": "uncommon"
+        }
+      }
+    ],
+    "perks": [
+      {
+        "id": "321407ec-ba71-49f7-8d2b-c38c4930c11b",
+        "internalId": "AnyMeansNecessary",
+        "name": "Any Means Necessary",
+        "description": {
+          "site": "While next to a Dropped Pallet, use Active Ability Button 1 for 5/4/3s to reset it. You see the Auras of Dropped Pallets.",
+          "api": "While next to a Dropped Pallet, use {Input.ActivatableButton1} for 5/4/3s to reset it. You see the Auras of Dropped Pallets.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "39085f9a-64b7-4d4d-87c6-d173c7e0ddc4",
+        "internalId": "BoilOver",
+        "name": "Boil Over",
+        "description": {
+          "site": "While carried by the Killer: - Whenever the Killer falls from at least 1.25m, you gain 33% of your current wiggle progress. - Your wiggle is 60/70/80% stronger. - Within 16m, the Killer cannot see Hook Auras.",
+          "api": "While carried by the Killer:Whenever the Killer falls from at least {Tunable.S13P03.RequiredFallHeight}m, you gain 33% of your current wiggle progress.Your wiggle is 60/70/80% stronger.Within 16m, the Killer cannot see Hook Auras.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "fc5650e7-3df9-4b49-9d7d-5c5b2c25036d",
+        "internalId": "BoonDestroyer",
+        "name": "Shattered Hope",
+        "description": {
+          "site": "Whenever you snuff a Boon Totem, it is destroyed. Whenever a Totem is blessed, cleansed or destroyed: - Dull Totems are blocked for 16/18/20s. - Hex Totems are blocked for 16/18/20s. - You see the Auras of Boon Totems for 16/18/20s.",
+          "api": "Whenever you snuff a Boon Totem, it is destroyed. Whenever a Totem is blessed, cleansed or destroyed:Dull Totems are blocked for 16/18/20s.Hex Totems are blocked for 16/18/20s.See Boon Totems' Auras for 16/18/20s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "47f75683-d54f-4965-a73a-2c5f0b2007eb",
+        "internalId": "DeadHard",
+        "name": "Dead Hard",
+        "description": {
+          "site": "Whenever you are unhooked, while injured and running, use Active Ability Button 1: - You gain Endurance for 0.5s. - You gain Exhausted for 60/50/40s.",
+          "api": "Whenever you are unhooked, while injured and running, use {Input.ActivatableButton1}:You gain Endurance for 0.5s.You gain Exhausted for 60/50/40s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "37169069-42b3-43b9-9e7c-e8951a394822",
+        "internalId": "DeadMansSwitch",
+        "name": "Dead Man’s Switch",
+        "description": {
+          "site": "When you hook a Survivor, the first time a Survivor stops repairing a Generator for more than 2s, it is blocked for 30/35/40s. Cooldown: 30/35/40s.",
+          "api": "Whenever you hook a Survivor, the next time any Survivor stops repairing a Generator for more than 2s, it is blocked for 30/35/40s. Cooldown: 30/35/40s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "c25de189-b41d-4ba3-ad7b-442f1576994e",
+        "internalId": "Diversion",
+        "name": "Diversion",
+        "description": {
+          "site": "After hiding for 30/25/20s within the Killer's Terror Radius, while crouched and idle, use Active Ability Button 1 to throw a pebble 20m away: - The Killer is alerted. - The pebble leaves Scratch Marks.",
+          "api": "After hiding for 30/25/20s within the Killer's Terror Radius, while crouched and idle, use {Input.ActivatableButton1} to throw a pebble 20m away:The Killer is alerted.The pebble leaves Scratch Marks.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "b3aa41ad-c469-4775-9bba-78b50d7b8635",
+        "internalId": "ForThePeople",
+        "name": "For the People",
+        "description": {
+          "site": "While healthy and healing another Survivor without a Med-Kit, use Active Ability Button 1 to heal them instantly: - You take damage. - You gain Broken for 80/70/60s. - You become the Obsession. When the trial starts, you are less likely to be the Obsession.",
+          "api": "While healthy and healing another Survivor without a Med-Kit, use {Input.ActivatableButton1} to heal them instantly:You take damage.You gain Broken for 80/70/60s.You become the Obsession. When the trial starts, you are less likely to be the Obsession.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "8afdf441-086b-4bf5-825a-7092d31a3c5a",
+        "internalId": "Insidious",
+        "name": "Insidious",
+        "description": {
+          "site": "After being idle for 2s, you gain Undetectable. Whenever you act, this ends after 6/7/8s.",
+          "api": "After being idle for 2s, gain Undetectable. Whenever you act, this ends after 6/7/8s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "8a52e30f-43e1-4800-810e-6f4944e2a5c1",
+        "internalId": "K31P01",
+        "name": "Game Afoot",
+        "description": {
+          "site": "While chasing the Obsession, whenever you basic-break a Pallet or Breakable Wall, or damage a Generator, you gain 10% Haste for 8/9/10s. Whenever you damage the Survivor with the most chase time with a basic-attack, they become the Obsession.",
+          "api": "While chasing the Obsession, whenever you basic-break Pallets or Breakable Walls, or damage Generators, you gain 10% Haste for 8/9/10s. Whenever you damage the Survivor with the most chase time with a basic-attack, they become the Obsession.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "281a584d-1676-42e9-88ab-a1376dec27f9",
+        "internalId": "K35P01",
+        "name": "Unbound",
+        "description": {
+          "site": "Whenever a Survivor takes damage, for the next 26/28/30s, whenever you basic-vault a Window, you gain 5% Haste for 25s.",
+          "api": "Whenever a healthy Survivor becomes injured, for the next 26/28/30s, whenever you basic-vault a window, gain 5% Haste for 25s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "38072257-f1d2-43d6-beee-717d9ad18ddd",
+        "internalId": "K35P03",
+        "name": "Undone",
+        "description": {
+          "site": "Whenever you hook a Survivor, you earn 1 Token, up to 3. Whenever you damage a Generator, spend all Tokens. For each Token spent: - The Generator loses 8/9/10% progress. - The Generator is blocked for 8/9/10s.",
+          "api": "Whenever you hook a Survivor, earn 1 Token, up to 3. Whenever you damage a Generator, spend all Tokens. For each Token spent:The Generator loses 8/9/10% more progress.The Generator is blocked for 8/9/10s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "240467d3-b209-40af-a9ca-e32bb307e8a5",
+        "internalId": "K37P03",
+        "name": "Dominance",
+        "description": {
+          "site": "The first time each Totem is being blessed or cleansed by a Survivor: - It is blocked for 25s. - That Survivor screams. - You see their Aura for 3/4/5s.",
+          "api": "The first time each Totem is being blessed or cleansed by a Survivor:It is blocked for 25s.They scream.You see their Aura for 3/4/5s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "b0bb6c95-7685-4f79-8d6d-27948c5be377",
+        "internalId": "K40P01",
+        "name": "Help Wanted",
+        "description": {
+          "site": "Whenever you damage a Generator, it is compromised. When that Generator is completed by Survivors: - Your successful basic-attack cooldowns are 25% shorter for 70/80/90s. - Generators not being repaired regress at 150% speed for 70/80/90s. - Other Generators lose compromised. Up to 3 Generators can be compromised at a time.",
+          "api": "Whenever you damage a Generator, it is compromised. When any compromised Generator is completed by Survivors:Your successful basic-attack cooldowns are 25% shorter for 70/80/90s.Generators not being repaired regress at 150% speed for 70/80/90s.Other Generators lose compromised. Up to 3 Generators can be compromised at a time.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "st2-perk-001-turnbacktheclock",
+        "internalId": "K42P01",
+        "name": "Turn Back The Clock",
+        "description": {
+          "site": "After hooking a Survivor, for the next 40/50/60s, use Active Ability Button 1 to make target Generator you can see within 20m explode, lose 10% progress and start regressing.",
+          "api": "After hooking a Survivor, for the next 40/50/60s, use {Input.ActivatableButton1} to make target Generator you can see within 20m explode, lose 10% progress and start regressing.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "d2484d9b-e671-450b-96f5-7fe7a3d3be9f",
+        "internalId": "Plunderers_Instinct",
+        "name": "Plunderer's Instinct",
+        "description": {
+          "site": "You see the Auras of Chests and Items. You unlock Chests 150/175/200% faster. Whenever you unlock a Chest, you are 50% more likely to find an item of higher rarity.",
+          "api": "You see the Aura of Chests and items. You unlock Chests 150/175/200% faster. Whenever you unlock a Chest you are 50% more likely to find an Item of higher rarity.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "6ea657a2-8dc3-49fd-8066-6503b13c5cf9",
+        "internalId": "RepressedAlliance",
+        "name": "Repressed Alliance ",
+        "description": {
+          "site": "After repairing Generators for 40/35/30s, while repairing a Generator alone, use Active Ability Button 1 to block that generator for 15s.",
+          "api": "After repairing Generators for 40/35/30s, while repairing a Generator alone, use {Input.ActivatableButton1} to block that generator for 15s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "bc318656-bd68-43de-83de-9ddbe8e7aede",
+        "internalId": "S26P03",
+        "name": "Blast Mine",
+        "description": {
+          "site": "After repairing 40% of Generators, while next to a Generator, use Active Ability Button 2 to trap it for 100/110/120s. All Survivors see that Generator's Aura for that time. When the Killer damages that Generator, the trap explodes, then: - They are stunned for 4s. - Everyone nearby looking at the detonation is blinded.",
+          "api": "After repairing 40% of Generators, while next to a Generator, use {Input.ActivatableButton2} to trap it for 100/110/120s. All Survivors see that Generator's Aura for that time. When the Killer damages that Generator, the trap explodes, then:They are stunned for 4s.Everyone nearby looking at the detonation is blinded.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "5a51d0a1-ee48-44ed-960f-fa1063a38b52",
+        "internalId": "S27P02",
+        "name": "Flashbang",
+        "description": {
+          "site": "After repairing 50/45/40% of Generators, while hiding in a Locker, use Active Ability Button 1 to craft a Flashbang. When you use the Flashbang: - Everyone nearby looking at the detonation is blinded. - The Killer is alerted.",
+          "api": "After repairing 50/45/40% of Generators, while hiding in a Locker, use {Input.ActivatableButton1} to craft a Flashbang. When you use the Flashbang:Everyone nearby looking at the detonation is blinded.The Killer is alerted.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "92cd68e5-7998-4f52-ae0e-009c32fe52f2",
+        "internalId": "S28P01",
+        "name": "Clairvoyance",
+        "description": {
+          "site": "Whenever you bless or cleanse a Totem, while not holding an item, use the Use Item button to, for up to 10/11/12s and within 64m: - See the Auras of Chests. - See the Auras of Exit Gate Switches. - See the Auras of Generators. - See the Aura of the Hatch. - See the Auras of Hooks.",
+          "api": "Whenever you bless or cleanse a Totem, while not holding an item, use {Input.UseItem} to, for up to 10/11/12s and within 64m:See the Auras of Chests.See the Auras of Exit Gate Switches.See the Auras of Generators.See the Aura of the Hatch.See the Auras of Hooks.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "c3216a0e-b763-4857-88d7-2c6260beb9ad",
+        "internalId": "S28P02",
+        "name": "Boon: Circle of Healing",
+        "description": {
+          "site": "While next to a Totem, use Active Ability Button 1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range: - While healing without a Med-Kit, they heal others 50/75/100% faster. - While injured, other Survivors see their Aura.",
+          "api": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range:While healing without a Med-Kit, they heal others 50/75/100% faster.While injured, other Survivors see their Aura.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "03209cbd-a56e-4aca-96c5-77f0a7af15d2",
+        "internalId": "S28P03",
+        "name": "Boon: Shadow Step",
+        "description": {
+          "site": "While next to a Totem, use Active Ability Button 1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range: - Leave no Scratch Marks. - Their Auras cannot be seen by the Killer. When leaving the range, this ends after 2/3/4s.",
+          "api": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range:Leave no Scratch Marks.Their Auras cannot be seen by the Killer. When leaving the range, this ends after 2/3/4s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "6067172f-0ea0-4113-9e7f-114fce349c6b",
+        "internalId": "S29P03",
+        "name": "Boon: Exponential",
+        "description": {
+          "site": "While next to a Totem, use Active Ability Button 1 to bless it, creating a unique Boon Totem that combines all your Boons. Downed Survivors within the Boon's range: - Recover 90/95/100% faster. - Can fully recover.",
+          "api": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons. Downed Survivors within the Boon's range:Recover 90/95/100% faster.Can fully recover.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "37b07615-cebd-4af1-99d9-624ab6e88316",
+        "internalId": "S30P03",
+        "name": "Boon: Dark Theory",
+        "description": {
+          "site": "While next to a Totem, use Active Ability Button 1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range gain 3% Haste. When leaving the range, this ends after 2/3/4s.",
+          "api": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range gain 3% Haste. When leaving the range, this ends after 2/3/4s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "73c8e0d3-c776-461b-981f-5dca49bdfe8b",
+        "internalId": "S32P01",
+        "name": "Wiretap",
+        "description": {
+          "site": "After repairing 40% of Generators, while next to a Generator, use Active Ability Button 2 to trap it for 100/110/120s or until the Killer damages that Generator. All Survivors see that Generator's Aura for that time. While the Killer is within 14m of that Generator, all Survivors see the Killer's Aura.",
+          "api": "After repairing 40% of Generators, while next to a Generator, use {Input.ActivatableButton2} to trap it for 100/110/120s or until the Killer damages that Generator. All Survivors see that Generator's Aura for that time. While the Killer is within 14m of that Generator, all Survivors see the Killer's Aura.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "53ad7029-6338-4658-aff4-bdfc74e705a3",
+        "internalId": "S33P02",
+        "name": "Reassurance",
+        "description": {
+          "site": "Once per Hook State, while within 6m of a hooked Survivor, use Active Ability Button 2 to stop the sacrifice progress for 20/25/30s.",
+          "api": "Once per Hook State, while within 6m of a hooked Survivor, use {Input.ActivatableButton2} to stop the sacrifice progress for 20/25/30s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "095db15b-5be5-468a-ac4b-31fef04ab7dd",
+        "internalId": "S34P01",
+        "name": "Potential Energy",
+        "description": {
+          "site": "While repairing, use Active Ability Button 2 to earn Tokens instead of progress, up to 10/15/20 Tokens.\n\nWhile you have at least 1 Token, Active Ability Button 2 to spend all Tokens and gain 1% progress for each Token spent.\n\nWhenever you take damage, lose all Tokens.",
+          "api": "While repairing, use {Input.ActivatableButton2} to earn Tokens instead of progress, up to 10/15/20 Tokens. While you have at least 1 Token, {Input.ActivatableButton2} to spend all Tokens and gain 1% progress for each Token spent. Whenever you take damage, lose all Tokens.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "35019eb6-9eec-4e96-a151-9255b3dbc753",
+        "internalId": "S36P02",
+        "name": "Blood Rush",
+        "description": {
+          "site": "Until all Generators are completed, whenever you are unhooked, for the next 40/50/60s, while Exhausted, use Active Ability Button 1 to lose Exhausted instantly. This is disabled by conspicuous actions.",
+          "api": "Until all Generators are completed, whenever you are unhooked, for the next 40/50/60s, while Exhausted, use {Input.ActivatableButton1} to lose Exhausted instantly. This is disabled by conspicuous actions.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "64397a56-09ef-4da8-be70-4b60a3a329cd",
+        "internalId": "S38P01",
+        "name": "Dramaturgy",
+        "description": {
+          "site": "While healthy and running, use Active Ability Button 1: - You gain 25% Haste for 2s. - You gain Exhausted for 60/50/40s. Then, one happens at random: - You gain 25% Haste for 2s. - You gain Exposed for 12s. - You gain a random rare item with random add-ons. - You scream, but nothing happens. The same effect cannot happen twice in a row.",
+          "api": "While healthy and running, use {Input.ActivatableButton1}:You gain 25% Haste for 2s.You gain Exhausted for 60/50/40s. Then, one happens at random:You gain 25% Haste for 2s.You gain Exposed for 12s.You gain a random rare item with random add-ons.You scream, but nothing happens. The same effect cannot happen twice in a row.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "fc4a9248-90ab-4fe5-8631-88862be4f784",
+        "internalId": "S38P03",
+        "name": "Plot Twist",
+        "description": {
+          "site": "While injured, crouched and idle, use Active Ability Button 2 to be downed silently. While downed this way, once per trial: - You make no Grunts of Pain. - You leave no Pools of Blood. - You recover 25% faster. - You can fully recover. Whenever you recover this way: - You gain 50% Haste for 2/3/4s. - You are healed instantly. When all Generators are completed, you can use this ability once again.",
+          "api": "While injured, crouched and idle, use {Input.ActivatableButton2} to be downed silently. While downed this way, once per trial:You make no Grunts of Pain.You leave no Pools of Blood.You recover 25% faster.You can fully recover. Whenever you recover this way:You gain 50% Haste for 2/3/4s.You are healed instantly. When all Generators are completed, you can use this ability once again.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "31ee3af4-8640-4948-81c4-b4b4e459ed28",
+        "internalId": "S39P02",
+        "name": "Chemical Trap",
+        "description": {
+          "site": "After repairing 20% of Generators, while next to a Dropped Pallet, use Active Ability Button 2 to trap it for 40/50/60s. All Survivors see that Pallet's Aura for that time. When the Killer breaks that Pallet, the trap explodes and they gain 50% Hindered for 4s.",
+          "api": "After repairing 20% of Generators, while next to a Dropped Pallet, use {Input.ActivatableButton2} to trap it for 40/50/60s. All Survivors see that Pallet's Aura for that time. When the Killer breaks that Pallet, the trap explodes and they gain 50% Hindered for 4s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "46445e8e-69b9-40d0-8820-1423d545643f",
+        "internalId": "S40P02",
+        "name": "Boon: Illumination",
+        "description": {
+          "site": "While next to a Totem, use Active Ability Button 1 to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range: - See the Auras of Chests. - See the Auras of Generators. While you have a Boon Totem, you bless 150/175/200% faster.",
+          "api": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons. Survivors within the Boon's range:See the Auras of Chests.See the Auras of Generators. While you have a Boon Totem, you bless 150/175/200% faster.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "a4f2f09a-1fef-4fb6-97d3-b4256b9d159a",
+        "internalId": "S41P01",
+        "name": "Invocation: Weaving Spiders",
+        "description": {
+          "site": "While in the Basement next to the circle, use Active Ability Button 1 to invoke. While invoking, other Survivors see your Aura and can join your Invocation. When the Invocation is completed: - All Generators gain 8/9/10 permanent charges. - You become injured. - You gain Broken. Each Invocation can only be completed once per trial.",
+          "api": "While in the Basement next to the circle, use {Input.ActivatableButton1} to invoke. While invoking, other Survivors see your Aura and can join your Invocation. When the Invocation is completed:All Generators gain 8/9/10 permanent charges.You become injured.You gain Broken. Each Invocation can only be completed once per trial.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "f393c539-85d1-43a2-9303-215317f9ab3b",
+        "internalId": "S42P01",
+        "name": "Mirrored Illusion",
+        "description": {
+          "site": "After repairing 20% of Generators, while next to a Chest, Exit Gate Switch, Generator, or Totem, use Active Ability Button 2 to create a static illusion for 40/50/60s.",
+          "api": "After repairing 20% of Generators, while next to a Chest, Exit Gate Switch, Generator, or Totem, use {Input.ActivatableButton2} to create a static illusion for 40/50/60s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "d8361a25-49b1-4355-980e-5559216c83b2",
+        "internalId": "S42P02",
+        "name": "Bardic Inspiration",
+        "description": {
+          "site": "While idle, use Active Ability Button 1 to perform, empowering all Survivors within 16m for up to 15s. While you are performing, other Survivors will see your Aura. Roll a d20: - 1 | You scream, but nothing happens. - 2-10 | Basic Skill Checks give +1% progress. - 11-19 | Basic Skill Checks give +2% progress. - 20 | Basic Skill Checks give +3% progress. If you complete the performance, this effect ends after 90s. Cooldown: 110/100/90s.",
+          "api": "While idle, use {Input.ActivatableButton1} to perform, empowering all Survivors within 16m for up to 15s. While you are performing, other Survivors will see your Aura. Roll a d20:1 | You scream, but nothing happens.2-10 | Basic Skill Checks give +1% progress.11-19 | Basic Skill Checks give +2% progress.20 | Basic Skill Checks give +3% progress. If you complete the performance, this effect ends after 90s. Cooldown: 110/100/90s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "gelato-perk-001-invocationtreacherouscrows",
+        "internalId": "S45P01",
+        "name": "Invocation: Treacherous Crows",
+        "description": {
+          "site": "While in the Basement next to the circle, use Active Ability Button 2 to invoke. While invoking, other Survivors see your Aura and can join your Invocation. When the Invocation is completed: - Whenever the Killer scares a Crow while a Survivor is in their Terror Radius, all Survivors see the Killer's Aura for 1/1.5/2s. - You become injured. - You gain Broken. Each Invocation can only be completed once per trial.",
+          "api": "While in the Basement next to the circle, use {Input.ActivatableButton2} to invoke. While invoking, other Survivors see your Aura and can join your Invocation. When the Invocation is completed:Whenever the Killer scares a Crow while a Survivor is in their Terror Radius, all Survivors see the Killer's Aura for 1/1.5/2s.You become injured.You gain Broken. Each Invocation can only be completed once per trial.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "gelato-perk-002-cleanbreak",
+        "internalId": "S45P02",
+        "name": "Clean Break",
+        "description": {
+          "site": "Whenever you finish healing another Survivor, while being healed by another Survivor, use Active Ability Button 1 to gain Broken. After 75/60/45s, if you are not downed, you are instantly healed.",
+          "api": "Whenever you finish healing another Survivor, while being healed by another Survivor, use {Input.ActivatableButton1} to gain Broken. After 75/60/45s, if you are not downed, you are instantly healed.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "gelato-perk-003-shouldertheburden",
+        "internalId": "S45P03",
+        "name": {
+          "site": "Shoulder The Burden",
+          "api": "Shoulder the Burden"
+        },
+        "description": {
+          "site": "Once per trial, while you do not have 2 Hook States and are next to a hooked Survivor, use Active Ability Button 2 to unhook them: - They lose 1 Hook State. - You gain 1 Hook State. - You scream. - You become Injured. - You become Broken for 160/140/120s.",
+          "api": "Once per trial, if you have less than 2 Hook States while you are next to a hooked Survivor, use {Input.ActivatableButton2} to unhook them:They lose 1 Hook State.You gain 1 Hook State.You scream.You become Injured.You gain Broken for 160/140/120s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "ed3358b4-6226-4e58-84d7-a08b3d019375",
+        "internalId": "S46P01",
+        "name": "Do No Harm",
+        "description": {
+          "site": "While healing another Survivor: - For each Hook State they have, you heal 30/35/40% faster. - Whenever you hit a great basic Skill Check, you gain 3% more progress. - Increase the odds of triggering a Skill Check by 5%.",
+          "api": "While healing another Survivor, for each Hook State they have:You heal 30/35/40% faster.Great basic Skill Checks grant 3% more progress.Basic Skill Checks are 5% more likely to appear.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "13db6264-2bc8-4252-9e56-8cc6955720d4",
+        "internalId": "S47P01",
+        "name": "Apocalyptic Ingenuity",
+        "description": {
+          "site": "After you rummage or unlock 1 Chest, while next to a Broken Pallet, use Active Ability Button 1 for 3s to create a Fragile Pallet. Within 24/28/32m, you see the Auras of Broken Pallets.",
+          "api": "After you rummage or unlock 1 Chest, while next to a Broken Pallet, use {Input.ActivatableButton1} for 3s to create a Fragile Pallet. Within 24/28/32m, you see the Auras of Broken Pallets.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "ed08c5b9-8a75-4db3-858d-5f3ca7896205",
+        "internalId": "S47P02",
+        "name": "Come and Get Me!",
+        "description": {
+          "site": "Whenever you unhook a Survivor, while crouched and idle, use Active Ability Button 1 to have injured and downed Survivors within 24m: - Make no Grunts of Pain for 10/12.5/15s. - Leave no Pools of Blood for 10/12.5/15s. - Leave no Scratch Marks for 10/12.5/15s. You scream, then the Killer sees your Aura for 5s.",
+          "api": "Whenever you unhook a Survivor, while crouched and idle, use {Input.ActivatableButton1} to have injured and downed Survivors within 24m:Make no Grunts of Pain for 10/12.5/15s.Leave no Pools of Blood for 10/12.5/15s.Leave no Scratch Marks for 10/12.5/15s. You scream, then the Killer sees your Aura for 5s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "cf0536f5-62ba-4b43-9b95-ef1dd75080fc",
+        "internalId": "S48P01",
+        "name": "Conviction",
+        "description": {
+          "site": "After you finish healing 1 other Survivor, while downed with at least 25% recovery, use Active Ability Button 1 to recover instantly. You gain Broken, then, after 20/25/30s, you are downed instantly.",
+          "api": "After you finish healing 1 other Survivor, while downed with at least 25% recovery, use {Input.ActivatableButton1} to recover instantly. You gain Broken, then, after 20/25/30s, you are downed instantly.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "f6404b68-f093-48b9-8a31-176f320785dd",
+        "internalId": "S49P01",
+        "name": "Road Life",
+        "description": {
+          "site": "While injured and repairing a Generator: - Whenever you hit a basic great Skill Check, you earn 1 Token. - Whenever you miss a basic Skill Check, you lose 1 Token. - When you have 6/5/4 Tokens, you can heal yourself. Spend all Tokens to heal yourself 10% faster. - When you stop healing, this ends after 4s.",
+          "api": "While injured and repairing a Generator:Whenever you hit a great basic Skill Check, you earn 1 Token.Whenever you miss a basic Skill Check, you lose 1 token. When you have 6/5/4 Tokens, you can heal yourself. Spend all Tokens to heal yourself 10% faster. When you stop healing, this ends after 4s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "fb8b1e06-d1ed-4300-b44e-aeb7448770b2",
+        "internalId": "S49P02",
+        "name": "ONE-TWO-THREE-FOUR!",
+        "description": {
+          "site": "While idle, use Active Ability Button 2 to perform, empowering all Survivors within 16m for up to 15s. While you are performing, other Survivors will see your Aura. You get special Skill Checks during that time: while healing or repairing, basic Skill Checks are 20% more likely to appear. If you complete the performance, the effect ends after 90s. Cooldown: 110/100/90s.",
+          "api": "While idle, use {Input.ActivatableButton2} to perform, empowering all Survivors within 16m for up to 15s. While you are performing, other Survivors will see your Aura. You get special Skill Checks during that time: while healing or repairing, basic Skill Checks are 20% more likely to appear. If you complete the performance, the effect ends after 90s. Cooldown: 110/100/90s.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "st2-perk-007-badabadaboom",
+        "internalId": "S50P01",
+        "name": "Bada Bada Boom",
+        "description": {
+          "site": "After repairing 20% of Generators, while next to a Window, use Active Ability Button 2 to trap it for 40/50/60s. All Survivors see that Window's Aura for that time. When the Killer vaults that Window, the trap explodes and they gain 50% Hindered for 6s.",
+          "api": "After repairing 20% of Generators, while next to a Window, use {Input.ActivatableButton2} to trap it for 40/50/60s. All Survivors see that Window's Aura for that time. When the Killer vaults that Window, the trap explodes and they gain 50% Hindered for 4s.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "st2-perk-008-changeofplan",
+        "internalId": "S50P02",
+        "name": "Change of Plan",
+        "description": {
+          "site": "When the trial starts, you earn 2 Tokens. While hiding in a Locker and holding a non-event Toolbox, use Active Ability Button 2 and spend 1 Token to transform your Toolbox and add-ons into a Med-Kit of the same rarity with 80/90/100% Charges and random add-ons of the same rarity.",
+          "api": "When the trial starts, you earn 2 Tokens. While hiding in a Locker and holding a non-event Toolbox, use {Input.ActivatableButton2} and spend 1 Token to transform your Toolbox and add-ons into a Med-Kit of the same rarity with 80/90/100% Charges and random add-ons of the same rarity.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "s53p02-lend-a-hand",
+        "internalId": "S53P02",
+        "name": "Lend a Hand",
+        "description": {
+          "site": "Whenever you bless or cleanse 1 Totem, while healing another Survivor and only once per Survivor, use Active Ability Button 2 to give them 2/3/4 permanent healing charges.",
+          "api": "Whenever you bless or cleanse 1 Totem, while healing another Survivor and only once per Survivor, use {Input.ActivatableButton2} to give them 2/3/4 permanent healing charges.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "s54p03-boon-steadfast",
+        "internalId": "S54P03",
+        "name": "Boon: Steadfast",
+        "description": {
+          "site": "While next to a Totem, use Active Ability Button 1 to bless it, creating a unique Boon Totem that combines all your Boons. Generators within the Boon's range: - Regress 50% slower. - Survivors repair them 8/9/10% faster. Survivors within the Boon's range see the Auras of affected Generators.",
+          "api": "While next to a Totem, use {Input.ActivatableButton1} to bless it, creating a unique Boon Totem that combines all your Boons. Generators within the Boon's range:Regress 50% slower.Survivors repair them 8/9/10% faster. Survivors within the Boon's range see the Auras of affected Generators.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "b1658b77-2755-4191-a180-5a56f80a863c",
+        "internalId": "Sloppy_Butcher",
+        "name": "Sloppy Butcher",
+        "description": {
+          "site": "Whenever you damage a Survivor with a basic-attack: - They gain Hemorrhage for 70/80/90s. - They gain Mangled for 70/80/90s. Survivors with Hemorrhage lose healing progress 25% faster.",
+          "api": "Whenever you damage a Survivor with a basic-attack:They gain Hemorrhage for {Tunable.KG_Sloppy_Butcher.Duration}s.They gain Mangled for {Tunable.KG_Sloppy_Butcher.Duration}s. Survivors with Hemorrhage lose healing progress {Tunable.KG_Sloppy_Butcher.HemmorhageBoost%}% faster.",
+          "numbersDiffer": true
+        }
+      },
+      {
+        "id": "1cee9f2e-28e0-41eb-8e21-6a5e3ca759ed",
+        "internalId": "Unrelenting",
+        "name": "Unrelenting",
+        "description": {
+          "site": "Whenever you miss a basic-attack, your missed basic-attack cooldown is 30/35/40% shorter. Your successful basic-attack cooldown is 10% shorter.",
+          "api": "Your missed basic-attack cooldown is 30/35/40% shorter. Your successful basic-attack cooldown is 10% shorter.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "001074bc-2675-4331-ba1d-3bd4b2fe2e07",
+        "internalId": "WakeUp",
+        "name": "Wake Up!",
+        "description": {
+          "site": "When all Generators are completed: - You see the Auras of Exit Gate Switches. - While opening an Exit Gate, other Survivors see your Aura. - For each Survivor alive, you open Exit Gates 8/9/10% faster, and an additional 20% faster for each other Survivor alive.",
+          "api": "When all Generators are completed:You see the Auras of Exit Gate Switches.While opening an Exit Gate, other Survivors see your Aura.You open Exit Gates 8/9/10% faster, and an additional 20% faster for each other Survivor alive.",
+          "numbersDiffer": false
+        }
+      },
+      {
+        "id": "c332140b-588d-4288-a4ea-22f6655460d9",
+        "internalId": "WindowsOfOpportunity",
+        "name": "Windows of Opportunity",
+        "description": {
+          "site": "Within 24m of you, you see the Auras of Windows. You vault Windows 10% faster. Whenever you vault a Window, cooldown: 40/35/30s.",
+          "api": "Within 24m of you see the Auras of Windows. You vault Windows {Tunable.S13P02.VaultSpeed}% faster. Whenever you vault a Window, cooldown: 40/35/30s.",
+          "numbersDiffer": true
+        }
+      }
+    ]
+  }
+}

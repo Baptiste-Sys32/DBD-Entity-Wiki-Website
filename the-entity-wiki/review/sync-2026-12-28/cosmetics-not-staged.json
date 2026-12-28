@@ -1,0 +1,672 @@
+{
+  "note": "Rows missing from content/cosmetics.json that prepare-collection-update.js could not stage. Null means the wiki page gives no value. Not in the manifest; not in web/.",
+  "unmappedByAnyone": [
+    "Ugly Sweaters Collection::Wintry Harp (Baermar)::Troupe",
+    "Ugly Sweaters Collection::Wintry Lute (Aestri)::Troupe"
+  ],
+  "rows": [
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Terrifier Christmas",
+      "character": "The Terrifier",
+      "pieceType": "Outfit",
+      "rarity": "Very Rare",
+      "releaseDate": "24 November 2026 (Tuesday)",
+      "contains": "Head + Body + Weapon",
+      "collectionName": "Terrifier",
+      "description": "Cozy fire, festive lights / Charming little tree / Be prepared to die tonight / He’s coming, wait and see",
+      "imageFileTitle": "File:K45 outfit 010.png",
+      "image": {
+        "file": "not-staged-images/K45_outfit_010.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_outfit_010.png?74300c"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Valkyrie's Stand",
+      "character": "Sienna Shaw",
+      "pieceType": "Outfit",
+      "rarity": "Very Rare",
+      "releaseDate": "24 November 2026 (Tuesday)",
+      "contains": "Head + Body + Legs",
+      "collectionName": "Terrifier",
+      "description": "A costume designed by her father. Meticulously crafted by her own hand. Battle attire for a bloodbath years in the making.",
+      "imageFileTitle": "File:S55 outfit 006.png",
+      "image": {
+        "file": "not-staged-images/S55_outfit_006.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S55_outfit_006.png?3aef56"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Art Claus",
+      "character": "The Terrifier",
+      "pieceType": "Head",
+      "rarity": "Very Rare",
+      "releaseDate": "24 November 2026 (Tuesday)",
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "It’s a Terrifier Christmas / Let horror fill your hearts / You hear footsteps, that’s not Santa / It’s a jolly clown named Art",
+      "imageFileTitle": "File:K45 Head010.png",
+      "image": {
+        "file": "not-staged-images/K45_Head010.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_Head010.png?c61afa"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Santa’s Outfit",
+      "character": "The Terrifier",
+      "pieceType": "Body",
+      "rarity": "Very Rare",
+      "releaseDate": "24 November 2026 (Tuesday)",
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "He’s a Miles County Legend / With a smile that brings a chill / On a journey to out-do himself / And top his latest kill",
+      "imageFileTitle": "File:K45 Body010.png",
+      "image": {
+        "file": "not-staged-images/K45_Body010.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_Body010.png?bf27bf"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Festive Crowbar",
+      "character": "The Terrifier",
+      "pieceType": "Weapon",
+      "rarity": "Very Rare",
+      "releaseDate": "24 November 2026 (Tuesday)",
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "A lot of people had to die to make this a merry Christmas.",
+      "imageFileTitle": "File:K45 W010.png",
+      "image": {
+        "file": "not-staged-images/K45_W010.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_W010.png?58efd4"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Angel Warrior",
+      "character": "Sienna Shaw",
+      "pieceType": "Head",
+      "rarity": "Very Rare",
+      "releaseDate": "24 November 2026 (Tuesday)",
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "The whip lashed across her face, tearing chunks of flesh. If she could only grab his weapon, she might have a chance...",
+      "imageFileTitle": "File:S55 Head006.png",
+      "image": {
+        "file": "not-staged-images/S55_Head006.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S55_Head006.png?b245c6"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Spattered Wings",
+      "character": "Sienna Shaw",
+      "pieceType": "Body",
+      "rarity": "Very Rare",
+      "releaseDate": "24 November 2026 (Tuesday)",
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "Sienna grimaced as he swung the killing blow, but she was ready for it. His shocked expression was almost worth the agony.",
+      "imageFileTitle": "File:S55 Torso006.png",
+      "image": {
+        "file": "not-staged-images/S55_Torso006.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S55_Torso006.png?aa23c7"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Fight To Death",
+      "character": "Sienna Shaw",
+      "pieceType": "Legs",
+      "rarity": "Very Rare",
+      "releaseDate": "24 November 2026 (Tuesday)",
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "She moved as if possessed by a righteous warrior, raining stike after strike upon him. For her mother. For Allie. For Brooke.",
+      "imageFileTitle": "File:S55 Legs006.png",
+      "image": {
+        "file": "not-staged-images/S55_Legs006.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S55_Legs006.png?b6545d"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Dinner Time",
+      "character": "The Terrifier",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "When Mommy had a splitting headache, Art the Clown thoughtfully stepped in to make dinner.",
+      "imageFileTitle": "File:K45 Torso006.png",
+      "image": {
+        "file": "not-staged-images/K45_Torso006.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_Torso006.png?2c2abe"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Eye Spy",
+      "character": "The Terrifier",
+      "pieceType": "Head",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "He spied on Sienna, springy eyes bobbling up and down. This was only the beginning of her nightmare.",
+      "imageFileTitle": "File:K45 Head009.png",
+      "image": {
+        "file": "not-staged-images/K45_Head009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_Head009.png?f7eb1c"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Floral Sunnies",
+      "character": "The Terrifier",
+      "pieceType": "Head",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "He showed off his humor with sunny shades and a clownish grin but this only drove Sienna closer to panic.",
+      "imageFileTitle": "File:K45 Head008.png",
+      "image": {
+        "file": "not-staged-images/K45_Head008.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_Head008.png?e00edd"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Red-Handed",
+      "character": "The Terrifier",
+      "pieceType": "Head",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "After being caught playing with Halloween merch, he killed the clerk, decapitating him with a rusty knife.",
+      "imageFileTitle": "File:K45 Head007.png",
+      "image": {
+        "file": "not-staged-images/K45_Head007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_Head007.png?b3fd45"
+      }
+    },
+    {
+      "page": "Terrifier Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Terrifier_Collection",
+      "name": "Festive Trees",
+      "character": "The Terrifier",
+      "pieceType": "Head",
+      "rarity": "Very Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "Terrifier",
+      "description": "These glasses were the perfect Christmas gift for his #1 fan. Too bad she only had a few seconds to enjoy them.",
+      "imageFileTitle": "File:K45 Head010 01.png",
+      "image": {
+        "file": "not-staged-images/K45_Head010_01.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K45_Head010_01.png?a56430"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Chainsaw Cheer",
+      "character": "Ashley J. Williams",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "He'd put on this sweater and head to the nearest rundown bar to drown his sorrows.",
+      "imageFileTitle": "File:ML Torso009.png",
+      "image": {
+        "file": "not-staged-images/ML_Torso009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/ML_Torso009.png?4123ba"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Wary Greetings",
+      "character": "David King",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "There was something suspicious nagging him. He couldn't focus on anything else, not even taking a well-deserved break during holidays; he had to investigate the matter further.",
+      "imageFileTitle": "File:FS Torso009.png",
+      "image": {
+        "file": "not-staged-images/FS_Torso009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/FS_Torso009.png?a006cd"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Holiday Formal",
+      "character": "Felix Richter",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "A cozy, professional sweater for mingling with executives during the winter season.",
+      "imageFileTitle": "File:S23 Torso009.png",
+      "image": {
+        "file": "not-staged-images/S23_Torso009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S23_Torso009.png?7c5a8c"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Pathfinder’s Sweater",
+      "character": "Élodie Rakoto",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "A sweater for a girl fixated on her goal, wherever it takes her.",
+      "imageFileTitle": "File:S24 Torso007.png",
+      "image": {
+        "file": "not-staged-images/S24_Torso007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S24_Torso007.png?a4d8ac"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Snap Snap Sweater",
+      "character": "Zarina Kassir",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "The camera’s ready and Zarina’s on the record these holidays.",
+      "imageFileTitle": "File:US Torso011.png",
+      "image": {
+        "file": "not-staged-images/US_Torso011.png",
+        "url": "https://deadbydaylight.wiki.gg/images/US_Torso011.png?c94e3b"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Sweater of Metatron",
+      "character": "Cheryl Mason",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "Robbie the Rabbit provides some lightheartedness to the ominous symbol emblazoned on the front.",
+      "imageFileTitle": "File:S22 Torso009.png",
+      "image": {
+        "file": "not-staged-images/S22_Torso009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S22_Torso009.png?d84935"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Bad Tidings",
+      "character": "Leon S. Kennedy",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "Bleeding and struggling to remain conscious, Leon grabbed the first thing his hands landed on, a festive sweater.",
+      "imageFileTitle": "File:S27 Torso007.png",
+      "image": {
+        "file": "not-staged-images/S27_Torso007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S27_Torso007.png?951145"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Season's Blasting",
+      "character": "Jill Valentine",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "Wounded and rapidly losing blood, Jill grabbed the first thing her hands landed on, a festive sweater.",
+      "imageFileTitle": "File:S26 Torso007.png",
+      "image": {
+        "file": "not-staged-images/S26_Torso007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S26_Torso007.png?b2c5fc"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Fuzzy Medic",
+      "character": "Rebecca Chambers",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "A fluffy sweater that reminds her of her time in the R.P.D. basketball club.",
+      "imageFileTitle": "File:S33 Torso007.png",
+      "image": {
+        "file": "not-staged-images/S33_Torso007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S33_Torso007.png?fb8845"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Seven Days of Festivities",
+      "character": "Yoichi Asakawa",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "Don’t forget to call your loved ones this holiday season.",
+      "imageFileTitle": "File:S30 Torso007.png",
+      "image": {
+        "file": "not-staged-images/S30_Torso007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S30_Torso007.png?47493c"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Winter Operator",
+      "character": "Ada Wong",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "A cozy sweater that reminds everyone she shouldn’t be taken lightly.",
+      "imageFileTitle": "File:S32 Torso007.png",
+      "image": {
+        "file": "not-staged-images/S32_Torso007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S32_Torso007.png?b1635d"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Good Guy Sweater",
+      "character": "The Good Guy",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "He was ready for some holiday mischief, all while staying cozy in a warm sweater.",
+      "imageFileTitle": "File:K34 Body008.png",
+      "image": {
+        "file": "not-staged-images/K34_Body008.png",
+        "url": "https://deadbydaylight.wiki.gg/images/K34_Body008.png?fe3618"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Nostromo Sweater",
+      "character": "Ellen Ripley",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "Weyland-Yutani gave out sweaters like this to all its crewmembers. Happy Holidays, indeed.",
+      "imageFileTitle": "File:S39 Torso008.png",
+      "image": {
+        "file": "not-staged-images/S39_Torso008.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S39_Torso008.png?5ac31e"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Deerfest Celebration",
+      "character": "Alan Wake",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "A souvenir from Bright Falls' most beloved holiday.",
+      "imageFileTitle": "File:S40 Torso011.png",
+      "image": {
+        "file": "not-staged-images/S40_Torso011.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S40_Torso011.png?c360d3"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Disciple Sweater",
+      "character": "Taurie Cain",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "A 100% Scottish wool sweater woven from her own design.",
+      "imageFileTitle": "File:S45 Torso008.png",
+      "image": {
+        "file": "not-staged-images/S45_Torso008.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S45_Torso008.png?eadac6"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Spooky Sweater",
+      "character": "Sable Ward",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "Ideal for a misty fall evening with a cup of coffee and an unsolved mystery.",
+      "imageFileTitle": "File:S41 Torso013.png",
+      "image": {
+        "file": "not-staged-images/S41_Torso013.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S41_Torso013.png?5ef4d9"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Cold Dead Hands",
+      "character": "Rick Grimes",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "The winters are long for a lawman in a lawless land.",
+      "imageFileTitle": "File:S47 Torso009.png",
+      "image": {
+        "file": "not-staged-images/S47_Torso009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S47_Torso009.png?ddb7db"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Ice Cold Steel",
+      "character": "Michonne Grimes",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "The winters are long for a lonely traveler in a world of death.",
+      "imageFileTitle": "File:S48 Torso009.png",
+      "image": {
+        "file": "not-staged-images/S48_Torso009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S48_Torso009.png?a75df7"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Jingle Blast",
+      "character": "Vee Boonyasak",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "Nothing beats a warm sweater and a drum solo for a winter concert.",
+      "imageFileTitle": "File:S49 Torso009.png",
+      "image": {
+        "file": "not-staged-images/S49_Torso009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S49_Torso009.png?7fb988"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Rescue Sled",
+      "character": "Orela Rose",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "An emergency sleigh flying through the sky to deliver gifts of care.",
+      "imageFileTitle": "File:S46 Torso013.png",
+      "image": {
+        "file": "not-staged-images/S46_Torso013.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S46_Torso013.png?4406cd"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Deck the Hells",
+      "character": "Dustin Henderson",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "May all your rolls be crits this holiday season.",
+      "imageFileTitle": "File:S50 Torso008.png",
+      "image": {
+        "file": "not-staged-images/S50_Torso008.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S50_Torso008.png?a31c92"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Office Party",
+      "character": "Kwon Tae-Young",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "The sweater was a company gift. It was going to help conceal all the snacks he'd take home from the party.",
+      "imageFileTitle": "File:S52 Torso011.png",
+      "image": {
+        "file": "not-staged-images/S52_Torso011.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S52_Torso011.png?dab9bb"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Waffle Wonderland",
+      "character": "Eleven",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "Because sugar plums are old news.",
+      "imageFileTitle": "File:S51 Torso007.png",
+      "image": {
+        "file": "not-staged-images/S51_Torso007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S51_Torso007.png?3ccc0e"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Weave of Feasts",
+      "character": "Aurora Stardotter",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "\"And so she spoke, go forth on this Holy Day, and spread the admonition of Judgment's Feast through cloth and verse.\" - (Sang Legat, 3:59)",
+      "imageFileTitle": "File:S054 Torso008.png",
+      "image": {
+        "file": "not-staged-images/S054_Torso008.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S054_Torso008.png?fd5ad1"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "White Elephant Sweater",
+      "character": "Shane Wiigwaas",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "He repeated the same thought each time he saw his reflection: a knitted garment is a labor of love, especially one this colorful.",
+      "imageFileTitle": "File:S53 Torso009.png",
+      "image": {
+        "file": "not-staged-images/S53_Torso009.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S53_Torso009.png?e84c48"
+      }
+    },
+    {
+      "page": "Ugly Sweaters Collection",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Ugly_Sweaters_Collection",
+      "name": "Winged Winter",
+      "character": "Sienna Shaw",
+      "pieceType": "Body",
+      "rarity": "Rare",
+      "releaseDate": null,
+      "contains": null,
+      "collectionName": "UGLY SWEATERS",
+      "description": "She'd hoped to rest during the holiday season, but nothing could calm her nerves after she saw the news.",
+      "imageFileTitle": "File:S55 Torso007.png",
+      "image": {
+        "file": "not-staged-images/S55_Torso007.png",
+        "url": "https://deadbydaylight.wiki.gg/images/S55_Torso007.png?4dce8e"
+      }
+    }
+  ]
+}

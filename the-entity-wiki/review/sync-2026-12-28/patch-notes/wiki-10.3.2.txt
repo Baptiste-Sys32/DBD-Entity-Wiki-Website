@@ -1,0 +1,107 @@
+Patch 10.3.2
+Source: https://deadbydaylight.wiki.gg/wiki/Patch_Notes_10.3.X (template Template:Patch 10.3.2, revision 196179)
+
+CONTENT
+- Killer Updates
+- The Terrifier
+- Reduced Bag of Toys cooldown to 8s. (was 10s)
+- Reduced the maximum Deadliness cap for Toys to 5 points. (was 6 points)
+- Endurance now protects Survivors from damage but no longer prevents Torture. The most recently applied Torture effect will still afflict the Survivor.
+- Flail can now hit multiple Survivors and obstructions doesn't end the swing.
+- Reduced the cooldown reduction effect of the Duct Tape Add-on to 3s. (was 4s)
+- Bone Chill Event
+- The Bone Chill in-game event is live NOW and will run until January 5, 2027 at 11:00 AM ET.
+- Chaos Shuffle Modifier
+- Chaos Shuffle is returning! The event will be live from January 12 to 19, 2027.
+BUG FIXES
+- Audio
+- Fixed an issue where the Basic Attack's tap sound effect could still be heard while The Terrifier's power was on cooldown.
+- Fixed an issue where a specific sound effect was missing when a Killer interrupted a Survivor during a Vault or found them in a Locker.
+- Fixed an issue where Survivor grunts overlapped when removing a Reverse Bear Trap.
+- Fixed an issue where Survivor grunts overlapped when failing Skill Checks in a Cage of Atonement or Cage of Corruption.
+- Fixed an issue where Survivor grunts overlapped when stunning a Killer with the Power Struggle Perk.
+- Fixed an issue where Survivor grunts overlapped each other during Wiggle skill checks.
+- Fixed an issue where The Animatronic had no mechanical sound effects when moving his joints during hooking and when using Security Doors.
+- Bots
+- Fixed an issue where Survivor Bots couldn't vault a Window on the Vat Room tile of The Game map.
+- Characters
+- Fixed an issue where The Dark Lord's camera view clips within the Killer's body during multiple interactions.
+- Fixed an issue where Mikaela's 'Chills and Thrills' legs and 'Violet Off-Shoulder Top' torso have a visible seam when equipped together.
+- Fixed an issue where the camera could get stuck inside The Good Guy's head during certain camera transitions.
+- Fixed an issue with The Knight's Iridescent Company Banner add-on, where the Entity blocking the Exit Gate disappeared when a Guard hit a Survivor.
+- Fixed an issue where The Terrifier's Blackened Heart add-on prevented the raise of the maximum Deadliness requirement when a Toy attained max Deadliness with the add-on.
+- Fixed an issue where The Terrifier's Flail at max Deadliness could bypass Dead Hard on Tortured Survivors.
+- Fixed an issue where The Terrifier's Jonathan's Skull add-on would sometimes give 2 tokens if a healthy Survivor was damaged by a Toy.
+- Fixed an issue where The Terrifier did not consistently get Chase emblem points when damaging Survivors with his power.
+- Fixed an issue where the basic hit score event was missing when damaging Survivors with specific Killer powers.
+- Environment/Maps
+- Fixed an issue in Hartshorne Mall where Killers could land on top of walls in the lower section of the Atrium
+- Fixed an issue in the MacMillan Estate Realm where a hooked Survivor near the unique tree would block the path of players.
+- Fixed an issue in Gas Heaven where The Nurse could Blink on top of a shed adjacent to the gas station.
+- Perks
+- Fixed an issue where The Terrifier's Bag of Toys did not trigger Hex: The Third Seal.
+- Fixed an issue that allowed instantaneous vaults when using Windows of Opportunity.
+- UI
+- Fixed an issue where the Trial result text only appeared for a fraction of a second and the Tally Screen popped in without proper animation.
+- Fixed an issue where the Tally screen displayed the wrong Bloodpoints amounts.
+- Fixed an issue where the Emblem progress bar would be displayed as gray in the Tally screen.
+- Fixed an issue with the transition animation when navigating to the emblem page in the Tally screen.
+- Fixed an issue where the Free Gift popup in the Store had to be closed twice.
+- Fixed an issue where the Bloodweb would become unresponsive after interacting with the centre node under specific conditions.
+KNOWN ISSUES
+- In Chaos Shuffle, perks will be visible when opening the Loadout tab, although they cannot be equipped due to perks being randomised in this game mode.
+- On Epic Games Store, if a Party creation host leaves a Survivor lobby, the other member will receive a Party Creation Failed error message and will not be able to join matches unless the game is restarted.
+
+--- wikitext ---
+CONTENT
+* {{#Invoke:Utils|IconLink|Killer}} Updates
+** The {{#Invoke:Utils|IconLink|Terrifier}}
+*** Reduced {{#Invoke:Utils|IconLink|Bag of Toys}} cooldown to {{#Invoke:Utils|clror|8s}}. ''(was 10s)''
+*** Reduced the maximum [[Deadliness]] cap for Toys to {{#Invoke:Utils|clro|5 points}}. ''(was 6 points)''
+*** {{#Invoke:Utils|IconLink|Endurance}} now protects {{#Invoke:Utils|IconLink|Survivors}} from {{#Invoke:Utils|IconLink|Injured|damage}} but no longer prevents [[Torture]]. The most recently applied Torture effect will still afflict the Survivor.
+*** [[Flail]] can now hit multiple Survivors and obstructions doesn't end the swing.
+*** Reduced the cooldown reduction effect of the {{#Invoke:Utils|IconLink|Duct Tape}} {{#Invoke:Utils|IconLink|Add-on}} to {{#Invoke:Utils|clro|3s}}. ''(was 4s)''
+* {{#Invoke:Utils|IconLink|Bone Chill}} [[Event]]
+** The Bone Chill in-game event is live NOW and will run until January 5, 2027 at 11:00 AM ET.
+* {{#Invoke:Utils|IconLink|Chaos Shuffle}} [[Modifier]]
+** Chaos Shuffle is returning! The event will be live from January 12 to 19, 2027.
+
+<br>BUG FIXES
+* Audio
+** Fixed an issue where the {{#Invoke:Utils|IconLink|Injured|Basic Attack}}'s tap sound effect could still be heard while The Terrifier's power was on cooldown.
+** Fixed an issue where a specific sound effect was missing when a Killer {{#Invoke:Utils|IconLink|Interrupt|interrupted}} a Survivor during a {{#Invoke:Utils|IconLink|Vault}} or found them in a {{#Invoke:Utils|IconLink|Locker}}.
+** Fixed an issue where Survivor grunts overlapped when removing a {{#Invoke:Utils|IconLink|Reverse Bear Trap}}.
+** Fixed an issue where Survivor grunts overlapped when failing {{#Invoke:Utils|IconLink|Skill Checks}} in a {{#Invoke:Utils|IconLink|Cage of Atonement}} or {{#Invoke:Utils|IconLink|Cage of Corruption}}.
+** Fixed an issue where Survivor grunts overlapped when stunning a Killer with the {{#Invoke:Utils|IconLink|Power Struggle}} {{#Invoke:Utils|IconLink|Perk}}.
+** Fixed an issue where Survivor grunts overlapped each other during [[Wiggle]] skill checks.
+** Fixed an issue where The {{#Invoke:Utils|IconLink|Animatronic}} had no mechanical sound effects when moving his joints during {{#Invoke:Utils|IconLink|Hook|hooking}} and when using {{#Invoke:Utils|IconLink|Security Doors}}.
+* Bots
+** Fixed an issue where Survivor Bots couldn't vault a {{#Invoke:Utils|IconLink|Window}} on the Vat Room tile of [[The Game]] map.
+* Characters
+** Fixed an issue where The {{#Invoke:Utils|IconLink|Dark Lord}}'s camera view clips within the Killer's body during multiple interactions.
+** Fixed an issue where {{#Invoke:Utils|IconLink|Mikaela Reid|Mikaela}}'s '[[Popcorn Classic Collection|Chills and Thrills]]' legs and '[[Clairvoyance Collection|Violet Off-Shoulder Top]]' torso have a visible seam when equipped together.
+** Fixed an issue where the camera could get stuck inside The {{#Invoke:Utils|IconLink|Good Guy}}'s head during certain camera transitions.
+** Fixed an issue with The {{#Invoke:Utils|IconLink|Knight}}'s {{#Invoke:Utils|IconLink|Iridescent Company Banner}} add-on, where the {{#Invoke:Utils|IconLink|Entity}} blocking the {{#Invoke:Utils|IconLink|Exit Gate}} disappeared when a [[Guard]] hit a Survivor.
+** Fixed an issue where The Terrifier's {{#Invoke:Utils|IconLink|Blackened Heart}} add-on prevented the raise of the maximum Deadliness requirement when a Toy attained max Deadliness with the add-on.
+** Fixed an issue where The Terrifier's Flail at max Deadliness could bypass {{#Invoke:Utils|IconLink|Dead Hard}} on Tortured Survivors.
+** Fixed an issue where The Terrifier's {{#Invoke:Utils|IconLink|Jonathan's Skull}} add-on would sometimes give 2 tokens if a healthy Survivor was damaged by a Toy.
+** Fixed an issue where The Terrifier did not consistently get {{#Invoke:Utils|IconLink|Chase}} emblem points when damaging Survivors with his power.
+** Fixed an issue where the basic hit [[Score Events#Brutality-0|score event]] was missing when damaging Survivors with specific Killer powers.
+* Environment/[[Realms|Maps]]
+** Fixed an issue in [[Hartshorne Mall]] where Killers could land on top of walls in the lower section of the Atrium
+** Fixed an issue in the [[MacMillan Estate]] Realm where a hooked Survivor near the unique tree would block the path of players.
+** Fixed an issue in [[Gas Heaven]] where The {{#Invoke:Utils|IconLink|Nurse}} could [[Blink]] on top of a shed adjacent to the gas station.
+* Perks
+** Fixed an issue where The Terrifier's Bag of Toys did not trigger {{#Invoke:Utils|IconLink|Hex: The Third Seal}}.
+** Fixed an issue that allowed instantaneous vaults when using {{#Invoke:Utils|IconLink|Windows of Opportunity}}.
+* UI
+** Fixed an issue where the Trial result text only appeared for a fraction of a second and the [[Tally Screen]] popped in without proper animation.
+** Fixed an issue where the Tally screen displayed the wrong {{#Invoke:Utils|IconLink|Bloodpoints}} amounts.
+** Fixed an issue where the [[Emblem]] progress bar would be displayed as gray in the Tally screen.
+** Fixed an issue with the transition animation when navigating to the emblem page in the Tally screen.
+** Fixed an issue where the Free Gift popup in the Store had to be closed twice.
+** Fixed an issue where the {{#Invoke:Utils|IconLink|Bloodweb}} would become unresponsive after interacting with the centre node under specific conditions.
+
+<br>KNOWN ISSUES
+* In Chaos Shuffle, perks will be visible when opening the [[Loadout]] tab, although they cannot be equipped due to perks being randomised in this game mode.
+* On Epic Games Store, if a Party creation host leaves a Survivor lobby, the other member will receive a Party Creation Failed error message and will not be able to join matches unless the game is restarted.

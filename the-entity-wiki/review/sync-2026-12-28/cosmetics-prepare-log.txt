@@ -1,0 +1,30 @@
+### --collection 'Terrifier Collection' --since 2026-11-01 --prepare
+prepare-collection-update: Unmapped rows: Terrifier Collection::Terrifier Christmas::Art The Clown, Terrifier Collection::Art Claus::Art The Clown, Terrifier Collection::Santa’s Outfit::Art The Clown, Terrifier Collection::Festive Crowbar::Art The Clown, Terrifier Collection::Dinner Time::Art The Clown, Terrifier Collection::Eye Spy::Art The Clown, Terrifier Collection::Floral Sunnies::Art The Clown, Terrifier Collection::Red-Handed::Art The Clown, Terrifier Collection::Festive Trees::Art The Clown
+exit 1
+### --collection 'Ugly Sweaters Collection' --since 2026-11-24 --prepare
+prepare-collection-update: Unmapped rows: Ugly Sweaters Collection::Wintry Harp (Baermar)::Troupe, Ugly Sweaters Collection::Wintry Lute (Aestri)::Troupe
+exit 1
+### --collection 'Holiday Horror Collection' --since 2026-11-24 --prepare
+prepare-collection-update: eligible=20 additions=20 mode=staged
+exit 0
+### --collection 'Godmode Beauty Collection' --since 2026-11-01 --prepare
+prepare-collection-update: eligible=8 additions=8 mode=staged
+exit 0
+### --collection 'Cozy Break Collection' --since 2026-11-01 --prepare
+prepare-collection-update: eligible=8 additions=8 mode=staged
+exit 0
+### --collection 'Diablo Collection' --since 2026-10-01 --prepare
+prepare-collection-update: eligible=24 additions=24 mode=staged
+exit 0
+### --collection 'NieR:Automata Collection' --since 2026-10-01 --prepare
+prepare-collection-update: eligible=12 additions=12 mode=staged
+exit 0
+### --collection 'Community Collection' --since 2026-10-01 --prepare
+prepare-collection-update: eligible=8 additions=8 mode=staged
+exit 0
+### --collection 'Arcane Academia Collection' --since 2026-10-01 --prepare
+prepare-collection-update: eligible=88 additions=88 mode=staged
+exit 0
+### --collection 'Hallowed Blight Collection' --since 2026-09-29 --prepare
+prepare-collection-update: eligible=12 additions=10 mode=staged
+exit 0
