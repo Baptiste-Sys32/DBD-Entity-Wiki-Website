@@ -2,6 +2,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 const { writeFileAtomic } = require('./atomic-write');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -30,6 +31,17 @@ const WEB_GUIDES_PATH = path.join(WEB_ROOT, 'guides.js');
 const WEB_GLOSSARY_PATH = path.join(WEB_ROOT, 'glossary.js');
 const WEB_PREMADE_BUILDS_PATH = path.join(WEB_ROOT, 'premade-builds.js');
 const WEB_ACHIEVEMENTS_PATH = path.join(WEB_ROOT, 'achievements.js');
+const WEB_LAZY_DATA_PATH = path.join(WEB_ROOT, 'lazy-data.js');
+const WEB_CHARACTER_COSMETICS_DIR = path.join(WEB_ROOT, 'character-cosmetics');
+
+// What a character page shows. The rest of each entry is only needed by search
+// and the Cosmetics page, which load the whole of cosmetics.js.
+const CHARACTER_COSMETIC_FIELDS = [
+  'id', 'name', 'baseCharacterId', 'baseCharacterName', 'baseCharacterType',
+  'groupKey', 'groupLabel', 'collectionName', 'image', 'status', 'rarity',
+  'outfitLinkMode', 'boundSlots', 'bindSummary', 'isCharacterSwap', 'pieceType',
+  'sourceBucket'
+];
 
 const DATABASE_KEYS = [
   'killers',
@@ -442,7 +454,70 @@ function generateAchievementsModule(achievements) {
   ].join('\n');
 }
 
+// One small file per character, so a character page does not download the
+// cosmetics of every other character.
+function generateCharacterCosmeticsModules(catalog) {
+  const byCharacter = new Map();
+  [...catalog.characterSwaps, ...catalog.fullSets].forEach((entry) => {
+    if (entry.status !== 'ready') return;
+    const slim = {};
+    CHARACTER_COSMETIC_FIELDS.forEach((field) => {
+      const value = entry[field];
+      if (value !== undefined && value !== '' && !(Array.isArray(value) && !value.length)) slim[field] = value;
+    });
+    if (!byCharacter.has(entry.baseCharacterId)) byCharacter.set(entry.baseCharacterId, []);
+    byCharacter.get(entry.baseCharacterId).push(slim);
+  });
+  return new Map([...byCharacter].map(([id, entries]) => [
+    path.join(WEB_CHARACTER_COSMETICS_DIR, `${id}.js`),
+    [
+      '(window.CHARACTER_COSMETICS = window.CHARACTER_COSMETICS || {})',
+      `[${JSON.stringify(id)}] = [\n${entries.map((entry) => JSON.stringify(entry)).join(',\n')}\n];\n`
+    ].join('')
+  ]));
+}
+
+function versionOf(...contents) {
+  const hash = crypto.createHash('sha256');
+  contents.forEach((content) => hash.update(content));
+  return hash.digest('hex').slice(0, 12);
+}
+
+// Loaded with every page: the addresses of the files that are not, and the
+// counts the menus show before those files arrive.
+function generateLazyDataModule({ database, catalog, community, cosmeticsModule, communityModule, characterModules }) {
+  const withCosmetics = new Set([...characterModules.keys()].map((file) => path.basename(file, '.js')));
+  const lazyData = {
+    cosmetics: `cosmetics.js?v=${versionOf(cosmeticsModule)}`,
+    communityContent: `community-content.js?v=${versionOf(communityModule)}`,
+    characterCosmeticsVersion: versionOf(...characterModules.values()),
+    charactersWithoutCosmetics: [...database.killers, ...database.survivors]
+      .map((character) => character.id)
+      .filter((id) => !withCosmetics.has(id)),
+    counts: {
+      cosmetics: catalog.fullSets.length + catalog.characterSwaps.length,
+      communityContent: community.guideVault?.entries?.length || 0
+    }
+  };
+  return [
+    `var LAZY_DATA = ${toJson(lazyData)};`,
+    '',
+    "if (typeof module !== 'undefined' && module.exports) {",
+    '  module.exports = LAZY_DATA;',
+    '}',
+    ''
+  ].join('\n');
+}
+
+function listCharacterCosmeticsFiles() {
+  if (!fs.existsSync(WEB_CHARACTER_COSMETICS_DIR)) return [];
+  return fs.readdirSync(WEB_CHARACTER_COSMETICS_DIR)
+    .filter((name) => name.endsWith('.js'))
+    .map((name) => path.join(WEB_CHARACTER_COSMETICS_DIR, name));
+}
+
 function compareOutput(filePath, nextContent) {
+  if (!fs.existsSync(filePath)) return false;
   const currentContent = fs.readFileSync(filePath, 'utf8');
   return currentContent === nextContent;
 }
@@ -490,6 +565,17 @@ function main() {
   const nextPremadeBuildsModule = generatePremadeBuildsModule(premadeBuilds);
   const nextAchievementsModule = generateAchievementsModule(achievements);
 
+  const characterModules = generateCharacterCosmeticsModules(cosmeticsCatalog);
+  const nextLazyDataModule = generateLazyDataModule({
+    database,
+    catalog: cosmeticsCatalog,
+    community: communityContent,
+    cosmeticsModule: nextCosmeticsModule,
+    communityModule: nextCommunityContentModule,
+    characterModules
+  });
+  const orphanedCharacterFiles = listCharacterCosmeticsFiles().filter((file) => !characterModules.has(file));
+
   if (checkMode) {
     const staleFiles = [];
     if (!compareOutput(WEB_DATABASE_PATH, nextDatabaseModule)) staleFiles.push('web/data.js');
@@ -502,6 +588,11 @@ function main() {
     if (!compareOutput(WEB_GLOSSARY_PATH, nextGlossaryModule)) staleFiles.push('web/glossary.js');
     if (!compareOutput(WEB_PREMADE_BUILDS_PATH, nextPremadeBuildsModule)) staleFiles.push('web/premade-builds.js');
     if (!compareOutput(WEB_ACHIEVEMENTS_PATH, nextAchievementsModule)) staleFiles.push('web/achievements.js');
+    if (!compareOutput(WEB_LAZY_DATA_PATH, nextLazyDataModule)) staleFiles.push('web/lazy-data.js');
+    characterModules.forEach((content, file) => {
+      if (!compareOutput(file, content)) staleFiles.push(path.relative(ROOT, file));
+    });
+    orphanedCharacterFiles.forEach((file) => staleFiles.push(path.relative(ROOT, file)));
 
     if (staleFiles.length) {
       console.error(`build-data: generated output is stale: ${staleFiles.join(', ')}`);
@@ -523,6 +614,12 @@ function main() {
   writeOutput(WEB_GLOSSARY_PATH, nextGlossaryModule);
   writeOutput(WEB_PREMADE_BUILDS_PATH, nextPremadeBuildsModule);
   writeOutput(WEB_ACHIEVEMENTS_PATH, nextAchievementsModule);
+  writeOutput(WEB_LAZY_DATA_PATH, nextLazyDataModule);
+  fs.mkdirSync(WEB_CHARACTER_COSMETICS_DIR, { recursive: true });
+  characterModules.forEach((content, file) => {
+    if (!compareOutput(file, content)) writeOutput(file, content);
+  });
+  orphanedCharacterFiles.forEach((file) => fs.unlinkSync(file));
   require('./build-runtime').buildRuntime();
 }
 

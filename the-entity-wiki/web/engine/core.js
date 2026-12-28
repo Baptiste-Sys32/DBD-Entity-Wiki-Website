@@ -165,12 +165,14 @@
         /* Pages opened on a specific entry scroll to it themselves. */
         if (!top || route.context.targetId || route.context.cosmeticId) return undefined;
         /* Lists can take a few frames to reach their full height. */
-        const deadline = Date.now() + 1500;
+        let deadline = Date.now() + 1500;
         let frame = 0;
         const stop = () => window.cancelAnimationFrame(frame);
         const step = () => {
           const scroller = getScroller();
           if (scroller) scroller.scrollTop = top;
+          /* Data still downloading: the page is not at its full height yet. */
+          if (mainRef.current?.querySelector('[data-lazy-state="loading"]')) deadline = Date.now() + 1500;
           const reached = scroller && Math.abs(scroller.scrollTop - top) < 2;
           if (!reached && Date.now() < deadline) frame = window.requestAnimationFrame(step);
         };
@@ -202,5 +204,60 @@
         go(to, context);
       };
       return <a {...rest} href={buildRouteUrl(to, context)} className={`cx-route ${className}`} onClick={handleClick}>{children}</a>;
+    };
+    /* Large data files load on demand through script tags, which also work from
+       the files bundled in the Android app. Each address is requested once; a
+       failed one can be asked for again. */
+    const lazyScripts = new Map();
+    const loadLazyScript = (src) => {
+      if (!lazyScripts.has(src)) {
+        lazyScripts.set(src, new Promise((resolve, reject) => {
+          const tag = document.createElement('script');
+          tag.src = src;
+          tag.onload = resolve;
+          tag.onerror = () => {
+            tag.remove();
+            lazyScripts.delete(src);
+            reject(new Error(`${src} failed to load`));
+          };
+          document.head.appendChild(tag);
+        }));
+      }
+      return lazyScripts.get(src);
+    };
+    /* read() returns the data once its file has run, or null before that.
+       Nothing is requested until wanted is true. */
+    const useLazyData = (src, read, wanted = true) => {
+      const [attempt, setAttempt] = useState(0);
+      const [settled, setSettled] = useState({ src: null, failed: false });
+      const data = src ? read() : null;
+      const needed = Boolean(src) && wanted && !data;
+      useEffect(() => {
+        if (!needed) return undefined;
+        let cancelled = false;
+        const settle = (failed) => { if (!cancelled) setSettled({ src, failed }); };
+        setSettled({ src: null, failed: false });
+        loadLazyScript(src).then(() => {
+          const missing = !read();
+          if (missing) lazyScripts.delete(src);
+          settle(missing);
+        }, (error) => {
+          console.error('[lazy-data]', error.message);
+          settle(true);
+        });
+        return () => { cancelled = true; };
+      }, [src, needed, attempt]);
+      const retry = useCallback(() => setAttempt((count) => count + 1), []);
+      const failed = needed && settled.failed && settled.src === src;
+      return { data, loading: needed && !failed, failed, retry };
+    };
+    const LazyDataNotice = ({ source, label }) => {
+      if (source.failed) return (
+        <p className="cx-hatnote" role="alert" data-lazy-state="failed">
+          {label} could not load. Check your connection, then <button type="button" className="cx-alink" onClick={source.retry}>try again</button>.
+        </p>
+      );
+      if (source.loading) return <p className="cx-hatnote" role="status" data-lazy-state="loading">Loading {label.toLowerCase()}…</p>;
+      return null;
     };
     const getNoteKey = (type, id) => `${type}:${id}`;

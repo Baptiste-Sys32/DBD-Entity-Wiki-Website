@@ -2450,10 +2450,10 @@ var PERK_SYNERGIES = {
   "Distortion": ["Off the Record", "Iron Will", "Lightweight"],
   "Prove Thyself": ["Resilience", "Spine Chill", "Stake Out"],
   "Resilience": ["Prove Thyself", "This Is Not Happening", "Spine Chill"],
-  "Deja Vu": ["Prove Thyself", "Situational Awareness", "Fast Track"],
+  "Deja Vu": ["Prove Thyself", "Better Together", "Fast Track"],
   "Will To Live": ["Off the Record", "Unbreakable", "Dead Hard"],
   "Off the Record": ["Will To Live", "Dead Hard", "Iron Will"],
-  "Borrowed Time": ["We're Gonna Live Forever", "Guardian", "Desperate Measures"],
+  "Borrowed Time": ["We're Gonna Live Forever", "Babysitter", "Desperate Measures"],
   "A Place For Us": ["We'll make it", "Empathy", "We're Gonna Live Forever"],
   "Five Moves Ahead": ["Windows of Opportunity", "Lithe", "Dance With Me"],
   "Flow State": ["Botany Knowledge", "We'll make it", "A Place For Us"],
@@ -2714,12 +2714,13 @@ var WikiHeader = _ref16 => {
 };
 var SiteFooter = _ref17 => {
   var {
-    currentView
+    currentView,
+    pending = false
   } = _ref17;
   useEffect(() => {
     if (typeof window === 'undefined') return undefined;
     if (!window.matchMedia('(min-width: 768px)').matches) return undefined;
-    if (currentView === 'home') return undefined;
+    if (currentView === 'home' || pending) return undefined;
     var injectedFooter = null;
     var timer = window.setTimeout(() => {
       var root = document.querySelector('[data-smoke-view]');
@@ -2747,7 +2748,7 @@ var SiteFooter = _ref17 => {
       (_injectedFooter = injectedFooter) === null || _injectedFooter === void 0 || _injectedFooter.remove();
       window.clearTimeout(timer);
     };
-  }, [currentView]);
+  }, [currentView, pending]);
   return null;
 };
 var SiteFooterContent = () => {
@@ -2954,13 +2955,13 @@ var Navigation = _ref21 => {
       offerings: DATABASE.offerings.length,
       realms: DATABASE.realms.length,
       maps: DATABASE.maps.length,
-      cosmetics: (COSMETICS_CATALOG.fullSets || []).length + (COSMETICS_CATALOG.characterSwaps || []).length,
+      cosmetics: LAZY_DATA.counts.cosmetics,
       buildLab: storageCount('dbd_builds_v1'),
       matches: storageCount('dbd_matches_v1'),
       favorites: favCount(),
       timeline: typeof TIMELINE_DATA !== 'undefined' && TIMELINE_DATA.releases ? TIMELINE_DATA.releases.length : 0,
       glossary: GLOSSARY.reduce((n, s) => n + s.items.length, 0),
-      communityContent: typeof COMMUNITY_CONTENT !== 'undefined' && COMMUNITY_CONTENT.guideVault && COMMUNITY_CONTENT.guideVault.entries ? COMMUNITY_CONTENT.guideVault.entries.length : 0,
+      communityContent: LAZY_DATA.counts.communityContent,
       gameIcons: typeof GAME_ICONS !== 'undefined' ? GAME_ICONS.length : 0
     };
   }, []);
@@ -3810,6 +3811,8 @@ var HomeView = _ref24 => {
       characterSwaps: [],
       fullSets: []
     },
+    cosmeticsSource,
+    onNeedCosmetics,
     allCharacters = [],
     settings = {}
   } = _ref24;
@@ -3818,6 +3821,9 @@ var HomeView = _ref24 => {
     survivors = []
   } = data || {};
   var [searchTerm, setSearchTerm] = useState(initialSearch);
+  useEffect(() => {
+    if (searchTerm.trim()) onNeedCosmetics === null || onNeedCosmetics === void 0 || onNeedCosmetics();
+  }, [searchTerm]);
   useEffect(() => {
     onSearchChange === null || onSearchChange === void 0 || onSearchChange(searchTerm);
   }, [searchTerm]);
@@ -4451,7 +4457,27 @@ var HomeView = _ref24 => {
       context
     };
   };
-  var searchIndex = useMemo(() => {
+  var indexSearchItem = item => {
+    var nameLower = (item.name || item.term || '').toLowerCase();
+    var descLower = String(item._category === 'Perk' ? getPerkSearchDescription(item) : item.description || item.def || item.power || '').toLowerCase();
+    var descStems = (descLower.match(/[a-z0-9]+/g) || []).map(stemWord);
+    var descPositions = new Map();
+    descStems.forEach((word, index) => {
+      if (!descPositions.has(word)) descPositions.set(word, index);
+    });
+    var aliases = (item.aliases || []).map(alias => alias.toLowerCase());
+    return _objectSpread(_objectSpread({}, item), {}, {
+      _search: {
+        nameLower,
+        descLower,
+        descPositions,
+        aliases,
+        aliasText: aliases.join('\0'),
+        nameWords: nameLower.match(/[a-z0-9]+/g) || [nameLower]
+      }
+    });
+  };
+  var coreSearchIndex = useMemo(() => {
     var allItems = [];
     var isValidEntry = entry => {
       if ((entry.name || '').startsWith('@#')) return false;
@@ -4513,31 +4539,13 @@ var HomeView = _ref24 => {
         displayDate: release.displayDate
       })));
     }
-    searchableCosmetics.forEach(cosmetic => allItems.push(_objectSpread(_objectSpread({}, cosmetic), {}, {
-      _category: 'Cosmetic',
-      description: cosmetic.isCharacterSwap ? "Character swaps outfit for ".concat(cosmetic.baseCharacterName) : "".concat(cosmetic.collectionName || cosmetic.sourceBucket || cosmetic.rarity || 'Cosmetic', " ").concat(cosmetic.pieceType || 'cosmetic', " for ").concat(cosmetic.baseCharacterName).concat(cosmetic.bindSummary ? " (".concat(cosmetic.bindSummary, ")") : '')
-    })));
-    return allItems.map(item => {
-      var nameLower = (item.name || item.term || '').toLowerCase();
-      var descLower = String(item._category === 'Perk' ? getPerkSearchDescription(item) : item.description || item.def || item.power || '').toLowerCase();
-      var descStems = (descLower.match(/[a-z0-9]+/g) || []).map(stemWord);
-      var descPositions = new Map();
-      descStems.forEach((word, index) => {
-        if (!descPositions.has(word)) descPositions.set(word, index);
-      });
-      var aliases = (item.aliases || []).map(alias => alias.toLowerCase());
-      return _objectSpread(_objectSpread({}, item), {}, {
-        _search: {
-          nameLower,
-          descLower,
-          descPositions,
-          aliases,
-          aliasText: aliases.join('\0'),
-          nameWords: nameLower.match(/[a-z0-9]+/g) || [nameLower]
-        }
-      });
-    });
-  }, [data.killers, data.survivors, data.perks, builds, maps, challenges, items, addons, offerings, searchableCosmetics]);
+    return allItems.map(indexSearchItem);
+  }, [data.killers, data.survivors, data.perks, builds, maps, challenges, items, addons, offerings]);
+  var cosmeticSearchIndex = useMemo(() => searchableCosmetics.map(cosmetic => indexSearchItem(_objectSpread(_objectSpread({}, cosmetic), {}, {
+    _category: 'Cosmetic',
+    description: cosmetic.isCharacterSwap ? "Character swaps outfit for ".concat(cosmetic.baseCharacterName) : "".concat(cosmetic.collectionName || cosmetic.sourceBucket || cosmetic.rarity || 'Cosmetic', " ").concat(cosmetic.pieceType || 'cosmetic', " for ").concat(cosmetic.baseCharacterName).concat(cosmetic.bindSummary ? " (".concat(cosmetic.bindSummary, ")") : '')
+  }))), [searchableCosmetics]);
+  var searchIndex = useMemo(() => [...coreSearchIndex, ...cosmeticSearchIndex], [coreSearchIndex, cosmeticSearchIndex]);
   var descriptionVocabulary = useMemo(() => [...new Set(searchIndex.flatMap(item => [...item._search.descPositions.keys()]))], [searchIndex]);
   useEffect(() => {
     if (!deferredSearchTerm.trim() || deferredSearchTerm.trim().toLowerCase().startsWith('random:')) {
@@ -4619,7 +4627,6 @@ var HomeView = _ref24 => {
     setResults(scored.slice(0, 50));
   }, [deferredSearchTerm, searchIndex, descriptionVocabulary, killerLookup, survivorLookup]);
   var visiblePerks = (data === null || data === void 0 ? void 0 : data.perks) || perks || [];
-  var readyCosmeticCount = searchableCosmetics.length;
   return React.createElement("div", _extends({
     ref: pullRef
   }, pullHandlers, {
@@ -4648,6 +4655,7 @@ var HomeView = _ref24 => {
     "aria-label": "Search the wiki",
     placeholder: "Search perks, killers, maps, builds...",
     value: searchTerm,
+    onFocus: () => onNeedCosmetics === null || onNeedCosmetics === void 0 ? void 0 : onNeedCosmetics(),
     onChange: e => setSearchTerm(e.target.value)
   }), searchTerm && React.createElement("button", {
     onClick: () => setSearchTerm(''),
@@ -5085,11 +5093,14 @@ var HomeView = _ref24 => {
     }, React.createElement("p", {
       className: "home-secttl"
     }, GROUP_LABELS[cat] || cat, " \xB7 ", byCat[cat].length), byCat[cat].map(renderItem)));
-  })() : React.createElement("div", {
+  })() : !(cosmeticsSource !== null && cosmeticsSource !== void 0 && cosmeticsSource.loading || cosmeticsSource !== null && cosmeticsSource !== void 0 && cosmeticsSource.failed) && React.createElement("div", {
     className: "text-center mt-12 text-zinc-400"
   }, React.createElement("p", {
     className: "font-medium text-sm"
-  }, "No results found.")), React.createElement(SiteFooterContent, null)) : React.createElement("div", {
+  }, "No results found.")), cosmeticsSource && React.createElement(LazyDataNotice, {
+    source: cosmeticsSource,
+    label: "Cosmetics"
+  }), React.createElement(SiteFooterContent, null)) : React.createElement("div", {
     className: "cx-article"
   }, React.createElement("div", {
     className: "mp-welcome"
@@ -5138,7 +5149,7 @@ var HomeView = _ref24 => {
     to: 'offerings'
   }, {
     label: 'Cosmetics',
-    count: (cosmeticsCatalog.fullSets || []).length + (cosmeticsCatalog.characterSwaps || []).length,
+    count: LAZY_DATA.counts.cosmetics,
     to: 'cosmetics'
   }, {
     label: 'Realms',
@@ -10529,7 +10540,43 @@ var CosmeticCard = _ref41 => {
     }
   }, "Search match")));
 };
-var CosmeticsView = _ref42 => {
+var readCosmeticsCatalog = () => typeof COSMETICS_CATALOG === 'undefined' ? null : COSMETICS_CATALOG;
+var readCommunityContent = () => typeof COMMUNITY_CONTENT === 'undefined' ? null : COMMUNITY_CONTENT;
+var NO_COSMETICS = [];
+var useCharacterCosmetics = (characterId, catalogEntries) => {
+  var listed = !LAZY_DATA.charactersWithoutCosmetics.includes(characterId);
+  var src = listed ? "character-cosmetics/".concat(characterId, ".js?v=").concat(LAZY_DATA.characterCosmeticsVersion) : null;
+  var source = useLazyData(src, () => {
+    var _window$CHARACTER_COS;
+    return (_window$CHARACTER_COS = window.CHARACTER_COSMETICS) === null || _window$CHARACTER_COS === void 0 ? void 0 : _window$CHARACTER_COS[characterId];
+  }, !catalogEntries);
+  var entries = useMemo(() => catalogEntries || normalizeCosmeticsEntries(source.data), [catalogEntries, source.data]);
+  return {
+    entries,
+    source
+  };
+};
+var LazyPage = _ref42 => {
+  var {
+    title,
+    source
+  } = _ref42;
+  return React.createElement("div", {
+    className: "flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar"
+  }, React.createElement(ViewCrumbs, {
+    trail: [{
+      label: 'Main page',
+      to: 'home'
+    }],
+    current: title
+  }), React.createElement("h1", {
+    className: "cx-title"
+  }, title), React.createElement(LazyDataNotice, {
+    source: source,
+    label: title
+  }));
+};
+var CosmeticsView = _ref43 => {
   var {
     cosmeticsCatalog = {
       characterSwaps: [],
@@ -10540,7 +10587,7 @@ var CosmeticsView = _ref42 => {
     fullSetCatalogCount = 0,
     onRefreshFullSetPack = null,
     cosmeticsAssetRevision = 0
-  } = _ref42;
+  } = _ref43;
   var [search, setSearch] = useState('');
   var [roleFilter, setRoleFilter] = useState('Killer');
   var [characterFilter, setCharacterFilter] = useState('__all__');
@@ -10561,8 +10608,8 @@ var CosmeticsView = _ref42 => {
       if (!acc[entry.baseCharacterId]) acc[entry.baseCharacterId] = entry.baseCharacterName;
       return acc;
     }, {});
-    return Object.entries(grouped).map(_ref43 => {
-      var [id, name] = _ref43;
+    return Object.entries(grouped).map(_ref44 => {
+      var [id, name] = _ref44;
       return {
         id,
         name
@@ -10595,8 +10642,8 @@ var CosmeticsView = _ref42 => {
       acc[key].push(entry);
       return acc;
     }, {});
-    return Object.entries(buckets).map(_ref44 => {
-      var [label, entries] = _ref44;
+    return Object.entries(buckets).map(_ref45 => {
+      var [label, entries] = _ref45;
       return {
         label,
         entries: sortCosmeticsByRarity(entries)
@@ -10817,12 +10864,12 @@ var COMMUNITY_LINKS = [{
   url: 'https://dbdguide.com/',
   sourceType: 'guides'
 }];
-var CommunityContentView = _ref45 => {
+var CommunityContentView = _ref46 => {
   var {
     communityContent,
     allPerks = [],
     settings = {}
-  } = _ref45;
+  } = _ref46;
   var [activeTab, setActiveTab] = useState('addons');
   var [addonSearch, setAddonSearch] = useState('');
   var [selectedKillerKey, setSelectedKillerKey] = useState('');
@@ -10922,8 +10969,8 @@ var CommunityContentView = _ref45 => {
       accumulator[categoryLabel].push(entry);
       return accumulator;
     }, {});
-    return Object.entries(grouped).map(_ref46 => {
-      var [categoryLabel, entries] = _ref46;
+    return Object.entries(grouped).map(_ref47 => {
+      var [categoryLabel, entries] = _ref47;
       var ordered = [...entries].sort((a, b) => {
         if (a.dateIso && b.dateIso) return b.dateIso.localeCompare(a.dateIso);
         if (a.dateIso) return -1;
@@ -11487,7 +11534,7 @@ var CommunityContentView = _ref45 => {
     className: "px-3 py-1.5 rounded-xl bg-[var(--panel)] border border-[var(--stroke)] text-[11px] text-zinc-300 hover:text-white transition-colors"
   }, link.label || link.url))))));
 };
-var FavoritesView = _ref47 => {
+var FavoritesView = _ref48 => {
   var {
     settings,
     killers = [],
@@ -11499,7 +11546,7 @@ var FavoritesView = _ref47 => {
     toggleFavorite,
     setView,
     onPerkTap
-  } = _ref47;
+  } = _ref48;
   var [activeTab, setActiveTab] = useState('All');
   var tabs = ['All', 'Killers', 'Survivors', 'Perks', 'Items', 'Addons', 'Offerings'];
   var resolve = (ids, pool) => (ids || []).map(id => pool.find(x => x.id === id)).filter(Boolean);
@@ -11543,13 +11590,13 @@ var FavoritesView = _ref47 => {
         return '#71717a';
     }
   };
-  var FavSection = _ref48 => {
+  var FavSection = _ref49 => {
     var {
       title,
       items: sectionItems,
       columns,
       renderItem
-    } = _ref48;
+    } = _ref49;
     if (sectionItems.length === 0) return null;
     return React.createElement("div", {
       className: "mb-8"
@@ -11580,11 +11627,11 @@ var FavoritesView = _ref47 => {
   }, {
     label: 'Chapter'
   }];
-  var CharRow = _ref49 => {
+  var CharRow = _ref50 => {
     var {
       item,
       category
-    } = _ref49;
+    } = _ref50;
     var rel = releaseByChar.get(item.name);
     return React.createElement("tr", {
       key: item.id,
@@ -11644,10 +11691,10 @@ var FavoritesView = _ref47 => {
   }, {
     label: 'Owner'
   }];
-  var PerkRow = _ref50 => {
+  var PerkRow = _ref51 => {
     var {
       item
-    } = _ref50;
+    } = _ref51;
     return React.createElement("tr", {
       key: item.id,
       onClick: () => onPerkTap && onPerkTap(item),
@@ -11699,12 +11746,12 @@ var FavoritesView = _ref47 => {
     label: 'Rarity'
   }];
   var fmtRaritySm = r => (r || '').replace('veryrare', 'Very Rare').replace('ultrarare', 'Ultra Rare');
-  var SmallRow = _ref51 => {
+  var SmallRow = _ref52 => {
     var {
       item,
       category,
       subtitle
-    } = _ref51;
+    } = _ref52;
     return React.createElement("tr", {
       key: item.id
     }, React.createElement("td", {
@@ -11852,13 +11899,13 @@ var FavoritesView = _ref47 => {
     })
   }))));
 };
-var SettingsToggleRow = _ref52 => {
+var SettingsToggleRow = _ref53 => {
   var {
     checked,
     onChange,
     label,
     description
-  } = _ref52;
+  } = _ref53;
   return React.createElement("button", {
     type: "button",
     role: "switch",
@@ -11888,7 +11935,7 @@ var SettingsToggleRow = _ref52 => {
     className: "mt-1 block text-xs leading-relaxed text-zinc-400"
   }, description)));
 };
-var SettingsView = _ref53 => {
+var SettingsView = _ref54 => {
   var _restorePreview$meta, _restorePreview$meta2, _META$contact, _META$contact2, _META$contact3;
   var {
     settings,
@@ -11898,7 +11945,7 @@ var SettingsView = _ref53 => {
     onDownloadBackup,
     onRestoreBackup,
     isMobile = false
-  } = _ref53;
+  } = _ref54;
   var updateSetting = (field, value) => setSettings(prev => {
     return _objectSpread(_objectSpread({}, prev), {}, {
       [field]: value
@@ -12555,7 +12602,7 @@ var PrestigeCalculatorView = () => {
     className: "text-zinc-500"
   }, "P25/50/75/100"), " Character badge reward tiers"))))))));
 };
-var WikiDialog = _ref54 => {
+var WikiDialog = _ref55 => {
   var {
     title,
     eyebrow,
@@ -12564,7 +12611,7 @@ var WikiDialog = _ref54 => {
     children,
     footer,
     className = ''
-  } = _ref54;
+  } = _ref55;
   var panelRef = useRef(null);
   var closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -12651,11 +12698,11 @@ var WikiDialog = _ref54 => {
     className: "cx-dialog-footer"
   }, footer))), document.body);
 };
-var GameIconsView = _ref55 => {
+var GameIconsView = _ref56 => {
   var {
     theme,
     initialSearch = ''
-  } = _ref55;
+  } = _ref56;
   var scrollRef = useRef(null);
   var [search, setSearch] = useState(initialSearch);
   var [filter, setFilter] = useState('All');
@@ -12912,12 +12959,12 @@ var GameIconsView = _ref55 => {
     className: "cx-sec"
   }, "In the Trial"), React.createElement("p", null, getQuickTip(flashcardIcon)))));
 };
-var FloatingCompareBadge = _ref56 => {
+var FloatingCompareBadge = _ref57 => {
   var {
     count,
     onClick,
     onClear
-  } = _ref56;
+  } = _ref57;
   if (!count) return null;
   return React.createElement("div", {
     className: "cx-compare-bar",
@@ -12940,13 +12987,13 @@ var FloatingCompareBadge = _ref56 => {
     height: 16
   })));
 };
-var MapLayoutModal = _ref57 => {
+var MapLayoutModal = _ref58 => {
   var {
     map,
     onClose,
     noteValue = '',
     onNoteChange
-  } = _ref57;
+  } = _ref58;
   var [currentIndex, setCurrentIndex] = useState(0);
   var [layoutBroken, setLayoutBroken] = useState(false);
   var [zoom, setZoom] = useState(1);
@@ -13065,14 +13112,14 @@ var MapLayoutModal = _ref57 => {
     className: "cx-reference-caption"
   }, "Saved on this device.")))));
 };
-var PerkCompareModal = _ref58 => {
+var PerkCompareModal = _ref59 => {
   var {
     perks,
     onClose,
     onRemove,
     theme,
     settings = {}
-  } = _ref58;
+  } = _ref59;
   if (!(perks !== null && perks !== void 0 && perks.length)) return null;
   return React.createElement(WikiDialog, {
     title: "Compare perks",
@@ -13118,12 +13165,12 @@ var PerkCompareModal = _ref58 => {
     lineClassName: "leading-relaxed"
   })))));
 };
-var WikiTable = _ref59 => {
+var WikiTable = _ref60 => {
   var {
     caption,
     headers,
     rows
-  } = _ref59;
+  } = _ref60;
   return React.createElement("table", {
     className: "cx-wikitable w-full"
   }, caption ? React.createElement("caption", null, caption) : null, headers && headers.length > 0 ? React.createElement("thead", null, React.createElement("tr", null, headers.map((h, i) => React.createElement("th", {
@@ -13139,7 +13186,7 @@ var WikiTable = _ref59 => {
   }, cell))))));
 };
 var normRealmName = v => (v || '').trim().toLowerCase().replace(/^the\s+/, '');
-var CxSection = _ref60 => {
+var CxSection = _ref61 => {
   var {
     id,
     view,
@@ -13147,7 +13194,7 @@ var CxSection = _ref60 => {
     title,
     children,
     collapsible = true
-  } = _ref60;
+  } = _ref61;
   var narrow = useNarrowTier();
   var storeKey = "cx-sec:".concat(view, ":").concat(id);
   var [open, setOpen] = useState(() => {
@@ -13202,7 +13249,7 @@ var CxSection = _ref60 => {
     "aria-hidden": "true"
   }, open ? '▾' : '▸')), open ? children : null);
 };
-var PerkArticleView = _ref61 => {
+var PerkArticleView = _ref62 => {
   var {
     perk,
     perks = [],
@@ -13212,7 +13259,7 @@ var PerkArticleView = _ref61 => {
     onNoteChange,
     settings = {},
     scrollSection = null
-  } = _ref61;
+  } = _ref62;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var ownerChar = useMemo(() => {
@@ -13402,7 +13449,7 @@ var PerkArticleView = _ref61 => {
     className: "cx-sep"
   }, " \xB7 "), t, " Perks")))));
 };
-var ReleaseArticleView = _ref62 => {
+var ReleaseArticleView = _ref63 => {
   var {
     release,
     releases = [],
@@ -13411,7 +13458,7 @@ var ReleaseArticleView = _ref62 => {
     killers = [],
     survivors = [],
     scrollSection = null
-  } = _ref62;
+  } = _ref63;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var norm = v => (v || '').trim().toLowerCase();
@@ -13662,7 +13709,7 @@ var ReleaseArticleView = _ref62 => {
     className: "cx-sep"
   }, " \xB7 "), "Original releases"))));
 };
-var RealmArticleView = _ref63 => {
+var RealmArticleView = _ref64 => {
   var {
     realm,
     maps = [],
@@ -13673,7 +13720,7 @@ var RealmArticleView = _ref63 => {
     noteValue = '',
     onNoteChange,
     scrollSection = null
-  } = _ref63;
+  } = _ref64;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var norm = v => (v || '').trim().toLowerCase();
@@ -14014,7 +14061,7 @@ var guideSourceLabel = url => {
   if (u.includes('deadbydaylight.com') || u.includes('bhvr')) return 'Behaviour';
   return 'Source';
 };
-var CharacterArticleView = _ref64 => {
+var CharacterArticleView = _ref65 => {
   var {
     character,
     roleCount = 0,
@@ -14024,11 +14071,11 @@ var CharacterArticleView = _ref64 => {
     settings = {},
     noteValue = '',
     onNoteChange,
-    cosmeticsByBaseId = {},
+    catalogCosmetics = null,
     allAddons = [],
     cosmeticFocusId = null,
     scrollSection = null
-  } = _ref64;
+  } = _ref65;
   if (!character) return null;
   var isKiller = character.type === 'Killer' || character.power;
   var roleNoun = isKiller ? 'Killer' : 'Survivor';
@@ -14040,7 +14087,11 @@ var CharacterArticleView = _ref64 => {
   var cosmeticsSectionRef = useRef(null);
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
-  var cosmeticsEntries = cosmeticsByBaseId[character.id] || [];
+  var {
+    entries: cosmeticsEntries,
+    source: cosmeticsSource
+  } = useCharacterCosmetics(character.id, catalogCosmetics);
+  var showCosmetics = cosmeticsEntries.length > 0 || cosmeticsSource.loading || cosmeticsSource.failed;
   var focusedCosmeticId = character.cosmeticFocusId || cosmeticFocusId || null;
   var cosmeticSlotGroups = useMemo(() => {
     var RAR = {
@@ -14172,7 +14223,7 @@ var CharacterArticleView = _ref64 => {
     return () => window.clearTimeout(timer);
   }, [scrollSection, character.id]);
   useEffect(() => {
-    if (!focusedCosmeticId || !cosmeticsSectionRef.current) return undefined;
+    if (!focusedCosmeticId || cosmeticsEntries.length === 0 || !cosmeticsSectionRef.current) return undefined;
     var timer = window.setTimeout(() => {
       var _cosmeticsSectionRef$;
       (_cosmeticsSectionRef$ = cosmeticsSectionRef.current) === null || _cosmeticsSectionRef$ === void 0 || _cosmeticsSectionRef$.scrollIntoView({
@@ -14181,7 +14232,7 @@ var CharacterArticleView = _ref64 => {
       });
     }, 140);
     return () => window.clearTimeout(timer);
-  }, [focusedCosmeticId, character.id]);
+  }, [focusedCosmeticId, character.id, cosmeticsEntries]);
   var editedLabel = 'recently';
   try {
     var days = Math.max(0, Math.floor((Date.now() - new Date(META.lastSynced).getTime()) / 86400000));
@@ -14234,7 +14285,7 @@ var CharacterArticleView = _ref64 => {
   }] : []), ...(releaseDesc ? [{
     id: 'chronicle',
     label: 'Chronicle'
-  }] : []), ...(cosmeticsEntries.length > 0 ? [{
+  }] : []), ...(showCosmetics ? [{
     id: 'cosmetics',
     label: 'Cosmetics'
   }] : []), ...(isKiller ? [{
@@ -14462,12 +14513,15 @@ var CharacterArticleView = _ref64 => {
   }, React.createElement("p", null, character.name, " entered the fog on ", React.createElement("b", null, releaseDate), " with ", chapterNumber ? React.createElement("span", null, "CHAPTER ", chapterNumber, ": ") : null, React.createElement(RouteLink, {
     className: "cx-alink",
     to: "timeline"
-  }, releaseChapter), ", ", releaseDesc.charAt(0).toLowerCase() + releaseDesc.slice(1))), cosmeticsEntries.length > 0 && React.createElement(CxSection, {
+  }, releaseChapter), ", ", releaseDesc.charAt(0).toLowerCase() + releaseDesc.slice(1))), showCosmetics && React.createElement(CxSection, {
     id: "cosmetics",
     view: "character",
     setRef: setSectionRef,
     title: "Cosmetics"
-  }, React.createElement("div", {
+  }, React.createElement(LazyDataNotice, {
+    source: cosmeticsSource,
+    label: "Cosmetics"
+  }), React.createElement("div", {
     ref: cosmeticsSectionRef,
     "data-smoke-cosmetics": character.id,
     className: "scroll-mt-24 space-y-6"
@@ -14531,8 +14585,6 @@ var App = () => {
     addons = []
   } = DATABASE;
   var isAndroidNative = useMemo(() => isNativeAndroidPlatform(), []);
-  var cosmeticsCatalog = useMemo(() => normalizeCosmeticsCatalog(typeof COSMETICS_CATALOG === 'undefined' ? {} : COSMETICS_CATALOG), []);
-  var communityContent = useMemo(() => normalizeCommunityContentSnapshot(typeof COMMUNITY_CONTENT === 'undefined' ? {} : COMMUNITY_CONTENT), []);
   var launchContext = useMemo(() => readLaunchContext(), []);
   var initialUiState = useMemo(() => normalizeUiState(loadFromStorage(STORAGE_KEYS.uiState, {})), []);
   var resumeSaved = isAndroidNative && !launchContext.hasRoute;
@@ -14564,6 +14616,13 @@ var App = () => {
   };
   var currentView = route.view;
   var viewContext = route.context;
+  var [searchWantsCosmetics, setSearchWantsCosmetics] = useState(false);
+  var requestCosmetics = useCallback(() => setSearchWantsCosmetics(true), []);
+  var cosmeticsSource = useLazyData(LAZY_DATA.cosmetics, readCosmeticsCatalog, searchWantsCosmetics || currentView === 'cosmetics');
+  var communitySource = useLazyData(LAZY_DATA.communityContent, readCommunityContent, ['communityContent', 'quotes'].includes(currentView));
+  var pagePending = currentView === 'cosmetics' && !cosmeticsSource.data || ['communityContent', 'quotes'].includes(currentView) && !communitySource.data;
+  var cosmeticsCatalog = useMemo(() => normalizeCosmeticsCatalog(cosmeticsSource.data), [cosmeticsSource.data]);
+  var communityContent = useMemo(() => normalizeCommunityContentSnapshot(communitySource.data), [communitySource.data]);
   var scrollSection = route.restored ? null : viewContext.scroll || null;
   var goBack = () => {
     var _window$Capacitor6;
@@ -14781,13 +14840,13 @@ var App = () => {
     if (!(plugin !== null && plugin !== void 0 && plugin.addListener)) return undefined;
     var listenerHandle;
     var setup = function () {
-      var _ref66 = _asyncToGenerator(function* () {
+      var _ref67 = _asyncToGenerator(function* () {
         listenerHandle = yield plugin.addListener('resume', () => {
           refreshCosmeticsFullSetPack();
         });
       });
       return function setup() {
-        return _ref66.apply(this, arguments);
+        return _ref67.apply(this, arguments);
       };
     }();
     setup();
@@ -14861,7 +14920,7 @@ var App = () => {
   useEffect(() => {
     var listenerHandle;
     var setup = function () {
-      var _ref67 = _asyncToGenerator(function* () {
+      var _ref68 = _asyncToGenerator(function* () {
         var _window$Capacitor9;
         if ((_window$Capacitor9 = window.Capacitor) !== null && _window$Capacitor9 !== void 0 && (_window$Capacitor9 = _window$Capacitor9.Plugins) !== null && _window$Capacitor9 !== void 0 && _window$Capacitor9.App) {
           listenerHandle = yield window.Capacitor.Plugins.App.addListener('backButton', () => {
@@ -14870,7 +14929,7 @@ var App = () => {
         }
       });
       return function setup() {
-        return _ref67.apply(this, arguments);
+        return _ref68.apply(this, arguments);
       };
     }();
     setup();
@@ -15085,6 +15144,8 @@ var App = () => {
           addons: visibleAddons,
           offerings: offerings,
           cosmeticsCatalog: cosmeticsCatalogForDisplay,
+          cosmeticsSource: cosmeticsSource,
+          onNeedCosmetics: requestCosmetics,
           allCharacters: [...killers, ...survivors],
           settings: settings
         });
@@ -15112,6 +15173,10 @@ var App = () => {
           isCompactLayout: device.width <= 640
         });
       case 'cosmetics':
+        if (!cosmeticsSource.data) return React.createElement(LazyPage, {
+          title: "Cosmetics",
+          source: cosmeticsSource
+        });
         return React.createElement(CosmeticsView, {
           cosmeticsCatalog: cosmeticsCatalogForDisplay,
           onOpenCosmetic: openCosmeticProfile,
@@ -15182,7 +15247,7 @@ var App = () => {
             onNoteChange: value => {
               if (isKillerView) setEntityNote('killer', article.id, value);
             },
-            cosmeticsByBaseId: cosmeticsByBaseId,
+            catalogCosmetics: cosmeticsSource.data ? cosmeticsByBaseId[article.id] || NO_COSMETICS : null,
             allAddons: addons
           });
         }
@@ -15380,6 +15445,10 @@ var App = () => {
         });
       case 'communityContent':
       case 'quotes':
+        if (!communitySource.data) return React.createElement(LazyPage, {
+          title: "Community Content",
+          source: communitySource
+        });
         return React.createElement(CommunityContentView, {
           communityContent: communityContent,
           allPerks: perks,
@@ -15441,7 +15510,8 @@ var App = () => {
   }, !device.isMobile && React.createElement(WikiHeader, {
     currentView: currentView
   }), React.createElement(SiteFooter, {
-    currentView: currentView
+    currentView: currentView,
+    pending: pagePending
   }), device.isMobile && React.createElement(WebsiteHeader, {
     currentView: currentView,
     onOpenDrawer: () => setDrawerOpen(true),

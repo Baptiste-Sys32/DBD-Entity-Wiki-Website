@@ -29,7 +29,7 @@ function listJsRecursive(dir) {
 
 function readWebBundle() {
   const indexHtml = fs.readFileSync(INDEX_PATH, 'utf8');
-  const extraFiles = [...listJsRecursive(path.join(WEB_ROOT, 'runtime')),  ...['meta', 'changelog', 'guides', 'glossary', 'premade-builds', 'achievements'].map(name => path.join(WEB_ROOT, name + '.js'))];
+  const extraFiles = [...listJsRecursive(path.join(WEB_ROOT, 'runtime')),  ...['lazy-data', 'meta', 'changelog', 'guides', 'glossary', 'premade-builds', 'achievements'].map(name => path.join(WEB_ROOT, name + '.js'))];
   const extraSources = extraFiles.map((full) => ({
     name: path.relative(WEB_ROOT, full).replace(/\\/g, '/'),
     code: fs.readFileSync(full, 'utf8'),
@@ -198,18 +198,42 @@ function auditRequiredFiles(indexHtml, extraSources) {
     if (!fileExists(relPath)) warn(`Missing map layout asset referenced in web/index.html: ${relPath}`);
   });
 
-  if (!/<script\s+src=["']cosmetics\.js(?:\?v=[^"']+)?["'][^>]*><\/script>/.test(indexHtml)) {
-    fail('web/index.html does not load web/cosmetics.js.');
-  }
-
-  if (!/<script\s+src=["']community-content\.js(?:\?v=[^"']+)?["'][^>]*><\/script>/.test(indexHtml)) {
-    fail('web/index.html does not load web/community-content.js.');
-  }
+  // These load on demand. A script tag would put them back in every visit.
+  ['cosmetics.js', 'community-content.js', 'character-cosmetics/'].forEach((name) => {
+    if (new RegExp(`<script[^>]*src=["'](\\./)?${name.replace('.', '\\.')}`).test(indexHtml)) {
+      fail(`web/index.html loads web/${name} with every page; it should load on demand.`);
+    }
+  });
 
   extraSources.forEach(({ name }) => {
     const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if (!new RegExp(`<script[^>]*src=["'](\\./)?${escaped}(\\?v=[^"']+)?["']`).test(indexHtml)) {
       fail(`web/index.html does not load web/${name} (engine/game bundle file).`);
+    }
+  });
+}
+
+// Every address the app requests on demand must exist in the bundle.
+function auditLazyData(db) {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(WEB_ROOT, 'lazy-data.js'), 'utf8'), sandbox);
+  const lazyData = sandbox.LAZY_DATA;
+  ['cosmetics', 'communityContent'].forEach((key) => {
+    const file = String(lazyData[key] || '').split('?')[0];
+    if (!file || !fs.existsSync(path.join(WEB_ROOT, file))) fail(`LAZY_DATA.${key} points to a missing file: ${file || '(none)'}`);
+  });
+  const without = new Set(lazyData.charactersWithoutCosmetics);
+  [...db.killers, ...db.survivors].filter((character) => !without.has(character.id)).forEach((character) => {
+    const file = path.join(WEB_ROOT, 'character-cosmetics', `${character.id}.js`);
+    if (!fs.existsSync(file)) {
+      fail(`Cosmetics file is missing for "${character.name}": ${path.relative(ROOT, file)}`);
+      return;
+    }
+    vm.runInContext(fs.readFileSync(file, 'utf8'), sandbox);
+    const entries = sandbox.window.CHARACTER_COSMETICS?.[character.id];
+    if (!Array.isArray(entries) || !entries.length || entries.some((entry) => entry.baseCharacterId !== character.id)) {
+      fail(`Cosmetics file for "${character.name}" does not hold that character's cosmetics.`);
     }
   });
 }
@@ -361,6 +385,7 @@ function main() {
   auditAndroidManifest();
   auditRoutes(bundleText);
   auditRequiredFiles(indexHtml, extraSources);
+  auditLazyData(database);
   auditDatabaseImages(database);
   auditCosmetics(database, cosmeticsCatalog);
   if (!communityContent || typeof communityContent !== 'object') {
