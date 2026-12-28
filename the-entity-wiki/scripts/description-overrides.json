@@ -1,7 +1,7 @@
 [
   {
     "id": "0ef07304-9160-4bf8-8445-14d7350764c2",
-    "description": "When the Trial starts: - 4 random Hooks become Scourge Hooks. - The Basement Hooks become Scourge Hooks. While you are at least 24m away from a Survivor on a Scourge Hook, any Generator that isn't being repaired regresses at 200% speed. When the Survivor is no longer hooked this effect ends in 20/25/30s.",
+    "description": "When the Trial starts:\n- 4 random Hooks become Scourge Hooks.\n- The Basement Hooks become Scourge Hooks.\n\nWhile you are at least 24m away from a Survivor on a Scourge Hook, any Generator that isn't being repaired regresses at 200% speed.\n\nWhen the Survivor is no longer hooked this effect ends in 20/25/30s.",
     "source": {
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
       "channel": "live",
@@ -10,7 +10,7 @@
   },
   {
     "id": "40743bbd-e2cc-4d8e-b03b-8df64d00f3fd",
-    "description": "While within 28/26/24m of a Survivor, you randomly hear whispers. While more than 28/26/24m away from a Survivor, gain 7% Haste.",
+    "description": "While within 28/26/24m of a Survivor, you randomly hear whispers.\n\nWhile more than 28/26/24m away from a Survivor, gain 7% Haste.",
     "source": {
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
       "channel": "live",
@@ -19,7 +19,7 @@
   },
   {
     "id": "409cc60f-238b-4d81-9fb2-3c4ab78911fc",
-    "description": "Other Survivors unhook you 65/70/75% faster. Whenever you are unhooked, you gain 7% more Haste.",
+    "description": "Other Survivors unhook you 65/70/75% faster.\n\nWhenever you are unhooked, you gain 7% more Haste.",
     "source": {
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
       "channel": "live",
@@ -28,7 +28,7 @@
   },
   {
     "id": "5594e410-b903-44d7-b949-477d34f6b2a7",
-    "description": "The first time you hook each Survivor, you earn 1 Token. For each Token: - Gain 4% Haste while carrying a Survivor. - Hook Survivors 4% faster. When you have 4 Tokens, all Survivors: - Scream. - Gain Exposed for 60/65/70s.",
+    "description": "The first time you hook each Survivor, you earn 1 Token. For each Token:\n- Gain 4% Haste while carrying a Survivor.\n- Hook Survivors 4% faster.\n\nWhen you have 4 Tokens, all Survivors:\n- Scream.\n- Gain Exposed for 60/65/70s.",
     "source": {
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
       "channel": "live",
@@ -37,7 +37,7 @@
   },
   {
     "id": "901abd9c-9b05-40e7-8f70-c2150f24c844",
-    "description": "When the trial starts, and after a Generator is completed, you earn 1 Token, up to 5. When the Killer gets within 20m of you, spend 1 Token. Then, for the next 13/14/15s: - You see the Auras of Pallets and Windows within 32m. - You see the Auras of other Survivors. - You see the Killer's Aura.",
+    "description": "When the trial starts, and after a Generator is completed, you earn 1 Token, up to 5.\n\nWhen the Killer gets within 20m of you, spend 1 Token. Then, for the next 13/14/15s:\n- You see the Auras of Pallets and Windows within 32m.\n- You see the Auras of other Survivors.\n- You see the Killer's Aura.",
     "source": {
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
       "channel": "live",
@@ -46,7 +46,7 @@
   },
   {
     "id": "aaef5753-3c84-4704-bab8-c0acf50f6d72",
-    "description": "You basic-vault Windows 15% faster. Your successful basic-attack cooldown is 13/14/15% shorter. Whenever you are blinded or Pallet-stunned the duration is 15% longer.",
+    "description": "You basic-vault Windows 15% faster.\n\nYour successful basic-attack cooldown is 13/14/15% shorter.\n\nWhenever you are blinded or Pallet-stunned the duration is 15% longer.",
     "source": {
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
       "channel": "live",
@@ -55,7 +55,7 @@
   },
   {
     "id": "d03e92ab-1e88-4331-9f48-1074344c2483",
-    "description": "You do not scare Crows or scream. You bless and cleanse Totems, and unlock Chests silently, and 23/24/25% faster.",
+    "description": "You do not scare Crows or scream.\n\nYou bless and cleanse Totems, and unlock Chests silently, and 23/24/25% faster.",
     "source": {
       "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110447019",
       "channel": "live",
@@ -64,7 +64,7 @@
   },
   {
     "id": "s55p03-best-gift-ever",
-    "description": "At the start of the trial, you earn 4/5/6 Tokens. The first time you drop an Item of each type, spend 1 Token, then the dropped item is consumed. Then, based on the item's type: - Flashlight: Whenever you pallet-stun the Killer, they are also blinded for 2s. - Fog Vial: Whenever you fast-vault, for 5s, your Scratch Marks disappear 50% faster. - Key: You gain +1 rummage on each chest. - Map: Auras you see for a duration last +1s. - Medkit: While healing another Survivor, you also gain healing progress at 25% speed. - Toolbox: You see the Auras of the 3 Generators closest to each other.",
+    "description": "At the start of the trial, you earn 4/5/6 Tokens.\n\nThe first time you drop an Item of each type, spend 1 Token, then the dropped item is consumed. Then, based on the item's type:\n- Flashlight: Whenever you pallet-stun the Killer, they are also blinded for 2s.\n- Fog Vial: Whenever you fast-vault, for 5s, your Scratch Marks disappear 50% faster.\n- Key: You gain +1 rummage on each chest.\n- Map: Auras you see for a duration last +1s.\n- Medkit: While healing another Survivor, you also gain healing progress at 25% speed.\n- Toolbox: You see the Auras of the 3 Generators closest to each other.",
     "source": {
       "url": "https://support.deadbydaylight.com/hc/en-us/articles/56077446887060-10-3-1-Patch-Notes",
       "channel": "live",
