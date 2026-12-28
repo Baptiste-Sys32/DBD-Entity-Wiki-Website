@@ -244,6 +244,39 @@ var DEFAULT_SETTINGS = {
   favoriteAddons: [],
   favoriteOfferings: []
 };
+var SEARCH_NICKNAMES = Object.assign(Object.create(null), {
+  'noed': 'Hex: No One Escapes Death',
+  'ds': 'Will To Live',
+  'dh': 'Dead Hard',
+  'bt': 'Borrowed Time',
+  'sb': 'Sprint Burst',
+  'adren': 'Adrenaline',
+  'ub': 'Unbreakable',
+  'prove': 'Prove Thyself',
+  'pop': 'Pop Goes the Weasel',
+  'pain res': 'Scourge Hook: Pain Resonance',
+  'corrupt': 'Corrupt Intervention',
+  'bbq': 'Barbecue & Chili',
+  'bnp': 'Brand New Part',
+  'ph': 'The Executioner',
+  'dorito head': 'The Executioner',
+  'mikey': 'The Shape',
+  'sm': 'The Skull Merchant',
+  'whiskers': 'The Mastermind',
+  'nemmy': 'The Nemesis',
+  'nemo': 'The Nemesis',
+  'oreo': 'The Onry\u014d',
+  'booba': 'The Cannibal'
+});
+var SEARCH_WORD_FORMS = Object.assign(Object.create(null), {
+  'exhaustion': 'exhaust',
+  'gen': 'generator',
+  'gens': 'generator',
+  'regression': 'regress',
+  'haemorrhage': 'hemorrhag',
+  'instadown': 'expos',
+  'oneshot': 'expos'
+});
 var RARITY_ALIASES = {
   'iri': 'iridescent',
   'iridescent': 'iridescent',
@@ -302,7 +335,59 @@ var formatRarity = rarity => {
       return r.charAt(0).toUpperCase() + r.slice(1);
   }
 };
-var ARTICLE_VIEWS = ['killer', 'survivor', 'realm', 'release', 'perk'];
+var ARTICLE_VIEWS = ['killer', 'survivor', 'realm', 'map', 'release', 'perk'];
+var normMapName = value => String(value || '').toLowerCase().replace(/\u2019/g, "'").replace(/theatre/g, 'theater').replace(/^the\s+/, '').trim();
+var mapMatchesReleaseEntry = (mapName, entryName) => {
+  var name = normMapName(mapName);
+  var entry = normMapName(entryName);
+  return Boolean(entry) && (name === entry || name.startsWith("".concat(entry, " ")));
+};
+var buildMapCatalog = function buildMapCatalog(_ref) {
+  var {
+    maps = [],
+    realms = []
+  } = _ref;
+  var releases = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : [];
+  var mapsById = new Map(maps.map(map => [map.id, map]));
+  var articles = [];
+  var byId = new Map();
+  realms.forEach(realm => {
+    var inRealm = new Map();
+    (realm.maps || []).forEach(id => {
+      var map = mapsById.get(id);
+      if (!map) return;
+      var key = normMapName(map.name);
+      if (!inRealm.has(key)) inRealm.set(key, {
+        id,
+        map,
+        realm,
+        ids: [],
+        releases: [],
+        siblings: []
+      });
+      inRealm.get(key).ids.push(id);
+      byId.set(id, inRealm.get(key));
+    });
+    var group = [...inRealm.values()];
+    group.forEach(article => {
+      article.siblings = group.filter(other => other !== article);
+      releases.forEach(release => {
+        var entry = (release.maps || []).find(item => mapMatchesReleaseEntry(article.map.name, item.name));
+        if (!entry) return;
+        var grouped = normMapName(entry.name) !== normMapName(article.map.name);
+        article.releases.push({
+          release,
+          releasedAs: grouped ? entry.name : ''
+        });
+      });
+    });
+    articles.push(...group);
+  });
+  return {
+    articles,
+    byId
+  };
+};
 var resolveCharacterView = entity => entity && (entity.type === 'Killer' || entity.power) ? 'killer' : 'survivor';
 var SEO_SUFFIX = " - The Entity's Wiki";
 var SEO_DEFAULT_TITLE = "The Entity's Wiki - Dead by Daylight Database";

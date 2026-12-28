@@ -7,6 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { canonicalMaps } = require('./map-contracts');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATABASE_PATH = path.join(ROOT, 'content', 'database.json');
@@ -62,6 +63,7 @@ function main() {
     ['survivor', database.survivors],
     ['perk', database.perks],
     ['realm', database.realms],
+    ['map', canonicalMaps(database)],
   ];
   articles.forEach(([view, entries]) => {
     (entries || []).forEach((entry) => {

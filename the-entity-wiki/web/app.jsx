@@ -9,6 +9,16 @@
       }
       return words.map(w => w[0]).join('').toUpperCase();
     };
+    // Lowercase, straight quotes and no accents, so typed text meets catalog text.
+    const normalizeSearchText = (text) => String(text || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
+    const compactSearchText = (text) => text.replace(/[^a-z0-9]+/g, '');
+    // "Hex: No One Escapes Death" -> "noed"
+    const getPerkInitials = (name) => (normalizeSearchText(name)
+      .replace(/^(hex|boon|scourge hook|teamwork|invocation):\s*/, '').replace(/'/g, '').match(/[a-z0-9]+/g) || [])
+      .map(word => word[0]).join('');
+    const perkMatchesNickname = (perk, query) => query.length > 1 && (SEARCH_NICKNAMES[query] === perk.name
+      || [perk.name].concat(perk.aliases || []).some(name => getPerkInitials(name) === query));
     const perkMatchesName = (perk, name) => {
       if (!perk || !name) return false;
       const target = String(name).toLowerCase();
@@ -1568,6 +1578,21 @@
     /* Moved to ./engine/articles.js (wiki engine bundle, loaded above). */
     /* Moved to ./engine/articles.js (wiki engine bundle, loaded above). */
     /* Moved to ./games/dbd/config.js (DBD adapter, loaded above). */
+    /* One entry per map page, looked up by any of that map's IDs. */
+    let mapCatalog = null;
+    const getMapCatalog = () => {
+      if (!mapCatalog) mapCatalog = buildMapCatalog(DATABASE, TIMELINE_DATA.releases);
+      return mapCatalog;
+    };
+    const getMapArticle = (id) => getMapCatalog().byId.get(id) || null;
+    /* Chronicle entries can cover several maps, such as Badham Preschool I to V. */
+    const ReleaseMapLinks = ({ entry }) => {
+      const found = getMapCatalog().articles.filter(article => mapMatchesReleaseEntry(article.map.name, entry.name));
+      if (found.length === 0) return <span className="font-semibold">{entry.name}</span>;
+      return found.map((article, idx) => (
+        <span key={article.id}>{idx > 0 && ', '}<RouteLink className="cx-alink font-semibold" to="map" context={{ id: article.id }}>{found.length === 1 ? entry.name : article.map.name}</RouteLink></span>
+      ));
+    };
     const MAP_LAYOUTS = {
       "Coal Tower": [
         { path: "map_layouts_hens/coal_tower.webp", label: "Variation I" },
@@ -1599,7 +1624,7 @@
       "Rotten Fields": [{ path: "map_layouts_hens/rotten_fields.webp", label: "" }],
       "The Thompson House": [{ path: "map_layouts_hens/the_thompson_house.webp", label: "" }],
       "Torment Creek": [{ path: "map_layouts_hens/torment_creek.webp", label: "" }],
-      "Disturbed Ward": [{ path: "map_layouts_hens/disturbed_ward.webp", label: "" }],
+      "Disturbed Ward": [{ path: "map_layouts_hens/disturbed_ward-203ad841a2a0.webp", label: "" }],
       "Father Campbell's Chapel": [{ path: "map_layouts_hens/father_campbells_chapel.webp", label: "" }],
       "Grim Pantry": [{ path: "map_layouts_hens/grim_pantry.webp", label: "" }],
       "The Pale Rose": [{ path: "map_layouts_hens/pale_rose.webp", label: "" }],
@@ -1646,8 +1671,9 @@
       "Toba Landing": [{ path: "map_layouts_hens/toba_landing.webp", label: "" }],
       "Nostromo Wreckage": [{ path: "map_layouts_hens/nostromo_wreckage.webp", label: "" }],
       "Forgotten Ruins": [{ path: "map_layouts_hens/forgotten_ruins.webp", label: "" }],
-      "Freddy Fazbear's Pizza": [{ path: "map_layouts_hens/freddy_fazbears_pizza.webp", label: "" }],
-      "Fallen Refuge": [{ path: "map_layouts_hens/fallen_refuge.webp", label: "" }],
+      "Freddy Fazbear's Pizza": [{ path: "map_layouts_hens/freddy_fazbears_pizza-af34049cbfbf.webp", label: "" }],
+      "Fallen Refuge": [{ path: "map_layouts_hens/fallen_refuge-04f32187c69a.webp", label: "" }],
+      "Hartshorne Mall": [{ path: "map_layouts_hens/hartshorne_mall-dd4b700f0129.webp", label: "" }],
       "Dead Sands": [{ path: "map_layouts_hens/dead_sands.webp", label: "" }],
       "The Underground Complex": [{ path: "map_layouts_hens/the_underground_complex.webp", label: "" }],
       "Trickster's Delusion": [{ path: "map_layouts_hens/tricksters_delusion.webp", label: "" }]
@@ -3123,6 +3149,7 @@
       // Rarity aliases: maps common DBD slang to internal rarity values
     /* Moved to ./games/dbd/config.js (DBD adapter, loaded above). */
       const rarityAliases = Object.assign(Object.create(null), RARITY_ALIASES);
+      const SEARCH_CATEGORY_ORDER = ['Killer', 'Survivor', 'Perk', 'Item', 'Addon', 'Offering', 'Map', 'Build', 'Challenge', 'Glossary', 'GameIcon', 'Chapter'];
       const IRIDESCENT_RARITIES = ['ultrarare', 'visceral'];
 
       // Category trigger words
@@ -3157,7 +3184,8 @@
       // Player slang → canonical description words (keys are stems; see stemWord).
       // Lets sentence queries like "perks that help heal" or "slow down generators" land.
       const MECHANIC_SYNONYMS = Object.assign(Object.create(null), {
-        'gen': ['generator'],
+        'generator': ['generator'],
+        'expos': ['expos'],
         'heal': ['heal', 'recover', 'mend'],
         'mend': ['mend', 'heal'],
         'recover': ['recover', 'heal'],
@@ -3191,7 +3219,7 @@
         'stealth': ['undetectabl', 'sneak'],
         'collaps': ['collaps'],
         'endgam': ['endgam', 'collaps'],
-        'regression': ['regression', 'kick'],
+        'regress': ['regress', 'kick'],
         'repair': ['repair'],
         'runn': ['run'],
         'stunn': ['stun'],
@@ -3209,6 +3237,7 @@
       // Applied to BOTH query tokens and description words, so both sides always agree.
       const stemWord = (w) => {
         if (!w || w.length <= 2) return w;
+        if (SEARCH_WORD_FORMS[w]) return SEARCH_WORD_FORMS[w];
         if (w.endsWith('ies') && w.length > 5) return w.slice(0, -3) + 'y';
         if (w.endsWith('ness') && w.length > 7) return w.slice(0, -4);
         if (w.endsWith('ing') && w.length > 6) {
@@ -3274,12 +3303,12 @@
       const buildKillerLookup = () => {
         const lookup = Object.create(null);
         (data.killers || []).forEach(k => {
-          const name = k.name.toLowerCase();
+          const name = normalizeSearchText(k.name);
           const shortName = name.replace(/^the\s+/, '');
           lookup[name] = k.name;
           lookup[shortName] = k.name;
           if (k.realName) {
-            const realLower = k.realName.toLowerCase();
+            const realLower = normalizeSearchText(k.realName);
             lookup[realLower] = k.name;
             // Also first name only (e.g., "sally" for "Sally Smithson")
             const firstName = realLower.split(' ')[0];
@@ -3293,62 +3322,33 @@
       const buildSurvivorLookup = () => {
         const lookup = Object.create(null);
         (data.survivors || []).forEach(s => {
-          const name = s.name.toLowerCase();
+          const name = normalizeSearchText(s.name);
           lookup[name] = s.name;
           const firstName = name.split(' ')[0];
           if (firstName.length > 2) lookup[firstName] = s.name;
+          const nickname = name.match(/"(.+)"/)?.[1];
+          if (nickname) lookup[nickname] = s.name;
         });
         return lookup;
       };
 
       const killerLookup = useMemo(() => buildKillerLookup(), [data.killers]);
+      // Nicknames count only when typed exactly, so they add no typo matches.
+      const killerNames = useMemo(() => {
+        const lookup = Object.create(null);
+        (data.killers || []).forEach(k => {
+          (WORLDLE_METADATA.aliases?.[k.name] || []).forEach(alias => { lookup[normalizeSearchText(alias)] = k.name; });
+        });
+        Object.entries(SEARCH_NICKNAMES).forEach(([nickname, name]) => {
+          if ((data.killers || []).some(k => k.name === name)) lookup[nickname] = name;
+        });
+        return Object.assign(lookup, killerLookup);
+      }, [data.killers, killerLookup]);
       const survivorLookup = useMemo(() => buildSurvivorLookup(), [data.survivors]);
 
-      // Score a single item against parsed search context
-      const scoreItem = (item, tokens, context) => {
+      // Points for passing the query's rarity, category, item type and role filters
+      const scoreFilters = (item, context) => {
         let score = 0;
-        const { nameLower, descLower, descPositions, nameWords } = item._search;
-
-        // ── Exact full-query substring match in name (classic search behavior) ──
-        const fullQuery = context.fullQuery;
-        if (fullQuery) {
-          if (nameLower === fullQuery) score += 100;
-          else if (nameLower.includes(fullQuery)) score += 50;
-        }
-
-        // ── Per-token name matching (exact + typo-tolerant fuzzy fallback) ──
-        let exactHits = 0;
-        let fuzzyHits = 0;
-        for (const t of tokens) {
-          if (nameLower.includes(t)) { exactHits++; continue; }
-          if (context.fuzzyNameTokens.has(t)) {
-            const max = t.length >= 7 ? 2 : 1;
-            let matches = context.fuzzyNameMatches.get(t);
-            if (!matches) { matches = new Map(); context.fuzzyNameMatches.set(t, matches); }
-            if (nameWords.some(word => {
-              if (t.length <= 5 && word.length < t.length) return false;
-              if (!matches.has(word)) matches.set(word, editDistance(t, word, max) <= max);
-              return matches.get(word);
-            })) fuzzyHits++;
-          }
-        }
-        const nameTokenHits = exactHits + fuzzyHits;
-        if (nameTokenHits > 0) score += exactHits * 8 + fuzzyHits * 5;
-        if (tokens.length > 0 && nameTokenHits === tokens.length) score += 15; // all tokens in name
-
-        // ── Killer name match (naming the exact character is top intent) ──
-        if (context.killerName) {
-          if (item.killerName === context.killerName) score += 20;
-          if (item.owner === context.killerName) score += 20;
-          if ((item.name || '') === context.killerName) score += 50;
-        }
-
-        // ── Survivor name match (naming the exact character is top intent) ──
-        if (context.survivorName) {
-          if (item.owner === context.survivorName) score += 20;
-          if ((item.name || '') === context.survivorName) score += 50;
-        }
-
         // ── Rarity match ──
         if (context.rarity) {
           const itemRarity = (item.rarity || '').toLowerCase();
@@ -3372,6 +3372,65 @@
           const itemRole = (item.role || item.type || '').toLowerCase();
           if (itemRole === context.role) score += 5;
         }
+        return score;
+      };
+
+      // Score a single item against parsed search context
+      const scoreItem = (item, tokens, context) => {
+        let score = 0;
+        const { nameLower, descLower, descPositions, nameWords, nameCompact } = item._search;
+
+        // ── Exact full-query substring match in name (classic search behavior) ──
+        const fullQuery = context.fullQuery;
+        if (fullQuery) {
+          if (nameLower === fullQuery) score += 100;
+          else if (nameLower.includes(fullQuery)) score += 50;
+          else if (nameCompact === context.compactQuery) score += 100;
+        }
+
+        // ── Nicknames: a listed one outranks its glossary entry, plain initials do not ──
+        if (context.nicknameQuery.length > 1) {
+          if (SEARCH_NICKNAMES[context.nicknameQuery] === item.name) score += 140;
+          else if (item._category === 'Perk' && item._search.initials.includes(context.nicknameQuery)) score += 60;
+          else if (tokens.some(token => SEARCH_NICKNAMES[token] === item.name)) score += 40;
+        }
+
+        // ── Per-token name matching (exact + typo-tolerant fuzzy fallback) ──
+        let exactHits = 0;
+        let fuzzyHits = 0;
+        for (const t of tokens) {
+          if (nameLower.includes(t)) { exactHits++; continue; }
+          if (context.fuzzyNameTokens.has(t)) {
+            const max = t.length >= 7 ? 2 : 1;
+            let matches = context.fuzzyNameMatches.get(t);
+            if (!matches) { matches = new Map(); context.fuzzyNameMatches.set(t, matches); }
+            if (nameWords.some(word => {
+              if (t.length <= 5 && word.length < t.length + (t.length === 3 ? 1 : 0)) return false;
+              if (!matches.has(word)) matches.set(word, editDistance(t, word, max) <= max);
+              return matches.get(word);
+            })) fuzzyHits++;
+          }
+        }
+        const nameTokenHits = exactHits + fuzzyHits;
+        if (nameTokenHits > 0) score += exactHits * 8 + fuzzyHits * 5;
+        if (tokens.length > 0 && nameTokenHits === tokens.length) score += 15; // all tokens in name
+
+        // ── Killer name match (naming the exact character is top intent) ──
+        if (context.killerName) {
+          if (item.killerName === context.killerName) score += 20;
+          if (item.owner === context.killerName) score += 20;
+          if (item.baseCharacterName === context.killerName) score += 20;
+          if ((item.name || '') === context.killerName) score += 50;
+        }
+
+        // ── Survivor name match (naming the exact character is top intent) ──
+        if (context.survivorName) {
+          if (item.owner === context.survivorName) score += 20;
+          if (item.baseCharacterName === context.survivorName) score += 20;
+          if ((item.name || '') === context.survivorName) score += 50;
+        }
+
+        score += scoreFilters(item, context);
 
         // ── Alias match (perks, cosmetics): exact alias === full query is strong,
         // a substring mention is weak. Counted once - some entries carry 7+
@@ -3458,7 +3517,7 @@
       // Parse the search query into structured context
       const parseSmartQuery = (rawQuery) => {
         // Strip edge punctuation so "repair?", "(hex)" and '"ruin"' match cleanly
-        const tokens = rawQuery.toLowerCase().split(/\s+/).map(t => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(t => t.length > 0);
+        const tokens = rawQuery.split(/\s+/).map(t => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(t => t.length > 0);
         const meaningfulTokens = tokens.filter(t => !STOP_WORDS.has(t) && t.length > 1);
 
         const context = {
@@ -3484,7 +3543,7 @@
           const next = meaningfulTokens[i + 1];
           if (!next) continue;
           const pair = meaningfulTokens.slice(i + 1, i + 3).join(' ');
-          const raw = rarityAliases[pair] || killerLookup[pair] || survivorLookup[pair] ? pair : next;
+          const raw = rarityAliases[pair] || killerNames[pair] || survivorLookup[pair] ? pair : next;
           raw.split(' ').forEach(part => usedTokens.add(part));
           context.excluded.push({ raw, stem: stemWord(raw), rarity: rarityAliases[raw] || null });
         }
@@ -3496,8 +3555,8 @@
           const twoWord = i + 1 < meaningfulTokens.length ? t + ' ' + meaningfulTokens[i + 1] : null;
 
           // Check two-word combos first
-          if (twoWord && killerLookup[twoWord]) {
-            context.killerName = killerLookup[twoWord];
+          if (twoWord && killerNames[twoWord]) {
+            context.killerName = killerNames[twoWord];
             usedTokens.add(t);
             usedTokens.add(meaningfulTokens[i + 1]);
             continue;
@@ -3544,7 +3603,7 @@
 
           // Killer name (exact, then typo-tolerant fuzzy fallback)
           if (!context.killerName) {
-            const exact = killerLookup[t];
+            const exact = killerNames[t];
             const fuzzy = !exact && !mechanicStems.has(stemWord(t)) && t.length >= 4 ? fuzzyLookup(t, killerLookup) : null;
             if (exact || fuzzy) {
               context.killerName = exact || fuzzy;
@@ -3586,13 +3645,14 @@
       };
 
       const indexSearchItem = item => {
-        const nameLower = (item.name || item.term || '').toLowerCase();
-        const descLower = String(item._category === 'Perk' ? getPerkSearchDescription(item) : (item.description || item.def || item.power || '')).toLowerCase();
+        const nameLower = normalizeSearchText(item.name || item.term);
+        const descLower = normalizeSearchText(item._category === 'Perk' ? getPerkSearchDescription(item) : (item.description || item.def || item.power));
         const descStems = (descLower.match(/[a-z0-9]+/g) || []).map(stemWord);
         const descPositions = new Map();
         descStems.forEach((word, index) => { if (!descPositions.has(word)) descPositions.set(word, index); });
-        const aliases = (item.aliases || []).map(alias => alias.toLowerCase());
-        return { ...item, _search: { nameLower, descLower, descPositions, aliases, aliasText: aliases.join('\0'), nameWords: nameLower.match(/[a-z0-9]+/g) || [nameLower] } };
+        const aliases = (item.aliases || []).map(normalizeSearchText);
+          const initials = item._category === 'Perk' ? [item.name].concat(item.aliases || []).map(getPerkInitials) : [];
+        return { ...item, _search: { nameLower, descLower, descPositions, aliases, aliasText: aliases.join('\0'), initials, nameCompact: compactSearchText(nameLower), nameWords: nameLower.match(/[a-z0-9]+/g) || [nameLower] } };
       };
       const coreSearchIndex = useMemo(() => {
         // ── Build flat list of all searchable items ──
@@ -3615,7 +3675,7 @@
           data.perks.forEach(p => allItems.push({ ...p, _category: 'Perk' }));
         }
         builds.forEach(b => allItems.push({ ...b, _category: 'Build' }));
-        maps.forEach(m => allItems.push({ ...m, _category: 'Map' }));
+        maps.filter(m => getMapArticle(m.id)?.id === m.id).forEach(m => allItems.push({ ...m, _category: 'Map' }));
         (challenges || []).forEach(ch => allItems.push({ ...ch, _category: 'Challenge' }));
         // Only list entries the Items & Addons page can open.
         items.filter(isValidEntry).filter(isListedItem).forEach(i => allItems.push({ ...i, _category: 'Item' }));
@@ -3670,23 +3730,28 @@
         const categoryByPrefix = { killers: 'Killer', survivors: 'Survivor', perks: 'Perk', builds: 'Build', maps: 'Map', items: 'Item', addons: 'Addon', offerings: 'Offering', glossary: 'Glossary', icons: 'GameIcon', challenges: 'Challenge', chapter: 'Chapter', legendary: 'Cosmetic', cosmetics: 'Cosmetic' };
 
         // ── Smart score every item ──
-        const queryText = (filter ? term : deferredSearchTerm).trim().toLowerCase();
+        const queryText = normalizeSearchText(filter ? term : deferredSearchTerm).trim();
         let { tokens, context } = parseSmartQuery(queryText);
         // Within a scoped content search, killer/survivor describe role.
         if (filter && !['killers', 'survivors'].includes(filter) && ['Killer', 'Survivor'].includes(context.category)) context.category = null;
         // Exact catalog titles can contain command words (Sole Survivor, No Mither).
         // Preserve them before interpreting those words as filters or negation.
-        if (searchIndex.some(item => item._search.nameLower === queryText)
+        const titled = searchIndex.filter(item => item._search.nameLower === queryText);
+        if (titled.length
           && (queryText.includes(' ') || !CATEGORY_TRIGGERS[queryText])) {
           tokens = queryText.split(/\s+/);
-          context = { ...context, category: null, role: null, itemType: null, rarity: null, excluded: [], descTokens: [], synTokens: [] };
+          context = { ...context, category: null, role: null, itemType: null, rarity: null, excluded: [] };
+          // A glossary or status word also describes other entries, so keep searching descriptions for it.
+          if (!titled.every(item => ['Glossary', 'GameIcon'].includes(item._category))) context = { ...context, descTokens: [], synTokens: [] };
         }
         if (!tokens.length && !filter && !context.excluded.length) {
           setResults([]);
           return;
         }
         context.fullQuery = tokens.join(' ');
-        context.fuzzyNameTokens = new Set(tokens.filter(token => token.length >= 4 && !mechanicStems.has(stemWord(token))));
+        context.compactQuery = compactSearchText(context.fullQuery);
+        context.nicknameQuery = tokens.filter(token => !CATEGORY_TRIGGERS[token]).join(' ');
+        context.fuzzyNameTokens = new Set(tokens.filter(token => token.length >= (tokens.length > 1 ? 3 : 4) && !mechanicStems.has(stemWord(token))));
         // Resolve description prefixes once per query, then use constant-time position lookups.
         context.matchingDescStems = new Map(context.descTokens.map(token => [token,
           descriptionVocabulary.filter(word => word === token || (token.length >= 4 && word.startsWith(token)))
@@ -3707,17 +3772,26 @@
             return s > 0 ? { ...item, category: item._category, _score: s } : null;
           })
           .filter(Boolean);
+        // "exhaustion perks" means the perks about exhaustion, not every perk.
+        const hasSubject = context.descTokens.length > 0 || context.killerName || context.survivorName;
+        const onSubject = hasSubject ? scored.filter(item => item._score > scoreFilters(item, context)) : [];
+        const ranked = onSubject.length ? onSubject : scored;
 
-        // Sort by score descending, then alphabetically as tiebreaker
+        // Sort by score, then game content before cosmetics, then alphabetically
         // A bare character name means the entity, even when a cosmetic has that exact name.
         // Explicit cosmetic/category terms disable this priority.
         const characterPriority = item => context.characterIntent && (
           (item._category === 'Killer' && item.name === context.killerName)
           || (item._category === 'Survivor' && item.name === context.survivorName)) ? 1 : 0;
-        scored.sort((a, b) => characterPriority(b) - characterPriority(a) || b._score - a._score || (a.name || '').localeCompare(b.name || ''));
+        ranked.sort((a, b) => characterPriority(b) - characterPriority(a) || b._score - a._score
+          || (SEARCH_CATEGORY_ORDER.indexOf(a._category) + 1 || 99) - (SEARCH_CATEGORY_ORDER.indexOf(b._category) + 1 || 99)
+          || (a.name || '').localeCompare(b.name || ''));
 
-        setResults(scored.slice(0, 50));
-      }, [deferredSearchTerm, searchIndex, descriptionVocabulary, killerLookup, survivorLookup]);
+        // Thousands of cosmetic names must not push game content out of the visible results.
+        const cosmetics = ranked.filter(item => item._category === 'Cosmetic');
+        const extraCosmetics = new Set(cosmetics.slice(20));
+        setResults([...ranked.filter(item => !extraCosmetics.has(item)), ...extraCosmetics].slice(0, 50));
+      }, [deferredSearchTerm, searchIndex, descriptionVocabulary, killerLookup, killerNames, survivorLookup]);
       const visiblePerks = data?.perks || perks || [];
       return (
         <div ref={pullRef} {...pullHandlers} className="relative flex flex-col h-full px-4 sm:px-6 pt-6 sm:pt-8 pb-32 overflow-y-auto custom-scrollbar">
@@ -3940,8 +4014,8 @@
                     }
                     if (item.category === 'Map') {
                       return row(key, glyph(<Icons.Map width={18} height={18} className="text-white/40" />),
-                        item.name, 'Map',
-                        ['realms', { search: item.name }]);
+                        item.name, `Map${item.realm ? ` • ${item.realm}` : ''}`,
+                        ['map', { id: item.id }]);
                     }
                     if (item.category === 'Challenge') {
                       return row(key, glyph(<Icons.Target width={18} height={18} className="text-white/40" />),
@@ -4285,14 +4359,17 @@
       const fmtDiff = (d) => ({ easy: 'Easy', intermediate: 'Intermediate', hard: 'Hard', veryhard: 'Very hard' }[(d || '').toLowerCase()] || d);
       const filtered = useMemo(() => {
         if (!data) return [];
-        const term = localSearch.toLowerCase();
+        const term = normalizeSearchText(localSearch).trim();
+        const wordForm = SEARCH_WORD_FORMS[term];
         let result = data.filter(item => {
-          const searchableDescription = (isPerkList ? getPerkSearchDescription(item) : (item.description || '')).toLowerCase();
+          const searchableDescription = normalizeSearchText(isPerkList ? getPerkSearchDescription(item) : item.description);
           const searchMatch = !term
-            || item.name.toLowerCase().includes(term)
-            || (item.realName && item.realName.toLowerCase().includes(term))
-            || (item.owner && item.owner.toLowerCase().includes(term))
-            || searchableDescription.includes(term);
+            || normalizeSearchText(item.name).includes(term)
+            || normalizeSearchText(item.realName).includes(term)
+            || normalizeSearchText(item.owner).includes(term)
+            || (isPerkList ? perkMatchesNickname(item, term) : SEARCH_NICKNAMES[term] === item.name)
+            || searchableDescription.includes(term)
+            || Boolean(wordForm && searchableDescription.includes(wordForm));
           let filterMatch;
           const perkName = (item.name || '').toLowerCase();
           const perkDesc = searchableDescription;
@@ -4592,7 +4669,7 @@
         </div>
       );
     };
-    const RealmsView = ({ maps, realms: dbRealms = [], onViewLayout, initialSearch = '', onSearchChange }) => {
+    const RealmsView = ({ maps, realms: dbRealms = [], initialSearch = '', onSearchChange }) => {
       const [mapSearch, setMapSearch] = useState(initialSearch || '');
       useEffect(() => {
         setMapSearch(initialSearch || '');
@@ -4675,11 +4752,10 @@
                       )}</td>
                       <td>
                         {row.maps.map((mp, idx) => {
-                          const hasLayout = MAP_LAYOUTS[mp.name] && MAP_LAYOUTS[mp.name].length > 0;
                           return (
                             <span key={mp.id}>
                               {idx > 0 && <span className="cx-sep" style={{ color: 'var(--text-faint)' }}> · </span>}
-                              <button type="button" className="cx-alink" onClick={() => onViewLayout && onViewLayout(mp)} title={hasLayout ? 'Open details + layout' : 'Open details'}>{mp.name}</button>
+                              <RouteLink className="cx-alink" to="map" context={{ id: getMapArticle(mp.id)?.id || mp.id }}>{mp.name}</RouteLink>
                             </span>
                           );
                         })}
@@ -4728,9 +4804,9 @@
     /* Moved to ./games/dbd/config.js (DBD adapter, loaded above). */
       const characters = form.role === 'Killer' ? killers : survivors;
       const perkPool = useMemo(() => {
-        const term = perkSearch.toLowerCase();
+        const term = normalizeSearchText(perkSearch).trim();
         return (perks || [])
-          .filter(p => p.type === form.role && (!term || p.name.toLowerCase().includes(term) || (p.owner || '').toLowerCase().includes(term)))
+          .filter(p => p.type === form.role && (!term || normalizeSearchText(p.name).includes(term) || perkMatchesNickname(p, term) || (p.owner || '').toLowerCase().includes(term)))
           .sort((a, b) =>
             a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
             (a.owner || '').localeCompare(b.owner || '', undefined, { sensitivity: 'base' })
@@ -7171,7 +7247,7 @@
                                       <p style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-faint)', fontWeight: 700, marginBottom: '6px' }}>Maps ({release.maps.length})</p>
                                       {release.maps.map(map => (
                                         <p key={map.name} style={{ margin: '2px 0', color: 'var(--text-soft)' }}>
-                                          <span className="font-semibold text-zinc-100">{map.name}</span>
+                                          <ReleaseMapLinks entry={map} />
                                           {map.realm ? <span style={{ color: 'var(--text-faint)' }}> - {map.realm}</span> : null}
                                         </p>
                                       ))}
@@ -9752,11 +9828,11 @@
       return <div className="cx-compare-bar" role="region" aria-label="Selected perks"><button type="button" onClick={onClick}><Icons.BookOpen width={16} height={16} /><span aria-live="polite">Compare ({count}/4)</span></button><button type="button" onClick={onClear} aria-label="Clear comparison"><Icons.X width={16} height={16} /></button></div>;
     };
     const MapLayoutModal = ({ map, onClose, noteValue = '', onNoteChange }) => {
-      const [currentIndex, setCurrentIndex] = useState(0);
+      const [currentIndex, setCurrentIndex] = useState(map?.layoutIndex || 0);
       const [layoutBroken, setLayoutBroken] = useState(false);
       const [zoom, setZoom] = useState(1);
       const stageRef = useRef(null);
-      useEffect(() => { setCurrentIndex(0); setZoom(1); setLayoutBroken(false); }, [map?.id]);
+      useEffect(() => { setCurrentIndex(map?.layoutIndex || 0); setZoom(1); setLayoutBroken(false); }, [map?.id, map?.layoutIndex]);
       useEffect(() => { setLayoutBroken(false); setZoom(1); stageRef.current?.scrollTo(0, 0); }, [currentIndex]);
       if (!map) return null;
       const layouts = getMapLayoutsForName(map.name);
@@ -10160,7 +10236,7 @@
                   <tbody>
                     {mapRows.map((row) => (
                       <tr key={`${row.entry.name}-${row.entry.realm}`}>
-                        <td><span className="font-semibold">{row.entry.name}</span></td>
+                        <td><ReleaseMapLinks entry={row.entry} /></td>
                         <td>{row.realm ? (
                           <RouteLink className="cx-alink" to="realm" context={{ id: row.realm.id }}>{row.entry.realm}</RouteLink>
                         ) : (
@@ -10188,7 +10264,7 @@
       );
     };
 
-    const RealmArticleView = ({ realm, maps = [], killers = [], survivors = [], releases = [], onViewLayout, noteValue = '', onNoteChange, scrollSection = null }) => {
+    const RealmArticleView = ({ realm, maps = [], killers = [], survivors = [], releases = [], noteValue = '', onNoteChange, scrollSection = null }) => {
       const scrollRef = useRef(null);
       const sectionEls = useRef({});
       const norm = (v) => (v || '').trim().toLowerCase();
@@ -10339,7 +10415,7 @@
                           <button type="button" onClick={() => setPreviewMap(mp)} style={{ display: 'block', width: '100%', maxWidth: '320px', padding: 0, border: 0, background: 'none', cursor: 'zoom-in' }} aria-label={`Preview ${mp.name}`}>
                             <img src={`./${mp.image}`} alt={mp.name} loading="lazy" style={{ display: 'block', width: '100%' }} />
                           </button>
-                          <button type="button" className="cx-alink font-semibold" style={{ marginTop: '6px' }} onClick={() => onViewLayout && onViewLayout(mp)}>{mp.name}</button>
+                          <RouteLink className="cx-alink font-semibold" style={{ display: 'inline-block', marginTop: '6px' }} to="map" context={{ id: getMapArticle(mp.id)?.id || mp.id }}>{mp.name}</RouteLink>
                         </td>
                         <td style={{ color: 'var(--text-soft)' }}>{mp.description || '-'}</td>
                       </tr>
@@ -10399,6 +10475,155 @@
               ))}
             </div>
             {previewMap && <ImageLightbox src={`./${previewMap.image}`} alt={previewMap.name} onClose={() => setPreviewMap(null)} />}
+          </div>
+        </div>
+      );
+    };
+
+    const MapArticleView = ({ article, killers = [], survivors = [], onOpenLayout, noteValue = '', onNoteChange, scrollSection = null }) => {
+      const { map, realm, releases, siblings } = article;
+      const scrollRef = useRef(null);
+      const sectionEls = useRef({});
+      const [previewOpen, setPreviewOpen] = useState(false);
+      const layouts = getMapLayoutsForName(map.name);
+      const paragraphs = String(map.description || '').split(/\n+/).map(text => text.trim()).filter(Boolean);
+      const isCallout = layouts.some(layout => layout.path.startsWith('map_layouts_hens/'));
+      const characters = useMemo(() => releases.flatMap(({ release }) => [
+        ...(release.killers || []).map(entry => ({ entry, role: 'Killer', full: killers.find(c => c.name === entry.name) || null })),
+        ...(release.survivors || []).map(entry => ({ entry, role: 'Survivor', full: survivors.find(c => c.name === entry.name) || null })),
+      ]), [releases, killers, survivors]);
+      const tocEntries = [
+        { id: 'layouts', label: layouts.length > 1 ? 'Layouts' : 'Layout' },
+        ...(paragraphs.length > 0 ? [{ id: 'overview', label: 'Overview' }] : []),
+        ...(siblings.length > 0 ? [{ id: 'related', label: `Other maps in ${realm.name}` }] : []),
+        ...(characters.length > 0 ? [{ id: 'characters', label: 'Introduced alongside' }] : []),
+        { id: 'notes', label: 'Notes' },
+      ];
+      const scrollToSection = (id, delay = 60) => {
+        try { window.dispatchEvent(new CustomEvent('cx-expand-section', { detail: id })); } catch (e) {}
+        return window.setTimeout(() => sectionEls.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'start' }), delay);
+      };
+      const setSectionRef = (id) => (node) => {
+        if (node) sectionEls.current[id] = node;
+        else delete sectionEls.current[id];
+      };
+      useEffect(() => {
+        if (!scrollSection) return undefined;
+        const timer = scrollToSection(scrollSection, 300);
+        return () => window.clearTimeout(timer);
+      }, [scrollSection, article.id]);
+      const releaseLinks = releases.map(({ release }, idx) => (
+        <span key={release.id}>{idx > 0 && ', '}<RouteLink className="cx-alink" to="release" context={{ id: release.id }}>{release.name}</RouteLink></span>
+      ));
+      const releasedAs = releases.map(item => item.releasedAs).find(Boolean);
+      return (
+        <div className="flex flex-col h-full overflow-y-auto custom-scrollbar" ref={scrollRef}>
+          <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full" data-smoke-profile={article.id}>
+            <ViewCrumbs
+              trail={[{ label: 'Main page', to: 'home' }, { label: 'Realms', to: 'realms' }, { label: realm.name, to: 'realm', context: { id: realm.id } }]}
+              current={map.name}
+            />
+            <h1 className="cx-title">{map.name}</h1>
+            <p className="cx-hatnote">For the realm this map belongs to, see <RouteLink className="cx-alink" to="realm" context={{ id: realm.id }}>{realm.name}</RouteLink>.</p>
+            <div className="cx-leadgrid">
+              <div className="cx-leadmain">
+                <p><b>{map.name}</b> is a map in <i>Dead by Daylight</i>, set in {/^the /i.test(realm.name) ? '' : 'the '}<RouteLink className="cx-alink" to="realm" context={{ id: realm.id }}>{realm.name}</RouteLink>{/^the /i.test(realm.name) ? '' : ' realm'}.{releases.length > 0 ? <span> {releases[0].release.type === 'base' ? <span>It is part of the base game, released on {releases[0].release.displayDate}</span> : <span>{releasedAs ? `It belongs to ${releasedAs}, which` : 'It'} arrived with {releaseLinks} on {releases[0].release.displayDate}</span>}.</span> : null}</p>
+                <nav className="cx-toc" aria-label="Contents">
+                  <p className="cx-toc-title">Contents</p>
+                  <ol>
+                    {tocEntries.map((entry) => (
+                      <li key={entry.id}>
+                        <button type="button" className="cx-alink" onClick={() => scrollToSection(entry.id)}>{entry.label}</button>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </div>
+              <aside className="cx-infobox" aria-label={`${map.name} infobox`}>
+                <p className="cx-ib-title">{map.name}</p>
+                <p className="cx-ib-sub">Map</p>
+                <div className="cx-ib-media">
+                  <button type="button" className="cx-map-photo" onClick={() => setPreviewOpen(true)} aria-label={`Enlarge the picture of ${map.name}`}>
+                    <img src={`./${map.image}`} alt={map.name} />
+                  </button>
+                </div>
+                <table>
+                  <tbody>
+                    <tr><th>Realm</th><td><RouteLink className="cx-alink" to="realm" context={{ id: realm.id }}>{realm.name}</RouteLink></td></tr>
+                    {releases.length > 0 && <tr><th>Release</th><td>{releaseLinks}</td></tr>}
+                    {releases.length > 0 && <tr><th>Released</th><td>{releases[0].release.displayDate}</td></tr>}
+                    {layouts.length > 1 && <tr><th>Layouts</th><td>{layouts.length}</td></tr>}
+                  </tbody>
+                </table>
+              </aside>
+            </div>
+            <CxSection id="layouts" view="map" setRef={setSectionRef} title={layouts.length > 1 ? 'Layouts' : 'Layout'}>
+              {layouts.length === 0 ? <p>No layout drawing is available for this map yet.</p> : (
+                <>
+                  <p>{isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : ''}Select a drawing to zoom in.{isCallout ? <span> Drawings from <a className="cx-alink" href="https://hens333.com/callouts" target="_blank" rel="noopener noreferrer">hens333.com</a>.</span> : null}</p>
+                  <div className="cx-map-layouts">
+                    {layouts.map((layout, index) => (
+                      <figure key={layout.path}>
+                        <button type="button" className="cx-map-photo" onClick={() => onOpenLayout({ ...map, layoutIndex: index })} aria-label={`Zoom in on ${map.name}${layout.label ? `, ${layout.label}` : ''}`}>
+                          <img src={`./dbd_images/${layout.path}`} alt={`${map.name} map layout${layout.label ? `, ${layout.label}` : ''}`} loading="lazy" />
+                        </button>
+                        {layout.label ? <figcaption>{layout.label}</figcaption> : null}
+                      </figure>
+                    ))}
+                  </div>
+                </>
+              )}
+            </CxSection>
+            {paragraphs.length > 0 && (
+              <CxSection id="overview" view="map" setRef={setSectionRef} title="Overview">
+                {paragraphs.map((text, idx) => <p key={idx}>{text}</p>)}
+              </CxSection>
+            )}
+            {siblings.length > 0 && (
+              <CxSection id="related" view="map" setRef={setSectionRef} title={`Other maps in ${realm.name}`}>
+                <div className="cx-map-related">
+                  {siblings.map(other => (
+                    <RouteLink key={other.id} to="map" context={{ id: other.id }}>
+                      <img src={`./${other.map.image}`} alt="" loading="lazy" />
+                      <span className="cx-alink">{other.map.name}</span>
+                    </RouteLink>
+                  ))}
+                </div>
+              </CxSection>
+            )}
+            {characters.length > 0 && (
+              <CxSection id="characters" view="map" setRef={setSectionRef} title="Introduced alongside">
+                <table className="cx-wikitable">
+                  <thead><tr><th>Character</th><th>Role</th></tr></thead>
+                  <tbody>
+                    {characters.map((row) => (
+                      <tr key={`${row.role}-${row.entry.name}`}>
+                        <td>{row.full ? (
+                          <RouteLink className="cx-alink font-semibold" to={resolveCharacterView(row.full)} context={{ id: row.full.id }}>{row.entry.name}</RouteLink>
+                        ) : (
+                          <span className="font-semibold">{row.entry.name}</span>
+                        )}</td>
+                        <td style={{ color: 'var(--text-soft)' }}>{row.role}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </CxSection>
+            )}
+            <CxSection id="notes" view="map" setRef={setSectionRef} title="Notes">
+              <NotesEditor
+                title="Map Notes"
+                value={noteValue}
+                onChange={onNoteChange}
+                placeholder="Loops, spawns, tiles and callouts for this map..."
+              />
+            </CxSection>
+            <div className="cx-cats">
+              <span>Categories:</span>
+              <RouteLink className="cx-alink" to="realms">Realms</RouteLink>
+              <span><span className="cx-sep"> · </span><RouteLink className="cx-alink" to="realm" context={{ id: realm.id }}>{realm.name}</RouteLink></span>
+            </div>
+            {previewOpen && <ImageLightbox src={`./${map.image}`} alt={map.name} onClose={() => setPreviewOpen(false)} />}
           </div>
         </div>
       );
@@ -10862,7 +11087,8 @@
           let canonical = siteBase + '/';
           if (currentView && currentView !== 'home') {
             canonical = siteBase + '/?view=' + encodeURIComponent(currentView);
-            if (id) canonical += '&id=' + encodeURIComponent(id);
+            const pageId = currentView === 'map' ? getMapArticle(id)?.id || id : id;
+            if (pageId) canonical += '&id=' + encodeURIComponent(pageId);
           }
           /* index.html serves every address, so it must not name a canonical
              itself: Google advises against changing one from a script. */
@@ -11170,6 +11396,13 @@
           return next;
         });
       };
+      /* A map page covers every ID its map has. Notes saved under several of
+         them are shown together, then kept under the page's ID once edited. */
+      const getMapNote = (id) => [...new Set((getMapArticle(id)?.ids || [id]).map(mapId => getEntityNote('map', mapId)).filter(Boolean))].join('\n\n');
+      const setMapNote = (id, value) => {
+        const article = getMapArticle(id);
+        (article?.ids || [id]).forEach(mapId => setEntityNote('map', mapId, mapId === (article?.id || id) ? value : ''));
+      };
       const markBuildUsed = (id) => setBuilds(prev => prev.map(b => b.id === id ? { ...b, lastUsedAt: new Date().toISOString() } : b));
       const quickAddMatch = (entry) => {
         const now = new Date().toISOString();
@@ -11338,7 +11571,20 @@
                 </div>
               </div>
             );
-            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} onViewLayout={setLayoutMap} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={scrollSection} />;
+            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={scrollSection} />;
+          }
+          case 'map': {
+            const article = getMapArticle(viewContext.id);
+            if (!article) return (
+              <div className="flex flex-col h-full overflow-y-auto custom-scrollbar">
+                <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
+                  <h1 className="cx-title">Unknown article</h1>
+                  <p className="cx-hatnote">The requested map could not be found.</p>
+                  <p><RouteLink className="cx-alink" to="realms">See all realms and maps</RouteLink>.</p>
+                </div>
+              </div>
+            );
+            return <MapArticleView article={article} killers={killers} survivors={survivors} onOpenLayout={setLayoutMap} noteValue={getMapNote(article.id)} onNoteChange={(value) => setMapNote(article.id, value)} scrollSection={scrollSection} />;
           }
           case 'release': {
             const release = (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) || null;
@@ -11370,7 +11616,7 @@
           case 'survivors': return <ListView allCharacters={[...killers, ...survivors]} data={visibleSurvivors} type="Survivors" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onShowLore={openCharacterArticle} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterArticle} settings={settings} />;
           case 'perks': return <ListView allCharacters={[...killers, ...survivors]} data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={changePerkSearch} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkArticle} onPerkPreview={setPreviewPerk} settings={settings} />;
           case 'roulette': return <ChaosShuffleView perks={visiblePerks} killers={visibleKillers} survivors={visibleSurvivors} items={items} addons={visibleAddons} offerings={offerings} settings={settings} ownedOnlyGlobal={settings.ownedOnlyGlobal === true} />;
-          case 'realms': return <RealmsView onSearchChange={syncSearch} maps={maps} realms={realms} onViewLayout={setLayoutMap} initialSearch={viewContext.search || ''} />;
+          case 'realms': return <RealmsView onSearchChange={syncSearch} maps={maps} realms={realms} initialSearch={viewContext.search || ''} />;
           case 'glossary': return <GlossaryView initialSearch={viewContext.search || ''} />;
           case 'prestige': return <PrestigeCalculatorView />;
           case 'gameIcons': return <GameIconsView theme={theme} initialSearch={viewContext.search || ''} />;
@@ -11405,7 +11651,7 @@
         >
           {!device.isMobile && <WikiHeader currentView={currentView} />}
           <SiteFooter currentView={currentView} pending={pagePending} />
-          {device.isMobile && <WebsiteHeader currentView={currentView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={!KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
+          {device.isMobile && <WebsiteHeader currentView={currentView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={!KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'map' && getMapArticle(viewContext.id) ? getMapArticle(viewContext.id).map.name : currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
           <div className="website-workspace relative z-10 flex-1 min-h-0 flex">
             {!device.isMobile && <Navigation currentView={currentView} theme={theme} isMobile={false} onPerksReset={() => changePerkSearch('')} customNavItems={DEFAULT_SETTINGS.navItems} />}
             <main ref={mainRef} className="website-main relative flex-1 min-w-0 overflow-hidden"><div key={route.key} className="view-transition h-full">{renderContent()}</div></main>
@@ -11440,8 +11686,8 @@
             <MapLayoutModal
               map={layoutMap}
               onClose={() => setLayoutMap(null)}
-              noteValue={getEntityNote('map', layoutMap?.id)}
-              onNoteChange={(value) => setEntityNote('map', layoutMap?.id, value)}
+              noteValue={getMapNote(layoutMap.id)}
+              onNoteChange={(value) => setMapNote(layoutMap.id, value)}
             />
           )}
           {/* Bottom Sheet for perk details */}

@@ -57,8 +57,6 @@ The site is a React app made of static files, with no server behind it. A small 
 | `the-entity-wiki/content/` | Game data, edited here |
 | `the-entity-wiki/web/` | The site: source, images and generated files |
 | `the-entity-wiki/scripts/` | Sync, build and check scripts |
-| `the-entity-wiki/android/` | Android test build. The Play Store app has its own repository |
-| `api/` | Standalone scrapers and their raw data |
 
 ## Run it locally
 

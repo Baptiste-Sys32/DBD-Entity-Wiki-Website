@@ -1,30 +1,38 @@
 {
-  "status": "pending visual approval",
+  "status": "applied 2026-12-28",
   "reason": "Use new content-derived filenames because /dbd_images/* is cached immutable for one year. Retain old files as historical assets.",
   "operations": [
     {
       "map": "Freddy Fazbear's Pizza",
       "oldPath": "map_layouts_hens/freddy_fazbears_pizza.webp",
-      "newPath": "map_layouts_hens/freddy_fazbears_pizza-21a9a37dc8a3.webp",
+      "newPath": "map_layouts_hens/freddy_fazbears_pizza-af34049cbfbf.webp",
       "oldSha256": "ae0e8a69d10f2ba7c054da3593514dc6c6c4cf6e06259c3e5646c8faee4c0a3a",
-      "newSha256": "21a9a37dc8a30ceabe0c89b3f82c5fe4c2aca931d25fc42d1766e3e722b319ae",
-      "sourceUrl": "https://hens333.com/img/dbd/callouts/Other/Freddy%20Fazbears%20Pizza.webp"
+      "newSha256": "af34049cbfbf70511e81a766b56f54d04cbf216a67a45971c1a4a29712821021",
+      "sourceUrl": "https://hens333.com/_astro/freddy-fazbears-pizza.DBWBpWBT.webp"
     },
     {
       "map": "Fallen Refuge",
       "oldPath": "map_layouts_hens/fallen_refuge.webp",
-      "newPath": "map_layouts_hens/fallen_refuge-a397cea6c9c9.webp",
+      "newPath": "map_layouts_hens/fallen_refuge-04f32187c69a.webp",
       "oldSha256": "dc9b81dfdf752dab3e61b352d5ed9ea1592f8d0753639456c38515e041359634",
-      "newSha256": "a397cea6c9c91178b8b09cd049dfd221808efa49582ac60159c55a78338672ab",
-      "sourceUrl": "https://hens333.com/img/dbd/callouts/Other/Fallen%20Refuge.webp"
+      "newSha256": "04f32187c69a01b73a964bd1aba1d3bd58e851a72de91386c1042b6f16fa2d31",
+      "sourceUrl": "https://hens333.com/_astro/fallen-refuge.C3z_V0OH.webp"
     },
     {
       "map": "Disturbed Ward",
       "oldPath": "map_layouts_hens/disturbed_ward.webp",
-      "newPath": "map_layouts_hens/disturbed_ward-9e62ab3a17a4.webp",
+      "newPath": "map_layouts_hens/disturbed_ward-203ad841a2a0.webp",
       "oldSha256": "776499e3efdbc69ff7a9c6b60e75def73b12cf2eaccb43c909a117995561a7b1",
-      "newSha256": "9e62ab3a17a4d78018de474906cdd3e5bada42ef419b0a2ba8a4cc2d013bce6c",
-      "sourceUrl": "https://hens333.com/img/dbd/callouts/Crotus%20Pen/Disturbed%20Ward.webp"
+      "newSha256": "203ad841a2a0605028e14f64fad95333ee2d00fe95bf41bd030be9abf07f5b58",
+      "sourceUrl": "https://hens333.com/_astro/disturbed-ward.DtW-zlfg.webp"
+    },
+    {
+      "map": "Hartshorne Mall",
+      "oldPath": null,
+      "oldSha256": null,
+      "newPath": "map_layouts_hens/hartshorne_mall-dd4b700f0129.webp",
+      "newSha256": "dd4b700f01291261ecf949377f181470de76ae1e198bb054b21d657bf8074351",
+      "sourceUrl": "https://hens333.com/_astro/hartshorne-mall.CfVBgDQ1.webp"
     }
   ]
 }
