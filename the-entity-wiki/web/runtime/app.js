@@ -1680,6 +1680,11 @@ var normalizeMatchRecords = function normalizeMatchRecords(records) {
   var lookups = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
   return Array.isArray(records) ? records.map(record => normalizeMatchRecord(record, lookups)).filter(Boolean) : [];
 };
+var toLocalDateTimeInput = function toLocalDateTimeInput() {
+  var date = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : new Date();
+  var pad = value => String(value).padStart(2, '0');
+  return "".concat(date.getFullYear(), "-").concat(pad(date.getMonth() + 1), "-").concat(pad(date.getDate()), "T").concat(pad(date.getHours()), ":").concat(pad(date.getMinutes()));
+};
 var createMatchSnapshot = function createMatchSnapshot(form) {
   var _form$characterSnapsh, _form$characterSnapsh2, _form$characterSnapsh3, _form$buildSnapshot, _form$buildSnapshot2;
   var lookups = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
@@ -2443,7 +2448,7 @@ var PERK_SYNERGIES = {
   "Balanced Landing": ["Urban Evasion", "Lightweight", "Iron Will"],
   "Adrenaline": ["Hope", "Resilience", "We're Gonna Live Forever"],
   "Self-Care": ["Botany Knowledge", "Desperate Measures", "Built to Last"],
-  "Circle of Healing": ["Boon: Shadow Step", "Empathic Connection", "Botany Knowledge"],
+  "Boon: Circle of Healing": ["Boon: Shadow Step", "Empathic Connection", "Botany Knowledge"],
   "Solidarity": ["Empathy", "Desperate Measures", "We're Gonna Live Forever"],
   "Iron Will": ["Off the Record", "Calm Spirit", "Lightweight"],
   "Urban Evasion": ["Iron Will", "Calm Spirit", "Distortion"],
@@ -2454,19 +2459,19 @@ var PERK_SYNERGIES = {
   "Will To Live": ["Off the Record", "Unbreakable", "Dead Hard"],
   "Off the Record": ["Will To Live", "Dead Hard", "Iron Will"],
   "Borrowed Time": ["We're Gonna Live Forever", "Guardian", "Desperate Measures"],
-  "A Place For Us": ["We'll Make It", "Empathy", "We're Gonna Live Forever"],
+  "A Place For Us": ["We'll make it", "Empathy", "We're Gonna Live Forever"],
   "Five Moves Ahead": ["Windows of Opportunity", "Lithe", "Dance With Me"],
-  "Flow State": ["Botany Knowledge", "We'll Make It", "A Place For Us"],
+  "Flow State": ["Botany Knowledge", "We'll make it", "A Place For Us"],
   "Hex: Ruin": ["Hex: Undying", "Corrupt Intervention", "Surveillance"],
   "Pop Goes the Weasel": ["Brutal Strength", "Nowhere to Hide", "Call of Brine"],
   "Call of Brine": ["Overcharge", "Eruption", "Nowhere to Hide"],
-  "Scourge Hook: Pain Resonance": ["Dead Man's Switch", "Grim Embrace", "Corrupt Intervention"],
+  "Scourge Hook: Pain Resonance": ["Dead Man’s Switch", "Grim Embrace", "Corrupt Intervention"],
   "Keep Them Waiting": ["Brutal Strength", "Enduring", "Spirit Fury"],
   "Enduring": ["Spirit Fury", "Brutal Strength", "Fire Up"],
-  "Bamboozle": ["Fire Up", "Brutal Strength", "Crowd Control"],
+  "Bamboozle": ["Fire Up", "Brutal Strength", "Hex: Crowd Control"],
   "I'm All Ears": ["Lethal Pursuer", "Nowhere to Hide", "A Nurse's Calling"],
-  "Lethal Pursuer": ["Barbecue & Chilli", "Nowhere to Hide", "I'm All Ears"],
-  "Barbecue & Chilli": ["Lethal Pursuer", "Hex: Retribution", "I'm All Ears"],
+  "Lethal Pursuer": ["Barbecue & Chili", "Nowhere to Hide", "I'm All Ears"],
+  "Barbecue & Chili": ["Lethal Pursuer", "Hex: Retribution", "I'm All Ears"],
   "A Nurse's Calling": ["Sloppy Butcher", "Coulrophobia", "Distressing"],
   "Hex: No One Escapes Death": ["Hex: Blood Favor", "Remember Me", "Blood Warden"],
   "Remember Me": ["Blood Warden", "No Way Out", "Hex: No One Escapes Death"],
@@ -3361,12 +3366,14 @@ var ChaosShuffleView = _ref23 => {
       if (randomizePerks) {
         var ownedNames = characters.filter(c => ownedCharacters.has(c.id)).map(c => c.name);
         var previousPerkIds = new Set(previousPerks.map(p => p === null || p === void 0 ? void 0 : p.id).filter(Boolean));
-        var perkPool = perks.filter(p => {
-          if (p.type !== role || previousPerkIds.has(p.id)) return false;
+        var eligiblePerks = perks.filter(p => {
+          if (p.type !== role) return false;
           if (ownedOnlyGlobal) return true;
-          if (!p.owner) return true;
+          if (!p.owner || p.owner === 'All Killers' || p.owner === 'All Survivors') return true;
           return ownedNames.includes(p.owner);
         });
+        var freshPerks = eligiblePerks.filter(p => !previousPerkIds.has(p.id));
+        var perkPool = freshPerks.length >= 4 ? freshPerks : eligiblePerks;
         var shuffledPerks = [...perkPool].sort(() => 0.5 - Math.random());
         newResult.perks = [shuffledPerks[0] || null, shuffledPerks[1] || null, shuffledPerks[2] || null, shuffledPerks[3] || null];
         setPreviousPerks(newResult.perks.filter(Boolean));
@@ -3388,9 +3395,7 @@ var ChaosShuffleView = _ref23 => {
       } else {
         newResult.addons = [null, null];
       }
-      if (randomizeOffering) {
-        newResult.offering = roleOfferings[Math.floor(Math.random() * roleOfferings.length)] || null;
-      }
+      newResult.offering = randomizeOffering ? roleOfferings[Math.floor(Math.random() * roleOfferings.length)] || null : null;
       setResult(newResult);
       setIsSpinning(false);
     }, 800);
@@ -3794,6 +3799,7 @@ var ChaosShuffleView = _ref23 => {
     className: "flex-1"
   }, React.createElement(StandardView, null)));
 };
+var isListedItem = item => item.bloodweb === true && item.role === 'survivor';
 var HomeView = _ref24 => {
   var _randomResult$item, _randomResult$item2, _importPreview$perks, _importPreview$addons;
   var {
@@ -3884,7 +3890,11 @@ var HomeView = _ref24 => {
       'map': 'map',
       'maps': 'map',
       'firecracker': 'firecracker',
-      'firecrackers': 'firecracker'
+      'firecrackers': 'firecracker',
+      'fogvial': 'fogvial',
+      'fog vial': 'fogvial',
+      'fog vials': 'fogvial',
+      'vial': 'fogvial'
     });
     return typeMap[q] || null;
   };
@@ -4489,10 +4499,10 @@ var HomeView = _ref24 => {
     (challenges || []).forEach(ch => allItems.push(_objectSpread(_objectSpread({}, ch), {}, {
       _category: 'Challenge'
     })));
-    items.filter(isValidEntry).forEach(i => allItems.push(_objectSpread(_objectSpread({}, i), {}, {
+    items.filter(isValidEntry).filter(isListedItem).forEach(i => allItems.push(_objectSpread(_objectSpread({}, i), {}, {
       _category: 'Item'
     })));
-    addons.filter(isValidEntry).forEach(a => allItems.push(_objectSpread(_objectSpread({}, a), {}, {
+    addons.filter(isValidEntry).filter(a => a.role !== 'killer' || a.killerName).forEach(a => allItems.push(_objectSpread(_objectSpread({}, a), {}, {
       _category: 'Addon'
     })));
     offerings.filter(o => !o.retired).forEach(o => allItems.push(_objectSpread(_objectSpread({}, o), {}, {
@@ -5046,21 +5056,27 @@ var HomeView = _ref24 => {
           width: 16,
           height: 16,
           className: "text-white/40"
-        })), item.name, "Game Icon \u2022 ".concat(item.iconCategory || ''), () => setView('gameIcons'));
+        })), item.name, "Game Icon \u2022 ".concat(item.iconCategory || ''), () => setView('gameIcons', {
+          search: item.name
+        }));
       }
       if (item.category === 'Glossary') {
         return row(key, glyph(React.createElement(Icons.BookOpen, {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, "Glossary \u2022 ".concat(item.section || ''), () => setView('glossary'));
+        })), item.name, "Glossary \u2022 ".concat(item.section || ''), () => setView('glossary', {
+          search: item.name
+        }));
       }
       if (item.category === 'Chapter') {
         return row(key, glyph(React.createElement(Icons.Clock, {
           width: 18,
           height: 18,
           className: "text-white/40"
-        })), item.name, "".concat(item.chapterNumber ? "Chapter ".concat(item.chapterNumber) : item.type === 'base' ? 'Base Game' : 'Release', " \u2022 ").concat(item.displayDate || ''), () => setView('timeline'));
+        })), item.name, "".concat(item.chapterNumber ? "Chapter ".concat(item.chapterNumber) : item.type === 'base' ? 'Base Game' : 'Release', " \u2022 ").concat(item.displayDate || ''), () => setView('release', {
+          id: item.id
+        }));
       }
       return null;
     };
@@ -5104,7 +5120,7 @@ var HomeView = _ref24 => {
     open: () => setView('perks')
   }, {
     label: 'Items & Addons',
-    count: items.length,
+    count: items.filter(isListedItem).length,
     open: () => setView('items', {
       mode: 'survivor'
     })
@@ -5690,14 +5706,24 @@ var ListView = _ref26 => {
       comparePress.current.firedId = null;
       return true;
     };
-    var handleTouchStart = () => {
+    var handleTouchStart = e => {
+      var _e$touches;
       if (!isPerk || !onPerkLongPress) return;
+      var point = ((_e$touches = e.touches) === null || _e$touches === void 0 ? void 0 : _e$touches[0]) || e;
+      comparePress.current.x = point.clientX;
+      comparePress.current.y = point.clientY;
       clearTimeout(comparePress.current.timer);
       comparePress.current.firedId = null;
       comparePress.current.timer = setTimeout(() => {
         comparePress.current.firedId = item.id;
         onPerkLongPress(item);
       }, 500);
+    };
+    var handleTouchMove = e => {
+      var _e$touches2;
+      var point = (_e$touches2 = e.touches) === null || _e$touches2 === void 0 ? void 0 : _e$touches2[0];
+      if (!point) return;
+      if (Math.hypot(point.clientX - comparePress.current.x, point.clientY - comparePress.current.y) > 10) handleTouchEnd();
     };
     var handleTouchEnd = () => {
       clearTimeout(comparePress.current.timer);
@@ -5792,6 +5818,7 @@ var ListView = _ref26 => {
       key: item.id,
       onClick: onPerkTapFn ? handlePerkClick : undefined,
       onTouchStart: isPerk ? handleTouchStart : undefined,
+      onTouchMove: isPerk ? handleTouchMove : undefined,
       onTouchEnd: isPerk ? handleTouchEnd : undefined,
       onTouchCancel: isPerk ? handleTouchEnd : undefined,
       onMouseDown: isPerk ? handleTouchStart : undefined,
@@ -5921,14 +5948,15 @@ var RealmsView = _ref27 => {
     var out = [];
     (dbRealms || []).forEach(realm => {
       var seen = new Set();
+      var realmMatches = Boolean(term) && (realm.name || '').toLowerCase().includes(term);
       var realmMaps = (realm.maps || []).map(id => mapsById.get(id)).filter(Boolean).filter(mp => {
-        if (!matchedIds.has(mp.id)) return false;
+        if (!realmMatches && !matchedIds.has(mp.id)) return false;
         var key = (mp.name || '').trim().toLowerCase();
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
       });
-      if (term && !(realm.name || '').toLowerCase().includes(term) && realmMaps.length === 0) return;
+      if (term && !realmMatches && realmMaps.length === 0) return;
       out.push({
         key: realm.id,
         name: realm.name,
@@ -6066,21 +6094,34 @@ var BuildForm = _ref28 => {
     notes: '',
     favorite: false
   };
-  var [form, setForm] = useState(draft || empty);
+  var hydrateDraft = source => {
+    var byName = (pool, name) => pool.find(entry => entry.name.toLowerCase() === String(name).toLowerCase());
+    var keepName = name => ({
+      id: "name:".concat(name),
+      name,
+      rarity: '',
+      description: ''
+    });
+    var role = source.role || empty.role;
+    var selectedItem = source.selectedItem || (source.item ? byName((items || []).filter(i => i.bloodweb === true), source.item) || byName(items || [], source.item) || keepName(source.item) : null);
+    var addonPool = (addons || []).filter(a => role === 'Killer' ? a.role === 'killer' && (!source.characterName || a.killerName === source.characterName) : a.role === 'survivor' && (!(selectedItem !== null && selectedItem !== void 0 && selectedItem.itemType) || a.itemType === selectedItem.itemType));
+    var savedAddons = (source.selectedAddons || []).filter(Boolean);
+    var selectedAddons = savedAddons.length ? savedAddons : (source.addons || []).filter(Boolean).map(name => byName(addonPool, name) || keepName(name));
+    return _objectSpread(_objectSpread(_objectSpread({}, empty), source), {}, {
+      perks: [0, 1, 2, 3].map(slot => {
+        var _source$perks;
+        return ((_source$perks = source.perks) === null || _source$perks === void 0 ? void 0 : _source$perks[slot]) || null;
+      }),
+      selectedItem,
+      selectedAddons: [selectedAddons[0] || null, selectedAddons[1] || null],
+      selectedOffering: source.selectedOffering || (source.offering ? byName(offerings || [], source.offering) || keepName(source.offering) : null)
+    });
+  };
+  var [form, setForm] = useState(() => draft ? hydrateDraft(draft) : empty);
   var [tagInput, setTagInput] = useState(((draft === null || draft === void 0 ? void 0 : draft.tags) || []).join(', '));
   var [perkSearch, setPerkSearch] = useState('');
   var [addonSearch, setAddonSearch] = useState('');
   var [showCharacterGrid, setShowCharacterGrid] = useState(false);
-  useEffect(() => {
-    if (draft) {
-      setForm(_objectSpread(_objectSpread(_objectSpread({}, empty), draft), {}, {
-        selectedAddons: draft.selectedAddons || [null, null],
-        selectedItem: draft.selectedItem || null,
-        selectedOffering: draft.selectedOffering || null
-      }));
-      setTagInput(((draft === null || draft === void 0 ? void 0 : draft.tags) || []).join(', '));
-    }
-  }, [draft === null || draft === void 0 ? void 0 : draft.id]);
   var characters = form.role === 'Killer' ? killers : survivors;
   var perkPool = useMemo(() => {
     var term = perkSearch.toLowerCase();
@@ -6315,7 +6356,9 @@ var BuildForm = _ref28 => {
     className: "themed-select w-full text-sm"
   }, React.createElement("option", {
     value: ""
-  }, "Empty slot"), perkPool.map(p => React.createElement("option", {
+  }, "Empty slot"), perk && !perkPool.some(p => p.id === perk.id) && React.createElement("option", {
+    value: perk.id
+  }, perk.name), perkPool.filter(p => !form.perks.some((other, otherIdx) => otherIdx !== idx && (other === null || other === void 0 ? void 0 : other.id) === p.id)).map(p => React.createElement("option", {
     key: p.id,
     value: p.id
   }, p.name))), (perk === null || perk === void 0 ? void 0 : perk.name) && React.createElement("p", {
@@ -6372,7 +6415,12 @@ var BuildForm = _ref28 => {
       className: "themed-select w-full text-sm"
     }, React.createElement("option", {
       value: ""
-    }, "No addon"), availableAddons.map(a => React.createElement("option", {
+    }, "No addon"), form.selectedAddons[slot] && !availableAddons.some(a => a.id === form.selectedAddons[slot].id) && React.createElement("option", {
+      value: form.selectedAddons[slot].id
+    }, form.selectedAddons[slot].name), availableAddons.filter(a => {
+      var _form$selectedAddons;
+      return a.id !== ((_form$selectedAddons = form.selectedAddons[1 - slot]) === null || _form$selectedAddons === void 0 ? void 0 : _form$selectedAddons.id);
+    }).map(a => React.createElement("option", {
       key: a.id,
       value: a.id,
       style: {
@@ -6456,11 +6504,28 @@ var BuildPlannerView = _ref29 => {
   });
   var [editing, setEditing] = useState(null);
   var [showForm, setShowForm] = useState(false);
+  var [formKey, setFormKey] = useState(0);
+  var formRef = useRef(null);
+  var openForm = draft => {
+    setEditing(draft);
+    setFormKey(key => key + 1);
+    setShowForm(true);
+  };
   useEffect(() => {
-    if (seed) {
+    var _formRef$current;
+    if (formKey > 0) (_formRef$current = formRef.current) === null || _formRef$current === void 0 || _formRef$current.scrollIntoView({
+      block: 'start'
+    });
+  }, [formKey]);
+  useEffect(() => {
+    var savedBuild = seed !== null && seed !== void 0 && seed.id ? builds.find(b => b.id === seed.id) : null;
+    if (savedBuild) {
+      openForm(savedBuild);
+      clearSeed && clearSeed();
+    } else if (seed) {
       var seedPerks = seed.perks || [];
       var perksArray = [seedPerks[0] || null, seedPerks[1] || null, seedPerks[2] || null, seedPerks[3] || null];
-      setEditing({
+      openForm({
         id: null,
         name: seed.name || "".concat(seed.characterName || seed.role, " Build"),
         role: seed.role || 'Survivor',
@@ -6474,7 +6539,6 @@ var BuildPlannerView = _ref29 => {
         notes: seed.notes || '',
         favorite: false
       });
-      setShowForm(true);
       clearSeed && clearSeed();
     }
   }, [seed, clearSeed]);
@@ -6541,7 +6605,7 @@ var BuildPlannerView = _ref29 => {
         name
       };
     });
-    setEditing({
+    openForm({
       id: null,
       name: tpl.title || tpl.name,
       role: roleFromString(tpl.role || 'Survivor'),
@@ -6555,7 +6619,6 @@ var BuildPlannerView = _ref29 => {
       notes: tpl.note || tpl.notes || '',
       favorite: false
     });
-    setShowForm(true);
   };
   return React.createElement("div", {
     className: "flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar"
@@ -6578,10 +6641,7 @@ var BuildPlannerView = _ref29 => {
   }, "Builds"), React.createElement("td", null, React.createElement("div", {
     className: "mb-4 flex flex-wrap gap-2 items-center"
   }, React.createElement("button", {
-    onClick: () => {
-      setEditing(null);
-      setShowForm(true);
-    },
+    onClick: () => openForm(null),
     className: "cx-toolbtn cx-toolbtn--primary px-4 py-2 text-sm font-bold"
   }, "New Build"), React.createElement("button", {
     type: "button",
@@ -6680,9 +6740,12 @@ var BuildPlannerView = _ref29 => {
     })),
     placeholder: "No Mither",
     className: "cx-input w-full px-3 py-2 text-sm"
-  }))))), showForm && React.createElement("div", null, React.createElement("h2", {
+  }))))), showForm && React.createElement("div", {
+    ref: formRef
+  }, React.createElement("h2", {
     className: "cx-sec"
   }, "Build form"), React.createElement(BuildForm, {
+    key: formKey,
     draft: editing || undefined,
     onSave: upsertBuild,
     onCancel: () => {
@@ -6722,10 +6785,7 @@ var BuildPlannerView = _ref29 => {
     }, React.createElement("button", {
       type: "button",
       className: "cx-alink",
-      onClick: () => {
-        setEditing(build);
-        setShowForm(true);
-      }
+      onClick: () => openForm(build)
     }, "Edit"), React.createElement("span", {
       style: {
         color: 'var(--text-faint)'
@@ -6821,13 +6881,14 @@ var BuildPlannerView = _ref29 => {
   }, "Clone into Build"))))))));
 };
 var MatchLogView = _ref30 => {
-  var _prefs$killerWinThres2;
+  var _form$buildSnapshot3, _prefs$killerWinThres2;
   var {
     onBack,
     matches = [],
     setMatches,
     killers = [],
     survivors = [],
+    perks = [],
     builds = [],
     maps = [],
     prefs,
@@ -6838,17 +6899,20 @@ var MatchLogView = _ref30 => {
   var lookups = useMemo(() => buildDataLookups({
     killers,
     survivors,
+    perks,
     builds,
     maps
-  }), [killers, survivors, builds, maps]);
+  }), [killers, survivors, perks, builds, maps]);
   var blankForm = function blankForm() {
+    var _lookups$charactersBy, _lookups$buildsById$r;
     var role = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : (prefs === null || prefs === void 0 ? void 0 : prefs.lastRole) || 'Survivor';
+    var remembered = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : prefs;
     return {
       id: null,
       role,
-      date: new Date().toISOString().slice(0, 16),
-      characterId: (prefs === null || prefs === void 0 ? void 0 : prefs.lastCharacterId) || '',
-      buildId: (prefs === null || prefs === void 0 ? void 0 : prefs.lastBuildId) || '',
+      date: toLocalDateTimeInput(),
+      characterId: ((_lookups$charactersBy = lookups.charactersById[remembered === null || remembered === void 0 ? void 0 : remembered.lastCharacterId]) === null || _lookups$charactersBy === void 0 ? void 0 : _lookups$charactersBy.role) === role ? remembered.lastCharacterId : '',
+      buildId: ((_lookups$buildsById$r = lookups.buildsById[remembered === null || remembered === void 0 ? void 0 : remembered.lastBuildId]) === null || _lookups$buildsById$r === void 0 ? void 0 : _lookups$buildsById$r.role) === role ? remembered.lastBuildId : '',
       mapId: '',
       mapNameSnapshot: '',
       outcome: role === 'Killer' ? '3 Kills' : 'Escaped Gate',
@@ -6966,6 +7030,23 @@ var MatchLogView = _ref30 => {
       date: current.date
     }));
   };
+  var changeOutcome = outcome => {
+    setForm(current => {
+      var killCount = current.role === 'Killer' ? outcome.match(/^(\d) Kills?$/) : null;
+      return _objectSpread(_objectSpread({}, current), {}, {
+        outcome,
+        dc: outcome === 'DC',
+        kills: killCount ? Number(killCount[1]) : current.kills
+      });
+    });
+  };
+  var changeKills = value => {
+    var kills = Math.min(4, Math.max(0, Number(value) || 0));
+    setForm(current => _objectSpread(_objectSpread({}, current), {}, {
+      kills,
+      outcome: current.role === 'Killer' && /^\d Kills?$/.test(current.outcome) ? "".concat(kills, " Kill").concat(kills === 1 ? '' : 's') : current.outcome
+    }));
+  };
   var handleSubmit = () => {
     var now = new Date().toISOString();
     var payload = createMatchSnapshot(_objectSpread(_objectSpread({}, form), {}, {
@@ -6974,14 +7055,15 @@ var MatchLogView = _ref30 => {
       updatedAt: now
     }), lookups);
     setMatches(prev => editingId ? prev.map(match => match.id === editingId ? payload : match) : [payload, ...prev]);
-    setPrefs && setPrefs({
+    var remembered = {
       lastRole: payload.role,
-      lastCharacterId: payload.characterId,
+      lastCharacterId: payload.characterId || null,
       lastBuildId: payload.buildId || null
-    });
+    };
+    setPrefs && setPrefs(current => _objectSpread(_objectSpread({}, current), remembered));
     onBuildUsed && payload.buildId && onBuildUsed(payload.buildId);
     setEditingId(null);
-    setForm(blankForm(payload.role));
+    setForm(blankForm(payload.role, remembered));
   };
   var editMatch = match => {
     setEditingId(match.id);
@@ -6990,11 +7072,11 @@ var MatchLogView = _ref30 => {
       mapNameSnapshot: match.mapNameSnapshot || match.map || '',
       perkSnapshots: normalizePerkSnapshots(match.perkSnapshots)
     }));
-    setPrefs && setPrefs({
+    setPrefs && setPrefs(current => _objectSpread(_objectSpread({}, current), {}, {
       lastRole: match.role,
-      lastCharacterId: match.characterId,
+      lastCharacterId: match.characterId || null,
       lastBuildId: match.buildId || null
-    });
+    }));
   };
   var deleteMatch = id => {
     if (!confirm('Delete this match?')) return;
@@ -7060,7 +7142,9 @@ var MatchLogView = _ref30 => {
   }, "Character"), React.createElement("td", null, React.createElement("select", {
     value: form.characterId,
     onChange: e => setForm(f => _objectSpread(_objectSpread({}, f), {}, {
-      characterId: e.target.value
+      characterId: e.target.value,
+      characterName: '',
+      characterSnapshot: null
     })),
     className: "themed-select w-full text-sm"
   }, React.createElement("option", {
@@ -7073,12 +7157,16 @@ var MatchLogView = _ref30 => {
   }, "Build"), React.createElement("td", null, React.createElement("select", {
     value: form.buildId || '',
     onChange: e => setForm(f => _objectSpread(_objectSpread({}, f), {}, {
-      buildId: e.target.value
+      buildId: e.target.value,
+      buildSnapshot: null,
+      perkSnapshots: []
     })),
     className: "themed-select w-full text-sm"
   }, React.createElement("option", {
     value: ""
-  }, "Unlinked"), buildsForRole.map(build => React.createElement("option", {
+  }, "Unlinked"), form.buildId && !buildsForRole.some(build => build.id === form.buildId) && React.createElement("option", {
+    value: form.buildId
+  }, ((_form$buildSnapshot3 = form.buildSnapshot) === null || _form$buildSnapshot3 === void 0 ? void 0 : _form$buildSnapshot3.name) || 'Deleted build'), buildsForRole.map(build => React.createElement("option", {
     key: build.id,
     value: build.id
   }, build.name))))), React.createElement("tr", null, React.createElement("th", {
@@ -7086,7 +7174,9 @@ var MatchLogView = _ref30 => {
   }, "Map"), React.createElement("td", null, React.createElement("select", {
     value: form.mapId || '',
     onChange: e => setForm(f => _objectSpread(_objectSpread({}, f), {}, {
-      mapId: e.target.value
+      mapId: e.target.value,
+      map: '',
+      mapNameSnapshot: ''
     })),
     className: "themed-select w-full text-sm"
   }, React.createElement("option", {
@@ -7098,9 +7188,7 @@ var MatchLogView = _ref30 => {
     scope: "row"
   }, "Outcome"), React.createElement("td", null, React.createElement("select", {
     value: form.outcome,
-    onChange: e => setForm(f => _objectSpread(_objectSpread({}, f), {}, {
-      outcome: e.target.value
-    })),
+    onChange: e => changeOutcome(e.target.value),
     className: "themed-select w-full text-sm"
   }, form.role === 'Killer' ? ['0 Kills', '1 Kill', '2 Kills', '3 Kills', '4 Kills', 'DC', 'Early Surrender'].map(option => React.createElement("option", {
     key: option,
@@ -7115,9 +7203,7 @@ var MatchLogView = _ref30 => {
     min: "0",
     max: "4",
     value: form.kills,
-    onChange: e => setForm(f => _objectSpread(_objectSpread({}, f), {}, {
-      kills: Number(e.target.value)
-    })),
+    onChange: e => changeKills(e.target.value),
     className: "w-full bg-zinc-800/60 border border-white/10 rounded-xl px-3 py-2 text-sm text-white"
   }), React.createElement("label", {
     className: "mt-1 inline-flex items-center gap-2 text-[12px] text-zinc-400"
@@ -7363,6 +7449,10 @@ var ANALYTICS_FILTER_DEFAULTS = {
   from: '',
   to: ''
 };
+var hasSelfScore = match => {
+  var _match$performance;
+  return String((_match$performance = match.performance) !== null && _match$performance !== void 0 ? _match$performance : '').trim() !== '' && Number.isFinite(Number(match.performance));
+};
 var summarizeMatchesBy = (list, prefs, getKey, getLabel) => {
   var bucket = {};
   list.forEach(match => {
@@ -7374,21 +7464,25 @@ var summarizeMatchesBy = (list, prefs, getKey, getLabel) => {
       label,
       total: 0,
       wins: 0,
+      rated: 0,
       perf: 0,
       last: null
     };
     entry.total += 1;
     entry.wins += isMatchWin(match, prefs) ? 1 : 0;
-    entry.perf += Number(match.performance) || 0;
+    if (hasSelfScore(match)) {
+      entry.rated += 1;
+      entry.perf += Number(match.performance);
+    }
     entry.last = entry.last && new Date(entry.last) > new Date(match.date) ? entry.last : match.date;
     bucket[key] = entry;
   });
   return Object.values(bucket).map(entry => {
-    var avgPerfValue = entry.total ? entry.perf / entry.total : 0;
+    var avgPerfValue = entry.rated ? entry.perf / entry.rated : 0;
     return _objectSpread(_objectSpread({}, entry), {}, {
       rate: entry.total ? Math.round(entry.wins / entry.total * 100) : 0,
       avgPerfValue,
-      avgPerf: entry.total ? avgPerfValue.toFixed(1) : '-'
+      avgPerf: entry.rated ? avgPerfValue.toFixed(1) : '-'
     });
   });
 };
@@ -7403,6 +7497,7 @@ var summarizePerksAcrossMatches = (list, prefs) => {
         label: perk.name,
         total: 0,
         wins: 0,
+        rated: 0,
         perf: 0,
         last: null,
         owner: perk.owner || '',
@@ -7410,17 +7505,20 @@ var summarizePerksAcrossMatches = (list, prefs) => {
       };
       entry.total += 1;
       entry.wins += isMatchWin(match, prefs) ? 1 : 0;
-      entry.perf += Number(match.performance) || 0;
+      if (hasSelfScore(match)) {
+        entry.rated += 1;
+        entry.perf += Number(match.performance);
+      }
       entry.last = entry.last && new Date(entry.last) > new Date(match.date) ? entry.last : match.date;
       bucket[key] = entry;
     });
   });
   return Object.values(bucket).map(entry => {
-    var avgPerfValue = entry.total ? entry.perf / entry.total : 0;
+    var avgPerfValue = entry.rated ? entry.perf / entry.rated : 0;
     return _objectSpread(_objectSpread({}, entry), {}, {
       rate: entry.total ? Math.round(entry.wins / entry.total * 100) : 0,
       avgPerfValue,
-      avgPerf: entry.total ? avgPerfValue.toFixed(1) : '-'
+      avgPerf: entry.rated ? avgPerfValue.toFixed(1) : '-'
     });
   });
 };
@@ -8512,7 +8610,8 @@ var ProgressionView = _ref35 => {
       });
     });
   };
-  var updateCharacterPrestige = (id, prestige) => {
+  var updateCharacterPrestige = (id, value) => {
+    var prestige = Math.min(100, Math.max(0, Math.floor(value)));
     setProgression(prev => {
       var _prev$characters2;
       var existing = ((_prev$characters2 = prev.characters) === null || _prev$characters2 === void 0 ? void 0 : _prev$characters2[id]) || {};
@@ -8557,6 +8656,12 @@ var ProgressionView = _ref35 => {
       challenges: prev.challenges.map(challenge => challenge.id === id ? _objectSpread(_objectSpread({}, challenge), {}, {
         status
       }) : challenge)
+    }));
+  };
+  var deleteChallenge = id => {
+    if (!confirm('Delete this challenge?')) return;
+    setProgression(prev => _objectSpread(_objectSpread({}, prev), {}, {
+      challenges: (prev.challenges || []).filter(challenge => challenge.id !== id)
     }));
   };
   var characters = useMemo(() => {
@@ -8633,7 +8738,7 @@ var ProgressionView = _ref35 => {
     });
     return list;
   }, [achievementSearch, achievementSort, hideCompletedAchievements, achievementState]);
-  var completedCount = Object.values(achievementState).filter(Boolean).length;
+  var completedCount = DBD_ACHIEVEMENTS.filter(achievement => achievementState[achievement.id]).length;
   var challengeCounts = {
     planned: (progression.challenges || []).filter(challenge => challenge.status === 'planned').length,
     active: (progression.challenges || []).filter(challenge => challenge.status === 'active').length,
@@ -8816,7 +8921,7 @@ var ProgressionView = _ref35 => {
     className: "text-center"
   }, React.createElement("p", {
     className: "text-2xl font-bold text-zinc-200"
-  }, ownedCharacters.filter(character => {
+  }, [...killers, ...survivors].filter(character => {
     var _progression$characte6;
     return (_progression$characte6 = progression.characters) === null || _progression$characte6 === void 0 || (_progression$characte6 = _progression$characte6[character.id]) === null || _progression$characte6 === void 0 ? void 0 : _progression$characte6.favorite;
   }).length))), React.createElement("tr", null, React.createElement("th", {
@@ -8826,8 +8931,6 @@ var ProgressionView = _ref35 => {
   }, React.createElement("p", {
     className: "text-2xl font-bold text-zinc-100"
   }, unlockedTeachableTotal))), React.createElement("tr", null, React.createElement("th", {
-    scope: "row"
-  }, "Coverage note"), React.createElement("td", null)), React.createElement("tr", null, React.createElement("th", {
     scope: "row"
   }, "Role filter"), React.createElement("td", null, React.createElement("div", {
     className: "flex gap-2 flex-wrap items-center"
@@ -8863,9 +8966,12 @@ var ProgressionView = _ref35 => {
     }, React.createElement("span", {
       className: "px-2 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider ".concat(isKiller ? 'bg-white/10 text-zinc-100' : 'bg-white/5 text-zinc-300')
     }, isKiller ? 'Killer' : 'Survivor'), React.createElement("button", {
+      type: "button",
       onClick: () => toggleCharacter(character.id, 'favorite'),
-      className: "text-zinc-200 text-sm"
-    }, state.favorite ? '*' : '')), React.createElement("p", {
+      "aria-label": "Favorite ".concat(character.name),
+      "aria-pressed": !!state.favorite,
+      className: "text-zinc-200 text-lg leading-none px-1"
+    }, state.favorite ? '\u2605' : '\u2606')), React.createElement("p", {
       className: "text-white font-bold"
     }, character.name), React.createElement("div", {
       className: "flex items-center gap-2 mt-2 text-sm text-zinc-300"
@@ -8996,7 +9102,9 @@ var ProgressionView = _ref35 => {
       className: "text-white font-semibold"
     }, challenge.name), React.createElement("p", {
       className: "text-[11px] text-zinc-500 uppercase tracking-wider"
-    }, challenge.side)), React.createElement("select", {
+    }, challenge.side)), React.createElement("div", {
+      className: "flex items-center gap-3"
+    }, React.createElement("select", {
       value: challenge.status,
       onChange: e => updateChallengeStatus(challenge.id, e.target.value),
       className: "themed-select compact text-xs"
@@ -9006,7 +9114,11 @@ var ProgressionView = _ref35 => {
       value: "active"
     }, "Active"), React.createElement("option", {
       value: "completed"
-    }, "Completed"))), challenge.buildId && React.createElement("p", {
+    }, "Completed")), React.createElement("button", {
+      type: "button",
+      className: "cx-alink text-xs",
+      onClick: () => deleteChallenge(challenge.id)
+    }, "Delete"))), challenge.buildId && React.createElement("p", {
       className: "text-[11px] text-zinc-400 mt-1"
     }, "Build: ", buildName(challenge.buildId)), React.createElement("p", {
       className: "text-sm text-zinc-300 mt-1"
@@ -9053,7 +9165,7 @@ var TimelineView = _ref36 => {
   var accentSoft = theme.accentSoft || '#0f172a';
   var allReleases = useMemo(() => {
     if (typeof TIMELINE_DATA !== 'undefined' && TIMELINE_DATA.releases) {
-      return TIMELINE_DATA.getChronological();
+      return [...TIMELINE_DATA.getChronological()].reverse();
     }
     return [];
   }, []);
@@ -9079,7 +9191,10 @@ var TimelineView = _ref36 => {
           var _k$realName;
           return k.name.toLowerCase().includes(term) || ((_k$realName = k.realName) === null || _k$realName === void 0 ? void 0 : _k$realName.toLowerCase().includes(term));
         })) return true;
-        if ((_r$survivors = r.survivors) !== null && _r$survivors !== void 0 && _r$survivors.some(s => s.name.toLowerCase().includes(term))) return true;
+        if ((_r$survivors = r.survivors) !== null && _r$survivors !== void 0 && _r$survivors.some(s => {
+          var _s$realName;
+          return s.name.toLowerCase().includes(term) || ((_s$realName = s.realName) === null || _s$realName === void 0 ? void 0 : _s$realName.toLowerCase().includes(term));
+        })) return true;
         if ((_r$maps = r.maps) !== null && _r$maps !== void 0 && _r$maps.some(m => m.name.toLowerCase().includes(term))) return true;
         return false;
       });
@@ -9088,13 +9203,7 @@ var TimelineView = _ref36 => {
   }, [allReleases, yearFilter, search]);
   var findCharacterData = React.useCallback((loreChar, type) => {
     var source = type === 'killers' ? killers : survivors;
-    var loreId = loreChar.id.toLowerCase();
-    return source.find(c => {
-      var _c$id, _c$name;
-      var dataId = ((_c$id = c.id) === null || _c$id === void 0 ? void 0 : _c$id.toLowerCase()) || '';
-      var dataName = ((_c$name = c.name) === null || _c$name === void 0 ? void 0 : _c$name.toLowerCase()) || '';
-      return dataId.includes(loreId) || dataName.includes(loreId) || dataName.includes(loreChar.name.toLowerCase().replace('the ', ''));
-    });
+    return source.find(c => c.name === loreChar.name);
   }, [killers, survivors]);
   var toggleRelease = releaseId => {
     triggerHaptic('Light');
@@ -9516,10 +9625,11 @@ var TimelineView = _ref36 => {
 };
 var GlossaryView = _ref38 => {
   var {
-    onBack
+    onBack,
+    initialSearch = ''
   } = _ref38;
   var scrollRef = useRef(null);
-  var [search, setSearch] = useState('');
+  var [search, setSearch] = useState(initialSearch);
   var allTerms = useMemo(() => {
     var terms = [];
     GLOSSARY.forEach(section => {
@@ -10129,7 +10239,7 @@ var OfferingsView = _ref40 => {
       result = result.slice().sort((a, b) => a.name.localeCompare(b.name));
     }
     return result;
-  }, [active, search, filterRole, sortBy]);
+  }, [active, search, filterRole, filterSecret, sortBy]);
   useEffect(() => {
     setSearch(initialSearch || '');
   }, [initialSearch]);
@@ -11115,11 +11225,11 @@ var CommunityContentView = _ref45 => {
   }, React.createElement("button", {
     type: "button",
     onClick: () => setBuildRole('killers'),
-    className: "px-4 py-2 text-xs rounded-lg border transition-colors {buildRole === 'killers' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}"
+    className: "px-4 py-2 text-xs rounded-lg border transition-colors ".concat(buildRole === 'killers' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30')
   }, "Killers"), React.createElement("button", {
     type: "button",
     onClick: () => setBuildRole('survivors'),
-    className: "px-4 py-2 text-xs rounded-lg border transition-colors {buildRole === 'survivors' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}"
+    className: "px-4 py-2 text-xs rounded-lg border transition-colors ".concat(buildRole === 'survivors' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30')
   }, "Survivors"), React.createElement("select", {
     value: selectedBuildProfileId,
     onChange: event => setSelectedBuildProfileId(event.target.value),
@@ -11180,11 +11290,11 @@ var CommunityContentView = _ref45 => {
   }, React.createElement("button", {
     type: "button",
     onClick: () => setCharacterRole('killer'),
-    className: "px-4 py-2 text-xs rounded-lg border transition-colors {characterRole === 'killer' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}"
+    className: "px-4 py-2 text-xs rounded-lg border transition-colors ".concat(characterRole === 'killer' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30')
   }, "Killers"), React.createElement("button", {
     type: "button",
     onClick: () => setCharacterRole('survivor'),
-    className: "px-4 py-2 text-xs rounded-lg border transition-colors {characterRole === 'survivor' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30'}"
+    className: "px-4 py-2 text-xs rounded-lg border transition-colors ".concat(characterRole === 'survivor' ? 'bg-zinc-100 text-black border-zinc-100 font-bold' : 'bg-transparent text-zinc-300 border-white/15 hover:border-white/30')
   }, "Survivors"), React.createElement("input", {
     value: characterSearch,
     onChange: event => setCharacterSearch(event.target.value),
@@ -11788,10 +11898,8 @@ var SettingsView = _ref53 => {
     favoriteOfferings: (settings.favoriteOfferings || []).length
   };
   var resetAllSettings = () => {
-    if (!confirm('Reset all website preferences to defaults?')) return;
-    setSettings(_objectSpread(_objectSpread({}, DEFAULT_SETTINGS), {}, {
-      settingsVersion: 2
-    }));
+    if (!confirm('Reset all website preferences to defaults? Your favorites are kept.')) return;
+    setSettings(prev => _objectSpread(_objectSpread({}, DEFAULT_SETTINGS), Object.fromEntries(Object.keys(favoriteCounts).map(key => [key, prev[key] || []]))));
   };
   var [backupDraft, setBackupDraft] = useState('');
   var [backupPreview, setBackupPreview] = useState(null);
@@ -12241,8 +12349,8 @@ var PrestigeCalculatorView = _ref54 => {
   var levelProgress = Math.max(0, Math.min(50, currentLevel - 1)) / 50;
   var bpAlreadySpent = levelProgress * costPerPrestige;
   var totalBPNeeded = Math.max(0, prestigesNeeded * costPerPrestige - bpAlreadySpent);
-  var matchesNeeded = Math.ceil(totalBPNeeded / bpPerMatch);
-  var hoursNeeded = matchesNeeded * matchLength / 60;
+  var matchesNeeded = Math.ceil(totalBPNeeded / Math.max(1000, Number(bpPerMatch) || 30000));
+  var hoursNeeded = matchesNeeded * Math.max(1, Number(matchLength) || 12) / 60;
   var progressPercent = targetPrestige > 0 ? Math.min(100, (currentPrestige + levelProgress) / targetPrestige * 100) : 0;
   useEffect(() => {
     var duration = 1000;
@@ -12534,10 +12642,11 @@ var WikiDialog = _ref55 => {
 var GameIconsView = _ref56 => {
   var {
     onBack,
-    theme
+    theme,
+    initialSearch = ''
   } = _ref56;
   var scrollRef = useRef(null);
-  var [search, setSearch] = useState('');
+  var [search, setSearch] = useState(initialSearch);
   var [filter, setFilter] = useState('All');
   var [expandedId, setExpandedId] = useState(null);
   var [viewMode, setViewMode] = useState('glossary');
@@ -13190,7 +13299,7 @@ var PerkArticleView = _ref62 => {
     type: "button",
     className: "cx-alink",
     onClick: () => onOpenCharacter && onOpenCharacter(ownerChar)
-  }, perk.owner)) : React.createElement("span", null, " available to all Survivors"), "."), React.createElement("nav", {
+  }, perk.owner)) : React.createElement("span", null, " available to all ", perk.type === 'Killer' ? 'Killers' : 'Survivors'), "."), React.createElement("nav", {
     className: "cx-toc",
     "aria-label": "Contents"
   }, React.createElement("p", {
@@ -15018,6 +15127,7 @@ var App = () => {
           setMatches: setMatches,
           killers: killers,
           survivors: survivors,
+          perks: perks,
           builds: builds,
           maps: maps,
           prefs: matchPrefs,
@@ -15247,7 +15357,8 @@ var App = () => {
         });
       case 'glossary':
         return React.createElement(GlossaryView, {
-          onBack: () => setView('home')
+          onBack: () => setView('home'),
+          initialSearch: viewContext.search || ''
         });
       case 'prestige':
         return React.createElement(PrestigeCalculatorView, {
@@ -15256,7 +15367,8 @@ var App = () => {
       case 'gameIcons':
         return React.createElement(GameIconsView, {
           onBack: () => setView('home'),
-          theme: theme
+          theme: theme,
+          initialSearch: viewContext.search || ''
         });
       case 'items':
         return React.createElement(ItemsView, {
