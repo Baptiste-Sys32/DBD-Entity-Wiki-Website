@@ -1,0 +1,56 @@
+Patch 10.3.2b
+Source: https://deadbydaylight.wiki.gg/wiki/Patch_Notes_10.3.X (template Template:Patch 10.3.2b, revision 196511)
+
+As the end of the year approaches, we wanted to leave you with one more Live Balance treat. Building on last week's changes, a combination of internal Killer data and your feedback (seriously, thank you!) has helped shape some additional tweaks to those Killers. It's important to remember that while the Backend Tunables system allows us to make small number adjustments to Killers and basekit values, the system doesn't support Add-ons yet, so if you're jonesing for add-on changes, these would have to wait for a full patch release. 
+With that said, grab a warm drink (I'll be over here with a peppermint mocha) and read on for the latest batch of Live Balance changes! 
+The Legion
+- Increased Feral Frenzy gauge recharge to 14s (was 13s)
+- Decreased base Feral Frenzy movement speed to 5.4 m/s (was 5.6 m/s)
+Dev note: The combination of both the base Feral Frenzy Movement Speed and cooldown reduction had a positive impact on overall Kill Rate for The Legion (great!) However, some add-ons synergize too well with these changes (notably Never-Sleep Pills). Since we aren't able to adjust the ad-dons at the core of this with Backend Tunables, we're decreasing the base movement speed while in Frenzy and will address Never-Sleep Pills' synergy in a future update and re-assess the previous buff.
+The Judgment
+- Decreased Divine Light's cooldown to 7s (was 8s)
+- Increased Zealous state duration to 45s (was 30s)
+Dev note: The Judgment trended downwards in terms of Kill Rate to a spot below where we are comfortable with. We're slightly decreasing the Divine Light cooldown and increasing the Zealous duration to allow more opportunities to use Divine Light while in the Zealous state and will continue to monitor their performance.
+The Mastermind
+- Decreased per infection cooldown to 0.55s (was 0.75s)
+Dev note: We've noticed The Mastermind benefiting from the updated per-infection cooldown reduction a little more than we'd anticipated. We're dialing this value back a little bit but will keep a close eye on it.
+The Skull Merchant
+- Increased Hindered status effect duration to 4s (was 3s)
+- Increased Killer Instinct duration to 4s (was 3s)
+- Increased Drone Inspection angle to 30 (was 20)
+Dev note: The Skull Merchant now has more opportunities to outplay tiles, but her Hindered has felt a little underwhelming after the recent change - we appreciate all the feedback on that! We're buffing the duration to give her a bit more time to catch up and hit Survivors. Additionally, we're increasing the Killer Instinct duration which provides clear feedback of the Hindered status effect's duration. Finally, we heard your feedback about the angle when trying to inspect a Drone being a little tight, so we're making it a little bit larger.
+Closing things out with a reminder, this update doesn't require a download and is applied to all platforms, but players will need to restart their game for the changes to take effect. We're keeping a close eye on these changes, so please share any and all feedback with us. 
+As always, thanks for always showing up with such insightful feedback, folks!
+
+--- wikitext ---
+As the end of the year approaches, we wanted to leave you with one more Live Balance treat. Building on last week's changes, a combination of internal {{#Invoke:Utils|IconLink|Killer}} data and your feedback (seriously, thank you!) has helped shape some additional tweaks to those Killers. It's important to remember that while the Backend Tunables system allows us to make small number adjustments to Killers and basekit values, the system doesn't support {{#Invoke:Utils|IconLink|Add-ons}} yet, so if you're jonesing for add-on changes, these would have to wait for a full patch release. 
+
+<br>With that said, grab a warm drink (I'll be over here with a peppermint mocha) and read on for the latest batch of Live Balance changes! 
+
+<br>'''The {{#Invoke:Utils|IconLink|Legion}}'''
+* Increased {{#Invoke:Utils|IconLink|Feral Frenzy}} gauge recharge to {{#Invoke:Utils|clror|14s}} ''(was 13s)''
+* Decreased base Feral Frenzy movement speed to {{#Invoke:Utils|clro|5.4 m/s}} ''(was 5.6 m/s)''
+
+<br>''Dev note: The combination of both the base Feral Frenzy [[Movement Speed]] and cooldown reduction had a positive impact on overall Kill Rate for The Legion (great!) However, some add-ons synergize too well with these changes (notably {{#Invoke:Utils|IconLink|Never-Sleep Pills}}). Since we aren't able to adjust the ad-dons at the core of this with Backend Tunables, we're decreasing the base movement speed while in Frenzy and will address Never-Sleep Pills' synergy in a future update and re-assess the previous buff.''
+
+<br>'''The {{#Invoke:Utils|IconLink|Judgment}}'''
+* Decreased [[Divine Light]]'s cooldown to {{#Invoke:Utils|clro|7s}} ''(was 8s)''
+* Increased [[Zealous]] state duration to {{#Invoke:Utils|clro|45s}} ''(was 30s)''
+
+<br>''Dev note: The Judgment trended downwards in terms of Kill Rate to a spot below where we are comfortable with. We're slightly decreasing the Divine Light cooldown and increasing the Zealous duration to allow more opportunities to use Divine Light while in the Zealous state and will continue to monitor their performance.''
+
+<br>'''The {{#Invoke:Utils|IconLink|Mastermind}}'''
+* Decreased per infection cooldown to {{#Invoke:Utils|clro|0.55s}} ''(was 0.75s)''
+
+<br>''Dev note:  We've noticed The Mastermind benefiting from the updated per-infection cooldown reduction a little more than we'd anticipated. We're dialing this value back a little bit but will keep a close eye on it.''
+
+<br>'''The {{#Invoke:Utils|IconLink|Skull Merchant}}'''
+* Increased {{#Invoke:Utils|IconLink|Hindered}} status effect duration to {{#Invoke:Utils|clro|4s}} ''(was 3s)''
+* Increased {{#Invoke:Utils|IconLink|Killer Instinct}} duration to {{#Invoke:Utils|clro|4s}} ''(was 3s)''
+* Increased {{#Invoke:Utils|IconLink|Drone}} Inspection angle to {{#Invoke:Utils|clro|30}} ''(was 20)''
+
+<br>''Dev note: The Skull Merchant now has more opportunities to outplay tiles, but her Hindered has felt a little underwhelming  after the recent change - we appreciate all the feedback on that! We're buffing the duration to give her a bit more time to catch up and hit Survivors. Additionally, we're increasing the Killer Instinct duration which provides clear feedback of the Hindered status effect's duration. Finally, we heard your feedback about the angle when trying to inspect a Drone being a little tight, so we're making it a little bit larger.''
+
+<br>Closing things out with a reminder, this update doesn't require a download and is applied to all platforms, but players will need to restart their game for the changes to take effect. We're keeping a close eye on these changes, so please share any and all feedback with us. 
+
+<br>As always, thanks for always showing up with such insightful feedback, folks!

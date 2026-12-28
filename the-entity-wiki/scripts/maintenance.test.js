@@ -156,3 +156,10 @@ test('site-first parity warns only for content drift, never integrity failures',
   assert.equal(shouldFail(['missing image'], ['pending update'], true), true);
   assert.equal(shouldFail([], [], false), false);
 });
+
+test('joined sentences are separated without touching names or decimals', () => {
+  const { separateSentences } = require('./text-format');
+  assert.equal(separateSentences('when burnt.Secret.Does not stack.'), 'when burnt. Secret. Does not stack.');
+  assert.equal(separateSentences('auras revealed.5 charges.'), 'auras revealed. 5 charges.');
+  assert.equal(separateSentences('S.T.A.R.S. moves 0.5 meters'), 'S.T.A.R.S. moves 0.5 meters');
+});

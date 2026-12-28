@@ -4,6 +4,7 @@ const fs = require('fs');
 const path = require('path');
 const { fetchJsonWithRetry, formatFetchError } = require('./network-resilience');
 const { writeJsonAtomic } = require('./atomic-write');
+const { separateSentences } = require('./text-format');
 
 const ROOT = path.resolve(__dirname, '..');
 const DATABASE_PATH = path.join(ROOT, 'content', 'database.json');
@@ -202,7 +203,7 @@ function cleanInlineText(text) {
   output = output.replace(/([+\-][0-9]+)\s*%/g, '$1%');
   output = output.replace(/\(\s+/g, '(');
   output = output.replace(/\s+\)/g, ')');
-  return output.trim();
+  return separateSentences(output).trim();
 }
 
 function normalizeMultilineText(text) {

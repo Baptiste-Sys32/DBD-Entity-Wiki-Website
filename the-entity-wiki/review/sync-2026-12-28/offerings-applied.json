@@ -1,0 +1,62 @@
+{
+  "asOf": "2026-12-28",
+  "operations": [
+    {
+      "file": "content/database.json",
+      "path": [
+        "offerings"
+      ],
+      "append": true,
+      "value": {
+        "id": "offering-anniversary2026offering",
+        "internalId": "Anniversary2026Offering",
+        "name": "Toothy Torte",
+        "type": "points",
+        "tags": [
+          "notavailableinpartymode",
+          "stack"
+        ],
+        "description": "Puts the icing in sacrificing.Grants 110% bonus Bloodpoints in all categories for all players this trial.Reveals the aura of Tables within 16 meters.Survivors start the Trial with a Morsel in hand, and Killers start with maximum Poison charges.",
+        "role": null,
+        "rarity": "common",
+        "retired": false,
+        "secret": false,
+        "image": "dbd_images/offerings/iconfavors_10thanniversary.png"
+      },
+      "source": {
+        "url": "https://dbd.tricky.lol/api/offerings",
+        "patch": "10.3.2",
+        "channel": "live"
+      }
+    },
+    {
+      "file": "content/database.json",
+      "path": [
+        "offerings"
+      ],
+      "append": true,
+      "value": {
+        "id": "offering-quichethemeoffering",
+        "internalId": "QuicheThemeOffering",
+        "name": "VIP Wristband",
+        "type": "world",
+        "tags": [
+          "stack",
+          "theme",
+          "mystery"
+        ],
+        "description": "Tremendously increases the chance to be sent to Trickster's Delusion when burned.Secret.Does not stack.",
+        "role": null,
+        "rarity": "rare",
+        "retired": false,
+        "secret": true,
+        "image": "dbd_images/offerings/iconfavors_vipwristband.png"
+      },
+      "source": {
+        "url": "https://dbd.tricky.lol/api/offerings",
+        "patch": "10.3.2",
+        "channel": "live"
+      }
+    }
+  ]
+}

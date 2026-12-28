@@ -1,0 +1,165 @@
+{
+  "asOf": "2026-12-28",
+  "characters": [
+    {
+      "character": "The Terrifier",
+      "wikiPage": "Art The Clown",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Art_The_Clown",
+      "wikiRevision": 196616,
+      "pieces": [
+        {
+          "set": "Default",
+          "name": "Silent Laughter",
+          "slot": "head",
+          "rarity": "Common",
+          "description": "He never made a sound. There would soon be plenty of screams to make up for it.",
+          "imageFileTitle": "File:K45 Head01.png",
+          "image": {
+            "file": "terrifier-sienna-images/K45_Head01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/K45_Head01.png?edf104"
+          }
+        },
+        {
+          "set": "Default",
+          "name": "Circus Clown",
+          "slot": "body",
+          "rarity": "Common",
+          "description": "Art's mannerisms stripped the costume of its innocence. This was the garb of a killer, through and through.",
+          "imageFileTitle": "File:K45 Body01.png",
+          "image": {
+            "file": "terrifier-sienna-images/K45_Body01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/K45_Body01.png?a25358"
+          }
+        },
+        {
+          "set": "Default",
+          "name": "Spiked Table Leg",
+          "slot": "weapons",
+          "rarity": "Common",
+          "description": "There was creativity to the way he killed. Makeshift weaponry ensured he left a personal mark on his victims.",
+          "imageFileTitle": "File:K45 Weapon01.png",
+          "image": {
+            "file": "terrifier-sienna-images/K45_Weapon01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/K45_Weapon01.png?581f65"
+          }
+        },
+        {
+          "set": "Prestige",
+          "name": "Spattered Silent Laughter",
+          "slot": "head",
+          "rarity": "Rare",
+          "description": "He never made a sound. There would soon be plenty of screams echoing off blood-drenched walls.",
+          "imageFileTitle": "File:K45 Head01 P01.png",
+          "image": {
+            "file": "terrifier-sienna-images/K45_Head01_P01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/K45_Head01_P01.png?987659"
+          }
+        },
+        {
+          "set": "Prestige",
+          "name": "Circus Clown Carnage",
+          "slot": "body",
+          "rarity": "Rare",
+          "description": "Art's mannerisms stripped the costume of its innocence. This was the garb of a killer who would cut a woman in half.",
+          "imageFileTitle": "File:K45 Body01 P01.png",
+          "image": {
+            "file": "terrifier-sienna-images/K45_Body01_P01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/K45_Body01_P01.png?702bf8"
+          }
+        },
+        {
+          "set": "Prestige",
+          "name": "Red Spiked Table Leg",
+          "slot": "weapons",
+          "rarity": "Rare",
+          "description": "There was creativity to the way he killed. Makeshift weaponry mangled and disfigured his victims so that every second was spent in excruciating pain.",
+          "imageFileTitle": "File:K45 W01 P01.png",
+          "image": {
+            "file": "terrifier-sienna-images/K45_W01_P01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/K45_W01_P01.png?9c7aa5"
+          }
+        }
+      ]
+    },
+    {
+      "character": "Sienna Shaw",
+      "wikiPage": "Sienna Shaw",
+      "source": "https://deadbydaylight.wiki.gg/wiki/Sienna_Shaw",
+      "wikiRevision": 196617,
+      "pieces": [
+        {
+          "set": "Default",
+          "name": "Haunted Fate",
+          "slot": "head",
+          "rarity": "Common",
+          "description": "Her father remained a rare source of comfort, even as her life was plunged deeper into an onslaught of brutality.",
+          "imageFileTitle": "File:S55 Head01.png",
+          "image": {
+            "file": "terrifier-sienna-images/S55_Head01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/S55_Head01.png?e4e66c"
+          }
+        },
+        {
+          "set": "Default",
+          "name": "Scarred Artist",
+          "slot": "torso",
+          "rarity": "Common",
+          "description": "She still bore the marks of her encounter with evil, a constant reminder that the fight was all she had left.",
+          "imageFileTitle": "File:S55 Torso01.png",
+          "image": {
+            "file": "terrifier-sienna-images/S55_Torso01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/S55_Torso01.png?1c558b"
+          }
+        },
+        {
+          "set": "Default",
+          "name": "Resilient Fighter",
+          "slot": "legs",
+          "rarity": "Common",
+          "description": "The trauma induced by Art The Clown's depravity had burrowed deep, but she would pay him back with the only thing he understood.",
+          "imageFileTitle": "File:S55 Legs01.png",
+          "image": {
+            "file": "terrifier-sienna-images/S55_Legs01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/S55_Legs01.png?696a8a"
+          }
+        },
+        {
+          "set": "Prestige",
+          "name": "Traumatic Fate",
+          "slot": "head",
+          "rarity": "Rare",
+          "description": "Her father remained a rare source of comfort, even as she plummeted deeper into an relentless cycle of nightmares.",
+          "imageFileTitle": "File:S55 Head01 P01.png",
+          "image": {
+            "file": "terrifier-sienna-images/S55_Head01_P01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/S55_Head01_P01.png?98487b"
+          }
+        },
+        {
+          "set": "Prestige",
+          "name": "Bruised Artist",
+          "slot": "torso",
+          "rarity": "Rare",
+          "description": "She still bore the marks of her encounter with evil, a constant reminder that an agonising death was never far.",
+          "imageFileTitle": "File:S55 Torso01 P01.png",
+          "image": {
+            "file": "terrifier-sienna-images/S55_Torso01_P01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/S55_Torso01_P01.png?5cc0f4"
+          }
+        },
+        {
+          "set": "Prestige",
+          "name": "Hellbent Fighter",
+          "slot": "legs",
+          "rarity": "Rare",
+          "description": "The trauma induced by Art The Clown's depravity had burrowed deep, but she would end his reign of carnage or die trying.",
+          "imageFileTitle": "File:S55 Legs01 P01.png",
+          "image": {
+            "file": "terrifier-sienna-images/S55_Legs01_P01.png",
+            "url": "https://deadbydaylight.wiki.gg/images/S55_Legs01_P01.png?10e290"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -35,6 +35,7 @@ const BASE_TITLE_ALIASES = {
   'lee yun jin': 'Yun-Jin Lee',
   'leon scott kennedy': 'Leon S. Kennedy',
   'tarhos kovacs': 'The Knight',
+  'david tapp': 'Detective Tapp',
   'frank julie susie joey': 'The Legion'
 };
 
