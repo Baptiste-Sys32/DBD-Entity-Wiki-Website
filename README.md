@@ -60,7 +60,9 @@ npm run android:bundle:play
 
 ## Continuous Integration
 
-The deployment workflow is defined in `.github/workflows/deploy-cloudflare.yml`. It triggers on push to the `main` branch and deploys the static package using Wrangler.
+The deployment workflow is defined in `.github/workflows/deploy-cloudflare.yml`. It triggers on push to the `main` branch and deploys the static package using Wrangler. The deploy runs only after every check in `.github/workflows/content-guardrails.yml` passes. If you change killers, survivors, perks, realms or releases, run `npm run build:sitemap` too, because a stale sitemap fails the checks.
+
+`.github/workflows/app-parity.yml` compares the site with the app repository. It reports problems but does not block the deploy.
 
 Required repository secrets:
 * `CLOUDFLARE_ACCOUNT_ID`

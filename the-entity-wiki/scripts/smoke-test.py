@@ -38,7 +38,8 @@ def load_json(path):
 
 
 def wait_for_debug_port():
-    deadline = time.time() + 15
+    # Slow CI runners have needed more than 15 seconds to start Chrome.
+    deadline = time.time() + 60
     while time.time() < deadline:
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{DEBUG_PORT}/json/version", timeout=1) as response:
