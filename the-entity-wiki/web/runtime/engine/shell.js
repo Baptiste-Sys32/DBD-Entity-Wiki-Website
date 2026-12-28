@@ -21,17 +21,14 @@ var AppToolbar = _ref2 => {
   var {
     currentView,
     drawerOpen,
-    onSearch,
-    onSections,
-    onSaved,
-    onSettings
+    onSections
   } = _ref2;
   var tabs = [{
     id: 'search',
     label: 'Search',
     Icon: Icons.Search,
     active: currentView === 'home',
-    onTap: onSearch
+    to: 'home'
   }, {
     id: 'sections',
     label: 'Sections',
@@ -43,13 +40,13 @@ var AppToolbar = _ref2 => {
     label: 'Saved',
     Icon: Icons.Bookmark,
     active: currentView === 'favorites',
-    onTap: onSaved
+    to: 'favorites'
   }, {
     id: 'settings',
     label: 'Settings',
     Icon: Icons.Gear,
     active: currentView === 'settings',
-    onTap: onSettings
+    to: 'settings'
   }];
   return React.createElement("nav", {
     className: "apptoolbar",
@@ -60,15 +57,10 @@ var AppToolbar = _ref2 => {
       label,
       Icon,
       active,
-      onTap
+      onTap,
+      to
     } = _ref3;
-    return React.createElement("button", {
-      key: id,
-      type: "button",
-      onClick: onTap,
-      "aria-label": label,
-      className: active ? 'active' : ''
-    }, React.createElement(Icon, {
+    var content = React.createElement(React.Fragment, null, React.createElement(Icon, {
       width: 22,
       height: 22,
       strokeWidth: active ? 2.3 : 2
@@ -76,13 +68,24 @@ var AppToolbar = _ref2 => {
       className: "tb-dot",
       "aria-hidden": "true"
     }));
+    return to ? React.createElement(RouteLink, {
+      key: id,
+      to: to,
+      "aria-label": label,
+      className: active ? 'active' : ''
+    }, content) : React.createElement("button", {
+      key: id,
+      type: "button",
+      onClick: onTap,
+      "aria-label": label,
+      className: active ? 'active' : ''
+    }, content);
   }));
 };
 var SectionDrawer = _ref4 => {
   var {
     open,
     currentView,
-    onBrowse,
     onClose
   } = _ref4;
   var closeRef = useRef(null);
@@ -120,11 +123,11 @@ var SectionDrawer = _ref4 => {
     "aria-label": "Close sections"
   }, "\u2715")), React.createElement("div", {
     className: "cx-drawer-list"
-  }, rows.map(row => React.createElement("button", {
+  }, rows.map(row => React.createElement(RouteLink, {
     key: row.id,
-    type: "button",
+    to: row.id,
     className: currentView === row.id ? 'current' : '',
-    onClick: () => onBrowse(row.id)
+    onClick: onClose
   }, React.createElement("span", {
     className: "n"
   }, row.num), React.createElement("span", {
@@ -171,9 +174,8 @@ var ViewCrumbs = _ref6 => {
   }, trail.map((crumb, index) => React.createElement("span", {
     key: "cx-crumb-".concat(index),
     className: "cx-crumbs__item inline-flex items-center gap-1.5 min-w-0"
-  }, typeof crumb.onClick === 'function' ? React.createElement("button", {
-    type: "button",
-    onClick: crumb.onClick,
+  }, crumb.to ? React.createElement(RouteLink, {
+    to: crumb.to,
     className: "cx-crumbs__link text-zinc-500 hover:text-zinc-200 transition-colors font-medium truncate"
   }, crumb.label) : React.createElement("span", {
     className: "cx-crumbs__link text-zinc-500 font-medium truncate"

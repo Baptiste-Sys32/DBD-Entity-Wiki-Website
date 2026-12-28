@@ -292,6 +292,7 @@
     }
 
     button:focus-visible,
+    a.cx-route:focus-visible,
     input:focus-visible,
     select:focus-visible {
       outline: 2px solid var(--accent);
@@ -740,21 +741,21 @@
     }
     /* ===== App toolbar (Wikipedia-app style, 4 fixed destinations, matches native app) ===== */
     .apptoolbar { display: flex; width: 100%; background: var(--nav-bg); border: 1px solid var(--stroke); box-shadow: var(--shadow-strong); backdrop-filter: blur(12px); }
-    .apptoolbar button { flex: 1; background: none; border: none; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 0 12px; font-size: 10.5px; min-height: 60px; }
-    .apptoolbar button svg { width: 22px; height: 22px; }
-    .apptoolbar button.active { color: var(--text); }
-    .apptoolbar button .tb-dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
-    .apptoolbar button.active .tb-dot { background: var(--link); }
+    .apptoolbar :is(button, a) { flex: 1; background: none; border: none; color: var(--muted); cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 0 12px; font-size: 10.5px; min-height: 60px; }
+    .apptoolbar :is(button, a) svg { width: 22px; height: 22px; }
+    .apptoolbar :is(button, a).active { color: var(--text); }
+    .apptoolbar :is(button, a) .tb-dot { width: 4px; height: 4px; border-radius: 50%; background: transparent; }
+    .apptoolbar :is(button, a).active .tb-dot { background: var(--link); }
     /* ===== App section drawer (browse list, matches native app) ===== */
     .cx-scrim { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); opacity: 0; pointer-events: none; transition: opacity 200ms ease; z-index: 60; }
     .cx-scrim--open { opacity: 1; pointer-events: auto; }
     .cx-drawer { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); bottom: 0; left: 0; width: min(300px, 85vw); background: var(--glass-bg); border-right: 1px solid var(--stroke); border-top: 1px solid var(--stroke); transform: translateX(-102%); transition: transform 220ms ease; z-index: 61; display: flex; flex-direction: column; visibility: hidden; }
     .cx-drawer--open { transform: translateX(0); visibility: visible; }
     .cx-drawer-list { flex: 1; overflow-y: auto; padding: 8px 0 16px; }
-    .cx-drawer-list button { display: flex; width: 100%; background: none; border: none; cursor: pointer; align-items: baseline; gap: 10px; padding: 0 16px; min-height: 44px; text-align: left; color: var(--text); font-size: 14.5px; }
-    .cx-drawer-list button .n { color: var(--muted); font-size: 12px; width: 18px; flex: 0 0 18px; }
-    .cx-drawer-list button.current { border-left: 3px solid var(--link); padding-left: 13px; }
-    .cx-drawer-list button.current .lbl { color: var(--link); font-weight: 600; }
+    .cx-drawer-list a { display: flex; width: 100%; background: none; border: none; cursor: pointer; align-items: baseline; gap: 10px; padding: 0 16px; min-height: 44px; text-align: left; color: var(--text); font-size: 14.5px; }
+    .cx-drawer-list a .n { color: var(--muted); font-size: 12px; width: 18px; flex: 0 0 18px; }
+    .cx-drawer-list a.current { border-left: 3px solid var(--link); padding-left: 13px; }
+    .cx-drawer-list a.current .lbl { color: var(--link); font-weight: 600; }
     .cx-drawer-head .t { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: var(--text); }
     .cx-drawer-head .t small { display: block; font-family: system-ui, sans-serif; font-weight: 400; font-size: 10px; letter-spacing: 0.22em; color: var(--muted); }
     .cx-drawer .cx-drawer-close { font-size: 20px; color: var(--text); }
@@ -1429,14 +1430,17 @@
       color: var(--text);
     }
     .cx-alink { color: var(--link); font: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
-    .cx-article a {
+    /* Page links (RouteLink) are styled by their own classes, like the buttons they
+       sit beside, so the generic article link rules skip .cx-route. */
+    .cx-presslink { -webkit-touch-callout: none; }
+    .cx-article a:where(:not(.cx-route)) {
       color: var(--link);
       text-decoration: none;
     }
-    .cx-article a:visited {
+    .cx-article a:visited:where(:not(.cx-route)) {
       color: var(--link-visited);
     }
-    .cx-article a:hover {
+    .cx-article a:hover:where(:not(.cx-route)) {
       text-decoration: underline;
     }
     .cx-crumbs {
@@ -1444,7 +1448,7 @@
       color: var(--text-faint);
       margin-bottom: 14px;
     }
-    .cx-crumbs a {
+    .cx-crumbs a:where(:not(.cx-route)) {
       color: var(--muted);
     }
     .cx-crumbs .cx-sep {
@@ -1501,7 +1505,7 @@
     .cx-leadmain > p:first-child {
       margin-top: 0;
     }
-    .cx-leadmain > p a {
+    .cx-leadmain > p a:where(:not(.cx-route)) {
       color: var(--link);
     }
     .cx-infobox {
@@ -1556,7 +1560,7 @@
       color: var(--text-soft);
       vertical-align: top;
     }
-    .cx-infobox td a {
+    .cx-infobox td a:where(:not(.cx-route)) {
       color: var(--link);
     }
     .cx-infobox .cx-ib-note {
@@ -1716,12 +1720,12 @@
       color: var(--text-soft);
       line-height: 1.7;
     }
-    .cx-article section > p a {
+    .cx-article section > p a:where(:not(.cx-route)) {
       color: var(--link);
       border-bottom: 1px dotted var(--link);
       text-decoration: none;
     }
-    .cx-article section > p a:hover {
+    .cx-article section > p a:hover:where(:not(.cx-route)) {
       text-decoration: none;
     }
     table.cx-wikitable {
@@ -1757,7 +1761,7 @@
     table.cx-wikitable tbody tr:hover td {
       background: var(--ghost-surface);
     }
-    table.cx-wikitable td a {
+    table.cx-wikitable td a:where(:not(.cx-route)) {
       color: var(--link);
     }
     .cx-star { width: 40px; text-align: center; vertical-align: middle; white-space: nowrap; }
@@ -1833,7 +1837,7 @@
     .cx-thumbzoom:hover > * { transform: scale(2.35); filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.35)); }
     .light-mode .cx-thumbzoom:hover > * { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.25)); }
     .cx-perkcell-inner img[src*="IconPerks"] { transform: scale(1.32); }
-    .cx-perkcell-inner a {
+    .cx-perkcell-inner a:where(:not(.cx-route)) {
       color: var(--link);
       font-weight: 600;
     }
@@ -1856,7 +1860,7 @@
       flex-wrap: wrap;
       align-items: center;
     }
-    .cx-cats a {
+    .cx-cats a:where(:not(.cx-route)) {
       color: var(--link);
       margin: 0 2px;
     }
