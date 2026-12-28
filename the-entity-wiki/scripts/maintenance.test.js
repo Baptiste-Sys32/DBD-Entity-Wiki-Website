@@ -8,7 +8,7 @@ const { stage, validateDocument } = require('./sync-approved-update');
 const { fetchTextWithRetry } = require('./network-resilience');
 const { parseCollectionOutfitRows, buildCharactersList } = require('./discover-cosmetics');
 const { buildCharacterLookup } = require('./cosmetics-shared');
-const { parseHensCallouts, parseHensImageUrl, buildMapCandidates, normalizeKey } = require('./sync-map-layouts');
+const { parseHensCallouts, buildHensLookup, findHensEntry, parseHensImageUrl, buildMapCandidates, normalizeKey } = require('./sync-map-layouts');
 const vm = require('vm');
 const { compile, buildRuntime, SOURCES, outputFor } = require('./build-runtime');
 
@@ -62,6 +62,15 @@ test('callout cards map each drawing and variation to its own page once', () => 
   for (const name of ['Raccoon City Police Station East Wing', 'Badham Preschool IV', 'Treatment Theater', 'Azarov\u2019s Resting Place', 'Rancid Abattoir']) {
     assert.ok(buildMapCandidates(name).some(candidate => labels.has(normalizeKey(candidate))), name);
   }
+});
+
+test('a missing drawing is matched to its own variation, never to the main one', () => {
+  const lookup = buildHensLookup(['coal-tower', 'coal-tower-ii', 'midwich-elementary-school'].map(slug => ({ label: slug.replace(/-/g, ' '), slug })));
+  assert.equal(findHensEntry(lookup, 'Coal Tower', '').slug, 'coal-tower');
+  assert.equal(findHensEntry(lookup, 'Coal Tower', 'Variation I').slug, 'coal-tower');
+  assert.equal(findHensEntry(lookup, 'Coal Tower', 'Variation II').slug, 'coal-tower-ii');
+  assert.equal(findHensEntry(lookup, 'Coal Tower', 'Variation III'), null);
+  assert.equal(findHensEntry(lookup, 'Midwich Elementary School', 'Upper Floor'), null);
 });
 
 test('the full-size drawing comes from the zoom dialog and nowhere else', () => {

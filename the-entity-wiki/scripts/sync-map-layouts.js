@@ -182,6 +182,16 @@ function buildHensLookup(entries) {
   return lookup;
 }
 
+function findHensEntry(lookup, mapName, label = '') {
+  if (/floor/i.test(label)) return null; // Floor plans come from the wiki.
+  const variation = /^Variation (II|III)$/.exec(label);
+  for (const candidate of buildMapCandidates(mapName)) {
+    const matched = lookup.get(normalizeKey(variation ? `${candidate} ${variation[1]}` : candidate));
+    if (matched?.length) return matched[0];
+  }
+  return null;
+}
+
 async function fetchText(url) {
   try {
     return await fetchTextWithRetry(url, {
@@ -283,14 +293,7 @@ async function main() {
   for (const map of uniqueMaps) {
     const candidates = buildMapCandidates(map.name);
 
-    let matchedHens = null;
-    for (const candidate of candidates) {
-      const matched = hensLookup.get(normalizeKey(candidate));
-      if (matched && matched.length) {
-        matchedHens = matched[0];
-        break;
-      }
-    }
+    const matchedHens = findHensEntry(hensLookup, map.name);
 
     const currentEntries = resolveCurrentMapLayouts(mapLayouts, map.name);
     const hasMapLayoutKey = currentEntries.length > 0;
@@ -316,45 +319,62 @@ async function main() {
     const targetRelPath = preferGeneratedForUpgrade
       ? generatedRelPath
       : (firstExistingEntry?.relPath || generatedRelPath);
-    const targetAbsPath = path.join(OUTPUT_ROOT, targetRelPath);
 
     let status = 'covered';
     let sourceUrl = '';
     let downloaded = false;
     let errorMessage = '';
+    const syncedFiles = [];
 
     const needsSyncBecauseMissing = !hasMapLayoutKey || !hasExistingFile;
     const needsSyncBecauseUpgrade = Boolean(upgradeLegacy && hasLegacyOnly);
     const shouldSync = needsSyncBecauseMissing || needsSyncBecauseUpgrade;
 
-    if (shouldSync && matchedHens) {
-      const targetExists = fs.existsSync(targetAbsPath);
-      if (targetExists && !refresh) {
+    // Each missing file is fetched from its own page, so a variation or floor
+    // never receives the map's main drawing.
+    const missingEntries = currentEntries.filter((entry) => entry?.path && !fs.existsSync(path.join(OUTPUT_ROOT, entry.path)));
+    const targets = hasMapLayoutKey && !needsSyncBecauseUpgrade
+      ? missingEntries.map((entry) => ({ relPath: entry.path, source: findHensEntry(hensLookup, map.name, entry.label) }))
+      : [{ relPath: targetRelPath, source: matchedHens }];
+
+    for (const target of shouldSync ? targets : []) {
+      const absolutePath = path.join(OUTPUT_ROOT, target.relPath);
+      if (!target.source) {
+        status = 'missing-source';
+        if (matchedHens) {
+          failedCount += 1;
+          errorMessage = `No hens333.com drawing for ${target.relPath}`;
+        }
+        break;
+      }
+      if (fs.existsSync(absolutePath) && !refresh) {
         reusedCount += 1;
         status = needsSyncBecauseUpgrade ? 'ready-upgrade-alias' : 'ready-existing-file';
-      } else {
-        try {
-          sourceUrl = await fetchHensImageUrl(matchedHens);
-          if (dryRun) {
-            skippedCount += 1;
-            status = 'dry-run';
-          } else {
-            ensureDir(path.dirname(targetAbsPath));
-            const bytes = await fetchBinary(sourceUrl);
-            writeFileAtomic(targetAbsPath, bytes);
-            downloadedCount += 1;
-            downloaded = true;
-            status = needsSyncBecauseUpgrade ? 'downloaded-upgrade-alias' : 'downloaded';
-          }
-        } catch (error) {
-          failedCount += 1;
-          status = 'download-failed';
-          errorMessage = String(error?.message || error);
-        }
+        continue;
       }
-    } else if (shouldSync && !matchedHens) {
-      status = 'missing-source';
+      try {
+        sourceUrl = await fetchHensImageUrl(target.source);
+        syncedFiles.push({ path: target.relPath, sourceUrl });
+        if (dryRun) {
+          skippedCount += 1;
+          status = 'dry-run';
+          continue;
+        }
+        ensureDir(path.dirname(absolutePath));
+        writeFileAtomic(absolutePath, await fetchBinary(sourceUrl));
+        downloadedCount += 1;
+        downloaded = true;
+        status = needsSyncBecauseUpgrade ? 'downloaded-upgrade-alias' : 'downloaded';
+      } catch (error) {
+        failedCount += 1;
+        status = 'download-failed';
+        errorMessage = String(error?.message || error);
+        break;
+      }
     }
+
+    for (const file of syncedFiles) console.log(`sync-map-layouts: ${dryRun ? 'would fetch' : 'source'} ${file.path} <- ${file.sourceUrl}`);
+    if (errorMessage) console.error(`sync-map-layouts: ${map.name}: ${errorMessage}`);
 
     if (!hasMapLayoutKey && (status.startsWith('downloaded') || status.startsWith('ready-'))) {
       missingKeySuggestions[map.name] = [{ path: targetRelPath, label: '' }];
@@ -381,6 +401,7 @@ async function main() {
       targetRelPath,
       status,
       downloaded,
+      syncedFiles,
       error: errorMessage
     });
   }
@@ -441,11 +462,11 @@ async function main() {
   }
 
   if (checkMode && unresolvedMaps.length > 0) {
-    fail(`check mode failed (unresolvedMaps=${unresolvedMaps.length}, missing UI source MAP_LAYOUTS keys: ${unresolvedMaps.join(', ')})`);
+    fail(`check mode failed (unresolvedMaps=${unresolvedMaps.length}, maps with a missing MAP_LAYOUTS key or file: ${unresolvedMaps.join(', ')})`);
   }
 }
 
-module.exports = { parseHensCallouts, buildMapCandidates, normalizeKey, parseHensImageUrl, fetchHensImageUrl };
+module.exports = { parseHensCallouts, buildHensLookup, findHensEntry, buildMapCandidates, normalizeKey, parseHensImageUrl, fetchHensImageUrl };
 
 if (require.main === module) main().catch((error) => {
   fail(error.message || String(error));
