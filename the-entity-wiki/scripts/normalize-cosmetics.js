@@ -11,6 +11,7 @@ const {
   normalizeKey,
   buildCharacterLookup
 } = require('./cosmetics-shared');
+const { dedupeCosmetics } = require('./dedupe-cosmetics');
 
 const VALID_OUTFIT_LINK_MODES = new Set(['character_swap', 'linked', 'partially_linked', 'unlinked']);
 
@@ -315,7 +316,7 @@ function main() {
     ...MANUAL_FULL_SET_ENTRIES
   ].map((entry) => mapFullSet(entry, characterLookup, characterById, usedIds)));
   const characterSwaps = mergePreservedExistingEntries(discoveredCharacterSwaps, existingCatalog.characterSwaps, usedIds);
-  const fullSets = mergePreservedExistingEntries(discoveredFullSets, existingCatalog.fullSets, usedIds);
+  const fullSets = dedupeCosmetics(mergePreservedExistingEntries(discoveredFullSets, existingCatalog.fullSets, usedIds));
   const fullSetLinkModeCounts = fullSets.reduce((acc, entry) => {
     const key = entry.outfitLinkMode || 'unlinked';
     acc[key] = (acc[key] || 0) + 1;
