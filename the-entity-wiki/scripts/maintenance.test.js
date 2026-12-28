@@ -232,3 +232,16 @@ test('search nicknames point at names in the database', () => {
   const missing = Object.entries(nicknames).filter(([, name]) => !names.has(name)).map(([nickname, name]) => `${nickname}: ${name}`);
   assert.deepEqual(missing, []);
 });
+
+test('a sound file with an image name is not accepted as a picture', () => {
+  const { isImageFile } = require('./cosmetics-shared');
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dbd-image-test-'));
+  try {
+    const write = (name, bytes) => { const file = path.join(root, name); fs.writeFileSync(file, bytes); return file; };
+    assert.equal(isImageFile(write('king.png', 'OggS and the rest of a sound')), false);
+    assert.equal(isImageFile(write('real.png', Buffer.from([0x89, 0x50, 0x4e, 0x47, 13, 10, 26, 10, 0, 0, 0, 0]))), true);
+    assert.equal(isImageFile(write('real.webp', 'RIFF0000WEBPVP8 ')), true);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+});

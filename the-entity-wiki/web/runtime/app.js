@@ -10496,9 +10496,10 @@ var OfferingsView = _ref42 => {
     }, favoriteOfferings.includes(offering.id) ? '\u2605' : '\u2606')));
   }))))));
 };
-var compareUiText = (left, right) => String(left || '').localeCompare(String(right || ''), undefined, {
+var uiTextCollator = new Intl.Collator(undefined, {
   sensitivity: 'base'
 });
+var compareUiText = (left, right) => uiTextCollator.compare(String(left || ''), String(right || ''));
 var getOutfitLinkModeLabel = mode => {
   switch (String(mode || '').toLowerCase()) {
     case 'linked':
