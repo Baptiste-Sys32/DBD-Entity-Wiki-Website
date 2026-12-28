@@ -4502,7 +4502,7 @@ var DATABASE = {
       "name": "Candelabra",
       "type": "item",
       "itemType": null,
-      "description": "In the darkest of castles, any light is a precious commodity.90 charges.While held, pushes back the fog.When used, reveals the aura of the closest incomplete generator and displays the current Survivor team actions in the HUD.When placed on a generator, all Survivors within 32 meters of that generator can see its aura.Upon completing generator with a Candelabra placed on it, generator auras will be hidden for the Killer for 15 seconds.Killers can destroy Candelabras that are on generators.",
+      "description": "In the darkest of castles, any light is a precious commodity.90 charges. While held, pushes back the fog. When used, reveals the aura of the closest incomplete generator and displays the current Survivor team actions in the HUD.When placed on a generator, all Survivors within 32 meters of that generator can see its aura. Upon completing generator with a Candelabra placed on it, generator auras will be hidden for the Killer for 15 seconds. Killers can destroy Candelabras that are on generators.",
       "role": "survivor",
       "rarity": "none",
       "bloodweb": false,
@@ -4515,7 +4515,7 @@ var DATABASE = {
       "name": "Alex's Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "A metal box containing mainly saws and vice grips of varying sizes but also other tools. Even though the content of this Toolbox is clearly aimed at destructive deeds, it can be used to repair various mechanical components as well.\n\n18 charges.Increases repair speed by 10%.Unlocks the sabotage action.Increases sabotage speed by 100%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "A metal box containing mainly saws and vice grips of varying sizes but also other tools. Even though the content of this Toolbox is clearly aimed at destructive deeds, it can be used to repair various mechanical components as well.\n\n18 charges. Increases repair speed by 10%. Unlocks the sabotage action. Increases sabotage speed by 100%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -4528,7 +4528,7 @@ var DATABASE = {
       "name": "Anniversary Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "A toolbox that’s slightly explosive.\n\n32 charges.Increases repair speed by 50%.Unlocks the sabotage action.Increases sabotage speed by 50%.Detonates a firework once depleted. Yay!\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "A toolbox that’s slightly explosive.\n\n32 charges. Increases repair speed by 50%. Unlocks the sabotage action. Increases sabotage speed by 50%. Detonates a firework once depleted. Yay!\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -4541,7 +4541,7 @@ var DATABASE = {
       "name": "Scribbled Map",
       "type": "item",
       "itemType": "map",
-      "description": "Peering at the parchment, a path appears in your mind. Moments later, you feel lost again.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 32 meters for 12 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.5 charges.",
+      "description": "Peering at the parchment, a path appears in your mind. Moments later, you feel lost again.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 32 meters for 12 seconds. Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.5 charges.",
       "role": "survivor",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -4567,7 +4567,7 @@ var DATABASE = {
       "name": "Commodious Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "A large metal box containing basic tools and extra mechanical parts. Even without training, can be used to repair or break various mechanical components.\n\n32 charges.Increases repair speed by 50%.Unlocks the sabotage action.Increases sabotage speed by 50%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "A large metal box containing basic tools and extra mechanical parts. Even without training, can be used to repair or break various mechanical components.\n\n32 charges. Increases repair speed by 50%. Unlocks the sabotage action. Increases sabotage speed by 50%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -4593,7 +4593,7 @@ var DATABASE = {
       "name": "Dull Key",
       "type": "item",
       "itemType": "key",
-      "description": "A bent and dull Key that once held great power.\n\nConsume a charge to:\n\nReveal auras of Survivors within 56 meters for 9 seconds by holding the Use Item Button.Unlock Chests quickly. Chests unlocked with this Key have a revealed aura within 42 meters, enabling another Survivor to rummage once, and will contain items of at least Rare quality.Unlock the Hatch.\n\nBegins with 5 charges.",
+      "description": "A bent and dull Key that once held great power.\n\nConsume a charge to:\n\nReveal auras of Survivors within 56 meters for 9 seconds by holding the Use Item Button. Unlock Chests quickly. Chests unlocked with this Key have a revealed aura within 42 meters, enabling another Survivor to rummage once, and will contain items of at least Rare quality. Unlock the Hatch.\n\nBegins with 5 charges.",
       "role": "survivor",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -4606,7 +4606,7 @@ var DATABASE = {
       "name": "Engineer's Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "Metal box with highly specialized tools meant for engineering. Most of the tools can still be used by neophytes to make fast repairs or break various mechanical components.\n\n16 charges.Increases repair speed by 100%.Unlocks the sabotage action.Increases sabotage speed by 10%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "Metal box with highly specialized tools meant for engineering. Most of the tools can still be used by neophytes to make fast repairs or break various mechanical components.\n\n16 charges. Increases repair speed by 100%. Unlocks the sabotage action. Increases sabotage speed by 10%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -4619,7 +4619,7 @@ var DATABASE = {
       "name": "Cryptic Map",
       "type": "item",
       "itemType": "map",
-      "description": "Looking at it, the directions make no sense. But merely holding it grants you an uncanny intuition.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 24 meters for 10 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.4 charges.",
+      "description": "Looking at it, the directions make no sense. But merely holding it grants you an uncanny intuition.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 24 meters for 10 seconds. Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.4 charges.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -4710,7 +4710,7 @@ var DATABASE = {
       "name": "Masquerade Flashlight",
       "type": "item",
       "itemType": "flashlight",
-      "description": "Not even a mask can protect you from this Flashlight's bright beam.\n\n8 Seconds of use.Increases confetti by 100%.",
+      "description": "Not even a mask can protect you from this Flashlight's bright beam.\n\n8 Seconds of use. Increases confetti by 100%.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -4736,7 +4736,7 @@ var DATABASE = {
       "name": "Sport Flashlight",
       "type": "item",
       "itemType": "flashlight",
-      "description": "A very portable Flashlight with a good grip. Its efficient technology produces a powerful light while consuming less power.\n\n8 Seconds of use.Decreases Flashlight battery consumption by 11%.Increases the accuracy of the Flashlight beam by 20%.",
+      "description": "A very portable Flashlight with a good grip. Its efficient technology produces a powerful light while consuming less power.\n\n8 Seconds of use. Decreases Flashlight battery consumption by 11%. Increases the accuracy of the Flashlight beam by 20%.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -4749,7 +4749,7 @@ var DATABASE = {
       "name": "Utility Flashlight",
       "type": "item",
       "itemType": "flashlight",
-      "description": "A sturdy but heavy Flashlight that packs a lot of power.\n\n12 Seconds of use.Increases the brightness of the Flashlight beam by 30%.Increases Blindness duration by 15%.Decreases the accuracy of the Flashlight beam by 20%.",
+      "description": "A sturdy but heavy Flashlight that packs a lot of power.\n\n12 Seconds of use. Increases the brightness of the Flashlight beam by 30%. Increases Blindness duration by 15%. Decreases the accuracy of the Flashlight beam by 20%.",
       "role": "survivor",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -4775,7 +4775,7 @@ var DATABASE = {
       "name": "Blood Can",
       "type": "item",
       "itemType": null,
-      "description": "The handle is slick, and blood wells between your fingers as you tighten your grip.Found when interacting with the Blood Pump. Required to carry the blood needed to repair Blood Generators.\n\nCarry capacity of 40 liters.Produces a pool of blood when running.Generates distinct noises while being carried.Noises vary depending on movement speed and number of liters being carried.Blood leaks from the Blood Can when running or if it is left on the ground.Killers can stomp the Blood Can while on the ground, spilling more blood.Vanishes from the trial when empty.",
+      "description": "The handle is slick, and blood wells between your fingers as you tighten your grip. Found when interacting with the Blood Pump. Required to carry the blood needed to repair Blood Generators.\n\nCarry capacity of 40 liters. Produces a pool of blood when running. Generates distinct noises while being carried. Noises vary depending on movement speed and number of liters being carried. Blood leaks from the Blood Can when running or if it is left on the ground. Killers can stomp the Blood Can while on the ground, spilling more blood. Vanishes from the trial when empty.",
       "role": "survivor",
       "rarity": "visceral",
       "bloodweb": false,
@@ -4879,7 +4879,7 @@ var DATABASE = {
       "name": "Skeleton Key",
       "type": "item",
       "itemType": "key",
-      "description": "A tarnished and crooked key, vibrating with ominous power.\n\nConsume a charge to:\n\nReveal auras of Survivors within 64 meters for 10 seconds by holding the Use Item Button.Unlock Chests quickly. Chests unlocked with this Key have a revealed aura within 42 meters, enabling another Survivor to rummage once, and will contain items of at least Rare quality.Unlock the Hatch.\n\nBegins with 6 charges.",
+      "description": "A tarnished and crooked key, vibrating with ominous power.\n\nConsume a charge to:\n\nReveal auras of Survivors within 64 meters for 10 seconds by holding the Use Item Button. Unlock Chests quickly. Chests unlocked with this Key have a revealed aura within 42 meters, enabling another Survivor to rummage once, and will contain items of at least Rare quality. Unlock the Hatch.\n\nBegins with 6 charges.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -4905,7 +4905,7 @@ var DATABASE = {
       "name": "Festive Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "A Toolbox packed to the brim with fireworks, it's prepared to celebrate all your life’s successes... and failures.\n\n32 charges.Increases repair speed by 50%.Unlocks the sabotage action.Increases sabotage speed by 50%.Great Skill Checks detonate a small cluster of firecrackers.Failed Skill Checks detonate fireworks.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "A Toolbox packed to the brim with fireworks, it's prepared to celebrate all your life’s successes... and failures.\n\n32 charges. Increases repair speed by 50%. Unlocks the sabotage action. Increases sabotage speed by 50%. Great Skill Checks detonate a small cluster of firecrackers. Failed Skill Checks detonate fireworks.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -4931,7 +4931,7 @@ var DATABASE = {
       "name": "Bloodsense Map",
       "type": "item",
       "itemType": "map",
-      "description": "A bloodstained piece of parchment, hastily rolled and burning with a strange power.\n\nPress the Use Item Button to reveal auras of all pallets, vaults and injured Survivors within 48 meters for 14 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.Causes pools of blood to spawn beneath you while being used.8 charges.",
+      "description": "A bloodstained piece of parchment, hastily rolled and burning with a strange power.\n\nPress the Use Item Button to reveal auras of all pallets, vaults and injured Survivors within 48 meters for 14 seconds. Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed. Causes pools of blood to spawn beneath you while being used.8 charges.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -4944,7 +4944,7 @@ var DATABASE = {
       "name": "Mechanic's Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "Metal box with specialized mechanics tools. Even without training, can be used to repair or break various mechanical components.\n\n16 charges.Increases repair speed by 75%.Unlocks the sabotage action.Increases sabotage speed by 25%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "Metal box with specialized mechanics tools. Even without training, can be used to repair or break various mechanical components.\n\n16 charges. Increases repair speed by 75%. Unlocks the sabotage action. Increases sabotage speed by 25%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -4957,7 +4957,7 @@ var DATABASE = {
       "name": "Camping Aid Kit",
       "type": "item",
       "itemType": "medkit",
-      "description": "A rudimentary aid kit which can save lives in emergencies, even if it's lacking some of its supplies.\n\n24 charges.Increases the speed that you heal others by 35%.Unlocks the self-healing action.Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
+      "description": "A rudimentary aid kit which can save lives in emergencies, even if it's lacking some of its supplies.\n\n24 charges. Increases the speed that you heal others by 35%. Unlocks the self-healing action. Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -4970,7 +4970,7 @@ var DATABASE = {
       "name": "Anniversary Med-kit",
       "type": "item",
       "itemType": "medkit",
-      "description": "A festive Med-kit that explodes with confetti upon fully healing a Survivor. Surprise!\n\n24 charges.Increases the speed that you heal others by 40%.Unlocks the self-healing action.Decreases the speed and efficiency when healing yourself by 33%.Increases confetti by 100%.\n\nA full heal requires 16 charges.",
+      "description": "A festive Med-kit that explodes with confetti upon fully healing a Survivor. Surprise!\n\n24 charges. Increases the speed that you heal others by 40%. Unlocks the self-healing action. Decreases the speed and efficiency when healing yourself by 33%. Increases confetti by 100%.\n\nA full heal requires 16 charges.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -4983,7 +4983,7 @@ var DATABASE = {
       "name": "Masquerade Med-Kit",
       "type": "item",
       "itemType": "medkit",
-      "description": "A festive Med-Kit with a shocking surprise, giving a whole new meaning to the term \"health scare.\"\n\n24 charges.Increases the speed that you heal others by 40%.Unlocks the self-healing action.Decreases the speed and efficiency when healing yourself by 33%.Increases confetti by 100%.\n\nA full heal requires 16 charges.",
+      "description": "A festive Med-Kit with a shocking surprise, giving a whole new meaning to the term \"health scare.\"\n\n24 charges. Increases the speed that you heal others by 40%. Unlocks the self-healing action. Decreases the speed and efficiency when healing yourself by 33%. Increases confetti by 100%.\n\nA full heal requires 16 charges.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -5009,7 +5009,7 @@ var DATABASE = {
       "name": "First Aid Kit",
       "type": "item",
       "itemType": "medkit",
-      "description": "A standard first aid kit with all the necessary equipment for treating common to more serious injuries.\n\n24 charges.Increases the speed that you heal others by 40%.Unlocks the self-healing action.Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
+      "description": "A standard first aid kit with all the necessary equipment for treating common to more serious injuries.\n\n24 charges. Increases the speed that you heal others by 40%. Unlocks the self-healing action. Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
       "role": "survivor",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -5022,7 +5022,7 @@ var DATABASE = {
       "name": "Emergency Med-kit",
       "type": "item",
       "itemType": "medkit",
-      "description": "A sturdy and well organized medical kit equipped with top condition emergency supplies.\n\n24 charges.Increases the speed that you heal others by 45%.Unlocks the self-healing action.Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
+      "description": "A sturdy and well organized medical kit equipped with top condition emergency supplies.\n\n24 charges. Increases the speed that you heal others by 45%. Unlocks the self-healing action. Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -5035,7 +5035,7 @@ var DATABASE = {
       "name": "Ranger Med-kit",
       "type": "item",
       "itemType": "medkit",
-      "description": "A large metal box containing medical supplies aimed for emergency rescues in hard to reach, often isolated locations.\n\n24 charges.Increases the speed that you heal others by 50%.Unlocks the self-healing action.Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
+      "description": "A large metal box containing medical supplies aimed for emergency rescues in hard to reach, often isolated locations.\n\n24 charges. Increases the speed that you heal others by 50%. Unlocks the self-healing action. Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
       "role": "survivor",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -5048,7 +5048,7 @@ var DATABASE = {
       "name": "All Hallows' Eve Lunchbox",
       "type": "item",
       "itemType": "medkit",
-      "description": "A plastic lunchbox with phosphorescent Halloween stickers that has been packed with first-aid equipment.\n\n24 charges.Increases the speed that you heal others by 40%.Unlocks the self-healing action.Decreases the speed and efficiency when healing yourself by 33%.Makes you considerably more visible.\n\nA full heal requires 16 charges.",
+      "description": "A plastic lunchbox with phosphorescent Halloween stickers that has been packed with first-aid equipment.\n\n24 charges. Increases the speed that you heal others by 40%. Unlocks the self-healing action. Decreases the speed and efficiency when healing yourself by 33%. Makes you considerably more visible.\n\nA full heal requires 16 charges.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -5061,7 +5061,7 @@ var DATABASE = {
       "name": "Annotated Map",
       "type": "item",
       "itemType": "map",
-      "description": "The sketch is clear and detailed. Strange knowledge flows into you, followed by dread uncertainty.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 40 meters for 14 seconds.Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.6 charges.",
+      "description": "The sketch is clear and detailed. Strange knowledge flows into you, followed by dread uncertainty.\n\nPress the Use Item Button to reveal auras of all pallets and vaults within 40 meters for 14 seconds. Using the secondary interaction creates a beam of light at the Survivor's location. Generators within 32 meters of the beam of light have their auras revealed.6 charges.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -5074,7 +5074,7 @@ var DATABASE = {
       "name": "Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "Metal box containing a set of basic tools. Even without training, can be used to repair or break various mechanical components.\n\n20 charges.Increases repair speed by 50%.Unlocks the sabotage action.Increases sabotage speed by 15%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "Metal box containing a set of basic tools. Even without training, can be used to repair or break various mechanical components.\n\n20 charges. Increases repair speed by 50%. Unlocks the sabotage action. Increases sabotage speed by 15%.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -5087,7 +5087,7 @@ var DATABASE = {
       "name": "Masquerade Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "A Toolbox with all of the standard gadgets: wrenches, screwdrivers, fireworks, a hammer...\n\n32 charges.Increases repair speed by 50%.Unlocks the sabotage action.Increases sabotage speed by 50%.Detonates a firework once depleted. Yay!\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "A Toolbox with all of the standard gadgets: wrenches, screwdrivers, fireworks, a hammer...\n\n32 charges. Increases repair speed by 50%. Unlocks the sabotage action. Increases sabotage speed by 50%. Detonates a firework once depleted. Yay!\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -5126,7 +5126,7 @@ var DATABASE = {
       "name": "Worn-out Tools",
       "type": "item",
       "itemType": "toolbox",
-      "description": "Metal box containing out of condition tools that could break at any moment. Even without training, can be used to repair or break various mechanical components.\n\n16 charges.Increases repair speed by 50%.Decreases Skill Check success zone size by 10%.Unlocks the sabotage action.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
+      "description": "Metal box containing out of condition tools that could break at any moment. Even without training, can be used to repair or break various mechanical components.\n\n16 charges. Increases repair speed by 50%. Decreases Skill Check success zone size by 10%. Unlocks the sabotage action.\n\nRepairing a generator requires 90 charges.\n\nSabotaging a hook requires 6 charges.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -5178,7 +5178,7 @@ var DATABASE = {
       "name": "Spencer's Last Breath",
       "type": "power",
       "itemType": null,
-      "description": "A powerful and violent last breath snatched from Crotus Prenn Asylum warden Patrick Spencer. Channelling its energy allows The Nurse to pierce and jump through the spirit world in a Blink multiple times in a row. Doing so leaves her in a state of fatigue.\n\nGrants the Blink.Grants 1 additional Chain Blink.Attacks made after a Blink but before the ensuing fatigue are special attacks.After a Blink but before the ensuing fatigue, The Nurse can interrupt and grab Survivors.",
+      "description": "A powerful and violent last breath snatched from Crotus Prenn Asylum warden Patrick Spencer. Channelling its energy allows The Nurse to pierce and jump through the spirit world in a Blink multiple times in a row. Doing so leaves her in a state of fatigue.\n\nGrants the Blink. Grants 1 additional Chain Blink. Attacks made after a Blink but before the ensuing fatigue are special attacks. After a Blink but before the ensuing fatigue, The Nurse can interrupt and grab Survivors.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": false,
@@ -5282,7 +5282,7 @@ var DATABASE = {
       "name": "Hunting Hatchets",
       "type": "power",
       "itemType": null,
-      "description": "A skill taught by her mother and mastered in the wild. The Huntress can hurl Hatchets with deadly precision.\n\nStart the trial with 7 Hatchets.Charge throw for maximum throwing speed.Refill Hatchets at Lockers.",
+      "description": "A skill taught by her mother and mastered in the wild. The Huntress can hurl Hatchets with deadly precision.\n\nStart the trial with 7 Hatchets. Charge throw for maximum throwing speed. Refill Hatchets at Lockers.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": false,
@@ -5477,7 +5477,7 @@ var DATABASE = {
       "name": "VILE DARKNESS",
       "type": "power",
       "itemType": null,
-      "description": "Bound with the skin and flesh of men, the Book is packed with spells both forbidden and wicked.\n\nTo select a Spell, hold Ability button 1 to open the Spell selection. The Lich has 4 different Spells:\n\nMage Hand: Creates a magical hand that lifts downed pallets or blocks upright pallets for 4 seconds.Flight of the Damned: Conjures 5 flying entities that pass through obstacles and injure Survivors.Dispelling Sphere: Casts a moving invisible sphere that reveals Survivors & temporarily disables Magic Items.Fly: Briefly move faster, ignoring vaults and pallets.\n\nSPECIAL ITEM: MAGIC ITEMS\n\nTreasure Chests found around the map can contain Magic Items for Survivors to equip. These include Boots/Gauntlets of:\n\nThe Interloper: When Mage Hand is used, reveals aura of affected pallets and applies Haste for 4 seconds.The Nightwatch: Reveals auras of Flight of the Damned.The Archivist: Makes Dispelling Sphere visible.The Skyguard: Reveals The Lich's aura during Fly and for a few seconds after.Additionally, upon procurement, all Magic Items briefly reveal Vecna's aura.\n\nSPECIAL ITEMS: HAND & EYE OF VECNA\n\nRarely, Treasure Chests contain the Hand or Eye of Vecna. When picked up and used by a Survivor at full health, they cost them a health state, reveal their location with Killer Instinct for 4 seconds, and grant them a special ability.\n\nHand of Vecna: A Fast Locker Entry teleports the Survivor to a further locker.Eye of Vecna: A Fast Locker Exit hides the Survivor's aura and grants Haste for 12 seconds.",
+      "description": "Bound with the skin and flesh of men, the Book is packed with spells both forbidden and wicked.\n\nTo select a Spell, hold Ability button 1 to open the Spell selection. The Lich has 4 different Spells:\n\nMage Hand: Creates a magical hand that lifts downed pallets or blocks upright pallets for 4 seconds. Flight of the Damned: Conjures 5 flying entities that pass through obstacles and injure Survivors. Dispelling Sphere: Casts a moving invisible sphere that reveals Survivors & temporarily disables Magic Items. Fly: Briefly move faster, ignoring vaults and pallets.\n\nSPECIAL ITEM: MAGIC ITEMS\n\nTreasure Chests found around the map can contain Magic Items for Survivors to equip. These include Boots/Gauntlets of:\n\nThe Interloper: When Mage Hand is used, reveals aura of affected pallets and applies Haste for 4 seconds. The Nightwatch: Reveals auras of Flight of the Damned. The Archivist: Makes Dispelling Sphere visible. The Skyguard: Reveals The Lich's aura during Fly and for a few seconds after. Additionally, upon procurement, all Magic Items briefly reveal Vecna's aura.\n\nSPECIAL ITEMS: HAND & EYE OF VECNA\n\nRarely, Treasure Chests contain the Hand or Eye of Vecna. When picked up and used by a Survivor at full health, they cost them a health state, reveal their location with Killer Instinct for 4 seconds, and grant them a special ability.\n\nHand of Vecna: A Fast Locker Entry teleports the Survivor to a further locker. Eye of Vecna: A Fast Locker Exit hides the Survivor's aura and grants Haste for 12 seconds.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": false,
@@ -5542,7 +5542,7 @@ var DATABASE = {
       "name": "Unbodied Flesh",
       "type": "power",
       "itemType": null,
-      "description": "SPECIAL ABILITY: CORPOREAL WEAVE\n\nThe Krasue can shift between Body and Head Forms at will.\n\nBody Form has a 32-meter Terror Radius. Head Form has a 40-meter Terror Radius. It is slightly faster, can special-vault, but cannot break dropped pallets or gain Bloodlust in chase.\n\nSPECIAL EFFECT: LEECHED\n\nHitting a Survivor with Intestinal Whip or a Leeching Gland adds to their Leech Meter. When the meter is filled, the Survivor is afflicted with Leeched I.Leeched I: The Leech Meter fills automatically.Leeched II: The Survivor is afflicted with Broken. If healthy, they become injured.\n\nSPECIAL ABILITY: INTESTINAL WHIP\n\nIn Head Form, press the Attack button to lash out with your internal organs.\n\nSurvivors afflicted with Leeched can be damaged by Intestinal Whip.Intestinal Whip partially fills a Survivor’s Leech Meter, up to Leech I.\n\nSPECIAL ABILITY: REGURGITATE\n\nIn Body Form, press and hold the Power button to charge Regurgitate. When charged, tap the Attack button to spew a Leeching Gland.Leeching Gland completely fills a Survivor’s Leech Meter, up to Leech I.\n\nSPECIAL ITEM: GLOWING FUNGUS\n\nSurvivors can eat Glowing Fungus to decrease the Leech Meter over time. Being hit ends the effect.\n\nSPECIAL ABILITY: HEADLONG FLIGHT\n\nIn Head Form, press and hold the Power button to speed through the air.",
+      "description": "SPECIAL ABILITY: CORPOREAL WEAVE\n\nThe Krasue can shift between Body and Head Forms at will.\n\nBody Form has a 32-meter Terror Radius. Head Form has a 40-meter Terror Radius. It is slightly faster, can special-vault, but cannot break dropped pallets or gain Bloodlust in chase.\n\nSPECIAL EFFECT: LEECHED\n\nHitting a Survivor with Intestinal Whip or a Leeching Gland adds to their Leech Meter. When the meter is filled, the Survivor is afflicted with Leeched I.Leeched I: The Leech Meter fills automatically. Leeched II: The Survivor is afflicted with Broken. If healthy, they become injured.\n\nSPECIAL ABILITY: INTESTINAL WHIP\n\nIn Head Form, press the Attack button to lash out with your internal organs.\n\nSurvivors afflicted with Leeched can be damaged by Intestinal Whip. Intestinal Whip partially fills a Survivor’s Leech Meter, up to Leech I.\n\nSPECIAL ABILITY: REGURGITATE\n\nIn Body Form, press and hold the Power button to charge Regurgitate. When charged, tap the Attack button to spew a Leeching Gland. Leeching Gland completely fills a Survivor’s Leech Meter, up to Leech I.\n\nSPECIAL ITEM: GLOWING FUNGUS\n\nSurvivors can eat Glowing Fungus to decrease the Leech Meter over time. Being hit ends the effect.\n\nSPECIAL ABILITY: HEADLONG FLIGHT\n\nIn Head Form, press and hold the Power button to speed through the air.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": false,
@@ -5594,7 +5594,7 @@ var DATABASE = {
       "name": "Bubba's Chainsaw",
       "type": "power",
       "itemType": null,
-      "description": "The Cannibal starts the trial with 3 charges. Press and hold the Power button to consume one charge and perform a Chainsaw Sweep attack that can hit multiple targets. Survivors hit during a Chainsaw Sweep are put into the dying state. Hitting a dropped pallet or breakable wall will special-break it.\n\nUse a charge to extend the length of the Chainsaw Sweep. Doing this incurs a slightly longer cooldown. Chainsaw charges replenish when the chainsaw is not in use.\n\nThe Tantrum Meter slowly fills when revving the Chainsaw. Once the meter is full, or after hitting an object during a Chainsaw Sweep, The Cannibal unleashes a Tantrum. The Tantrum damages any Survivor’s around him and puts them into the dying state.\n\nThe Tantrum duration increases for each charge that had been used during the Chainsaw Sweep. Any remaining charges are lost. During a Tantrum, movement speed is decreased.The Tantrum Meter decreases when the Chainsaw is not in use and completely depletes during a Chainsaw Sweep.",
+      "description": "The Cannibal starts the trial with 3 charges. Press and hold the Power button to consume one charge and perform a Chainsaw Sweep attack that can hit multiple targets. Survivors hit during a Chainsaw Sweep are put into the dying state. Hitting a dropped pallet or breakable wall will special-break it.\n\nUse a charge to extend the length of the Chainsaw Sweep. Doing this incurs a slightly longer cooldown. Chainsaw charges replenish when the chainsaw is not in use.\n\nThe Tantrum Meter slowly fills when revving the Chainsaw. Once the meter is full, or after hitting an object during a Chainsaw Sweep, The Cannibal unleashes a Tantrum. The Tantrum damages any Survivor’s around him and puts them into the dying state.\n\nThe Tantrum duration increases for each charge that had been used during the Chainsaw Sweep. Any remaining charges are lost. During a Tantrum, movement speed is decreased. The Tantrum Meter decreases when the Chainsaw is not in use and completely depletes during a Chainsaw Sweep.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": false,
@@ -5607,7 +5607,7 @@ var DATABASE = {
       "name": "Blackened Catalyst",
       "type": "power",
       "itemType": null,
-      "description": "The source of The Hag's power, a blackened finger used as a catalyst for her terrible power. The Hag bends and shapes mud to her will. With simple ritualistic drawings, she creates deceitful duplicates of herself made from mud and decay which she can use for various effects.\n\nGrants the ability to create and maintain 10 Phantasm Traps.Grants the ability to instantly travel to triggered Phantasm Traps when within a 48 meter range.",
+      "description": "The source of The Hag's power, a blackened finger used as a catalyst for her terrible power. The Hag bends and shapes mud to her will. With simple ritualistic drawings, she creates deceitful duplicates of herself made from mud and decay which she can use for various effects.\n\nGrants the ability to create and maintain 10 Phantasm Traps. Grants the ability to instantly travel to triggered Phantasm Traps when within a 48 meter range.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": false,
@@ -5620,7 +5620,7 @@ var DATABASE = {
       "name": "Yamaoka’s Haunting",
       "type": "power",
       "itemType": null,
-      "description": "The Spirit can use her power, Yamaoka’s Haunting, to enter an ethereal plane and reappear at a new location.\n\nTap and Hold the Power button to charge. The Spirit will depart her physical body, leaving behind a stationary 'husk'.\n\nWhile Yamaoka’s Haunting is active:The Spirit may traverse freely to a new location, moving at a faster rate for a short duration. She is still confined to movement within the physical environments and surroundings.The Spirit leaves the physical plane, losing sight of all Survivors. She can, however, still sense the scratch marks they leave in the environment.The Spirit will produce an audible cue at her current location.Once the power has ended, The Spirit retains her speed boost for a brief period and her husk fades away.\n\nUsing Yamaoka’s Haunting depletes The Spirit's power bar. The power bar will automatically replenish over time. The power bar must be fully replenished before it can be triggered again.",
+      "description": "The Spirit can use her power, Yamaoka’s Haunting, to enter an ethereal plane and reappear at a new location.\n\nTap and Hold the Power button to charge. The Spirit will depart her physical body, leaving behind a stationary 'husk'.\n\nWhile Yamaoka’s Haunting is active: The Spirit may traverse freely to a new location, moving at a faster rate for a short duration. She is still confined to movement within the physical environments and surroundings. The Spirit leaves the physical plane, losing sight of all Survivors. She can, however, still sense the scratch marks they leave in the environment. The Spirit will produce an audible cue at her current location. Once the power has ended, The Spirit retains her speed boost for a brief period and her husk fades away.\n\nUsing Yamaoka’s Haunting depletes The Spirit's power bar. The power bar will automatically replenish over time. The power bar must be fully replenished before it can be triggered again.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": false,
@@ -5672,7 +5672,7 @@ var DATABASE = {
       "name": "Evil Within",
       "type": "power",
       "itemType": null,
-      "description": "The Shape stalks his prey, adapting to the pursuit, waiting for the perfect moment to unleash evil.\n\nThe Shape can switch between three modes of hunting his prey. Each mode has different strengths and weaknesses.\n\nSPECIAL MODE: STALKER\n\nThe Shape moves slowly and is Undetectable. In Stalker mode, press and hold the Power button to Stalk a nearby Survivor and fill the Stalk Meter. When the Stalk Meter is full, Evil Incarnate mode is unlocked.\n\nSPECIAL MODE: PURSUER\n\nThe Shape moves quickly and has a 16 meter Terror Radius. Vault, basic-break, lunge, and stun recovery speeds are increased.\n\nSPECIAL MODE: EVIL INCARNATE\n\nThe Shape’s Terror Radius is increased to 32 meters. Vault, basic-break, and stun recovery speeds are increased. Survivors who have reached the second hook stage can be killed.Evil Incarnate mode ends after 60 seconds.\n\nSPECIAL ABILITY: SLAUGHTERING STRIKE\n\nIn Evil Incarnate mode, hold the Power button to charge Slaughtering Strike and press the Attack button to unleash it. The longer the Power button is held, the more distance on the attack. Survivors hit by Slaughtering Strike are downed, even if healthy. Hitting a dropped pallet or breakable wall will special-break it.",
+      "description": "The Shape stalks his prey, adapting to the pursuit, waiting for the perfect moment to unleash evil.\n\nThe Shape can switch between three modes of hunting his prey. Each mode has different strengths and weaknesses.\n\nSPECIAL MODE: STALKER\n\nThe Shape moves slowly and is Undetectable. In Stalker mode, press and hold the Power button to Stalk a nearby Survivor and fill the Stalk Meter. When the Stalk Meter is full, Evil Incarnate mode is unlocked.\n\nSPECIAL MODE: PURSUER\n\nThe Shape moves quickly and has a 16 meter Terror Radius. Vault, basic-break, lunge, and stun recovery speeds are increased.\n\nSPECIAL MODE: EVIL INCARNATE\n\nThe Shape’s Terror Radius is increased to 32 meters. Vault, basic-break, and stun recovery speeds are increased. Survivors who have reached the second hook stage can be killed. Evil Incarnate mode ends after 60 seconds.\n\nSPECIAL ABILITY: SLAUGHTERING STRIKE\n\nIn Evil Incarnate mode, hold the Power button to charge Slaughtering Strike and press the Attack button to unleash it. The longer the Power button is held, the more distance on the attack. Survivors hit by Slaughtering Strike are downed, even if healthy. Hitting a dropped pallet or breakable wall will special-break it.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": false,
@@ -5737,7 +5737,7 @@ var DATABASE = {
       "name": "Apprentice's Fog Vial",
       "type": "item",
       "itemType": "fogvial",
-      "description": "Made by the hands of a diligent but timid novice.\n\nReleases concentrated Fog.Fog Cloud lasts for 8 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 4 charges.Recharges over 70 seconds.",
+      "description": "Made by the hands of a diligent but timid novice.\n\nReleases concentrated Fog. Fog Cloud lasts for 8 seconds. Fog Cloud expands to a maximum of 8 meters. While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound. Has 4 charges. Recharges over 70 seconds.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -5750,7 +5750,7 @@ var DATABASE = {
       "name": "Artisan's Fog Vial",
       "type": "item",
       "itemType": "fogvial",
-      "description": "Crafted by an experienced glazier with a love for her craft.Releases concentrated Fog.Fog Cloud lasts for 10 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 4 charges.Recharges over 65 seconds.",
+      "description": "Crafted by an experienced glazier with a love for her craft. Releases concentrated Fog. Fog Cloud lasts for 10 seconds. Fog Cloud expands to a maximum of 8 meters. While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound. Has 4 charges. Recharges over 65 seconds.",
       "role": "survivor",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -5763,7 +5763,7 @@ var DATABASE = {
       "name": "Vigo's Fog Vial",
       "type": "item",
       "itemType": "fogvial",
-      "description": "From the man’s own collection. Impeccable. Unparalleled.Releases concentrated Fog.Fog Cloud lasts for 12 secondsFog Cloud expands to a maximum of 8 meters.While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound.Has 4 charges.Recharges over 60 seconds.",
+      "description": "From the man’s own collection. Impeccable. Unparalleled. Releases concentrated Fog. Fog Cloud lasts for 12 seconds. Fog Cloud expands to a maximum of 8 meters. While inside a Fog Cloud, auras are suppressed, and Survivors leave no scratch marks and make no sound. Has 4 charges. Recharges over 60 seconds.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -5828,7 +5828,7 @@ var DATABASE = {
       "name": "Banquet Med-Kit",
       "type": "item",
       "itemType": "medkit",
-      "description": "Does it heal indigestion? There’s only one way to find out.\n\n24 charges.Increases the speed that you heal others by 40%.Unlocks the self-healing action.Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
+      "description": "Does it heal indigestion? There’s only one way to find out.\n\n24 charges. Increases the speed that you heal others by 40%. Unlocks the self-healing action. Decreases the speed and efficiency when healing yourself by 33%.\n\nA full heal requires 16 charges.",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -5841,7 +5841,7 @@ var DATABASE = {
       "name": "Banquet Toolbox",
       "type": "item",
       "itemType": "toolbox",
-      "description": "Nothing settles the stomach like manual labor.\n\n32 charges.Increases repair speed by 50%.Unlocks the sabotage action.Increases sabotage speed by 50%",
+      "description": "Nothing settles the stomach like manual labor.\n\n32 charges. Increases repair speed by 50%. Unlocks the sabotage action. Increases sabotage speed by 50%",
       "role": "survivor",
       "rarity": "rare",
       "bloodweb": true,
@@ -5854,7 +5854,7 @@ var DATABASE = {
       "name": "Searcher's Pendant",
       "type": "item",
       "itemType": null,
-      "description": "An artifact from another place, where the night sky held answers.\n\nUse Item button: Collect Exiled Souls.For each Exiled Soul collected (up to 10), gives an extra 0.5 seconds of Endurance, Haste, and Elusive when Liberated from Exile.Exiled Souls do not provide additional bonuses once all Generators are completed.\n\nLimited items are consumed by The Entity at the trial's end.",
+      "description": "An artifact from another place, where the night sky held answers.\n\nUse Item button: Collect Exiled Souls. For each Exiled Soul collected (up to 10), gives an extra 0.5 seconds of Endurance, Haste, and Elusive when Liberated from Exile. Exiled Souls do not provide additional bonuses once all Generators are completed.\n\nLimited items are consumed by The Entity at the trial's end.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": false,
@@ -5936,7 +5936,7 @@ var DATABASE = {
         "notavailableinpartymode",
         "stack"
       ],
-      "description": "A celebratory dessert to be eaten during the masquerade. Each layer is more horrifying than the last.\n\nGrants 107% bonus Bloodpoints in all categories for all players this trial.Reveals the aura of an Invitation within 32 meter(s).",
+      "description": "A celebratory dessert to be eaten during the masquerade. Each layer is more horrifying than the last.\n\nGrants 107% bonus Bloodpoints in all categories for all players this trial. Reveals the aura of an Invitation within 32 meter(s).",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -5953,7 +5953,7 @@ var DATABASE = {
         "stack",
         "anniversaryincreasepillarauradistance"
       ],
-      "description": "If you listen really closely, you can almost hear it screaming for more ice cream.\n\nGrants 108% bonus Bloodpoints in all categories for all players this trial.Reveals the aura of Invitation within 16 meters.Create 1 more chest.",
+      "description": "If you listen really closely, you can almost hear it screaming for more ice cream.\n\nGrants 108% bonus Bloodpoints in all categories for all players this trial. Reveals the aura of Invitation within 16 meters. Create 1 more chest.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -5969,7 +5969,7 @@ var DATABASE = {
         "notavailableinpartymode",
         "stack"
       ],
-      "description": "A metallic taste overpowers the coconut.Grants 109% bonus Bloodpoints in all categories for all players this trial.Reveals the aura of Invitation Pillars within 16 meters.",
+      "description": "A metallic taste overpowers the coconut. Grants 109% bonus Bloodpoints in all categories for all players this trial. Reveals the aura of Invitation Pillars within 16 meters.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -5985,7 +5985,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Tremendously increases the chance of spawning the Hatch in the Killer Shack, if the map has a Killer Shack.Secret.",
+      "description": "Tremendously increases the chance of spawning the Hatch in the Killer Shack, if the map has a Killer Shack. Secret.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -6070,7 +6070,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to the Autohaven Wreckers when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to the Autohaven Wreckers when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -6122,7 +6122,7 @@ var DATABASE = {
         "ward",
         "mystery"
       ],
-      "description": "Burning this offering grants you protection against the loss of your add-ons at the end of the trial.Secret.",
+      "description": "Burning this offering grants you protection against the loss of your add-ons at the end of the trial. Secret.",
       "role": "killer",
       "rarity": "veryrare",
       "retired": false,
@@ -6139,7 +6139,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Reveals the aura of the basement hooks to you for 20 seconds at the start of the trial. Tremendously increases the chance of spawning the basement in the Killer Shack, if the map has a Killer Shack.Secret.",
+      "description": "Reveals the aura of the basement hooks to you for 20 seconds at the start of the trial. Tremendously increases the chance of spawning the basement in the Killer Shack, if the map has a Killer Shack. Secret.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -6260,7 +6260,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Crotus Prenn Asylum when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Crotus Prenn Asylum when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -6293,7 +6293,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Slightly lessens the Dark Mist.Secret.",
+      "description": "Slightly lessens the Dark Mist. Secret.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -6376,7 +6376,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Calls on The Entity to prevent the appearance of 2 chests.Secret.",
+      "description": "Calls on The Entity to prevent the appearance of 2 chests. Secret.",
       "role": "killer",
       "rarity": "veryrare",
       "retired": false,
@@ -6493,7 +6493,7 @@ var DATABASE = {
         "black",
         "mystery"
       ],
-      "description": "Grants the ability to kill all Survivors who have reached the second Hook State by your hand during the next trial.Secret.",
+      "description": "Grants the ability to kill all Survivors who have reached the second Hook State by your hand during the next trial. Secret.",
       "role": "killer",
       "rarity": "visceral",
       "retired": false,
@@ -6510,7 +6510,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance of being sent to Raccoon City police station when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance of being sent to Raccoon City police station when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -6561,7 +6561,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Slightly thickens the Dark Mist.Secret.",
+      "description": "Slightly thickens the Dark Mist. Secret.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -6787,7 +6787,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Backwater Swamp when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Backwater Swamp when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -6804,7 +6804,7 @@ var DATABASE = {
         "notavailableinpartymode",
         "personal"
       ],
-      "description": "Calls upon The Entity to generate 1 tangled hook and 1 tangled generator.As a Killer, hook a Survivor on a tangled hook for the first time to earn bonus Bloodpoints.As a Survivor, find and repair a tangled generator to earn bonus Bloodpoints.Using this offering increases the amount of Bloodpoints earned for these interactions.NOTE: During the event, 1 default tangled hook and 1 default tangled generator will spawn on the map.Stacks.Only playable during The Midnight Grove event.",
+      "description": "Calls upon The Entity to generate 1 tangled hook and 1 tangled generator. As a Killer, hook a Survivor on a tangled hook for the first time to earn bonus Bloodpoints. As a Survivor, find and repair a tangled generator to earn bonus Bloodpoints. Using this offering increases the amount of Bloodpoints earned for these interactions. NOTE: During the event, 1 default tangled hook and 1 default tangled generator will spawn on the map. Stacks.Only playable during The Midnight Grove event.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -6820,7 +6820,7 @@ var DATABASE = {
         "notavailableinpartymode",
         "stack"
       ],
-      "description": "Taps into the latent energy of The Entity's realm to find even more concentrated pockets of power.Personal.Provides a +100% Bloodpoints bonus to all Haunted By Daylight score events.Only usable when playing Event: Haunted by Daylight.",
+      "description": "Taps into the latent energy of The Entity's realm to find even more concentrated pockets of power. Personal.Provides a +100% Bloodpoints bonus to all Haunted By Daylight score events. Only usable when playing Event: Haunted by Daylight.",
       "role": null,
       "rarity": "veryrare",
       "retired": false,
@@ -6837,7 +6837,7 @@ var DATABASE = {
         "notavailableinpartymode",
         "personal"
       ],
-      "description": "Calls upon The Entity to generate 1 Blighted Hook and 1 Blighted Generator.As a Killer, hook a Survivor on a Blighted Hook for the first time to earn bonus Bloodpoints.As a Survivor, find and repair a Blighted Generator to earn bonus Bloodpoints.Using this offering increases the amount of Bloodpoints earned for these interactions.NOTE: During the event, 1 default Blighted Hook and 1 default Blighted Generator will spawn in the map.Stacks.Only playable during the Midnight Grove Event.",
+      "description": "Calls upon The Entity to generate 1 Blighted Hook and 1 Blighted Generator. As a Killer, hook a Survivor on a Blighted Hook for the first time to earn bonus Bloodpoints. As a Survivor, find and repair a Blighted Generator to earn bonus Bloodpoints. Using this offering increases the amount of Bloodpoints earned for these interactions. NOTE: During the event, 1 default Blighted Hook and 1 default Blighted Generator will spawn in the map. Stacks.Only playable during the Midnight Grove Event.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -6870,7 +6870,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Moderately thickens the Dark Mist.Secret.",
+      "description": "Moderately thickens the Dark Mist. Secret.",
       "role": null,
       "rarity": "uncommon",
       "retired": false,
@@ -6887,7 +6887,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Coldwind Farm when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Coldwind Farm when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -6921,7 +6921,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to Forsaken Boneyard when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance to be sent to Forsaken Boneyard when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -6939,7 +6939,7 @@ var DATABASE = {
         "personal",
         "mystery"
       ],
-      "description": "Unlocks the ability to attempt to unhook yourself.\n\nIncreases your luck by 3%.Secret.",
+      "description": "Unlocks the ability to attempt to unhook yourself.\n\nIncreases your luck by 3%. Secret.",
       "role": "survivor",
       "rarity": "rare",
       "retired": false,
@@ -6955,7 +6955,7 @@ var DATABASE = {
         "black",
         "mystery"
       ],
-      "description": "Grants the ability to kill one Survivor who has reached the second Hook State by your hand during the next trial.Secret.",
+      "description": "Grants the ability to kill one Survivor who has reached the second Hook State by your hand during the next trial. Secret.",
       "role": "killer",
       "rarity": "rare",
       "retired": false,
@@ -6972,7 +6972,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Yamaoka Estate when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Yamaoka Estate when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -6989,7 +6989,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Gideon Meat Packing Plant when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Gideon Meat Packing Plant when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7006,7 +7006,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to Ormond when burnt.Secret.Does not stack.\n\nAug. 28th, ‘96",
+      "description": "Tremendously increases the chance to be sent to Ormond when burnt. Secret.Does not stack.\n\nAug. 28th, ‘96",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7057,7 +7057,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to the MacMillan Estate when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to the MacMillan Estate when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7074,7 +7074,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to Withered Isle when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance to be sent to Withered Isle when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7091,7 +7091,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Calls upon The Entity to Slightly decrease the distance between sacrificial hooks appearing in the world.Secret.",
+      "description": "Calls upon The Entity to Slightly decrease the distance between sacrificial hooks appearing in the world. Secret.",
       "role": "killer",
       "rarity": "uncommon",
       "retired": false,
@@ -7125,7 +7125,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Greatly thickens the Dark Mist.Secret.",
+      "description": "Greatly thickens the Dark Mist. Secret.",
       "role": null,
       "rarity": "veryrare",
       "retired": false,
@@ -7189,7 +7189,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Calms The Entity and Slightly increases the distance between sacrificial hooks appearing in the world.Secret.",
+      "description": "Calms The Entity and Slightly increases the distance between sacrificial hooks appearing in the world. Secret.",
       "role": "survivor",
       "rarity": "veryrare",
       "retired": false,
@@ -7241,7 +7241,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Calls upon The Entity to Considerably decrease the distance between sacrificial hooks appearing in the world.Secret.",
+      "description": "Calls upon The Entity to Considerably decrease the distance between sacrificial hooks appearing in the world. Secret.",
       "role": "killer",
       "rarity": "veryrare",
       "retired": false,
@@ -7258,7 +7258,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to Hawkins National Laboratory when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance to be sent to Hawkins National Laboratory when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7275,7 +7275,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to The Decimated Borgo when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance to be sent to The Decimated Borgo when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7322,7 +7322,7 @@ var DATABASE = {
         "notavailableinpartymode",
         "personal"
       ],
-      "description": "A gesture of generosity to bring good fortune to the unfortunate. Calls upon The Entity to generate 1 Red Envelope in the trial.\n\nThe aura of your own envelope is revealed to you at the start of the trial.Interacting with your own Red Envelope reveals its aura to all other players in the trial until claimed.Opening another player's Red Envelope awards you with Bloodpoints of a random amount.When another player opens your envelope during the trial, you are awarded Bloodpoints and a cosmetic from the Moonlight Burrow collection.Increased Bloodpoints awarded from Lunar New Year Generators and Hooks.",
+      "description": "A gesture of generosity to bring good fortune to the unfortunate. Calls upon The Entity to generate 1 Red Envelope in the trial.\n\nThe aura of your own envelope is revealed to you at the start of the trial. Interacting with your own Red Envelope reveals its aura to all other players in the trial until claimed. Opening another player's Red Envelope awards you with Bloodpoints of a random amount. When another player opens your envelope during the trial, you are awarded Bloodpoints and a cosmetic from the Moonlight Burrow collection. Increased Bloodpoints awarded from Lunar New Year Generators and Hooks.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -7339,7 +7339,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Calls upon The Entity to Moderately decrease the distance between sacrificial hooks appearing in the world.Secret.",
+      "description": "Calls upon The Entity to Moderately decrease the distance between sacrificial hooks appearing in the world. Secret.",
       "role": "killer",
       "rarity": "rare",
       "retired": false,
@@ -7388,7 +7388,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Calls on The Entity to prevent the appearance of 1 chest.Secret.",
+      "description": "Calls on The Entity to prevent the appearance of 1 chest. Secret.",
       "role": "killer",
       "rarity": "uncommon",
       "retired": false,
@@ -7423,7 +7423,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Léry's Memorial Institute when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Léry's Memorial Institute when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7440,7 +7440,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Calls on The Entity to create 2 more chests.Secret.",
+      "description": "Calls on The Entity to create 2 more chests. Secret.",
       "role": "survivor",
       "rarity": "veryrare",
       "retired": false,
@@ -7610,7 +7610,7 @@ var DATABASE = {
         "personal",
         "stack"
       ],
-      "description": "An eye filled with, and capable of finding, strange blood.\n\nPersonal.Provides a +100% Bloodpoints bonus to all Blood Moon score events.Only usable when playing Event: Blood Moon.",
+      "description": "An eye filled with, and capable of finding, strange blood.\n\nPersonal. Provides a +100% Bloodpoints bonus to all Blood Moon score events. Only usable when playing Event: Blood Moon.",
       "role": null,
       "rarity": "veryrare",
       "retired": false,
@@ -7627,7 +7627,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Haddonfield when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Haddonfield when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": true,
@@ -7713,7 +7713,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Calls on The Entity to create 1 more chest.Secret.",
+      "description": "Calls on The Entity to create 1 more chest. Secret.",
       "role": "survivor",
       "rarity": "uncommon",
       "retired": false,
@@ -7730,7 +7730,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Red Forest when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Red Forest when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7747,7 +7747,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chances of being sent to Springwood when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chances of being sent to Springwood when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7764,7 +7764,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Reveals the aura of the basement hooks to you for 20 seconds at the start of the trial. Tremendously increases the chance of spawning the basement in the main building, if the map has a main building.Secret.",
+      "description": "Reveals the aura of the basement hooks to you for 20 seconds at the start of the trial. Tremendously increases the chance of spawning the basement in the main building, if the map has a main building. Secret.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -7781,7 +7781,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to Grave of Glenvale when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance to be sent to Grave of Glenvale when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7798,7 +7798,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to Toba Landing when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance to be sent to Toba Landing when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7814,7 +7814,7 @@ var DATABASE = {
         "stack",
         "mystery"
       ],
-      "description": "Tremendously increases the chance of spawning the Hatch in the main building, if the map has a main building.Secret.",
+      "description": "Tremendously increases the chance of spawning the Hatch in the main building, if the map has a main building. Secret.",
       "role": null,
       "rarity": "common",
       "retired": false,
@@ -7881,7 +7881,7 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to Midwich Elementary School when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance to be sent to Midwich Elementary School when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
@@ -7899,7 +7899,7 @@ var DATABASE = {
         "ward",
         "mystery"
       ],
-      "description": "Burning this offering grants you protection against the loss of your item and add-ons.Secret.",
+      "description": "Burning this offering grants you protection against the loss of your item and add-ons. Secret.",
       "role": "survivor",
       "rarity": "veryrare",
       "retired": false,
@@ -7916,7 +7916,7 @@ var DATABASE = {
         "personal",
         "stack"
       ],
-      "description": "If you see these things hanging over you, the last thing you'll want is a kiss.Personal.Start the trial carrying 12 Snowskulls.Decreases number of Snowskulls required to charge an Icy Snowskull by 1.Provides a +100% Bloodpoints bonus to all Bone Chill score events.Create 1 more chest.Only usable when playing Event: Bone Chill.",
+      "description": "If you see these things hanging over you, the last thing you'll want is a kiss. Personal.Start the trial carrying 12 Snowskulls. Decreases number of Snowskulls required to charge an Icy Snowskull by 1. Provides a +100% Bloodpoints bonus to all Bone Chill score events. Create 1 more chest. Only usable when playing Event: Bone Chill.",
       "role": null,
       "rarity": "veryrare",
       "retired": false,
@@ -7933,12 +7933,45 @@ var DATABASE = {
         "theme",
         "mystery"
       ],
-      "description": "Tremendously increases the chance to be sent to Nostromo Wreckage when burnt.Secret.Does not stack.",
+      "description": "Tremendously increases the chance to be sent to Nostromo Wreckage when burnt. Secret.Does not stack.",
       "role": null,
       "rarity": "rare",
       "retired": false,
       "secret": true,
       "image": "dbd_images/offerings/iconfavors_airlockdoors.png"
+    },
+    {
+      "id": "offering-anniversary2026offering",
+      "internalId": "Anniversary2026Offering",
+      "name": "Toothy Torte",
+      "type": "points",
+      "tags": [
+        "notavailableinpartymode",
+        "stack"
+      ],
+      "description": "Puts the icing in sacrificing. Grants 110% bonus Bloodpoints in all categories for all players this trial. Reveals the aura of Tables within 16 meters. Survivors start the Trial with a Morsel in hand, and Killers start with maximum Poison charges.",
+      "role": null,
+      "rarity": "common",
+      "retired": false,
+      "secret": false,
+      "image": "dbd_images/offerings/iconfavors_10thanniversary.png"
+    },
+    {
+      "id": "offering-quichethemeoffering",
+      "internalId": "QuicheThemeOffering",
+      "name": "VIP Wristband",
+      "type": "world",
+      "tags": [
+        "stack",
+        "theme",
+        "mystery"
+      ],
+      "description": "Tremendously increases the chance to be sent to Trickster's Delusion when burned. Secret.Does not stack.",
+      "role": null,
+      "rarity": "rare",
+      "retired": false,
+      "secret": true,
+      "image": "dbd_images/offerings/iconfavors_vipwristband.png"
     }
   ],
   "addons": [
@@ -7984,7 +8017,7 @@ var DATABASE = {
         "Item_Slasher_Beartrap"
       ],
       "killerName": "The Trapper",
-      "description": "A cured leather waist bag. Large and sturdy to transport hunting equipment.\n\nStart with 1 extra Bear Trap.Allows the transportation of 1 extra Bear Trap.",
+      "description": "A cured leather waist bag. Large and sturdy to transport hunting equipment.\n\nStart with 1 extra Bear Trap. Allows the transportation of 1 extra Bear Trap.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -8144,7 +8177,7 @@ var DATABASE = {
         "Item_Slasher_Beartrap"
       ],
       "killerName": "The Trapper",
-      "description": "These padded jaws are meant to restrain, not to wound.\n\nBear Traps do not inflict damage on trapped Survivors. Equipping this add-on negates the effects of Rusted Jaws and Serrated Jaws.Points awarded for trapping Survivors are increased by 100%.",
+      "description": "These padded jaws are meant to restrain, not to wound.\n\nBear Traps do not inflict damage on trapped Survivors. Equipping this add-on negates the effects of Rusted Jaws and Serrated Jaws. Points awarded for trapping Survivors are increased by 100%.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -8176,7 +8209,7 @@ var DATABASE = {
         "Item_Slasher_CloakBell"
       ],
       "killerName": "The Wraith",
-      "description": "A bell clapper made from a highly polished piece of bone. Causes the sounds of the Wailing Bell to echo and warp chaotically.Survivors can no longer discern the Wailing Bell's distance or direction.",
+      "description": "A bell clapper made from a highly polished piece of bone. Causes the sounds of the Wailing Bell to echo and warp chaotically. Survivors can no longer discern the Wailing Bell's distance or direction.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -8272,7 +8305,7 @@ var DATABASE = {
         "Item_Slasher_CloakBell"
       ],
       "killerName": "The Wraith",
-      "description": "The Kunwulju symbol, representing the realm of fear, is finger-drawn out of soot on the body of the bell.\n\nThe Wraith's Terror Radius is no longer suppressed while Cloaked.Bloodpoints granted for Stalking and surprise attacks are increased by 100%.",
+      "description": "The Kunwulju symbol, representing the realm of fear, is finger-drawn out of soot on the body of the bell.\n\nThe Wraith's Terror Radius is no longer suppressed while Cloaked. Bloodpoints granted for Stalking and surprise attacks are increased by 100%.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -8608,7 +8641,7 @@ var DATABASE = {
         "Item_Slasher_Blinker"
       ],
       "killerName": "The Nurse",
-      "description": "A powerful last breath snatched from Crotus Prenn asylum priest Father Campbell. In the hands of The Nurse, it crackles with intensity.\n\nAfter reappearing from a fully charged Blink, The Nurse immediately Blinks at full charge in the direction she is currently facing.This only works if The Nurse has a remaining Blink charge.",
+      "description": "A powerful last breath snatched from Crotus Prenn asylum priest Father Campbell. In the hands of The Nurse, it crackles with intensity.\n\nAfter reappearing from a fully charged Blink, The Nurse immediately Blinks at full charge in the direction she is currently facing. This only works if The Nurse has a remaining Blink charge.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -8720,7 +8753,7 @@ var DATABASE = {
         "Item_Slasher_Chainsaw"
       ],
       "killerName": "The Hillbilly",
-      "description": "A lubricated trigger. One twitch of the finger brings the chainsaw back to life.\n\nDecreases recovery time after using the Chainsaw by 5%.This effect does not apply while in Overdrive.",
+      "description": "A lubricated trigger. One twitch of the finger brings the chainsaw back to life.\n\nDecreases recovery time after using the Chainsaw by 5%. This effect does not apply while in Overdrive.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -8768,7 +8801,7 @@ var DATABASE = {
         "Item_Slasher_Chainsaw"
       ],
       "killerName": "The Hillbilly",
-      "description": "A special oily substance concocted by the family for their machinery.\n\nDecreases recovery time after using the Chainsaw by 10%.This effect does not apply while in Overdrive.",
+      "description": "A special oily substance concocted by the family for their machinery.\n\nDecreases recovery time after using the Chainsaw by 10%. This effect does not apply while in Overdrive.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -8816,7 +8849,7 @@ var DATABASE = {
         "Item_Slasher_Chainsaw"
       ],
       "killerName": "The Hillbilly",
-      "description": "Light chains that decrease the weight of the Chainsaw, allowing for greater maneuverability. Whenever you special-break Pallets or Breakable Walls with the Chainsaw, continue the Chainsaw Sprint.Healthy Survivors hit with the Chainsaw within 5 seconds of breaking Pallet or a Wall are damaged for a single Health State.Injured Survivors suffer from the Deep Wound status effect. Deep Wound will put a Survivor in the dying state unless it is mended before the timer runs out.",
+      "description": "Light chains that decrease the weight of the Chainsaw, allowing for greater maneuverability. Whenever you special-break Pallets or Breakable Walls with the Chainsaw, continue the Chainsaw Sprint. Healthy Survivors hit with the Chainsaw within 5 seconds of breaking Pallet or a Wall are damaged for a single Health State. Injured Survivors suffer from the Deep Wound status effect. Deep Wound will put a Survivor in the dying state unless it is mended before the timer runs out.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -8848,7 +8881,7 @@ var DATABASE = {
         "Item_Slasher_Chainsaw"
       ],
       "killerName": "The Hillbilly",
-      "description": "A button that clears air from the fuel lines. This machine needs to be fed.\n\nSurvivors hit with the Chainsaw are damaged for a single health state.Increases Overdrive generation by 15%.",
+      "description": "A button that clears air from the fuel lines. This machine needs to be fed.\n\nSurvivors hit with the Chainsaw are damaged for a single health state. Increases Overdrive generation by 15%.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -9072,7 +9105,7 @@ var DATABASE = {
         "Item_Slasher_QatarKillerPower"
       ],
       "killerName": "The Demogorgon",
-      "description": "A potent lichen that grows like dust on the rocks in the Upside Down.\n\nReveals the auras of all Survivors while traversing the Upside Down.After emerging from a Portal, the auras of all Survivors within 16 meters of an active Portal are revealed for 3 seconds.",
+      "description": "A potent lichen that grows like dust on the rocks in the Upside Down.\n\nReveals the auras of all Survivors while traversing the Upside Down. After emerging from a Portal, the auras of all Survivors within 16 meters of an active Portal are revealed for 3 seconds.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -9152,7 +9185,7 @@ var DATABASE = {
         "Item_Slasher_QatarKillerPower"
       ],
       "killerName": "The Demogorgon",
-      "description": "A psychedelic moss that grows on tree barks in the Upside Down. Increases time required to emerge from a Portal by 15%. Increases the duration of the Undetectable effect gained when emerging from a Portal by 8 seconds.Emerging from Portals becomes silent. Undetectable hides the Killer's aura, Terror Radius, and Red Stain.",
+      "description": "A psychedelic moss that grows on tree barks in the Upside Down. Increases time required to emerge from a Portal by 15%. Increases the duration of the Undetectable effect gained when emerging from a Portal by 8 seconds. Emerging from Portals becomes silent. Undetectable hides the Killer's aura, Terror Radius, and Red Stain.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -9312,7 +9345,7 @@ var DATABASE = {
         "Item_Slasher_DreamInducer"
       ],
       "killerName": "The Nightmare",
-      "description": "A black cardboard box filled with photographs.\n\nWhen an Exit Gate is opened, it is blocked for Sleeping Survivors for 15 seconds.This lingers for 3 seconds after they are woken up by any means.",
+      "description": "A black cardboard box filled with photographs.\n\nWhen an Exit Gate is opened, it is blocked for Sleeping Survivors for 15 seconds. This lingers for 3 seconds after they are woken up by any means.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -9328,7 +9361,7 @@ var DATABASE = {
         "Item_Slasher_DreamInducer"
       ],
       "killerName": "The Nightmare",
-      "description": "A little girl's pale blue dress with white lace which front is ruined by large cuts.\n\nDream Snare no longer moves.Dream Snare remains active for 8 seconds.Only 1 Dream Snare can be placed at a time.",
+      "description": "A little girl's pale blue dress with white lace which front is ruined by large cuts.\n\nDream Snare no longer moves. Dream Snare remains active for 8 seconds. Only 1 Dream Snare can be placed at a time.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -9360,7 +9393,7 @@ var DATABASE = {
         "Item_Slasher_DreamInducer"
       ],
       "killerName": "The Nightmare",
-      "description": "A large photograph taken at Badham preschool showing the cheerful class of 94-95.\n\nSurvivors in the Dream World are revealed with Killer Instinct while opening Exit Gates.Grants the ability to teleport to Exit Gates.",
+      "description": "A large photograph taken at Badham preschool showing the cheerful class of 94-95.\n\nSurvivors in the Dream World are revealed with Killer Instinct while opening Exit Gates. Grants the ability to teleport to Exit Gates.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -9472,7 +9505,7 @@ var DATABASE = {
         "Item_Slasher_DreamInducer"
       ],
       "killerName": "The Nightmare",
-      "description": "A tin of a highly volatile and inflammable material.\n\nWhen a Survivor drops a Dream Pallet, they are revealed with Killer Instinct for 6 seconds.Unlocks the ability to use Dream Projection on that Survivor while they are revealed.Increases this Dream Projection's charge speed by 100%.",
+      "description": "A tin of a highly volatile and inflammable material.\n\nWhen a Survivor drops a Dream Pallet, they are revealed with Killer Instinct for 6 seconds. Unlocks the ability to use Dream Projection on that Survivor while they are revealed. Increases this Dream Projection's charge speed by 100%.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -9520,7 +9553,7 @@ var DATABASE = {
         "Item_Slasher_DreamInducer"
       ],
       "killerName": "The Nightmare",
-      "description": "A large paint brush, wet with crimson paint.\n\nReveals the aura of Survivors in the Dream World when they are further than 32 meters away.Increases each Survivor's Sleep Meter by 50%.",
+      "description": "A large paint brush, wet with crimson paint.\n\nReveals the aura of Survivors in the Dream World when they are further than 32 meters away. Increases each Survivor's Sleep Meter by 50%.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -9898,7 +9931,7 @@ var DATABASE = {
         "Item_Slasher_Frenzy"
       ],
       "killerName": "The Legion",
-      "description": "An unnaturally cold silver necklace split into four, one for each best friend. Earn tokens for hitting Survivors during Feral Frenzy:Second chained hit: 2 tokens Third chained hit: 3 tokens Fourth chained hit: 4 tokens Fifth chained hit: 5 tokens Once the gates are powered, if 15 or more tokens have been collected, gain 6% Haste when not using Feral Frenzy. Haste increases Killer movement speed.",
+      "description": "An unnaturally cold silver necklace split into four, one for each best friend. Earn tokens for hitting Survivors during Feral Frenzy: Second chained hit: 2 tokens Third chained hit: 3 tokens Fourth chained hit: 4 tokens Fifth chained hit: 5 tokens Once the gates are powered, if 15 or more tokens have been collected, gain 6% Haste when not using Feral Frenzy. Haste increases Killer movement speed.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -9962,7 +9995,7 @@ var DATABASE = {
         "Item_Slasher_Frenzy"
       ],
       "killerName": "The Legion",
-      "description": "Never go on a kill mission without your tunes. A track list of massive distortion and loud percussion that stabs at your eardrums.\n\nWhile using Feral Frenzy:Damaging generators is 20% faster.Breaking walls is 30% faster.The Power gauge pauses while damaging a generator or breaking a wall.",
+      "description": "Never go on a kill mission without your tunes. A track list of massive distortion and loud percussion that stabs at your eardrums.\n\nWhile using Feral Frenzy: Damaging generators is 20% faster. Breaking walls is 30% faster. The Power gauge pauses while damaging a generator or breaking a wall.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -9994,7 +10027,7 @@ var DATABASE = {
         "Item_Slasher_Frenzy"
       ],
       "killerName": "The Legion",
-      "description": "Dark beats, violent shreds and unfathomable sounds from another world fill the mind with a vibrating sixth sense. While using Feral Frenzy:The repair progress of Generators can be determined by the intensity of their Auras.Generators not being repaired regress at 100% speed.",
+      "description": "Dark beats, violent shreds and unfathomable sounds from another world fill the mind with a vibrating sixth sense. While using Feral Frenzy: The repair progress of Generators can be determined by the intensity of their Auras. Generators not being repaired regress at 100% speed.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -10010,7 +10043,7 @@ var DATABASE = {
         "Item_Slasher_Frenzy"
       ],
       "killerName": "The Legion",
-      "description": "A glass-like button molded from The Fog that captures The Legion’s likeness. The surface is warm and reverberating with The Entity's power. While in Feral Frenzy, whenever you special-vault Pallets, the Pallets special-break.While in Feral Frenzy, during a special-vault you cannot be blinded.",
+      "description": "A glass-like button molded from The Fog that captures The Legion’s likeness. The surface is warm and reverberating with The Entity's power. While in Feral Frenzy, whenever you special-vault Pallets, the Pallets special-break. While in Feral Frenzy, during a special-vault you cannot be blinded.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -10042,7 +10075,7 @@ var DATABASE = {
         "Item_Slasher_Frenzy"
       ],
       "killerName": "The Legion",
-      "description": "A dark mix tape made out from mainly power ballads and gloomy rock.If The Legion is stunned while in Feral Frenzy, the power gauge refills once the duration of the stun ends.",
+      "description": "A dark mix tape made out from mainly power ballads and gloomy rock. If The Legion is stunned while in Feral Frenzy, the power gauge refills once the duration of the stun ends.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -10106,7 +10139,7 @@ var DATABASE = {
         "Item_Slasher_Frenzy"
       ],
       "killerName": "The Legion",
-      "description": "Highly caffeinated tablets to make you extra sharp for exams or other draining activities. The Legion's base move speed during Feral Frenzy is 4.6 m/s. Increases the duration of Feral Frenzy by 10 seconds.Gain 100 to 500 bonus Bloodpoints for each successive hit on a Survivor during Feral Frenzy.",
+      "description": "Highly caffeinated tablets to make you extra sharp for exams or other draining activities. The Legion's base move speed during Feral Frenzy is 4.6 m/s. Increases the duration of Feral Frenzy by 10 seconds. Gain 100 to 500 bonus Bloodpoints for each successive hit on a Survivor during Feral Frenzy.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -10234,7 +10267,7 @@ var DATABASE = {
         "Item_Slasher_GasBomb"
       ],
       "killerName": "The Clown",
-      "description": "Be the life of the party!\n\nParty Bottles emit confetti when they break, in addition to their usual gas effect.Hitting a Survivor directly with a Party Bottle interrupts actions as usual, and awards 100 Devious Bloodpoints.",
+      "description": "Be the life of the party!\n\nParty Bottles emit confetti when they break, in addition to their usual gas effect. Hitting a Survivor directly with a Party Bottle interrupts actions as usual, and awards 100 Devious Bloodpoints.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -10538,7 +10571,7 @@ var DATABASE = {
         "Item_Slasher_GasBomb"
       ],
       "killerName": "The Clown",
-      "description": "The prized pinky of a redhead. Faintly fragrant. Tastes of potpourri and varnish.\n\nDirect hits by a bottle of Afterpiece Tonic inflict Exposed until Intoxication ends.Sets maximum number of carried bottles to 1.\n\nExposed Survivors will be downed by basic attacks even if uninjured.",
+      "description": "The prized pinky of a redhead. Faintly fragrant. Tastes of potpourri and varnish.\n\nDirect hits by a bottle of Afterpiece Tonic inflict Exposed until Intoxication ends. Sets maximum number of carried bottles to 1.\n\nExposed Survivors will be downed by basic attacks even if uninjured.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -10618,7 +10651,7 @@ var DATABASE = {
         "Item_Slasher_GhostPower"
       ],
       "killerName": "The Ghost Face",
-      "description": "A driver’s license revealing Olsen’s true identity: Danny Johnson. When Marking a Survivor repairing a Generator, the Generator explodes and loses 20% progress.The affected Generator becomes blocked for 15 seconds.When Marking multiple Survivors at the same time, the loss of progress only applies once.",
+      "description": "A driver’s license revealing Olsen’s true identity: Danny Johnson. When Marking a Survivor repairing a Generator, the Generator explodes and loses 20% progress. The affected Generator becomes blocked for 15 seconds. When Marking multiple Survivors at the same time, the loss of progress only applies once.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -11114,7 +11147,7 @@ var DATABASE = {
         "Item_Slasher_HarpoonRifle"
       ],
       "killerName": "The Deathslinger",
-      "description": "Weak steel links first used on Caleb's prototype Speargun. Despite the chain's failings, it holds sentimental value.\n\nGrants 50% bonus Bloodpoints for Speared score events.Survivors break free 33% faster.",
+      "description": "Weak steel links first used on Caleb's prototype Speargun. Despite the chain's failings, it holds sentimental value.\n\nGrants 50% bonus Bloodpoints for Speared score events. Survivors break free 33% faster.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -11386,7 +11419,7 @@ var DATABASE = {
         "Item_Slasher_Hatchet"
       ],
       "killerName": "The Huntress",
-      "description": "A glass-like Hatchet head molded from The Fog Itself. The blade is warm and reverberating with The Entity's power.\n\nSuccessful Hatchet hits immediately put healthy Survivors into the dying state.Sets maximum number of carried Hatchets to 1.",
+      "description": "A glass-like Hatchet head molded from The Fog Itself. The blade is warm and reverberating with The Entity's power.\n\nSuccessful Hatchet hits immediately put healthy Survivors into the dying state. Sets maximum number of carried Hatchets to 1.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -11914,7 +11947,7 @@ var DATABASE = {
         "Item_Slasher_K24Power"
       ],
       "killerName": "The Nemesis",
-      "description": "A hormone that slightly relaxes the user for when stealth is required.Grants Undetectable for 15 seconds when a zombie is destroyed.\n\nUndetectable hides the Killer's aura, Terror Radius, and Red Stain.",
+      "description": "A hormone that slightly relaxes the user for when stealth is required. Grants Undetectable for 15 seconds when a zombie is destroyed.\n\nUndetectable hides the Killer's aura, Terror Radius, and Red Stain.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -11962,7 +11995,7 @@ var DATABASE = {
         "Item_Slasher_K24Power"
       ],
       "killerName": "The Nemesis",
-      "description": "A sticky prehensile tongue that easily wraps around anything it touches.Survivors are Hindered for an extra 1 second after being Contaminated.\n\nHindered reduces Survivor movement speed.",
+      "description": "A sticky prehensile tongue that easily wraps around anything it touches. Survivors are Hindered for an extra 1 second after being Contaminated.\n\nHindered reduces Survivor movement speed.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -11978,7 +12011,7 @@ var DATABASE = {
         "Item_Slasher_K24Power"
       ],
       "killerName": "The Nemesis",
-      "description": "A parasite used in the development of Nemesis T-Types, it’s capable of hijacking its host’s brain.Becoming Contaminated inflicts Oblivious for 60 seconds, or until the Survivor receives a Vaccine.\n\nOblivious prevents Survivors from hearing or being affected by the Killer's Terror Radius.",
+      "description": "A parasite used in the development of Nemesis T-Types, it’s capable of hijacking its host’s brain. Becoming Contaminated inflicts Oblivious for 60 seconds, or until the Survivor receives a Vaccine.\n\nOblivious prevents Survivors from hearing or being affected by the Killer's Terror Radius.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -11994,7 +12027,7 @@ var DATABASE = {
         "Item_Slasher_K24Power"
       ],
       "killerName": "The Nemesis",
-      "description": "It’s tragically squished and dripping with blood from a recent battle. Despite that, it has a delicious aroma that can’t be missed.Reveals a Survivor's aura for 12 seconds after they unlock a Supply Case.",
+      "description": "It’s tragically squished and dripping with blood from a recent battle. Despite that, it has a delicious aroma that can’t be missed. Reveals a Survivor's aura for 12 seconds after they unlock a Supply Case.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -12010,7 +12043,7 @@ var DATABASE = {
         "Item_Slasher_K24Power"
       ],
       "killerName": "The Nemesis",
-      "description": "A coin depicting a bird framed by a laurel wreath. It’s broken in half.Removes 1 Supply Case from the trial.",
+      "description": "A coin depicting a bird framed by a laurel wreath. It’s broken in half. Removes 1 Supply Case from the trial.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -12026,7 +12059,7 @@ var DATABASE = {
         "Item_Slasher_K24Power"
       ],
       "killerName": "The Nemesis",
-      "description": "Who will save them now? There’s something about this ink ribbon being dry that energizes zombies. Decreases zombie respawn time by 5 seconds. Increases zombie movement speed by 50%.Any zombies destroyed after all generators are repaired will respawn in an exit area.",
+      "description": "Who will save them now? There’s something about this ink ribbon being dry that energizes zombies. Decreases zombie respawn time by 5 seconds. Increases zombie movement speed by 50%. Any zombies destroyed after all generators are repaired will respawn in an exit area.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -12074,7 +12107,7 @@ var DATABASE = {
         "Item_Slasher_K24Power"
       ],
       "killerName": "The Nemesis",
-      "description": "A glass-like badge molded from The Fog itself. It represents a corporation that pushed far beyond ethical and humane science.Survivors are inflicted with Exposed for 60 seconds when using a Vaccine.\n\nExposed Survivors will be downed by basic attacks even if uninjured.",
+      "description": "A glass-like badge molded from The Fog itself. It represents a corporation that pushed far beyond ethical and humane science. Survivors are inflicted with Exposed for 60 seconds when using a Vaccine.\n\nExposed Survivors will be downed by basic attacks even if uninjured.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -12106,7 +12139,7 @@ var DATABASE = {
         "Item_Slasher_K24Power"
       ],
       "killerName": "The Nemesis",
-      "description": "A manual of compiled S.T.A.R.S. close-range combat knowledge. Edited by Chris Redfield.Zombies’ auras turn yellow for 6 seconds after hitting a Survivor.",
+      "description": "A manual of compiled S.T.A.R.S. close-range combat knowledge. Edited by Chris Redfield. Zombies’ auras turn yellow for 6 seconds after hitting a Survivor.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -12202,7 +12235,7 @@ var DATABASE = {
         "Item_Slasher_K25Power"
       ],
       "killerName": "The Cenobite",
-      "description": "A simple nail that cut deep into Larry Cotton’s hand. Though the damage was superficial, it set into motion a horrifying set of events.\n\nGain 100% bonus Bloodpoints when binding a Survivor with a possessed chain.When hitting a Survivor with a possessed chain, only 1 additional chain will spawn.",
+      "description": "A simple nail that cut deep into Larry Cotton’s hand. Though the damage was superficial, it set into motion a horrifying set of events.\n\nGain 100% bonus Bloodpoints when binding a Survivor with a possessed chain. When hitting a Survivor with a possessed chain, only 1 additional chain will spawn.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -12474,7 +12507,7 @@ var DATABASE = {
         "Item_Slasher_K25Power"
       ],
       "killerName": "The Cenobite",
-      "description": "A fragment from a cenobite whose mouth chatters endlessly. This tooth, having broken from his jaw, is finally silent.\n\nReveal the Lament Configuration.Picking up the Lament Configuration deactivates Chain Hunts.Gain the Undetectable status effect for 25 seconds after picking up the Lament Configuration.\n\nUndetectable hides the Killer's aura, Terror Radius and Red Stain.",
+      "description": "A fragment from a cenobite whose mouth chatters endlessly. This tooth, having broken from his jaw, is finally silent.\n\nReveal the Lament Configuration. Picking up the Lament Configuration deactivates Chain Hunts. Gain the Undetectable status effect for 25 seconds after picking up the Lament Configuration.\n\nUndetectable hides the Killer's aura, Terror Radius and Red Stain.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -12490,7 +12523,7 @@ var DATABASE = {
         "Item_Slasher_K25Power"
       ],
       "killerName": "The Cenobite",
-      "description": "A sharp tooth from the maw of a fleshy, scorpion-like creature, known to accompany cenobites on their grim undertakings. Possessed chains injure healthy Survivors, but do not bind them or spawn additional chains. Increases the time to close the gateway after hitting a healthy Survivor with a possessed chain by 50%.When hitting an injured Survivor with a possessed chain, only 1 additional chain will spawn.",
+      "description": "A sharp tooth from the maw of a fleshy, scorpion-like creature, known to accompany cenobites on their grim undertakings. Possessed chains injure healthy Survivors, but do not bind them or spawn additional chains. Increases the time to close the gateway after hitting a healthy Survivor with a possessed chain by 50%. When hitting an injured Survivor with a possessed chain, only 1 additional chain will spawn.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -12650,7 +12683,7 @@ var DATABASE = {
         "Item_Slasher_K26Power"
       ],
       "killerName": "The Artist",
-      "description": "A canvas that was targeted with swipes and thrashes of black paint following Matias' death. It radiates with heavy, crippling sorrow.When Dire Crows swarm a Survivor, it afflicts them with a 15% Hindered status effect for 1.5 seconds.\n\nHindered reduces Survivor movement speed.",
+      "description": "A canvas that was targeted with swipes and thrashes of black paint following Matias' death. It radiates with heavy, crippling sorrow. When Dire Crows swarm a Survivor, it afflicts them with a 15% Hindered status effect for 1.5 seconds.\n\nHindered reduces Survivor movement speed.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -12666,7 +12699,7 @@ var DATABASE = {
         "Item_Slasher_K26Power"
       ],
       "killerName": "The Artist",
-      "description": "A stick of charcoal that conceals anything it rubs over.\n\nThe Dire Crow's aura is no longer visible when in flight.The Dire Crow's aura is visible for 0.5 seconds when summoned.",
+      "description": "A stick of charcoal that conceals anything it rubs over.\n\nThe Dire Crow's aura is no longer visible when in flight. The Dire Crow's aura is visible for 0.5 seconds when summoned.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -13082,7 +13115,7 @@ var DATABASE = {
         "Item_Slasher_K28Power"
       ],
       "killerName": "The Dredge",
-      "description": "Only one boat allowed people on and off the island, and the keys were hidden away to prevent deserters.\n\nIncreases Teleport speed by 16% while not in Nightfall.When the exit gates are powered, all active locks are instantly broken.",
+      "description": "Only one boat allowed people on and off the island, and the keys were hidden away to prevent deserters.\n\nIncreases Teleport speed by 16% while not in Nightfall. When the exit gates are powered, all active locks are instantly broken.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -13098,7 +13131,7 @@ var DATABASE = {
         "Item_Slasher_K28Power"
       ],
       "killerName": "The Dredge",
-      "description": "Haddie documented all of her forays near Overlaps, to prove not only to the world but herself what she saw and felt. Nightfall is active at the start of the trial. Nightfall is automatically triggered when the last generator is repaired.Any Survivor that comes into contact with a Remnant is afflicted with the Exhausted status effect for 15 seconds. Exhausted prevents Survivors from activating certain perks.",
+      "description": "Haddie documented all of her forays near Overlaps, to prove not only to the world but herself what she saw and felt. Nightfall is active at the start of the trial. Nightfall is automatically triggered when the last generator is repaired. Any Survivor that comes into contact with a Remnant is afflicted with the Exhausted status effect for 15 seconds. Exhausted prevents Survivors from activating certain perks.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -13114,7 +13147,7 @@ var DATABASE = {
         "Item_Slasher_K28Power"
       ],
       "killerName": "The Dredge",
-      "description": "She kept a lav mic nearby, allowing her to record her innermost feelings when under great stress.\n\nSurvivor auras are revealed for 3 seconds when using the last Teleport token.When entering a locker using Teleport, other lockers within 6 meters of Survivors open and slam their doors.",
+      "description": "She kept a lav mic nearby, allowing her to record her innermost feelings when under great stress.\n\nSurvivor auras are revealed for 3 seconds when using the last Teleport token. When entering a locker using Teleport, other lockers within 6 meters of Survivors open and slam their doors.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -13162,7 +13195,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "A beautiful and valuable insect. While difficult to capture, it’s worth a pretty penny.\n\nDecreases the Virulent Bound extension when grabbing a Survivor mid-Bound by 50%.Gain 100% bonus Bloodpoints for Virulent Bound score events.",
+      "description": "A beautiful and valuable insect. While difficult to capture, it’s worth a pretty penny.\n\nDecreases the Virulent Bound extension when grabbing a Survivor mid-Bound by 50%. Gain 100% bonus Bloodpoints for Virulent Bound score events.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -13290,7 +13323,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "The commands screamed into this device riled up some and disoriented others.Survivors that use the First Aid Spray suffer from the Oblivious status effect for 30 seconds.\n\nOblivious prevents Survivors from hearing or being affected by the Killer's Terror Radius.",
+      "description": "The commands screamed into this device riled up some and disoriented others. Survivors that use the First Aid Spray suffer from the Oblivious status effect for 30 seconds.\n\nOblivious prevents Survivors from hearing or being affected by the Killer's Terror Radius.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -13306,7 +13339,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "A small container that requires a complicated combination to unlock.Survivors injured by Virulent Bound suffer from the Hemorrhage status effect until fully healed.\n\nHemorrhage regresses healing progress when not healing, and increases blood trails left by injured Survivors. This lasts for a set duration or until fully healed.",
+      "description": "A small container that requires a complicated combination to unlock. Survivors injured by Virulent Bound suffer from the Hemorrhage status effect until fully healed.\n\nHemorrhage regresses healing progress when not healing, and increases blood trails left by injured Survivors. This lasts for a set duration or until fully healed.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -13338,7 +13371,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "A medallion depicting a beautiful maiden. Its purpose was unknown for many years.When a Survivor becomes fully Infected, they suffer from the Blindness status effect for 60 seconds.\n\nBlindness prevents Survivors from seeing auras.",
+      "description": "A medallion depicting a beautiful maiden. Its purpose was unknown for many years. When a Survivor becomes fully Infected, they suffer from the Blindness status effect for 60 seconds.\n\nBlindness prevents Survivors from seeing auras.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -13386,7 +13419,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "Glasses enhanced with AR that grant the wearer an invaluable advantage on the battlefield.When a Survivor is fully infected with the Uroboros Infection, gain the Undetectable status effect for 20 seconds.\n\nUndetectable hides the Killer's aura, Terror Radius, and Red Stain.",
+      "description": "Glasses enhanced with AR that grant the wearer an invaluable advantage on the battlefield. When a Survivor is fully infected with the Uroboros Infection, gain the Undetectable status effect for 20 seconds.\n\nUndetectable hides the Killer's aura, Terror Radius, and Red Stain.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -13402,7 +13435,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "Debris from a helicopter crash. Few jobs are more dangerous than a helicopter pilot’s when Wesker is involved.When a Survivor uses a First Aid Spray, reveal their aura for 8 seconds.",
+      "description": "Debris from a helicopter crash. Few jobs are more dangerous than a helicopter pilot’s when Wesker is involved. When a Survivor uses a First Aid Spray, reveal their aura for 8 seconds.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -13434,7 +13467,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "For some, the strength and resistance was worth the trade-off.When a Survivor reaches full infection, reveal their aura for 4 seconds.",
+      "description": "For some, the strength and resistance was worth the trade-off. When a Survivor reaches full infection, reveal their aura for 4 seconds.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -13450,7 +13483,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "Wesker was as much a researcher as he was a guinea pig for Umbrella's bio-weapons.You can special-break Pallets and Breakable Walls with Virulent Bound.Removes the ability to special-vault pallets while using Virulent Bound.",
+      "description": "Wesker was as much a researcher as he was a guinea pig for Umbrella's bio-weapons. You can special-break Pallets and Breakable Walls with Virulent Bound. Removes the ability to special-vault pallets while using Virulent Bound.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -13466,7 +13499,7 @@ var DATABASE = {
         "Item_Slasher_K29Power"
       ],
       "killerName": "The Mastermind",
-      "description": "The perfect bio-weapon. Decades of research have led to this.Survivors start the trial Infected with Uroboros.Survivors suffer from the Exposed status effect for 30 seconds when reaching maximum Infection.\n\nExposed Survivors will be downed by basic attacks even if uninjured.",
+      "description": "The perfect bio-weapon. Decades of research have led to this. Survivors start the trial Infected with Uroboros. Survivors suffer from the Exposed status effect for 30 seconds when reaching maximum Infection.\n\nExposed Survivors will be downed by basic attacks even if uninjured.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -13658,7 +13691,7 @@ var DATABASE = {
         "Item_Slasher_K30Power"
       ],
       "killerName": "The Knight",
-      "description": "A fresh weapon is clean, even surgical; an attack with a broken one is malicious and desperate.\n\nGuards inflict the Hemorrhage and Mangled status effects for 70 seconds when damaging a Survivor.\n\nHemorrhage regresses healing progress when not healing, and increases blood trails left by injured Survivors.This lasts for a set duration or until fully healed.\n\nMangled increases time required to heal by 25% for a set duration or until fully healed.",
+      "description": "A fresh weapon is clean, even surgical; an attack with a broken one is malicious and desperate.\n\nGuards inflict the Hemorrhage and Mangled status effects for 70 seconds when damaging a Survivor.\n\nHemorrhage regresses healing progress when not healing, and increases blood trails left by injured Survivors. This lasts for a set duration or until fully healed.\n\nMangled increases time required to heal by 25% for a set duration or until fully healed.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -13786,7 +13819,7 @@ var DATABASE = {
         "Item_Slasher_K30Power"
       ],
       "killerName": "The Knight",
-      "description": "Where this banner was raised, those who called themselves \"civilized\" ran and hid, because for all their codes and laws, they had nothing resembling actual strength.\n\nWhile a Survivor is Hunted by a Guard, spikes block the exit for the Hunted Survivor. When they vault, that vault location is blocked for all Survivors for the duration of the Hunt.While creating a Patrol Path, passing through vault locations will block these locations for 25 seconds after summoning a Guard.",
+      "description": "Where this banner was raised, those who called themselves \"civilized\" ran and hid, because for all their codes and laws, they had nothing resembling actual strength.\n\nWhile a Survivor is Hunted by a Guard, spikes block the exit for the Hunted Survivor. When they vault, that vault location is blocked for all Survivors for the duration of the Hunt. While creating a Patrol Path, passing through vault locations will block these locations for 25 seconds after summoning a Guard.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -13834,7 +13867,7 @@ var DATABASE = {
         "Item_Slasher_K31Power"
       ],
       "killerName": "The Skull Merchant",
-      "description": "The drones generate and communicate a detailed three-dimensional map of the terrain, making traversal easier.Whenever you deploy a Drone, for 8 seconds, you basic-vault Windows, basic-break Pallets or Breakable Walls, and damage Generators 20% faster.",
+      "description": "The drones generate and communicate a detailed three-dimensional map of the terrain, making traversal easier. Whenever you deploy a Drone, for 8 seconds, you basic-vault Windows, basic-break Pallets or Breakable Walls, and damage Generators 20% faster.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -14074,7 +14107,7 @@ var DATABASE = {
         "Item_Slasher_K31Power"
       ],
       "killerName": "The Skull Merchant",
-      "description": "The batteries on these Claw Traps have been swapped out with old alkaline batteries. Recharging is not recommended.\n\nAll Survivors start the trial with a Claw Trap, which has 50% less battery life.Claw Trap battery life increases by 10% for each Claw Trap received, up to 150%.",
+      "description": "The batteries on these Claw Traps have been swapped out with old alkaline batteries. Recharging is not recommended.\n\nAll Survivors start the trial with a Claw Trap, which has 50% less battery life. Claw Trap battery life increases by 10% for each Claw Trap received, up to 150%.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -14298,7 +14331,7 @@ var DATABASE = {
         "Item_Slasher_K32Power"
       ],
       "killerName": "The Singularity",
-      "description": "Despite the advent of light speed technology, it seemed nothing could make bureaucracy any faster.\n\nAt the start of the trial, EMPs take 30 seconds longer to generate.All survivors start the match Slipstreamed.",
+      "description": "Despite the advent of light speed technology, it seemed nothing could make bureaucracy any faster.\n\nAt the start of the trial, EMPs take 30 seconds longer to generate. All survivors start the match Slipstreamed.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -15386,7 +15419,7 @@ var DATABASE = {
         "Item_Slasher_K35Power"
       ],
       "killerName": "The Unknown",
-      "description": "The report was redacted to the point of being meaningless. But still, theorists tried to extract meaning from it.\n\nDecreases Teleport cooldown by 5 seconds.The Decoy left behind after The Unknown teleports takes 10 seconds longer to disappear.When created, the Decoy has the same Terror Radius and Red Stain as The Unknown.",
+      "description": "The report was redacted to the point of being meaningless. But still, theorists tried to extract meaning from it.\n\nDecreases Teleport cooldown by 5 seconds. The Decoy left behind after The Unknown teleports takes 10 seconds longer to disappear. When created, the Decoy has the same Terror Radius and Red Stain as The Unknown.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -15674,7 +15707,7 @@ var DATABASE = {
         "Item_Slasher_K36Power"
       ],
       "killerName": "The Lich",
-      "description": "The realm itself bends to its astounding capacity, populating trials with even more to take.\n\nTwo Treasure Chests are guaranteed to roll 1 on the dice roll.Opening Treasure Chests grants the Oblivious status effect to Survivors for 15 seconds.\n\nOblivious prevents Survivors from hearing and being affected by the Killer's Terror Radius.",
+      "description": "The realm itself bends to its astounding capacity, populating trials with even more to take.\n\nTwo Treasure Chests are guaranteed to roll 1 on the dice roll. Opening Treasure Chests grants the Oblivious status effect to Survivors for 15 seconds.\n\nOblivious prevents Survivors from hearing and being affected by the Killer's Terror Radius.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -15690,7 +15723,7 @@ var DATABASE = {
         "Item_Slasher_K36Power"
       ],
       "killerName": "The Lich",
-      "description": "A powerful magical artifact whose blade has severed many a head from its accompanying body. Any injured Survivor that enters a Dispelling Sphere screams and gains Broken for 30 seconds.Whenever you cast Mage Hand on a dropped Pallet, after 4 seconds, it special-breaks. Broken prevents Survivors from being healed.",
+      "description": "A powerful magical artifact whose blade has severed many a head from its accompanying body. Any injured Survivor that enters a Dispelling Sphere screams and gains Broken for 30 seconds. Whenever you cast Mage Hand on a dropped Pallet, after 4 seconds, it special-breaks. Broken prevents Survivors from being healed.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -16266,7 +16299,7 @@ var DATABASE = {
         "Item_Slasher_K38Power"
       ],
       "killerName": "The Houndmaster",
-      "description": "Allows greater control over a dog’s every movement.\n\nIncreases the Dog's Chase speed by 20% for 30 seconds after a generator is repaired.This bonus becomes permanent once all generators are repaired.",
+      "description": "Allows greater control over a dog’s every movement.\n\nIncreases the Dog's Chase speed by 20% for 30 seconds after a generator is repaired. This bonus becomes permanent once all generators are repaired.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -16314,7 +16347,7 @@ var DATABASE = {
         "Item_Slasher_K38Power"
       ],
       "killerName": "The Houndmaster",
-      "description": "A trophy torn from the bow of another ship.\n\nWhile the Dog is following The Houndmaster, Terror Radius is increased by 8 meters.While the Dog is away from The Houndmaster, Terror Radius is reduced by 8 meters.",
+      "description": "A trophy torn from the bow of another ship.\n\nWhile the Dog is following The Houndmaster, Terror Radius is increased by 8 meters. While the Dog is away from The Houndmaster, Terror Radius is reduced by 8 meters.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -16330,7 +16363,7 @@ var DATABASE = {
         "Item_Slasher_K38Power"
       ],
       "killerName": "The Houndmaster",
-      "description": "A book given to her by her father. All but destroyed after a raid.\n\nWhile aiming the Chase Redirect, auras of Survivors within 10 meters of the Dog are revealed.Upon reassuming control of The Houndmaster, Survivors' auras revealed this way are shown for an additional 2 seconds.",
+      "description": "A book given to her by her father. All but destroyed after a raid.\n\nWhile aiming the Chase Redirect, auras of Survivors within 10 meters of the Dog are revealed. Upon reassuming control of The Houndmaster, Survivors' auras revealed this way are shown for an additional 2 seconds.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -16346,7 +16379,7 @@ var DATABASE = {
         "Item_Slasher_K38Power"
       ],
       "killerName": "The Houndmaster",
-      "description": "Once used to guide a great vessel across the open seas, its remnants now serve as a memory of times past.\n\nIncreases the time the Dog lingers at a Search destination by 20%.While the Dog is running to and from the Search destination, The Houndmaster gains the Undetectable status effect.Standing on the Search Path removes the Undetectable status effect.\n\nUndetectable hides the Killer's aura, Terror Radius, and Red Stain.",
+      "description": "Once used to guide a great vessel across the open seas, its remnants now serve as a memory of times past.\n\nIncreases the time the Dog lingers at a Search destination by 20%. While the Dog is running to and from the Search destination, The Houndmaster gains the Undetectable status effect. Standing on the Search Path removes the Undetectable status effect.\n\nUndetectable hides the Killer's aura, Terror Radius, and Red Stain.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -16922,7 +16955,7 @@ var DATABASE = {
         "Item_Slasher_K40Power"
       ],
       "killerName": "The Animatronic",
-      "description": "Gaining control over the security doors is key to getting the job done.\n\nYour Axe gains the ability to travel through Security Doors, and will exit straight through the connected Security Door.\n\nWhen aiming your Axe:Gain Killer Instinct on Survivors within 6 meters of any Security Door.Reveals the auras of all Security Door numbers.",
+      "description": "Gaining control over the security doors is key to getting the job done.\n\nYour Axe gains the ability to travel through Security Doors, and will exit straight through the connected Security Door.\n\nWhen aiming your Axe: Gain Killer Instinct on Survivors within 6 meters of any Security Door. Reveals the auras of all Security Door numbers.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -17162,7 +17195,7 @@ var DATABASE = {
         "Item_Slasher_K41Power"
       ],
       "killerName": "The Krasue",
-      "description": "One of the few distinguishable parts that remained of her friend. Gain 2 Headlong Flight charges whenever a generator is repaired. Headlong Flight 's recharge rate is increased by 25% for 15 seconds.When 5 generators are repaired, Headlong Flight is fully charged and the recharge rate is permanently increased by 25%.",
+      "description": "One of the few distinguishable parts that remained of her friend. Gain 2 Headlong Flight charges whenever a generator is repaired. Headlong Flight 's recharge rate is increased by 25% for 15 seconds. When 5 generators are repaired, Headlong Flight is fully charged and the recharge rate is permanently increased by 25%.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -17258,7 +17291,7 @@ var DATABASE = {
         "Item_Slasher_K41Power"
       ],
       "killerName": "The Krasue",
-      "description": "A revolting meal that left her disgusted when she awoke. Whenever you hit a Generator, dropped Pallet, or Breakable Wall with Leeching Gland, it is marked.You damage or basic-break the marked object 15% faster, then the mark is removed.Only one object can be marked at a time.",
+      "description": "A revolting meal that left her disgusted when she awoke. Whenever you hit a Generator, dropped Pallet, or Breakable Wall with Leeching Gland, it is marked. You damage or basic-break the marked object 15% faster, then the mark is removed. Only one object can be marked at a time.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -17306,7 +17339,7 @@ var DATABASE = {
         "Item_Slasher_K41Power"
       ],
       "killerName": "The Krasue",
-      "description": "A liquid moulded from The Fog itself. Though similar to the concoction she drank, there seem to be slight alterations. Whenever you hit a Window with Leeching Gland, it is markedWhenever you vault the marked Window, it is blocked for 10 seconds, then the mark is removed.Only one Window can be marked at a time.",
+      "description": "A liquid moulded from The Fog itself. Though similar to the concoction she drank, there seem to be slight alterations. Whenever you hit a Window with Leeching Gland, it is markedWhenever you vault the marked Window, it is blocked for 10 seconds, then the mark is removed. Only one Window can be marked at a time.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -17818,7 +17851,7 @@ var DATABASE = {
         "Item_Slasher_Kanobo"
       ],
       "killerName": "The Oni",
-      "description": "The glove Renjiro held to his sternum following the strike dealt by his son.\n\nAll Survivors can see Blood Orbs at the same distance as you.A Survivor's aura is revealed for 2 seconds when coming into contact with a Blood Orb.",
+      "description": "The glove Renjiro held to his sternum following the strike dealt by his son.\n\nAll Survivors can see Blood Orbs at the same distance as you. A Survivor's aura is revealed for 2 seconds when coming into contact with a Blood Orb.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -17882,7 +17915,7 @@ var DATABASE = {
         "Item_Slasher_Kanobo"
       ],
       "killerName": "The Oni",
-      "description": "Fragments of a ship that carried Renjiro Yamaoka. Against all odds, the legendary samurai seemed to survive.\n\nIncreases the frequency of Blood Orbs dropped by Survivors by 33%.Survivors drop an additional Blood Orb when they vault, throw pallets, exit lockers, crouch, or fail a skill check.",
+      "description": "Fragments of a ship that carried Renjiro Yamaoka. Against all odds, the legendary samurai seemed to survive.\n\nIncreases the frequency of Blood Orbs dropped by Survivors by 33%. Survivors drop an additional Blood Orb when they vault, throw pallets, exit lockers, crouch, or fail a skill check.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -17914,7 +17947,7 @@ var DATABASE = {
         "Item_Slasher_Kanobo"
       ],
       "killerName": "The Oni",
-      "description": "A mask that a young Kazan bought to celebrate Setsubun, its repulsively fanged mouth began haunting his nightmares.\n\nIncreases the frequency of Blood Orbs dropped by Survivors by 14%.Survivors drop an additional Blood Orb when they vault, throw pallets, exit lockers, crouch, or fail a skill check.",
+      "description": "A mask that a young Kazan bought to celebrate Setsubun, its repulsively fanged mouth began haunting his nightmares.\n\nIncreases the frequency of Blood Orbs dropped by Survivors by 14%. Survivors drop an additional Blood Orb when they vault, throw pallets, exit lockers, crouch, or fail a skill check.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -18016,7 +18049,7 @@ var DATABASE = {
       "itemType": "key",
       "parents": [],
       "killerName": null,
-      "description": "A blood-red amber striped with black veins. The amber is warm to the touch.Using this key reveals the Killer to you, and you to the Killer.Reduces aura reveal time by 6 seconds.Reduces number of charges by 2.",
+      "description": "A blood-red amber striped with black veins. The amber is warm to the touch. Using this key reveals the Killer to you, and you to the Killer. Reduces aura reveal time by 6 seconds. Reduces number of charges by 2.",
       "role": "survivor",
       "rarity": "visceral",
       "bloodweb": true,
@@ -18086,7 +18119,7 @@ var DATABASE = {
       "itemType": null,
       "parents": [],
       "killerName": null,
-      "description": "A small amount of Compound Thirty-Four, the final serum The Blight worked on before his transformation. Causes extreme mutations in high doses. You gain 1 charge of Blighted Rush that replaces your Killer power until consumed. Press the Power button to initiate a Blighted Rush, allowing you to quickly dash forward.You can not attack during a Blighted Rush.You gain 1 additional charge of Blighted Rush every time you hook a Survivor, up to a maximum of 1 charge. This add-on may have unknown effects on certain Killers. Only playable during the Haunted by Daylight Event.",
+      "description": "A small amount of Compound Thirty-Four, the final serum The Blight worked on before his transformation. Causes extreme mutations in high doses. You gain 1 charge of Blighted Rush that replaces your Killer power until consumed. Press the Power button to initiate a Blighted Rush, allowing you to quickly dash forward. You can not attack during a Blighted Rush. You gain 1 additional charge of Blighted Rush every time you hook a Survivor, up to a maximum of 1 charge. This add-on may have unknown effects on certain Killers. Only playable during the Haunted by Daylight Event.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -18166,7 +18199,7 @@ var DATABASE = {
         "Item_Slasher_Blinker"
       ],
       "killerName": "The Nurse",
-      "description": "A powerful last breath snatched from Crotus Prenn asylum patient Mary Jenner. In the hands of The Nurse, it trembles with intensity.\n\nOnce The Nurse has exhausted all of her Blinks, allows The Nurse to immediately Blink back to her original position by pressing the Active Ability Button.Must be triggered before The Nurse succumbs to fatigue.After returning to her original position, The Nurse will have one Blink charge ready.",
+      "description": "A powerful last breath snatched from Crotus Prenn asylum patient Mary Jenner. In the hands of The Nurse, it trembles with intensity.\n\nOnce The Nurse has exhausted all of her Blinks, allows The Nurse to immediately Blink back to her original position by pressing the Active Ability Button. Must be triggered before The Nurse succumbs to fatigue. After returning to her original position, The Nurse will have one Blink charge ready.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -18198,7 +18231,7 @@ var DATABASE = {
         "Item_Slasher_Blinker"
       ],
       "killerName": "The Nurse",
-      "description": "A matchbox containing an odd collection of mismatched buttons. Serves as a reminder of a horrible place.\n\nSets maximum number of Blink charges to 1.Increases The Nurse's base movement speed to 4.4 m/s.",
+      "description": "A matchbox containing an odd collection of mismatched buttons. Serves as a reminder of a horrible place.\n\nSets maximum number of Blink charges to 1. Increases The Nurse's base movement speed to 4.4 m/s.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -18374,7 +18407,7 @@ var DATABASE = {
         "Item_Slasher_LFChainsaw"
       ],
       "killerName": "The Cannibal",
-      "description": "A thin slice of smooth, young flesh. The veins shimmer with luminescent glow, as if life still flows within.\n\nHitting a Survivor with the Chainsaw replenishes its charges.Limits the maximum tantrum duration to 3 seconds.",
+      "description": "A thin slice of smooth, young flesh. The veins shimmer with luminescent glow, as if life still flows within.\n\nHitting a Survivor with the Chainsaw replenishes its charges. Limits the maximum tantrum duration to 3 seconds.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -18502,7 +18535,7 @@ var DATABASE = {
         "Item_Slasher_LFChainsaw"
       ],
       "killerName": "The Cannibal",
-      "description": "A mechanical device that limits the amount of fuel small engines can intake at one time, forcing a constant and safe speed.\n\nChainsaw does not automatically trigger dying state.Get 100% more Bloodpoints for Chainsaw Hit score events.",
+      "description": "A mechanical device that limits the amount of fuel small engines can intake at one time, forcing a constant and safe speed.\n\nChainsaw does not automatically trigger dying state. Get 100% more Bloodpoints for Chainsaw Hit score events.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -18590,7 +18623,7 @@ var DATABASE = {
       "itemType": "map",
       "parents": [],
       "killerName": null,
-      "description": "Only those with absolute confidence dared to place their seal upon the map.\n\nThe Killer's Aura is revealed within 8 meters of the beam of light.Reduces beam of light duration by 10 seconds.Reduces number of charges by 2.",
+      "description": "Only those with absolute confidence dared to place their seal upon the map.\n\nThe Killer's Aura is revealed within 8 meters of the beam of light. Reduces beam of light duration by 10 seconds. Reduces number of charges by 2.",
       "role": "survivor",
       "rarity": "visceral",
       "bloodweb": true,
@@ -18772,7 +18805,7 @@ var DATABASE = {
       "itemType": "medkit",
       "parents": [],
       "killerName": null,
-      "description": "A mysterious fluid that reinvigorates both body and mind.\n\nPress the Secondary Action button while healing with the Med-kit to use the Anti-Exhaustion Syringe.The affected Survivor loses the Exhausted Status Effect upon use.Consumes the Med-kit on use.\n\nExhausted prevents Survivors from activating exhausting perks.",
+      "description": "A mysterious fluid that reinvigorates both body and mind.\n\nPress the Secondary Action button while healing with the Med-kit to use the Anti-Exhaustion Syringe. The affected Survivor loses the Exhausted Status Effect upon use. Consumes the Med-kit on use.\n\nExhausted prevents Survivors from activating exhausting perks.",
       "role": "survivor",
       "rarity": "visceral",
       "bloodweb": true,
@@ -18800,7 +18833,7 @@ var DATABASE = {
       "itemType": "medkit",
       "parents": [],
       "killerName": null,
-      "description": "A refined version of the putrid serum that’s mostly safe for human consumption. Mostly.\n\nPress the Secondary Action button while healing with the Med-kit to use the Refined Serum.Grants the Survivor 5% Haste and increases their field of view by 10 degrees for 20 seconds.Creates a blight trail behind the Survivor.Consumes the Med-kit on use.",
+      "description": "A refined version of the putrid serum that’s mostly safe for human consumption. Mostly.\n\nPress the Secondary Action button while healing with the Med-kit to use the Refined Serum. Grants the Survivor 5% Haste and increases their field of view by 10 degrees for 20 seconds. Creates a blight trail behind the Survivor. Consumes the Med-kit on use.",
       "role": "survivor",
       "rarity": "common",
       "bloodweb": true,
@@ -19128,7 +19161,7 @@ var DATABASE = {
         "Item_Slasher_PhantomTrap"
       ],
       "killerName": "The Hag",
-      "description": "The cut up, severed hand of the cannibal village butcher. The trapped life essence within unlocks tremendous potential in The Hag's power.\n\nMud Phantasms become solid and will block Survivors.Removes the ability to teleport to traps.Grants 300% bonus Deviousness Bloodpoints.",
+      "description": "The cut up, severed hand of the cannibal village butcher. The trapped life essence within unlocks tremendous potential in The Hag's power.\n\nMud Phantasms become solid and will block Survivors. Removes the ability to teleport to traps. Grants 300% bonus Deviousness Bloodpoints.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -19160,7 +19193,7 @@ var DATABASE = {
         "Item_Slasher_PhantomTrap"
       ],
       "killerName": "The Hag",
-      "description": "A child's shoe, long lost in the bog's waters. The trapped life essence within unlocks tremendous potential in The Hag's power. Survivors in the trigger zone of a triggered Phantasm Trap are Hindered by 9%. Increases movement speed by 7.5%.Removes the ability to teleport to traps. Hindered reduces Survivor movement speed.",
+      "description": "A child's shoe, long lost in the bog's waters. The trapped life essence within unlocks tremendous potential in The Hag's power. Survivors in the trigger zone of a triggered Phantasm Trap are Hindered by 9%. Increases movement speed by 7.5%. Removes the ability to teleport to traps. Hindered reduces Survivor movement speed.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -19224,7 +19257,7 @@ var DATABASE = {
         "Item_Slasher_PhaseWalker"
       ],
       "killerName": "The Spirit",
-      "description": "A crumbling, dried cherry flower. Once the symbol of mortality.\n\nSurvivors trigger Killer Instinct when they come within 3 meters of The Spirit while she is phasing.Scratch marks are no longer visible while using Yamaoka’s Haunting.",
+      "description": "A crumbling, dried cherry flower. Once the symbol of mortality.\n\nSurvivors trigger Killer Instinct when they come within 3 meters of The Spirit while she is phasing. Scratch marks are no longer visible while using Yamaoka’s Haunting.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -19336,7 +19369,7 @@ var DATABASE = {
         "Item_Slasher_PhaseWalker"
       ],
       "killerName": "The Spirit",
-      "description": "A silver ring engraved with “for my precious daughter.”\n\nIncreases Yamaoka's Haunting movement speed by 25%.Scratch marks are no longer visible while using Yamaoka’s Haunting.",
+      "description": "A silver ring engraved with “for my precious daughter.”\n\nIncreases Yamaoka's Haunting movement speed by 25%. Scratch marks are no longer visible while using Yamaoka’s Haunting.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -19848,7 +19881,7 @@ var DATABASE = {
         "Item_Slasher_ReverseBearTrap"
       ],
       "killerName": "The Pig",
-      "description": "A black metal box containing a knife and various medical supplies, such as bandages and compresses. Deep cuts reduce stress and awaken the senses.\n\nGain a notification when a Survivor removes a Reverse Bear Trap.Auras of Survivors removing a Reverse Bear Trap are revealed to you for 6 seconds.",
+      "description": "A black metal box containing a knife and various medical supplies, such as bandages and compresses. Deep cuts reduce stress and awaken the senses.\n\nGain a notification when a Survivor removes a Reverse Bear Trap. Auras of Survivors removing a Reverse Bear Trap are revealed to you for 6 seconds.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -19912,7 +19945,7 @@ var DATABASE = {
         "Item_Slasher_ReverseBearTrap"
       ],
       "killerName": "The Pig",
-      "description": "A modification to the Reverse Bear Trap: The heavy cloth face mask, laced with a sedative, partially suffocates the target making it hard to concentrate.\n\nReverse Bear Traps inflict Blindness until removed.Does not affect the Jigsaw Box aura.\n\nBlindness prevents Survivors from seeing auras.",
+      "description": "A modification to the Reverse Bear Trap: The heavy cloth face mask, laced with a sedative, partially suffocates the target making it hard to concentrate.\n\nReverse Bear Traps inflict Blindness until removed. Does not affect the Jigsaw Box aura.\n\nBlindness prevents Survivors from seeing auras.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -19944,7 +19977,7 @@ var DATABASE = {
         "Item_Slasher_ReverseBearTrap"
       ],
       "killerName": "The Pig",
-      "description": "A disturbing, yet brilliant, trap design laid down on paper and annotated by Jigsaw. Increases available Reverse Bear Traps by 1. Increases Reverse Bear Trap death timer by 10 seconds.Whenever a generator is completed, 10 seconds is removed from the death timer of all active Reverse Bear Traps.",
+      "description": "A disturbing, yet brilliant, trap design laid down on paper and annotated by Jigsaw. Increases available Reverse Bear Traps by 1. Increases Reverse Bear Trap death timer by 10 seconds. Whenever a generator is completed, 10 seconds is removed from the death timer of all active Reverse Bear Traps.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -19960,7 +19993,7 @@ var DATABASE = {
         "Item_Slasher_ReverseBearTrap"
       ],
       "killerName": "The Pig",
-      "description": "A disturbing, yet brilliant, trap design sketched in details on a sheet of paper. Increases available Reverse Bear Traps by 1.When a Survivor with a Reverse Bear Trap is working on a Generator, that Generator's Aura is revealed to you.",
+      "description": "A disturbing, yet brilliant, trap design sketched in details on a sheet of paper. Increases available Reverse Bear Traps by 1. When a Survivor with a Reverse Bear Trap is working on a Generator, that Generator's Aura is revealed to you.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -20008,7 +20041,7 @@ var DATABASE = {
         "Item_Slasher_ReverseBearTrap"
       ],
       "killerName": "The Pig",
-      "description": "A modification to the Jigsaw Box: The addition of razor-sharp wires makes it extra difficult and potentially painful to search.\n\nJigsaw Box skill check success zones are smaller.Failing a Jigsaw Box skill check while uninjured will injure the Survivor.",
+      "description": "A modification to the Jigsaw Box: The addition of razor-sharp wires makes it extra difficult and potentially painful to search.\n\nJigsaw Box skill check success zones are smaller. Failing a Jigsaw Box skill check while uninjured will injure the Survivor.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -20328,7 +20361,7 @@ var DATABASE = {
         "Item_Slasher_K21Power"
       ],
       "killerName": "The Blight",
-      "description": "A pill that’s utterly ineffective... or is it?\n\nDecreases movement speed while Rushing by 15%.Gain 100% bonus Bloodpoints on Rush score events.",
+      "description": "A pill that’s utterly ineffective... or is it?\n\nDecreases movement speed while Rushing by 15%. Gain 100% bonus Bloodpoints on Rush score events.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -20584,7 +20617,7 @@ var DATABASE = {
         "Item_Slasher_Killer07Item"
       ],
       "killerName": "The Doctor",
-      "description": "A glass-like king chess piece molded from The Fog Itself. The Entity's trace reverberating within can break the most powerful minds. Survivors with Madness status effect suffer from the following Afflictions: Calm, Discipline, Order, and Restraint.Causes Survivors to hear a distant illusionary Terror Radius. The effect is intermittent in Madness II and constant in Madness III.While in a chase, Survivors perceive an illusionary Red Stain and Terror Radiu s as though The Doctor were directly behind them. This effect persists for 6 seconds after the chase ends in Madness II and is constantly active in Madness III.Broken pallets may appear to be replaced with illusionary pallets that persist until approached. A new illusionary pallets is generated at the location of a random broken pallet every 20 seconds. Increases the duration of illusionary Doctor hallucinations by 6 seconds. The Doctor sees illusionary Red Stains as well as the auras of illusionary Doctors and illusionary pallets.",
+      "description": "A glass-like king chess piece molded from The Fog Itself. The Entity's trace reverberating within can break the most powerful minds. Survivors with Madness status effect suffer from the following Afflictions: Calm, Discipline, Order, and Restraint. Causes Survivors to hear a distant illusionary Terror Radius. The effect is intermittent in Madness II and constant in Madness III.While in a chase, Survivors perceive an illusionary Red Stain and Terror Radiu s as though The Doctor were directly behind them. This effect persists for 6 seconds after the chase ends in Madness II and is constantly active in Madness III.Broken pallets may appear to be replaced with illusionary pallets that persist until approached. A new illusionary pallets is generated at the location of a random broken pallet every 20 seconds. Increases the duration of illusionary Doctor hallucinations by 6 seconds. The Doctor sees illusionary Red Stains as well as the auras of illusionary Doctors and illusionary pallets.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -20600,7 +20633,7 @@ var DATABASE = {
         "Item_Slasher_Killer07Item"
       ],
       "killerName": "The Doctor",
-      "description": "A glass-like queen chess piece molded from The Fog itself. It can't be touched without receiving a considerable jolt of electricity.\n\nAll Survivors struck by Shock Therapy or Static Blast acquire a lingering Static Charge. The Static Charge remains with The Survivor(s) until discharged.Multiple Survivors struck by the same Shock Therapy or Static Blast that are within 4 meters of each other do not acquire a Static Charge.Any time a Survivor is within 4 meters of another Survivor carrying a Static Charge, the Survivor receives a shock identical to Shock Therapy and the Static Charge is discharged immediately.",
+      "description": "A glass-like queen chess piece molded from The Fog itself. It can't be touched without receiving a considerable jolt of electricity.\n\nAll Survivors struck by Shock Therapy or Static Blast acquire a lingering Static Charge. The Static Charge remains with The Survivor(s) until discharged. Multiple Survivors struck by the same Shock Therapy or Static Blast that are within 4 meters of each other do not acquire a Static Charge. Any time a Survivor is within 4 meters of another Survivor carrying a Static Charge, the Survivor receives a shock identical to Shock Therapy and the Static Charge is discharged immediately.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -20664,7 +20697,7 @@ var DATABASE = {
         "Item_Slasher_Killer07Item"
       ],
       "killerName": "The Doctor",
-      "description": "A conventional ECT procedure, part of a patient's daily routine at the Léry's Memorial Institute. Can cause a state of mild confusion in the patient. Decreases Static Blast cooldown by 2 seconds. Survivors with Madness suffer from the Affliction of Order: Broken pallets may appear to be replaced with illusionary pallets that persist until approached.A new illusionary pallet is generated at the location of a random broken pallet every 20 seconds. The Doctor sees the auras of illusionary pallets.",
+      "description": "A conventional ECT procedure, part of a patient's daily routine at the Léry's Memorial Institute. Can cause a state of mild confusion in the patient. Decreases Static Blast cooldown by 2 seconds. Survivors with Madness suffer from the Affliction of Order: Broken pallets may appear to be replaced with illusionary pallets that persist until approached. A new illusionary pallet is generated at the location of a random broken pallet every 20 seconds. The Doctor sees the auras of illusionary pallets.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -20680,7 +20713,7 @@ var DATABASE = {
         "Item_Slasher_Killer07Item"
       ],
       "killerName": "The Doctor",
-      "description": "A high stimulus ECT procedure, part of a patient daily routine at the Léry's Memorial Institute. Can cause a state of moderate confusion in the patient. Decreases Static Blast cooldown by 2.5 seconds. Survivors with Madness suffer from the Affliction of Order: Broken pallets may appear to be replaced with illusionary pallets that persist until approached.A new illusionary pallet is generated at the location of a random broken pallet every 20 seconds. The Doctor sees the auras of illusionary pallets.",
+      "description": "A high stimulus ECT procedure, part of a patient daily routine at the Léry's Memorial Institute. Can cause a state of moderate confusion in the patient. Decreases Static Blast cooldown by 2.5 seconds. Survivors with Madness suffer from the Affliction of Order: Broken pallets may appear to be replaced with illusionary pallets that persist until approached. A new illusionary pallet is generated at the location of a random broken pallet every 20 seconds. The Doctor sees the auras of illusionary pallets.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -20696,7 +20729,7 @@ var DATABASE = {
         "Item_Slasher_Killer07Item"
       ],
       "killerName": "The Doctor",
-      "description": "An experimental version of the ECT procedure, annotated by Doctor Herman Carter himself. The long, constant stimulus leaves the patient in a state of severe confusion. Decreases Static Blast cooldown by 3 seconds. Survivors with Madness suffer from the Affliction of Order: Broken pallets may appear to be replaced with illusionary pallets that persist until approached.A new illusionary pallet is generated at the location of a random broken pallet every 20 seconds. The Doctor sees the auras of illusionary pallets.",
+      "description": "An experimental version of the ECT procedure, annotated by Doctor Herman Carter himself. The long, constant stimulus leaves the patient in a state of severe confusion. Decreases Static Blast cooldown by 3 seconds. Survivors with Madness suffer from the Affliction of Order: Broken pallets may appear to be replaced with illusionary pallets that persist until approached. A new illusionary pallet is generated at the location of a random broken pallet every 20 seconds. The Doctor sees the auras of illusionary pallets.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -20728,7 +20761,7 @@ var DATABASE = {
         "Item_Slasher_Killer07Item"
       ],
       "killerName": "The Doctor",
-      "description": "An experimental ECT procedure developed within The Fog. Uses a wavelength that links the patient's and Doctor's minds. This procedure is known to cause mild cases of hallucinations in the patient.\n\nReveals Survivors' auras for 1 second when their Madness level increases.\n\nSurvivors with Madness suffer from the Affliction of Restraint:\n\nIncreases the duration of illusionary Doctor hallucinations by 6 seconds.Allows The Doctor to see the auras of hallucinations at any level of Madness.",
+      "description": "An experimental ECT procedure developed within The Fog. Uses a wavelength that links the patient's and Doctor's minds. This procedure is known to cause mild cases of hallucinations in the patient.\n\nReveals Survivors' auras for 1 second when their Madness level increases.\n\nSurvivors with Madness suffer from the Affliction of Restraint:\n\nIncreases the duration of illusionary Doctor hallucinations by 6 seconds. Allows The Doctor to see the auras of hallucinations at any level of Madness.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -20744,7 +20777,7 @@ var DATABASE = {
         "Item_Slasher_Killer07Item"
       ],
       "killerName": "The Doctor",
-      "description": "An experimental ECT procedure developed within The Fog. Uses a high stimulus wavelength to link the patient's and Doctor's minds. This procedure is known to cause serious cases of hallucinations in the patient.\n\nReveals Survivors' auras for 2 seconds when their Madness level increases.\n\nSurvivors with Madness suffer from the Affliction of Restraint:\n\nIncreases the duration of illusionary Doctor hallucinations by 6 seconds.Allows The Doctor to see the auras of hallucinations at any level of Madness.",
+      "description": "An experimental ECT procedure developed within The Fog. Uses a high stimulus wavelength to link the patient's and Doctor's minds. This procedure is known to cause serious cases of hallucinations in the patient.\n\nReveals Survivors' auras for 2 seconds when their Madness level increases.\n\nSurvivors with Madness suffer from the Affliction of Restraint:\n\nIncreases the duration of illusionary Doctor hallucinations by 6 seconds. Allows The Doctor to see the auras of hallucinations at any level of Madness.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -20760,7 +20793,7 @@ var DATABASE = {
         "Item_Slasher_Killer07Item"
       ],
       "killerName": "The Doctor",
-      "description": "An experimental ECT procedure developed within The Fog, crudely annotated. Uses an unbearable stimulus wavelength to link the patient's and Doctor's minds. This procedure is known to cause severe cases of hallucinations in the patient.\n\nReveals Survivors' auras for 3 seconds when their Madness level increases.\n\nSurvivors with Madness suffer from the Affliction of Restraint:\n\nIncreases the duration of illusionary Doctor hallucinations by 6 seconds.Allows The Doctor to see the auras of hallucinations at any level of Madness.",
+      "description": "An experimental ECT procedure developed within The Fog, crudely annotated. Uses an unbearable stimulus wavelength to link the patient's and Doctor's minds. This procedure is known to cause severe cases of hallucinations in the patient.\n\nReveals Survivors' auras for 3 seconds when their Madness level increases.\n\nSurvivors with Madness suffer from the Affliction of Restraint:\n\nIncreases the duration of illusionary Doctor hallucinations by 6 seconds. Allows The Doctor to see the auras of hallucinations at any level of Madness.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -20840,7 +20873,7 @@ var DATABASE = {
         "Item_Slasher_Stalker"
       ],
       "killerName": "The Shape",
-      "description": "A tuft of blond hair which was forcefully torn off someone's scalp. Releases hints of feminine floral fragrance. In Evil Incarnate Mode: Survivors are Exposed.Lunge range is increased by 50%. Slaughtering Strike cannot be used. Exposed survivors will be downed by basic attacks even if uninjured.",
+      "description": "A tuft of blond hair which was forcefully torn off someone's scalp. Releases hints of feminine floral fragrance. In Evil Incarnate Mode: Survivors are Exposed. Lunge range is increased by 50%. Slaughtering Strike cannot be used. Exposed survivors will be downed by basic attacks even if uninjured.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -20968,7 +21001,7 @@ var DATABASE = {
         "Item_Slasher_Stalker"
       ],
       "killerName": "The Shape",
-      "description": "A large and heavy granite tombstone stolen from Mt. Sinclair cemetery, belonging to Judith Myers.\n\nHooking a Survivor during Evil Incarnate refreshes its duration.Limits the duration of Evil Incarnate to 40 seconds.",
+      "description": "A large and heavy granite tombstone stolen from Mt. Sinclair cemetery, belonging to Judith Myers.\n\nHooking a Survivor during Evil Incarnate refreshes its duration. Limits the duration of Evil Incarnate to 40 seconds.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -21048,7 +21081,7 @@ var DATABASE = {
         "Item_Slasher_Stalker"
       ],
       "killerName": "The Shape",
-      "description": "A standing portable vanity mirror which has been violently scratched with a sharp metallic object.\n\nReveal the auras of Survivors within 32 meters while stalking.Cannot leave Stalker Mode.Score events for hits grant 100% more Brutality and 200% more Deviousness Bloodpoints.",
+      "description": "A standing portable vanity mirror which has been violently scratched with a sharp metallic object.\n\nReveal the auras of Survivors within 32 meters while stalking. Cannot leave Stalker Mode. Score events for hits grant 100% more Brutality and 200% more Deviousness Bloodpoints.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -21320,7 +21353,7 @@ var DATABASE = {
         "Item_Slasher_K27Power"
       ],
       "killerName": "The Onryō",
-      "description": "The comb Sadako's mother used in the tape. Sadako's psychic abilities are enhanced when she focuses on it. Turning off a TV will trigger a loud noise notification.Reveals the Aura of any TV that is turned off by any means.",
+      "description": "The comb Sadako's mother used in the tape. Sadako's psychic abilities are enhanced when she focuses on it. Turning off a TV will trigger a loud noise notification. Reveals the Aura of any TV that is turned off by any means.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -21384,7 +21417,7 @@ var DATABASE = {
         "Item_Slasher_K27Power"
       ],
       "killerName": "The Onryō",
-      "description": "The editing deck used by Reiko and Ryuji to analyze and copy the tape. Copying and sharing the tape is the only way to survive the curse.\n\nEach Survivor starts the trial with a Tape in their possession, and their target TV is the furthest from their location.Anytime a Survivor inserts a tape in their target TV, reveal their aura for 6 seconds",
+      "description": "The editing deck used by Reiko and Ryuji to analyze and copy the tape. Copying and sharing the tape is the only way to survive the curse.\n\nEach Survivor starts the trial with a Tape in their possession, and their target TV is the furthest from their location. Anytime a Survivor inserts a tape in their target TV, reveal their aura for 6 seconds",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -21514,7 +21547,7 @@ var DATABASE = {
       "itemType": "toolbox",
       "parents": [],
       "killerName": null,
-      "description": "This intricate mechanical part feels oddly out of place. It is clean and shiny as if straight out of the factory. Toolbox Repair action is replaced with Install Brand New Part.During the installation, you will be faced with a difficult Skill Check.Upon succeeding the Skill Check, the generator's required charges are reduced by 10. This add-on is consumed after use.",
+      "description": "This intricate mechanical part feels oddly out of place. It is clean and shiny as if straight out of the factory. Toolbox Repair action is replaced with Install Brand New Part. During the installation, you will be faced with a difficult Skill Check. Upon succeeding the Skill Check, the generator's required charges are reduced by 10. This add-on is consumed after use.",
       "role": "survivor",
       "rarity": "visceral",
       "bloodweb": true,
@@ -21602,7 +21635,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "A diagram of the Lakeview Hotel. Red flames are painted over this place of guilt.When missing Punishment of the Damned, see the auras of Survivors within 3 meters for 6 seconds.",
+      "description": "A diagram of the Lakeview Hotel. Red flames are painted over this place of guilt. When missing Punishment of the Damned, see the auras of Survivors within 3 meters for 6 seconds.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -21650,7 +21683,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "A book about an ancient god. Author unknown.Survivors damaged by Punishment of the Damned suffer from the Hemorrhage and Mangled status effects for 80 seconds.\n\nHemorrhage regresses healing progress when not healing, and increases blood trails left by injured survivors. This lasts for a set duration or until healed.\n\nMangled increases time required to heal by 25% and lasts for a set duration or until fully healed.",
+      "description": "A book about an ancient god. Author unknown. Survivors damaged by Punishment of the Damned suffer from the Hemorrhage and Mangled status effects for 80 seconds.\n\nHemorrhage regresses healing progress when not healing, and increases blood trails left by injured survivors. This lasts for a set duration or until healed.\n\nMangled increases time required to heal by 25% and lasts for a set duration or until fully healed.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -21698,7 +21731,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "A talisman with an odd design inscribed on it. The Entity’s influence seems to have altered it. Decreases the range of Punishment of the Damned by 50%. Punishment of the Damned's range increases by creating Rites of Judgment trails, up to a maximum of 200%.This resets when Punishment of the Damned hits a Survivor.",
+      "description": "A talisman with an odd design inscribed on it. The Entity’s influence seems to have altered it. Decreases the range of Punishment of the Damned by 50%. Punishment of the Damned's range increases by creating Rites of Judgment trails, up to a maximum of 200%. This resets when Punishment of the Damned hits a Survivor.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -21746,7 +21779,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "A book about the history and legends of Silent Hill and the surrounding area.Survivors injured by Punishment of the Damned suffer from the Oblivious Status Effect for 80 seconds.\n\nOblivious prevents Survivors from hearing or being affected by the Killer's Terror Radius.",
+      "description": "A book about the history and legends of Silent Hill and the surrounding area. Survivors injured by Punishment of the Damned suffer from the Oblivious Status Effect for 80 seconds.\n\nOblivious prevents Survivors from hearing or being affected by the Killer's Terror Radius.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -21778,7 +21811,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "A painting of an imposing figure wearing a steel pyramid atop his head. Victims are caged in the background.Injuring a Survivor with Punishment of the Damned reveals their aura for 8 seconds.",
+      "description": "A painting of an imposing figure wearing a steel pyramid atop his head. Victims are caged in the background. Injuring a Survivor with Punishment of the Damned reveals their aura for 8 seconds.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -21794,7 +21827,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "An ancient looking goblet carved from pure obsidian.You can special-break Pallets and Breakable walls with Punishment of the Damned.Increases Punishment of the Damned's cooldown by 20%.",
+      "description": "An ancient looking goblet carved from pure obsidian. You can special-break Pallets and Breakable walls with Punishment of the Damned. Increases Punishment of the Damned's cooldown by 20%.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -21810,7 +21843,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "An old-looking egg, colored reddish orange. About the size of a quail’s egg.Injuring a Survivor with Punishment of the Damned increases Rites of Judgment's charge by 30%.",
+      "description": "An old-looking egg, colored reddish orange. About the size of a quail’s egg. Injuring a Survivor with Punishment of the Damned increases Rites of Judgment's charge by 30%.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -21826,7 +21859,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "A fresh egg, strikingly red in color. About the size of a quail’s egg.Survivors afflicted with Torment spawn Rites of Judgment trails when sprinting. These trails last 5 seconds.You no longer see the auras of Rites of Judgment trails.",
+      "description": "A fresh egg, strikingly red in color. About the size of a quail’s egg. Survivors afflicted with Torment spawn Rites of Judgment trails when sprinting. These trails last 5 seconds. You no longer see the auras of Rites of Judgment trails.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -21842,7 +21875,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "The sharp, rusted tip of a spear. It’s flaked with blood from its last victim.When a Survivor is saved from a Cage of Atonement, you see their rescuer's aura for 8 seconds.",
+      "description": "The sharp, rusted tip of a spear. It’s flaked with blood from its last victim. When a Survivor is saved from a Cage of Atonement, you see their rescuer's aura for 8 seconds.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -21858,7 +21891,7 @@ var DATABASE = {
         "Item_Slasher_TormentMode"
       ],
       "killerName": "The Executioner",
-      "description": "A metal tablet engraved with Aztec figures.While using Rites of Judgment, gain the Undetectable Status Effect.",
+      "description": "A metal tablet engraved with Aztec figures. While using Rites of Judgment, gain the Undetectable Status Effect.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -22018,7 +22051,7 @@ var DATABASE = {
         "Item_Slasher_ThrowingKnives"
       ],
       "killerName": "The Trickster",
-      "description": "A pouch with a number of hidden pockets. Used by aspiring magicians and those with something to hide. Increases maximum carried Blades by 8.Start the Trial with 8 additional Blades.",
+      "description": "A pouch with a number of hidden pockets. Used by aspiring magicians and those with something to hide. Increases maximum carried Blades by 8. Start the Trial with 8 additional Blades.",
       "role": "killer",
       "rarity": "common",
       "bloodweb": true,
@@ -22258,7 +22291,7 @@ var DATABASE = {
         "Item_Slasher_ThrowingKnives"
       ],
       "killerName": "The Trickster",
-      "description": "Specialty blades that are only seen as faulty by those who lack imagination. A young Ji-woon dazzled spectators with the tricks he performed. Blades can ricochet off of the environment once.On every eighth Blade Hit after a ricochet, an additional bonus is assigned at random:Increases Laceration by 100%.Reveal Survivor auras within 12 meters for 4.4 seconds.Gain an additional Style Point.",
+      "description": "Specialty blades that are only seen as faulty by those who lack imagination. A young Ji-woon dazzled spectators with the tricks he performed. Blades can ricochet off of the environment once. On every eighth Blade Hit after a ricochet, an additional bonus is assigned at random: Increases Laceration by 100%. Reveal Survivor auras within 12 meters for 4.4 seconds. Gain an additional Style Point.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -22306,7 +22339,7 @@ var DATABASE = {
         "Item_Slasher_ThrowingKnives"
       ],
       "killerName": "The Trickster",
-      "description": "A glass-like photo molded from The Fog itself. Ji-woon's eyes shimmer holographically on his grinning face. Increases the duration of Main Event by 100%.When Main Event is activated: reveal your aura to all Survivors, all Survivors’ auras are revealed, and block all Generators for 6 seconds.",
+      "description": "A glass-like photo molded from The Fog itself. Ji-woon's eyes shimmer holographically on his grinning face. Increases the duration of Main Event by 100%. When Main Event is activated: reveal your aura to all Survivors, all Survivors’ auras are revealed, and block all Generators for 6 seconds.",
       "role": "killer",
       "rarity": "visceral",
       "bloodweb": true,
@@ -22674,7 +22707,7 @@ var DATABASE = {
         "Item_K44Power"
       ],
       "killerName": "The Judgment",
-      "description": "“Clutch it to your chest and pray, lest your heart appear untrue to It.” (II On Heresy, ch. 14) While controlling Divine Light, gain the ability to press the Killer Ability button to Cast it back towards yourself. When Cast in this way,The minimum delay before it is lethal is set to 0.4 seconds. Increase its max speed by 10%.It only damages Heretics.",
+      "description": "“Clutch it to your chest and pray, lest your heart appear untrue to It.” (II On Heresy, ch. 14) While controlling Divine Light, gain the ability to press the Killer Ability button to Cast it back towards yourself. When Cast in this way,The minimum delay before it is lethal is set to 0.4 seconds. Increase its max speed by 10%. It only damages Heretics.",
       "role": "killer",
       "rarity": "rare",
       "bloodweb": true,
@@ -22722,7 +22755,7 @@ var DATABASE = {
         "Item_K44Power"
       ],
       "killerName": "The Judgment",
-      "description": "“The village of Dend was repentant in its last moments, but its remnants still burn to this day as a warning.” (II Barbarians, ch. 4) While Zealous, Increases the maximum lifetime of the Cast Divine Light by 200%. Decreases the radius of Divine Light by 20%.The range that Survivors can observe Divine Light's Aura is extended by 200%.",
+      "description": "“The village of Dend was repentant in its last moments, but its remnants still burn to this day as a warning.” (II Barbarians, ch. 4) While Zealous, Increases the maximum lifetime of the Cast Divine Light by 200%. Decreases the radius of Divine Light by 20%. The range that Survivors can observe Divine Light's Aura is extended by 200%.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -22738,7 +22771,7 @@ var DATABASE = {
         "Item_K44Power"
       ],
       "killerName": "The Judgment",
-      "description": "“None should stare into the abyss with the wretched devices made by the heretics.” (III On Heresy, ch. 12) Whenever a Survivor gains Heresy, for 4 seconds,Their Aura is revealed to you.Your Aura is revealed to them. Whenever a Heretic sees your aura for a duration, they see it for 2 seconds longer.",
+      "description": "“None should stare into the abyss with the wretched devices made by the heretics.” (III On Heresy, ch. 12) Whenever a Survivor gains Heresy, for 4 seconds,Their Aura is revealed to you. Your Aura is revealed to them. Whenever a Heretic sees your aura for a duration, they see it for 2 seconds longer.",
       "role": "killer",
       "rarity": "uncommon",
       "bloodweb": true,
@@ -22866,7 +22899,7 @@ var DATABASE = {
         "Item_K44Power"
       ],
       "killerName": "The Judgment",
-      "description": "“Examples shall be made of the loudest apostates. They shall be dragged through the streets in chains.” (Witness to Koenrad, ch. 41) While Zealous,The minimum delay before Divine Light is lethal is set to 0.35 seconds. Increases the max speed of Controlled Divine Light by 100%. Increases the max speed of Cast Divine Light by 50%.Cast Divine Light will always be directed towards you.",
+      "description": "“Examples shall be made of the loudest apostates. They shall be dragged through the streets in chains.” (Witness to Koenrad, ch. 41) While Zealous,The minimum delay before Divine Light is lethal is set to 0.35 seconds. Increases the max speed of Controlled Divine Light by 100%. Increases the max speed of Cast Divine Light by 50%. Cast Divine Light will always be directed towards you.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,
@@ -22930,7 +22963,7 @@ var DATABASE = {
         "Item_K44Power"
       ],
       "killerName": "The Judgment",
-      "description": "“The Creators saw this and bestowed upon It a crown and said, use this to bring light to the darkness.” (I Barbarians, ch. 6) Whenever a Survivor Liberates another Survivor from Exile, for 20 seconds,Your Terror Radius is reduced by 70%.Your Terror Radius is copied to every Shrine of Judgment.You gain Undetectable. Undetectable hides the Killer's aura, Terror Radius, and Red Stain.",
+      "description": "“The Creators saw this and bestowed upon It a crown and said, use this to bring light to the darkness.” (I Barbarians, ch. 6) Whenever a Survivor Liberates another Survivor from Exile, for 20 seconds,Your Terror Radius is reduced by 70%. Your Terror Radius is copied to every Shrine of Judgment. You gain Undetectable. Undetectable hides the Killer's aura, Terror Radius, and Red Stain.",
       "role": "killer",
       "rarity": "veryrare",
       "bloodweb": true,

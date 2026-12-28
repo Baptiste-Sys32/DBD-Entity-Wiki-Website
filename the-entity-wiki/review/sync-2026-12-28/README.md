@@ -19,3 +19,7 @@ Raw collection only. No `content/*.json` file was changed. Base: main at f86843c
 - 44 manifest entries have an empty rarity (Diablo, NieR Automata, Arcane Academia): the script did not recognise the rarity.
 - Bracers have no resolved name in the API. The wiki calls that slot Gauntlets.
 - Dashes in derived files were changed to hyphens. `raw/` and the manifest are as received.
+
+## Applied
+
+`items-applied.json`, `cosmetics-applied.json` and `offerings-applied.json` are the manifests applied to `content/`. The raw API responses, duplicate images and `collections-gap.json` are in commits 941c749 and 28996d3. Left out: 5 outfits that already exist as character swaps, 2 Troupe rows without a site character, and the unnamed Onryo tape item.
