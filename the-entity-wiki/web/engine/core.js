@@ -63,6 +63,7 @@
       });
       const routeRef = useRef(route);
       const searchTimer = useRef(null);
+      const unsavedContexts = useRef({});
       const onRouteChangeRef = useRef(onRouteChange);
       onRouteChangeRef.current = onRouteChange;
       const scrollPositions = useRef(null);
@@ -125,13 +126,22 @@
         const entry = routeRef.current;
         writeHistory('replaceState', entry, keepAddress ? window.location.href : undefined);
         const onPopState = (event) => {
-          window.clearTimeout(searchTimer.current);
-          searchTimer.current = null;
+          /* The entry being left can no longer be written, so a search still
+             waiting for the timer is held until the visitor returns to it. */
+          if (searchTimer.current) {
+            unsavedContexts.current[routeRef.current.key] = routeRef.current.context;
+            window.clearTimeout(searchTimer.current);
+            searchTimer.current = null;
+          }
           rememberScroll();
           const saved = event.state?.wikiRoute;
           const { view, context } = readLaunchContext();
-          const next = { key: saved?.key || newKey(), index: saved?.index || 0, view, context, restored: true };
-          if (!saved) writeHistory('replaceState', next, window.location.href);
+          const key = saved?.key || newKey();
+          const unsaved = unsavedContexts.current[key];
+          delete unsavedContexts.current[key];
+          const next = { key, index: saved?.index || 0, view, context: unsaved || context, restored: true };
+          if (unsaved) writeHistory('replaceState', next);
+          else if (!saved) writeHistory('replaceState', next, window.location.href);
           showRoute(next);
         };
         const onPageHide = () => {

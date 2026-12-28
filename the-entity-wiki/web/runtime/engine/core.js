@@ -91,6 +91,7 @@ var useWikiRouter = _ref3 => {
   });
   var routeRef = useRef(route);
   var searchTimer = useRef(null);
+  var unsavedContexts = useRef({});
   var onRouteChangeRef = useRef(onRouteChange);
   onRouteChangeRef.current = onRouteChange;
   var scrollPositions = useRef(null);
@@ -174,22 +175,28 @@ var useWikiRouter = _ref3 => {
     writeHistory('replaceState', entry, keepAddress ? window.location.href : undefined);
     var onPopState = event => {
       var _event$state;
-      window.clearTimeout(searchTimer.current);
-      searchTimer.current = null;
+      if (searchTimer.current) {
+        unsavedContexts.current[routeRef.current.key] = routeRef.current.context;
+        window.clearTimeout(searchTimer.current);
+        searchTimer.current = null;
+      }
       rememberScroll();
       var saved = (_event$state = event.state) === null || _event$state === void 0 ? void 0 : _event$state.wikiRoute;
       var {
         view,
         context
       } = readLaunchContext();
+      var key = (saved === null || saved === void 0 ? void 0 : saved.key) || newKey();
+      var unsaved = unsavedContexts.current[key];
+      delete unsavedContexts.current[key];
       var next = {
-        key: (saved === null || saved === void 0 ? void 0 : saved.key) || newKey(),
+        key,
         index: (saved === null || saved === void 0 ? void 0 : saved.index) || 0,
         view,
-        context,
+        context: unsaved || context,
         restored: true
       };
-      if (!saved) writeHistory('replaceState', next, window.location.href);
+      if (unsaved) writeHistory('replaceState', next);else if (!saved) writeHistory('replaceState', next, window.location.href);
       showRoute(next);
     };
     var onPageHide = () => {

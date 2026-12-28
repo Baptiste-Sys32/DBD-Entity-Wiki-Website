@@ -11,8 +11,8 @@
     {
       "source": "engine/core.js",
       "output": "runtime/engine/core.js",
-      "sourceSha256": "14b6a9918a651d3de995633e31fb25949715e77f947700a668cc5f82f179cac4",
-      "outputSha256": "a4081de161e7bf6cb68c7e619af89b75a157475e5689f3b30f5f3363a74b7f4d"
+      "sourceSha256": "ef379d7815d521d2f101109509340c59199e7eaf1e1adbab70dd204884fece8d",
+      "outputSha256": "0940c1d9732ceb07918a0a3f1407ea0d65c41f23fc7ca4cd75e7a06539a8b9ed"
     },
     {
       "source": "engine/theme.js",
