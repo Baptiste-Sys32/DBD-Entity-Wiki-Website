@@ -22,6 +22,7 @@ var getPerkCode = perkName => {
   }
   return words.map(w => w[0]).join('').toUpperCase();
 };
+var isListedItem = item => item.bloodweb === true && item.role === 'survivor';
 var normalizeSearchText = text => String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
 var compactSearchText = text => text.replace(/[^a-z0-9]+/g, '');
 var getPerkInitials = name => (normalizeSearchText(name).replace(/^(hex|boon|scourge hook|teamwork|invocation):\s*/, '').replace(/'/g, '').match(/[a-z0-9]+/g) || []).map(word => word[0]).join('');
@@ -2983,8 +2984,8 @@ var Navigation = _ref22 => {
       survivors: DATABASE.survivors.length,
       perks: DATABASE.perks.length,
       addons: DATABASE.addons.length,
-      items: DATABASE.items.length,
-      offerings: DATABASE.offerings.length,
+      items: DATABASE.items.filter(isListedItem).length,
+      offerings: DATABASE.offerings.filter(offering => !offering.retired).length,
       realms: DATABASE.realms.length,
       maps: DATABASE.maps.length,
       cosmetics: LAZY_DATA.counts.cosmetics,
@@ -3821,7 +3822,6 @@ var ChaosShuffleView = _ref24 => {
     className: "flex-1"
   }, React.createElement(StandardView, null)));
 };
-var isListedItem = item => item.bloodweb === true && item.role === 'survivor';
 var HomeView = _ref25 => {
   var _randomResult$item, _randomResult$item2, _importPreview$perks, _importPreview$addons;
   var {
@@ -5309,7 +5309,9 @@ var HomeView = _ref25 => {
     if (latestTwo.length === 0) {
       return null;
     }
-    return React.createElement("table", {
+    return React.createElement("div", {
+      className: "cx-tablewrap"
+    }, React.createElement("table", {
       className: "cx-wikitable"
     }, React.createElement("caption", null, "Latest releases from the lore timeline"), React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Release"), React.createElement("th", null, "Date"), React.createElement("th", null, "Summary"), React.createElement("th", null))), React.createElement("tbody", null, latestTwo.map(rel => React.createElement("tr", {
       key: rel.id || rel.name
@@ -5324,7 +5326,7 @@ var HomeView = _ref25 => {
     }, rel.description)), React.createElement("td", null, React.createElement(RouteLink, {
       to: "timeline",
       className: "inline-block text-center px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white whitespace-nowrap"
-    }, "Open timeline"))))));
+    }, "Open timeline")))))));
   })()), React.createElement("nav", {
     className: "cx-cats",
     "aria-label": "Categories"
@@ -5989,7 +5991,9 @@ var ListView = _ref28 => {
         textAlign: 'center',
         verticalAlign: 'middle'
       }
-    }, item.type), React.createElement("td", null, item.description ? React.createElement(PerkDescriptionBlock, {
+    }, item.type), React.createElement("td", {
+      className: "cx-effect"
+    }, item.description ? React.createElement(PerkDescriptionBlock, {
       perk: item,
       settings: settings,
       accentColor: "var(--link)",
@@ -10028,7 +10032,9 @@ var ItemsView = _ref41 => {
     className: "pb-32 space-y-3 -mx-6 px-6"
   }, mode === 'survivor' && (filteredItems.length === 0 ? React.createElement("div", {
     className: "text-center text-zinc-500 mt-12"
-  }, "No items found.") : React.createElement("table", {
+  }, "No items found.") : React.createElement("div", {
+    className: "cx-tablewrap"
+  }, React.createElement("table", {
     className: "cx-wikitable"
   }, React.createElement("thead", null, React.createElement("tr", null, React.createElement(SortTh, {
     label: "Item",
@@ -10168,7 +10174,7 @@ var ItemsView = _ref41 => {
     }, React.createElement("p", {
       className: "text-zinc-600 text-xs"
     }, "No addons for this item type."))));
-  })))), mode === 'killer' && (filteredKillers.length === 0 ? React.createElement("div", {
+  }))))), mode === 'killer' && (filteredKillers.length === 0 ? React.createElement("div", {
     className: "text-center text-zinc-500 mt-12"
   }, "No killers found.") : React.createElement("table", {
     className: "cx-wikitable"
@@ -14306,7 +14312,7 @@ var MapArticleView = _ref67 => {
     view: "map",
     setRef: setSectionRef,
     title: layouts.length > 1 ? 'Layouts' : 'Layout'
-  }, layouts.length === 0 ? React.createElement("p", null, "No layout drawing is available for this map yet.") : React.createElement(React.Fragment, null, React.createElement("p", null, isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : '', "Select a drawing to zoom in.", isCallout ? React.createElement("span", null, " Drawings from ", React.createElement("a", {
+  }, layouts.length === 0 ? React.createElement("p", null, "No layout drawing is available for this map yet.") : React.createElement(React.Fragment, null, React.createElement("p", null, isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : '', "Select a drawing to zoom in.", isCallout ? React.createElement("span", null, " Drawings by ", layouts.some(layout => layout.path.includes('hartshorne')) ? 'diesermerlin' : 'Lethia', ", from ", React.createElement("a", {
     className: "cx-alink",
     href: "https://hens333.com/callouts",
     target: "_blank",

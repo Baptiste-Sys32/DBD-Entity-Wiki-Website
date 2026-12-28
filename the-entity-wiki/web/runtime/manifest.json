@@ -35,8 +35,8 @@
     {
       "source": "engine/shell.js",
       "output": "runtime/engine/shell.js",
-      "sourceSha256": "acd8308c29578629ab1d8577a8c75c1cf161ffb7d38529fd433371d658cb3083",
-      "outputSha256": "fd5612b78caf1b23ffd693fbf84b407f55341ba4a5f3ce155c7d3f9f4f7d7614"
+      "sourceSha256": "3ba1da28bca9e732ca8fbeb75798f578f059af4e14cae9acca6d986ec6538c2f",
+      "outputSha256": "0e78c1d105ea42fa1ba3dcc8df0183a9589bc2095b7c28332ac61c5a174fcff3"
     },
     {
       "source": "engine/assets.js",
@@ -59,8 +59,8 @@
     {
       "source": "app.jsx",
       "output": "runtime/app.js",
-      "sourceSha256": "df4a0f76625623c3db87ec0a28d3eb893916b1b3407fc1d0c50719b464dc5532",
-      "outputSha256": "3c781900ed0e4f3e992d3e8e958aac82bd153e6a08f68b85f720bc2cc929ba91"
+      "sourceSha256": "2ae44abf984a1a3dde2eaa3b5f67d92ad236d20fe2601d0ac7e12addd545465e",
+      "outputSha256": "e5808e6605e755654b0601f61a0dd14dad5d3b1a2534d1ca9f4a7d1c9598360d"
     }
   ]
 }

@@ -5,7 +5,7 @@
       const isDesktop = typeof window !== 'undefined' && window.matchMedia('(min-width: 768px)').matches;
       if (isDesktop && slot) return ReactDOM.createPortal(children, slot);
       return (
-        <div className="sticky top-0 z-20 px-6 pb-4 pt-1 pointer-events-none">
+        <div className="cx-search-sticky sticky z-20 px-6 pb-4 pointer-events-none">
           <div className="relative max-w-3xl mx-auto pointer-events-auto">{children}</div>
         </div>
       );

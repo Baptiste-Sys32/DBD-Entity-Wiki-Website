@@ -9,6 +9,8 @@
       }
       return words.map(w => w[0]).join('').toUpperCase();
     };
+    // Items the Items & Addons page lists
+    const isListedItem = (item) => item.bloodweb === true && item.role === 'survivor';
     // Lowercase, straight quotes and no accents, so typed text meets catalog text.
     const normalizeSearchText = (text) => String(text || '').toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
@@ -2190,8 +2192,8 @@
           survivors: DATABASE.survivors.length,
           perks: DATABASE.perks.length,
           addons: DATABASE.addons.length,
-          items: DATABASE.items.length,
-          offerings: DATABASE.offerings.length,
+          items: DATABASE.items.filter(isListedItem).length,
+          offerings: DATABASE.offerings.filter(offering => !offering.retired).length,
           realms: DATABASE.realms.length,
           maps: DATABASE.maps.length,
           cosmetics: LAZY_DATA.counts.cosmetics,
@@ -2930,7 +2932,6 @@
         </div>
       );
     };
-    const isListedItem = (item) => item.bloodweb === true && item.role === 'survivor';
     const HomeView = ({ setView, initialSearch = '', onSearchChange, data, theme, builds = [], maps = [], challenges = [], setBuildSeed, perks = [], setBuilds, items = [], addons = [], offerings = [], cosmeticsCatalog = { characterSwaps: [], fullSets: [] }, cosmeticsSource, onNeedCosmetics, allCharacters = [], settings = {} }) => {
       const { killers = [], survivors = [] } = data || {};
       const [searchTerm, setSearchTerm] = useState(initialSearch);
@@ -4133,7 +4134,7 @@
                       return null;
                     }
                     return (
-                      <table className="cx-wikitable">
+                      <div className="cx-tablewrap"><table className="cx-wikitable">
                         <caption>Latest releases from the lore timeline</caption>
                         <thead>
                           <tr><th>Release</th><th>Date</th><th>Summary</th><th></th></tr>
@@ -4151,7 +4152,7 @@
                             </tr>
                           ))}
                         </tbody>
-                      </table>
+                      </table></div>
                     );
                   })()}
                 </section>
@@ -4652,7 +4653,7 @@
                     ) : (item.owner || 'Universal')}
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>{item.type}</td>
-                  <td>{item.description ? <PerkDescriptionBlock perk={item} settings={settings} accentColor="var(--link)" className="inline" lineClassName="leading-relaxed" /> : '\u2014'}</td>
+                  <td className="cx-effect">{item.description ? <PerkDescriptionBlock perk={item} settings={settings} accentColor="var(--link)" className="inline" lineClassName="leading-relaxed" /> : '\u2014'}</td>
                   <td className="cx-star">
                     {onToggleFavoriteFn && (
                       <button type="button" onClick={(e) => { e.stopPropagation(); onToggleFavoriteFn(); }} aria-label="Toggle favorite" className={isFavorite ? 'cx-star-on' : undefined}>
@@ -7631,7 +7632,7 @@
 <div className="pb-32 space-y-3 -mx-6 px-6">
             {mode === 'survivor' && (
               filteredItems.length === 0 ? <div className="text-center text-zinc-500 mt-12">No items found.</div> :
-              <table className="cx-wikitable">
+              <div className="cx-tablewrap"><table className="cx-wikitable">
                 <thead><tr><SortTh label="Item" sortKey="name" activeKey={itemSort.key} dir={itemSort.dir} defaultDir="asc" onSort={handleItemSort} /><SortTh label="Rarity" sortKey="rarity" activeKey={itemSort.key} dir={itemSort.dir} defaultDir="desc" onSort={handleItemSort} /><th>Effect</th><th aria-hidden="true"></th></tr></thead><tbody>
                 {filteredItems.map(item => {
                   const isExpanded = expandedId === item.id;
@@ -7717,7 +7718,7 @@
                     </React.Fragment>
                   );
                 })}
-              </tbody></table>
+              </tbody></table></div>
             )}
             {mode === 'killer' && (
               filteredKillers.length === 0 ? <div className="text-center text-zinc-500 mt-12">No killers found.</div> :
@@ -10560,7 +10561,7 @@
             <CxSection id="layouts" view="map" setRef={setSectionRef} title={layouts.length > 1 ? 'Layouts' : 'Layout'}>
               {layouts.length === 0 ? <p>No layout drawing is available for this map yet.</p> : (
                 <>
-                  <p>{isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : ''}Select a drawing to zoom in.{isCallout ? <span> Drawings from <a className="cx-alink" href="https://hens333.com/callouts" target="_blank" rel="noopener noreferrer">hens333.com</a>.</span> : null}</p>
+                  <p>{isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : ''}Select a drawing to zoom in.{isCallout ? <span> Drawings by {layouts.some((layout) => layout.path.includes('hartshorne')) ? 'diesermerlin' : 'Lethia'}, from <a className="cx-alink" href="https://hens333.com/callouts" target="_blank" rel="noopener noreferrer">hens333.com</a>.</span> : null}</p>
                   <div className="cx-map-layouts">
                     {layouts.map((layout, index) => (
                       <figure key={layout.path}>
