@@ -206,6 +206,60 @@ async def run_navigation(base_url):
     print("smoke-test: passed navigation")
 
 
+async def run_lazy_data(base_url, cosmetic, killer):
+    """Large data files load only where needed, and a failed one can be retried."""
+    helpers = """
+      const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+      const until = async (test, label) => {
+        for (let i = 0; i < 150; i += 1) { if (test()) return; await pause(100); }
+        throw new Error(`timed out: ${label}`);
+      };
+      const loaded = () => performance.getEntriesByType('resource').map((entry) => new URL(entry.name).pathname)
+        .filter((path) => /^\\/(cosmetics|community-content|character-cosmetics\\/.*)\\.js$/.test(path));
+      const ready = () => until(() => document.querySelector('[data-smoke-ready]'), 'mount');
+    """.replace("\\\\", "\\")
+
+    async def run(ws, path, body, blocked=()):
+        await cdp_send(ws, "Network.setBlockedURLs", {"urls": list(blocked)}, message_id=5)
+        await cdp_send(ws, "Page.navigate", {"url": f"{base_url}{path}"}, message_id=6)
+        await cdp_wait_for_method(ws, "Page.loadEventFired")
+        response = await cdp_send(ws, "Runtime.evaluate", {
+            "expression": f"(async () => {{ {helpers} await ready(); {body} }})()",
+            "awaitPromise": True, "returnByValue": True,
+        }, message_id=7)
+        if "exceptionDetails" in response.get("result", {}):
+            raise RuntimeError(f"lazy-data: {path}: {json.dumps(response['result']['exceptionDetails'])}")
+        return response["result"]["result"].get("value")
+
+    async with websockets.connect(get_browser_ws_url(), max_size=None) as browser_ws:
+        created = await cdp_send(browser_ws, "Target.createTarget", {"url": "about:blank"}, message_id=1)
+        target_id = created["result"]["targetId"]
+        async with websockets.connect(wait_for_target_ws_url(target_id), max_size=None) as ws:
+            await cdp_send(ws, "Page.enable", message_id=2)
+            await cdp_send(ws, "Network.enable", message_id=3)
+            home = await run(ws, "/", "await pause(1500); return loaded();")
+            if home:
+                raise RuntimeError(f"lazy-data: the main page loaded {home}")
+            article = await run(ws, f"/?view=killer&id={killer['id']}", """
+              await until(() => document.querySelector('[data-smoke-cosmetics] .cx-coscard'), 'character cosmetics');
+              return loaded();""")
+            if article != [f"/character-cosmetics/{killer['id']}.js"]:
+                raise RuntimeError(f"lazy-data: a character page loaded {article}")
+            query = urllib.parse.urlencode({"search": f"cosmetics: {cosmetic['name']}"})
+            await run(ws, f"/?{query}", f"await until(() => document.querySelector('main a[href*=\"cosmeticId={cosmetic['id']}\"]'), 'cosmetic search result');")
+            await run(ws, "/?view=communityContent", "await until(() => document.querySelector('main .themed-select option'), 'community content');")
+            await run(ws, "/?view=cosmetics", "await until(() => document.querySelector('[data-lazy-state=\"failed\"] button'), 'load error');", ["*/cosmetics.js*"])
+            await cdp_send(ws, "Network.setBlockedURLs", {"urls": []}, message_id=8)
+            response = await cdp_send(ws, "Runtime.evaluate", {
+                "expression": f"(async () => {{ {helpers} document.querySelector('[data-lazy-state=\"failed\"] button').click(); await until(() => document.querySelector('main .cx-coscard'), 'retry'); }})()",
+                "awaitPromise": True,
+            }, message_id=9)
+            if "exceptionDetails" in response.get("result", {}):
+                raise RuntimeError(f"lazy-data: retry failed: {json.dumps(response['result']['exceptionDetails'])}")
+        await cdp_send(browser_ws, "Target.closeTarget", {"targetId": target_id}, message_id=10)
+    print("smoke-test: passed lazy-data")
+
+
 def main():
     database = load_json(DATABASE_PATH)
     cosmetics = load_json(COSMETICS_PATH)
@@ -357,7 +411,8 @@ def main():
         for scenario in scenarios:
             asyncio.run(run_scenario(base_url, scenario))
         asyncio.run(run_navigation(base_url))
-        print(f"smoke-test: passed {len(scenarios) + 1} scenarios")
+        asyncio.run(run_lazy_data(base_url, cosmetic, killer))
+        print(f"smoke-test: passed {len(scenarios) + 2} scenarios")
     finally:
         server.shutdown()
         server.server_close()

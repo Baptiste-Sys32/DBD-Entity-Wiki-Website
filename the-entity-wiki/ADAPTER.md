@@ -41,7 +41,15 @@ inline-`index.html` names (that breaks load order and kills boot).
 
 `content/*.json` → `scripts/build-data.js` → `web/data.js` (+ `lore.js`,
 `cosmetics.js`, `community-content.js`, `worldle-data.js`). `npm run check:data`
-must stay green. Sitemap: `node scripts/build-sitemap.js [--check]
+must stay green.
+
+`cosmetics.js` and `community-content.js` are large, so `index.html` does not
+load them. `useLazyData` (`engine/core.js`) adds them when a page needs them.
+Character pages load only their own file from `character-cosmetics/`. The build
+writes those files and `lazy-data.js`, which holds the addresses and the menu
+counts and is the only one loaded with every page.
+
+Sitemap: `node scripts/build-sitemap.js [--check]
 [--base <url>] [--views a,b,c] [--out <path>]` (defaults = DBD).
 
 ## Script classification
