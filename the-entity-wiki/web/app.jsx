@@ -10560,7 +10560,7 @@
             <CxSection id="layouts" view="map" setRef={setSectionRef} title={layouts.length > 1 ? 'Layouts' : 'Layout'}>
               {layouts.length === 0 ? <p>No layout drawing is available for this map yet.</p> : (
                 <>
-                  <p>{isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : ''}Select a drawing to zoom in.{isCallout ? <span> Drawings from <a className="cx-alink" href="https://hens333.com/callouts" target="_blank" rel="noopener noreferrer">hens333.com</a>.</span> : null}</p>
+                  <p>{isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : ''}Select a drawing to zoom in.{isCallout ? <span> Drawings by {layouts.some((layout) => layout.path.includes('hartshorne')) ? 'diesermerlin' : 'Lethia'}, from <a className="cx-alink" href="https://hens333.com/callouts" target="_blank" rel="noopener noreferrer">hens333.com</a>.</span> : null}</p>
                   <div className="cx-map-layouts">
                     {layouts.map((layout, index) => (
                       <figure key={layout.path}>

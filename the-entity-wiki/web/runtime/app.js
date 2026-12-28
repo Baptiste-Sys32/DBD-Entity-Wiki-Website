@@ -14306,7 +14306,7 @@ var MapArticleView = _ref67 => {
     view: "map",
     setRef: setSectionRef,
     title: layouts.length > 1 ? 'Layouts' : 'Layout'
-  }, layouts.length === 0 ? React.createElement("p", null, "No layout drawing is available for this map yet.") : React.createElement(React.Fragment, null, React.createElement("p", null, isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : '', "Select a drawing to zoom in.", isCallout ? React.createElement("span", null, " Drawings from ", React.createElement("a", {
+  }, layouts.length === 0 ? React.createElement("p", null, "No layout drawing is available for this map yet.") : React.createElement(React.Fragment, null, React.createElement("p", null, isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : '', "Select a drawing to zoom in.", isCallout ? React.createElement("span", null, " Drawings by ", layouts.some(layout => layout.path.includes('hartshorne')) ? 'diesermerlin' : 'Lethia', ", from ", React.createElement("a", {
     className: "cx-alink",
     href: "https://hens333.com/callouts",
     target: "_blank",
