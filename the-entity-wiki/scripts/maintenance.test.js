@@ -200,3 +200,13 @@ test('cosmetics found on several wiki pages are listed once', () => {
   const crowns = ['Frank', 'Julie'].map((who) => entry({ id: `crown-${who}`, name: `5th Anniversary Crown (${who})` }));
   assert.equal(dedupeCosmetics(crowns).length, 2);
 });
+
+test('search nicknames point at names in the database', () => {
+  const config = fs.readFileSync(path.join(__dirname, '../web/games/dbd/config.js'), 'utf8');
+  const block = config.match(/const SEARCH_NICKNAMES = ([\s\S]*?\}\));/)[1];
+  const nicknames = vm.runInNewContext(block);
+  const database = vm.runInNewContext(`${fs.readFileSync(path.join(__dirname, '../web/data.js'), 'utf8')};DATABASE`, { window: {} });
+  const names = new Set([...database.perks, ...database.killers, ...database.addons].map((entry) => entry.name));
+  const missing = Object.entries(nicknames).filter(([, name]) => !names.has(name)).map(([nickname, name]) => `${nickname}: ${name}`);
+  assert.deepEqual(missing, []);
+});

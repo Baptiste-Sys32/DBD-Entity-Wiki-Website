@@ -244,6 +244,39 @@ var DEFAULT_SETTINGS = {
   favoriteAddons: [],
   favoriteOfferings: []
 };
+var SEARCH_NICKNAMES = Object.assign(Object.create(null), {
+  'noed': 'Hex: No One Escapes Death',
+  'ds': 'Will To Live',
+  'dh': 'Dead Hard',
+  'bt': 'Borrowed Time',
+  'sb': 'Sprint Burst',
+  'adren': 'Adrenaline',
+  'ub': 'Unbreakable',
+  'prove': 'Prove Thyself',
+  'pop': 'Pop Goes the Weasel',
+  'pain res': 'Scourge Hook: Pain Resonance',
+  'corrupt': 'Corrupt Intervention',
+  'bbq': 'Barbecue & Chili',
+  'bnp': 'Brand New Part',
+  'ph': 'The Executioner',
+  'dorito head': 'The Executioner',
+  'mikey': 'The Shape',
+  'sm': 'The Skull Merchant',
+  'whiskers': 'The Mastermind',
+  'nemmy': 'The Nemesis',
+  'nemo': 'The Nemesis',
+  'oreo': 'The Onry\u014d',
+  'booba': 'The Cannibal'
+});
+var SEARCH_WORD_FORMS = Object.assign(Object.create(null), {
+  'exhaustion': 'exhaust',
+  'gen': 'generator',
+  'gens': 'generator',
+  'regression': 'regress',
+  'haemorrhage': 'hemorrhag',
+  'instadown': 'expos',
+  'oneshot': 'expos'
+});
 var RARITY_ALIASES = {
   'iri': 'iridescent',
   'iridescent': 'iridescent',

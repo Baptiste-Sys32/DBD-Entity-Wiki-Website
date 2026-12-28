@@ -120,6 +120,21 @@
       favoriteAddons: [],
       favoriteOfferings: []
     };
+    /* Search nicknames that initials alone can't resolve, or that should win over
+       other perks with the same initials. Names must match the database. */
+    const SEARCH_NICKNAMES = Object.assign(Object.create(null), {
+      'noed': 'Hex: No One Escapes Death', 'ds': 'Will To Live', 'dh': 'Dead Hard', 'bt': 'Borrowed Time',
+      'sb': 'Sprint Burst', 'adren': 'Adrenaline', 'ub': 'Unbreakable', 'prove': 'Prove Thyself',
+      'pop': 'Pop Goes the Weasel', 'pain res': 'Scourge Hook: Pain Resonance', 'corrupt': 'Corrupt Intervention',
+      'bbq': 'Barbecue & Chili', 'bnp': 'Brand New Part',
+      'ph': 'The Executioner', 'dorito head': 'The Executioner', 'mikey': 'The Shape', 'sm': 'The Skull Merchant',
+      'whiskers': 'The Mastermind', 'nemmy': 'The Nemesis', 'nemo': 'The Nemesis', 'oreo': 'The Onry\u014d', 'booba': 'The Cannibal'
+    });
+    /* Words that should share a search stem with the word the game text uses. */
+    const SEARCH_WORD_FORMS = Object.assign(Object.create(null), {
+      'exhaustion': 'exhaust', 'gen': 'generator', 'gens': 'generator', 'regression': 'regress',
+      'haemorrhage': 'hemorrhag', 'instadown': 'expos', 'oneshot': 'expos'
+    });
     const RARITY_ALIASES = {
       'iri': 'iridescent', 'iridescent': 'iridescent', 'pink': 'iridescent', 'ultra': 'iridescent', 'ultra rare': 'iridescent',
       'purple': 'veryrare', 'very rare': 'veryrare', 'veryrare': 'veryrare',

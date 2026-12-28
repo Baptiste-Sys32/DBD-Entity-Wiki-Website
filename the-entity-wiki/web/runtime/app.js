@@ -22,6 +22,10 @@ var getPerkCode = perkName => {
   }
   return words.map(w => w[0]).join('').toUpperCase();
 };
+var normalizeSearchText = text => String(text || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
+var compactSearchText = text => text.replace(/[^a-z0-9]+/g, '');
+var getPerkInitials = name => (normalizeSearchText(name).replace(/^(hex|boon|scourge hook|teamwork|invocation):\s*/, '').replace(/'/g, '').match(/[a-z0-9]+/g) || []).map(word => word[0]).join('');
+var perkMatchesNickname = (perk, query) => query.length > 1 && (SEARCH_NICKNAMES[query] === perk.name || [perk.name].concat(perk.aliases || []).some(name => getPerkInitials(name) === query));
 var perkMatchesName = (perk, name) => {
   if (!perk || !name) return false;
   var target = String(name).toLowerCase();
@@ -4036,6 +4040,7 @@ var HomeView = _ref24 => {
     setImportWarnings([]);
   };
   var rarityAliases = Object.assign(Object.create(null), RARITY_ALIASES);
+  var SEARCH_CATEGORY_ORDER = ['Killer', 'Survivor', 'Perk', 'Item', 'Addon', 'Offering', 'Map', 'Build', 'Challenge', 'Glossary', 'GameIcon', 'Chapter'];
   var IRIDESCENT_RARITIES = ['ultrarare', 'visceral'];
   var CATEGORY_TRIGGERS = Object.assign(Object.create(null), {
     'addon': 'Addon',
@@ -4085,7 +4090,8 @@ var HomeView = _ref24 => {
   });
   var STOP_WORDS = new Set(['the', 'a', 'an', 'that', 'this', 'with', 'for', 'and', 'but', 'or', 'of', 'to', 'in', 'on', 'is', 'it', 'has', 'his', 'her', 'its', 'your', 'you', 'yours', 'within', 'during', 'what', 'which', 'who', 'whom', 'when', 'where', 'why', 'how', 'show', 'shows', 'give', 'gives', 'find', 'finds', 'list', 'lists', 'tell', 'tells', 'me', 'my', 'are', 'was', 'were', 'be', 'been', 'being', 'do', 'does', 'did', 'done', 'can', 'could', 'should', 'would', 'will', 'shall', 'may', 'might', 'must', 'get', 'gets', 'best', 'good', 'top', 'all', 'any', 'some', 'there', 'their', 'they', 'them', 'then', 'than', 'too', 'just', 'like', 'want', 'wants', 'need', 'needs', 'use', 'uses', 'used', 'using', 'way', 'ways', 'kind', 'kinds', 'thing', 'things', 'much', 'many', 'more', 'most', 'other', 'such', 'same', 'each', 'every', 'both', 'also', 'even', 'ever', 'always', 'often', 'really', 'quite', 'please', 'vs', 'versus', 'per', 'about', 'around']);
   var MECHANIC_SYNONYMS = Object.assign(Object.create(null), {
-    'gen': ['generator'],
+    'generator': ['generator'],
+    'expos': ['expos'],
     'heal': ['heal', 'recover', 'mend'],
     'mend': ['mend', 'heal'],
     'recover': ['recover', 'heal'],
@@ -4119,7 +4125,7 @@ var HomeView = _ref24 => {
     'stealth': ['undetectabl', 'sneak'],
     'collaps': ['collaps'],
     'endgam': ['endgam', 'collaps'],
-    'regression': ['regression', 'kick'],
+    'regress': ['regress', 'kick'],
     'repair': ['repair'],
     'runn': ['run'],
     'stunn': ['stun'],
@@ -4131,6 +4137,7 @@ var HomeView = _ref24 => {
   var NEGATION_WORDS = new Set(['not', 'no', 'without', 'except', 'excluding', 'exclude']);
   var stemWord = w => {
     if (!w || w.length <= 2) return w;
+    if (SEARCH_WORD_FORMS[w]) return SEARCH_WORD_FORMS[w];
     if (w.endsWith('ies') && w.length > 5) return w.slice(0, -3) + 'y';
     if (w.endsWith('ness') && w.length > 7) return w.slice(0, -4);
     if (w.endsWith('ing') && w.length > 6) {
@@ -4186,12 +4193,12 @@ var HomeView = _ref24 => {
   var buildKillerLookup = () => {
     var lookup = Object.create(null);
     (data.killers || []).forEach(k => {
-      var name = k.name.toLowerCase();
+      var name = normalizeSearchText(k.name);
       var shortName = name.replace(/^the\s+/, '');
       lookup[name] = k.name;
       lookup[shortName] = k.name;
       if (k.realName) {
-        var realLower = k.realName.toLowerCase();
+        var realLower = normalizeSearchText(k.realName);
         lookup[realLower] = k.name;
         var firstName = realLower.split(' ')[0];
         if (firstName.length > 2) lookup[firstName] = k.name;
@@ -4202,63 +4209,34 @@ var HomeView = _ref24 => {
   var buildSurvivorLookup = () => {
     var lookup = Object.create(null);
     (data.survivors || []).forEach(s => {
-      var name = s.name.toLowerCase();
+      var _name$match;
+      var name = normalizeSearchText(s.name);
       lookup[name] = s.name;
       var firstName = name.split(' ')[0];
       if (firstName.length > 2) lookup[firstName] = s.name;
+      var nickname = (_name$match = name.match(/"(.+)"/)) === null || _name$match === void 0 ? void 0 : _name$match[1];
+      if (nickname) lookup[nickname] = s.name;
     });
     return lookup;
   };
   var killerLookup = useMemo(() => buildKillerLookup(), [data.killers]);
+  var killerNames = useMemo(() => {
+    var lookup = Object.create(null);
+    (data.killers || []).forEach(k => {
+      var _WORLDLE_METADATA$ali;
+      (((_WORLDLE_METADATA$ali = WORLDLE_METADATA.aliases) === null || _WORLDLE_METADATA$ali === void 0 ? void 0 : _WORLDLE_METADATA$ali[k.name]) || []).forEach(alias => {
+        lookup[normalizeSearchText(alias)] = k.name;
+      });
+    });
+    Object.entries(SEARCH_NICKNAMES).forEach(_ref25 => {
+      var [nickname, name] = _ref25;
+      if ((data.killers || []).some(k => k.name === name)) lookup[nickname] = name;
+    });
+    return Object.assign(lookup, killerLookup);
+  }, [data.killers, killerLookup]);
   var survivorLookup = useMemo(() => buildSurvivorLookup(), [data.survivors]);
-  var scoreItem = (item, tokens, context) => {
+  var scoreFilters = (item, context) => {
     var score = 0;
-    var {
-      nameLower,
-      descLower,
-      descPositions,
-      nameWords
-    } = item._search;
-    var fullQuery = context.fullQuery;
-    if (fullQuery) {
-      if (nameLower === fullQuery) score += 100;else if (nameLower.includes(fullQuery)) score += 50;
-    }
-    var exactHits = 0;
-    var fuzzyHits = 0;
-    var _loop2 = function _loop2(t) {
-      if (nameLower.includes(t)) {
-        exactHits++;
-        return 1;
-      }
-      if (context.fuzzyNameTokens.has(t)) {
-        var max = t.length >= 7 ? 2 : 1;
-        var matches = context.fuzzyNameMatches.get(t);
-        if (!matches) {
-          matches = new Map();
-          context.fuzzyNameMatches.set(t, matches);
-        }
-        if (nameWords.some(word => {
-          if (t.length <= 5 && word.length < t.length) return false;
-          if (!matches.has(word)) matches.set(word, editDistance(t, word, max) <= max);
-          return matches.get(word);
-        })) fuzzyHits++;
-      }
-    };
-    for (var t of tokens) {
-      if (_loop2(t)) continue;
-    }
-    var nameTokenHits = exactHits + fuzzyHits;
-    if (nameTokenHits > 0) score += exactHits * 8 + fuzzyHits * 5;
-    if (tokens.length > 0 && nameTokenHits === tokens.length) score += 15;
-    if (context.killerName) {
-      if (item.killerName === context.killerName) score += 20;
-      if (item.owner === context.killerName) score += 20;
-      if ((item.name || '') === context.killerName) score += 50;
-    }
-    if (context.survivorName) {
-      if (item.owner === context.survivorName) score += 20;
-      if ((item.name || '') === context.survivorName) score += 50;
-    }
     if (context.rarity) {
       var itemRarity = (item.rarity || '').toLowerCase();
       if (context.rarity === 'iridescent') {
@@ -4275,6 +4253,63 @@ var HomeView = _ref24 => {
       var itemRole = (item.role || item.type || '').toLowerCase();
       if (itemRole === context.role) score += 5;
     }
+    return score;
+  };
+  var scoreItem = (item, tokens, context) => {
+    var score = 0;
+    var {
+      nameLower,
+      descLower,
+      descPositions,
+      nameWords,
+      nameCompact
+    } = item._search;
+    var fullQuery = context.fullQuery;
+    if (fullQuery) {
+      if (nameLower === fullQuery) score += 100;else if (nameLower.includes(fullQuery)) score += 50;else if (nameCompact === context.compactQuery) score += 100;
+    }
+    if (context.nicknameQuery.length > 1) {
+      if (SEARCH_NICKNAMES[context.nicknameQuery] === item.name) score += 140;else if (item._category === 'Perk' && item._search.initials.includes(context.nicknameQuery)) score += 60;else if (tokens.some(token => SEARCH_NICKNAMES[token] === item.name)) score += 40;
+    }
+    var exactHits = 0;
+    var fuzzyHits = 0;
+    var _loop2 = function _loop2(t) {
+      if (nameLower.includes(t)) {
+        exactHits++;
+        return 1;
+      }
+      if (context.fuzzyNameTokens.has(t)) {
+        var max = t.length >= 7 ? 2 : 1;
+        var matches = context.fuzzyNameMatches.get(t);
+        if (!matches) {
+          matches = new Map();
+          context.fuzzyNameMatches.set(t, matches);
+        }
+        if (nameWords.some(word => {
+          if (t.length <= 5 && word.length < t.length + (t.length === 3 ? 1 : 0)) return false;
+          if (!matches.has(word)) matches.set(word, editDistance(t, word, max) <= max);
+          return matches.get(word);
+        })) fuzzyHits++;
+      }
+    };
+    for (var t of tokens) {
+      if (_loop2(t)) continue;
+    }
+    var nameTokenHits = exactHits + fuzzyHits;
+    if (nameTokenHits > 0) score += exactHits * 8 + fuzzyHits * 5;
+    if (tokens.length > 0 && nameTokenHits === tokens.length) score += 15;
+    if (context.killerName) {
+      if (item.killerName === context.killerName) score += 20;
+      if (item.owner === context.killerName) score += 20;
+      if (item.baseCharacterName === context.killerName) score += 20;
+      if ((item.name || '') === context.killerName) score += 50;
+    }
+    if (context.survivorName) {
+      if (item.owner === context.survivorName) score += 20;
+      if (item.baseCharacterName === context.survivorName) score += 20;
+      if ((item.name || '') === context.survivorName) score += 50;
+    }
+    score += scoreFilters(item, context);
     var {
       aliases,
       aliasText
@@ -4346,7 +4381,7 @@ var HomeView = _ref24 => {
     return score;
   };
   var parseSmartQuery = rawQuery => {
-    var tokens = rawQuery.toLowerCase().split(/\s+/).map(t => t.replace(/^(?:[\0-\/:-@\[-`\{-\xA9\xAB-\xB1\xB4\xB6-\xB8\xBB\xBF\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u036F\u0375\u0378\u0379\u037E\u0380-\u0385\u0387\u038B\u038D\u03A2\u03F6\u0482-\u0489\u0530\u0557\u0558\u055A-\u055F\u0589-\u05CF\u05EB-\u05EE\u05F3-\u061F\u064B-\u065F\u066A-\u066D\u0670\u06D4\u06D6-\u06E4\u06E7-\u06ED\u06FD\u06FE\u0700-\u070F\u0711\u0730-\u074C\u07A6-\u07B0\u07B2-\u07BF\u07EB-\u07F3\u07F6-\u07F9\u07FB-\u07FF\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u083F\u0859-\u085F\u086B-\u086F\u0888\u088F-\u089F\u08CA-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962-\u0965\u0970\u0981-\u0984\u098D\u098E\u0991\u0992\u09A9\u09B1\u09B3-\u09B5\u09BA-\u09BC\u09BE-\u09CD\u09CF-\u09DB\u09DE\u09E2-\u09E5\u09F2\u09F3\u09FA\u09FB\u09FD-\u0A04\u0A0B-\u0A0E\u0A11\u0A12\u0A29\u0A31\u0A34\u0A37\u0A3A-\u0A58\u0A5D\u0A5F-\u0A65\u0A70\u0A71\u0A75-\u0A84\u0A8E\u0A92\u0AA9\u0AB1\u0AB4\u0ABA-\u0ABC\u0ABE-\u0ACF\u0AD1-\u0ADF\u0AE2-\u0AE5\u0AF0-\u0AF8\u0AFA-\u0B04\u0B0D\u0B0E\u0B11\u0B12\u0B29\u0B31\u0B34\u0B3A-\u0B3C\u0B3E-\u0B5B\u0B5E\u0B62-\u0B65\u0B70\u0B78-\u0B82\u0B84\u0B8B-\u0B8D\u0B91\u0B96-\u0B98\u0B9B\u0B9D\u0BA0-\u0BA2\u0BA5-\u0BA7\u0BAB-\u0BAD\u0BBA-\u0BCF\u0BD1-\u0BE5\u0BF3-\u0C04\u0C0D\u0C11\u0C29\u0C3A-\u0C3C\u0C3E-\u0C57\u0C5B\u0C5C\u0C5E\u0C5F\u0C62-\u0C65\u0C70-\u0C77\u0C7F\u0C81-\u0C84\u0C8D\u0C91\u0CA9\u0CB4\u0CBA-\u0CBC\u0CBE-\u0CDC\u0CDF\u0CE2-\u0CE5\u0CF0\u0CF3-\u0D03\u0D0D\u0D11\u0D3B\u0D3C\u0D3E-\u0D4D\u0D4F-\u0D53\u0D57\u0D62-\u0D65\u0D79\u0D80-\u0D84\u0D97-\u0D99\u0DB2\u0DBC\u0DBE\u0DBF\u0DC7-\u0DE5\u0DF0-\u0E00\u0E31\u0E34-\u0E3F\u0E47-\u0E4F\u0E5A-\u0E80\u0E83\u0E85\u0E8B\u0EA4\u0EA6\u0EB1\u0EB4-\u0EBC\u0EBE\u0EBF\u0EC5\u0EC7-\u0ECF\u0EDA\u0EDB\u0EE0-\u0EFF\u0F01-\u0F1F\u0F34-\u0F3F\u0F48\u0F6D-\u0F87\u0F8D-\u0FFF\u102B-\u103E\u104A-\u104F\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109F\u10C6\u10C8-\u10CC\u10CE\u10CF\u10FB\u1249\u124E\u124F\u1257\u1259\u125E\u125F\u1289\u128E\u128F\u12B1\u12B6\u12B7\u12BF\u12C1\u12C6\u12C7\u12D7\u1311\u1316\u1317\u135B-\u1368\u137D-\u137F\u1390-\u139F\u13F6\u13F7\u13FE-\u1400\u166D\u166E\u1680\u169B-\u169F\u16EB-\u16ED\u16F9-\u16FF\u1712-\u171E\u1732-\u173F\u1752-\u175F\u176D\u1771-\u177F\u17B4-\u17D6\u17D8-\u17DB\u17DD-\u17DF\u17EA-\u17EF\u17FA-\u180F\u181A-\u181F\u1879-\u187F\u1885\u1886\u18A9\u18AB-\u18AF\u18F6-\u18FF\u191F-\u1945\u196E\u196F\u1975-\u197F\u19AC-\u19AF\u19CA-\u19CF\u19DB-\u19FF\u1A17-\u1A1F\u1A55-\u1A7F\u1A8A-\u1A8F\u1A9A-\u1AA6\u1AA8-\u1B04\u1B34-\u1B44\u1B4D-\u1B4F\u1B5A-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BFF\u1C24-\u1C3F\u1C4A-\u1C4C\u1C7E\u1C7F\u1C8B-\u1C8F\u1CBB\u1CBC\u1CC0-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1CFB-\u1CFF\u1DC0-\u1DFF\u1F16\u1F17\u1F1E\u1F1F\u1F46\u1F47\u1F4E\u1F4F\u1F58\u1F5A\u1F5C\u1F5E\u1F7E\u1F7F\u1FB5\u1FBD\u1FBF-\u1FC1\u1FC5\u1FCD-\u1FCF\u1FD4\u1FD5\u1FDC-\u1FDF\u1FED-\u1FF1\u1FF5\u1FFD-\u206F\u2072\u2073\u207A-\u207E\u208A-\u208F\u209D-\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F\u218A-\u245F\u249C-\u24E9\u2500-\u2775\u2794-\u2BFF\u2CE5-\u2CEA\u2CEF-\u2CF1\u2CF4-\u2CFC\u2CFE\u2CFF\u2D26\u2D28-\u2D2C\u2D2E\u2D2F\u2D68-\u2D6E\u2D70-\u2D7F\u2D97-\u2D9F\u2DA7\u2DAF\u2DB7\u2DBF\u2DC7\u2DCF\u2DD7\u2DDF-\u2E2E\u2E30-\u3004\u3008-\u3020\u302A-\u3030\u3036\u3037\u303D-\u3040\u3097-\u309C\u30A0\u30FB\u3100-\u3104\u3130\u318F-\u3191\u3196-\u319F\u31C0-\u31EF\u3200-\u321F\u322A-\u3247\u3250\u3260-\u327F\u328A-\u32B0\u32C0-\u33FF\u4DC0-\u4DFF\uA48D-\uA4CF\uA4FE\uA4FF\uA60D-\uA60F\uA62C-\uA63F\uA66F-\uA67E\uA69E\uA69F\uA6F0-\uA716\uA720\uA721\uA789\uA78A\uA7CE\uA7CF\uA7D2\uA7D4\uA7DD-\uA7F1\uA802\uA806\uA80B\uA823-\uA82F\uA836-\uA83F\uA874-\uA881\uA8B4-\uA8CF\uA8DA-\uA8F1\uA8F8-\uA8FA\uA8FC\uA8FF\uA926-\uA92F\uA947-\uA95F\uA97D-\uA983\uA9B3-\uA9CE\uA9DA-\uA9DF\uA9E5\uA9FF\uAA29-\uAA3F\uAA43\uAA4C-\uAA4F\uAA5A-\uAA5F\uAA77-\uAA79\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAC3-\uAADA\uAADE\uAADF\uAAEB-\uAAF1\uAAF5-\uAB00\uAB07\uAB08\uAB0F\uAB10\uAB17-\uAB1F\uAB27\uAB2F\uAB5B\uAB6A-\uAB6F\uABE3-\uABEF\uABFA-\uABFF\uD7A4-\uD7AF\uD7C7-\uD7CA\uD7FC-\uD7FF\uE000-\uF8FF\uFA6E\uFA6F\uFADA-\uFAFF\uFB07-\uFB12\uFB18-\uFB1C\uFB1E\uFB29\uFB37\uFB3D\uFB3F\uFB42\uFB45\uFBB2-\uFBD2\uFD3E-\uFD4F\uFD90\uFD91\uFDC8-\uFDEF\uFDFC-\uFE6F\uFE75\uFEFD-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65\uFFBF-\uFFC1\uFFC8\uFFC9\uFFD0\uFFD1\uFFD8\uFFD9\uFFDD-\uFFFF]|\uD800[\uDC0C\uDC27\uDC3B\uDC3E\uDC4E\uDC4F\uDC5E-\uDC7F\uDCFB-\uDD06\uDD34-\uDD3F\uDD79-\uDD89\uDD8C-\uDE7F\uDE9D-\uDE9F\uDED1-\uDEE0\uDEFC-\uDEFF\uDF24-\uDF2C\uDF4B-\uDF4F\uDF76-\uDF7F\uDF9E\uDF9F\uDFC4-\uDFC7\uDFD0\uDFD6-\uDFFF]|\uD801[\uDC9E\uDC9F\uDCAA-\uDCAF\uDCD4-\uDCD7\uDCFC-\uDCFF\uDD28-\uDD2F\uDD64-\uDD6F\uDD7B\uDD8B\uDD93\uDD96\uDDA2\uDDB2\uDDBA\uDDBD-\uDDBF\uDDF4-\uDDFF\uDF37-\uDF3F\uDF56-\uDF5F\uDF68-\uDF7F\uDF86\uDFB1\uDFBB-\uDFFF]|\uD802[\uDC06\uDC07\uDC09\uDC36\uDC39-\uDC3B\uDC3D\uDC3E\uDC56\uDC57\uDC77\uDC78\uDC9F-\uDCA6\uDCB0-\uDCDF\uDCF3\uDCF6-\uDCFA\uDD1C-\uDD1F\uDD3A-\uDD7F\uDDB8-\uDDBB\uDDD0\uDDD1\uDE01-\uDE0F\uDE14\uDE18\uDE36-\uDE3F\uDE49-\uDE5F\uDE7F\uDEA0-\uDEBF\uDEC8\uDEE5-\uDEEA\uDEF0-\uDEFF\uDF36-\uDF3F\uDF56\uDF57\uDF73-\uDF77\uDF92-\uDFA8\uDFB0-\uDFFF]|\uD803[\uDC49-\uDC7F\uDCB3-\uDCBF\uDCF3-\uDCF9\uDD24-\uDD2F\uDD3A-\uDD3F\uDD66-\uDD6E\uDD86-\uDE5F\uDE7F\uDEAA-\uDEAF\uDEB2-\uDEC1\uDEC5-\uDEFF\uDF28-\uDF2F\uDF46-\uDF50\uDF55-\uDF6F\uDF82-\uDFAF\uDFCC-\uDFDF\uDFF7-\uDFFF]|\uD804[\uDC00-\uDC02\uDC38-\uDC51\uDC70\uDC73\uDC74\uDC76-\uDC82\uDCB0-\uDCCF\uDCE9-\uDCEF\uDCFA-\uDD02\uDD27-\uDD35\uDD40-\uDD43\uDD45\uDD46\uDD48-\uDD4F\uDD73-\uDD75\uDD77-\uDD82\uDDB3-\uDDC0\uDDC5-\uDDCF\uDDDB\uDDDD-\uDDE0\uDDF5-\uDDFF\uDE12\uDE2C-\uDE3E\uDE41-\uDE7F\uDE87\uDE89\uDE8E\uDE9E\uDEA9-\uDEAF\uDEDF-\uDEEF\uDEFA-\uDF04\uDF0D\uDF0E\uDF11\uDF12\uDF29\uDF31\uDF34\uDF3A-\uDF3C\uDF3E-\uDF4F\uDF51-\uDF5C\uDF62-\uDF7F\uDF8A\uDF8C\uDF8D\uDF8F\uDFB6\uDFB8-\uDFD0\uDFD2\uDFD4-\uDFFF]|\uD805[\uDC35-\uDC46\uDC4B-\uDC4F\uDC5A-\uDC5E\uDC62-\uDC7F\uDCB0-\uDCC3\uDCC6\uDCC8-\uDCCF\uDCDA-\uDD7F\uDDAF-\uDDD7\uDDDC-\uDDFF\uDE30-\uDE43\uDE45-\uDE4F\uDE5A-\uDE7F\uDEAB-\uDEB7\uDEB9-\uDEBF\uDECA-\uDECF\uDEE4-\uDEFF\uDF1B-\uDF2F\uDF3C-\uDF3F\uDF47-\uDFFF]|\uD806[\uDC2C-\uDC9F\uDCF3-\uDCFE\uDD07\uDD08\uDD0A\uDD0B\uDD14\uDD17\uDD30-\uDD3E\uDD40\uDD42-\uDD4F\uDD5A-\uDD9F\uDDA8\uDDA9\uDDD1-\uDDE0\uDDE2\uDDE4-\uDDFF\uDE01-\uDE0A\uDE33-\uDE39\uDE3B-\uDE4F\uDE51-\uDE5B\uDE8A-\uDE9C\uDE9E-\uDEAF\uDEF9-\uDFBF\uDFE1-\uDFEF\uDFFA-\uDFFF]|\uD807[\uDC09\uDC2F-\uDC3F\uDC41-\uDC4F\uDC6D-\uDC71\uDC90-\uDCFF\uDD07\uDD0A\uDD31-\uDD45\uDD47-\uDD4F\uDD5A-\uDD5F\uDD66\uDD69\uDD8A-\uDD97\uDD99-\uDD9F\uDDAA-\uDEDF\uDEF3-\uDF01\uDF03\uDF11\uDF34-\uDF4F\uDF5A-\uDFAF\uDFB1-\uDFBF\uDFD5-\uDFFF]|\uD808[\uDF9A-\uDFFF]|\uD809[\uDC6F-\uDC7F\uDD44-\uDFFF]|[\uD80A\uD812-\uD817\uD819\uD824-\uD82A\uD82D\uD82E\uD830-\uD832\uD836\uD83D\uD83F\uD87C\uD87D\uD87F\uD889-\uDBFF][\uDC00-\uDFFF]|\uD80B[\uDC00-\uDF8F\uDFF1-\uDFFF]|\uD80D[\uDC30-\uDC40\uDC47-\uDC5F]|\uD810[\uDFFB-\uDFFF]|\uD811[\uDE47-\uDFFF]|\uD818[\uDC00-\uDCFF\uDD1E-\uDD2F\uDD3A-\uDFFF]|\uD81A[\uDE39-\uDE3F\uDE5F\uDE6A-\uDE6F\uDEBF\uDECA-\uDECF\uDEEE-\uDEFF\uDF30-\uDF3F\uDF44-\uDF4F\uDF5A\uDF62\uDF78-\uDF7C\uDF90-\uDFFF]|\uD81B[\uDC00-\uDD3F\uDD6D-\uDD6F\uDD7A-\uDE3F\uDE97-\uDEFF\uDF4B-\uDF4F\uDF51-\uDF92\uDFA0-\uDFDF\uDFE2\uDFE4-\uDFFF]|\uD821[\uDFF8-\uDFFF]|\uD823[\uDCD6-\uDCFE\uDD09-\uDFFF]|\uD82B[\uDC00-\uDFEF\uDFF4\uDFFC\uDFFF]|\uD82C[\uDD23-\uDD31\uDD33-\uDD4F\uDD53\uDD54\uDD56-\uDD63\uDD68-\uDD6F\uDEFC-\uDFFF]|\uD82F[\uDC6B-\uDC6F\uDC7D-\uDC7F\uDC89-\uDC8F\uDC9A-\uDFFF]|\uD833[\uDC00-\uDCEF\uDCFA-\uDFFF]|\uD834[\uDC00-\uDEBF\uDED4-\uDEDF\uDEF4-\uDF5F\uDF79-\uDFFF]|\uD835[\uDC55\uDC9D\uDCA0\uDCA1\uDCA3\uDCA4\uDCA7\uDCA8\uDCAD\uDCBA\uDCBC\uDCC4\uDD06\uDD0B\uDD0C\uDD15\uDD1D\uDD3A\uDD3F\uDD45\uDD47-\uDD49\uDD51\uDEA6\uDEA7\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3\uDFCC\uDFCD]|\uD837[\uDC00-\uDEFF\uDF1F-\uDF24\uDF2B-\uDFFF]|\uD838[\uDC00-\uDC2F\uDC6E-\uDCFF\uDD2D-\uDD36\uDD3E\uDD3F\uDD4A-\uDD4D\uDD4F-\uDE8F\uDEAE-\uDEBF\uDEEC-\uDEEF\uDEFA-\uDFFF]|\uD839[\uDC00-\uDCCF\uDCEC-\uDCEF\uDCFA-\uDDCF\uDDEE\uDDEF\uDDFB-\uDFDF\uDFE7\uDFEC\uDFEF\uDFFF]|\uD83A[\uDCC5\uDCC6\uDCD0-\uDCFF\uDD44-\uDD4A\uDD4C-\uDD4F\uDD5A-\uDFFF]|\uD83B[\uDC00-\uDC70\uDCAC\uDCB0\uDCB5-\uDD00\uDD2E\uDD3E-\uDDFF\uDE04\uDE20\uDE23\uDE25\uDE26\uDE28\uDE33\uDE38\uDE3A\uDE3C-\uDE41\uDE43-\uDE46\uDE48\uDE4A\uDE4C\uDE50\uDE53\uDE55\uDE56\uDE58\uDE5A\uDE5C\uDE5E\uDE60\uDE63\uDE65\uDE66\uDE6B\uDE73\uDE78\uDE7D\uDE7F\uDE8A\uDE9C-\uDEA0\uDEA4\uDEAA\uDEBC-\uDFFF]|\uD83C[\uDC00-\uDCFF\uDD0D-\uDFFF]|\uD83E[\uDC00-\uDFEF\uDFFA-\uDFFF]|\uD869[\uDEE0-\uDEFF]|\uD86D[\uDF3A-\uDF3F]|\uD86E[\uDC1E\uDC1F]|\uD873[\uDEA2-\uDEAF]|\uD87A[\uDFE1-\uDFEF]|\uD87B[\uDE5E-\uDFFF]|\uD87E[\uDE1E-\uDFFF]|\uD884[\uDF4B-\uDF4F]|\uD888[\uDFB0-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])+|(?:[\0-\/:-@\[-`\{-\xA9\xAB-\xB1\xB4\xB6-\xB8\xBB\xBF\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u036F\u0375\u0378\u0379\u037E\u0380-\u0385\u0387\u038B\u038D\u03A2\u03F6\u0482-\u0489\u0530\u0557\u0558\u055A-\u055F\u0589-\u05CF\u05EB-\u05EE\u05F3-\u061F\u064B-\u065F\u066A-\u066D\u0670\u06D4\u06D6-\u06E4\u06E7-\u06ED\u06FD\u06FE\u0700-\u070F\u0711\u0730-\u074C\u07A6-\u07B0\u07B2-\u07BF\u07EB-\u07F3\u07F6-\u07F9\u07FB-\u07FF\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u083F\u0859-\u085F\u086B-\u086F\u0888\u088F-\u089F\u08CA-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962-\u0965\u0970\u0981-\u0984\u098D\u098E\u0991\u0992\u09A9\u09B1\u09B3-\u09B5\u09BA-\u09BC\u09BE-\u09CD\u09CF-\u09DB\u09DE\u09E2-\u09E5\u09F2\u09F3\u09FA\u09FB\u09FD-\u0A04\u0A0B-\u0A0E\u0A11\u0A12\u0A29\u0A31\u0A34\u0A37\u0A3A-\u0A58\u0A5D\u0A5F-\u0A65\u0A70\u0A71\u0A75-\u0A84\u0A8E\u0A92\u0AA9\u0AB1\u0AB4\u0ABA-\u0ABC\u0ABE-\u0ACF\u0AD1-\u0ADF\u0AE2-\u0AE5\u0AF0-\u0AF8\u0AFA-\u0B04\u0B0D\u0B0E\u0B11\u0B12\u0B29\u0B31\u0B34\u0B3A-\u0B3C\u0B3E-\u0B5B\u0B5E\u0B62-\u0B65\u0B70\u0B78-\u0B82\u0B84\u0B8B-\u0B8D\u0B91\u0B96-\u0B98\u0B9B\u0B9D\u0BA0-\u0BA2\u0BA5-\u0BA7\u0BAB-\u0BAD\u0BBA-\u0BCF\u0BD1-\u0BE5\u0BF3-\u0C04\u0C0D\u0C11\u0C29\u0C3A-\u0C3C\u0C3E-\u0C57\u0C5B\u0C5C\u0C5E\u0C5F\u0C62-\u0C65\u0C70-\u0C77\u0C7F\u0C81-\u0C84\u0C8D\u0C91\u0CA9\u0CB4\u0CBA-\u0CBC\u0CBE-\u0CDC\u0CDF\u0CE2-\u0CE5\u0CF0\u0CF3-\u0D03\u0D0D\u0D11\u0D3B\u0D3C\u0D3E-\u0D4D\u0D4F-\u0D53\u0D57\u0D62-\u0D65\u0D79\u0D80-\u0D84\u0D97-\u0D99\u0DB2\u0DBC\u0DBE\u0DBF\u0DC7-\u0DE5\u0DF0-\u0E00\u0E31\u0E34-\u0E3F\u0E47-\u0E4F\u0E5A-\u0E80\u0E83\u0E85\u0E8B\u0EA4\u0EA6\u0EB1\u0EB4-\u0EBC\u0EBE\u0EBF\u0EC5\u0EC7-\u0ECF\u0EDA\u0EDB\u0EE0-\u0EFF\u0F01-\u0F1F\u0F34-\u0F3F\u0F48\u0F6D-\u0F87\u0F8D-\u0FFF\u102B-\u103E\u104A-\u104F\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109F\u10C6\u10C8-\u10CC\u10CE\u10CF\u10FB\u1249\u124E\u124F\u1257\u1259\u125E\u125F\u1289\u128E\u128F\u12B1\u12B6\u12B7\u12BF\u12C1\u12C6\u12C7\u12D7\u1311\u1316\u1317\u135B-\u1368\u137D-\u137F\u1390-\u139F\u13F6\u13F7\u13FE-\u1400\u166D\u166E\u1680\u169B-\u169F\u16EB-\u16ED\u16F9-\u16FF\u1712-\u171E\u1732-\u173F\u1752-\u175F\u176D\u1771-\u177F\u17B4-\u17D6\u17D8-\u17DB\u17DD-\u17DF\u17EA-\u17EF\u17FA-\u180F\u181A-\u181F\u1879-\u187F\u1885\u1886\u18A9\u18AB-\u18AF\u18F6-\u18FF\u191F-\u1945\u196E\u196F\u1975-\u197F\u19AC-\u19AF\u19CA-\u19CF\u19DB-\u19FF\u1A17-\u1A1F\u1A55-\u1A7F\u1A8A-\u1A8F\u1A9A-\u1AA6\u1AA8-\u1B04\u1B34-\u1B44\u1B4D-\u1B4F\u1B5A-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BFF\u1C24-\u1C3F\u1C4A-\u1C4C\u1C7E\u1C7F\u1C8B-\u1C8F\u1CBB\u1CBC\u1CC0-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1CFB-\u1CFF\u1DC0-\u1DFF\u1F16\u1F17\u1F1E\u1F1F\u1F46\u1F47\u1F4E\u1F4F\u1F58\u1F5A\u1F5C\u1F5E\u1F7E\u1F7F\u1FB5\u1FBD\u1FBF-\u1FC1\u1FC5\u1FCD-\u1FCF\u1FD4\u1FD5\u1FDC-\u1FDF\u1FED-\u1FF1\u1FF5\u1FFD-\u206F\u2072\u2073\u207A-\u207E\u208A-\u208F\u209D-\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F\u218A-\u245F\u249C-\u24E9\u2500-\u2775\u2794-\u2BFF\u2CE5-\u2CEA\u2CEF-\u2CF1\u2CF4-\u2CFC\u2CFE\u2CFF\u2D26\u2D28-\u2D2C\u2D2E\u2D2F\u2D68-\u2D6E\u2D70-\u2D7F\u2D97-\u2D9F\u2DA7\u2DAF\u2DB7\u2DBF\u2DC7\u2DCF\u2DD7\u2DDF-\u2E2E\u2E30-\u3004\u3008-\u3020\u302A-\u3030\u3036\u3037\u303D-\u3040\u3097-\u309C\u30A0\u30FB\u3100-\u3104\u3130\u318F-\u3191\u3196-\u319F\u31C0-\u31EF\u3200-\u321F\u322A-\u3247\u3250\u3260-\u327F\u328A-\u32B0\u32C0-\u33FF\u4DC0-\u4DFF\uA48D-\uA4CF\uA4FE\uA4FF\uA60D-\uA60F\uA62C-\uA63F\uA66F-\uA67E\uA69E\uA69F\uA6F0-\uA716\uA720\uA721\uA789\uA78A\uA7CE\uA7CF\uA7D2\uA7D4\uA7DD-\uA7F1\uA802\uA806\uA80B\uA823-\uA82F\uA836-\uA83F\uA874-\uA881\uA8B4-\uA8CF\uA8DA-\uA8F1\uA8F8-\uA8FA\uA8FC\uA8FF\uA926-\uA92F\uA947-\uA95F\uA97D-\uA983\uA9B3-\uA9CE\uA9DA-\uA9DF\uA9E5\uA9FF\uAA29-\uAA3F\uAA43\uAA4C-\uAA4F\uAA5A-\uAA5F\uAA77-\uAA79\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAC3-\uAADA\uAADE\uAADF\uAAEB-\uAAF1\uAAF5-\uAB00\uAB07\uAB08\uAB0F\uAB10\uAB17-\uAB1F\uAB27\uAB2F\uAB5B\uAB6A-\uAB6F\uABE3-\uABEF\uABFA-\uABFF\uD7A4-\uD7AF\uD7C7-\uD7CA\uD7FC-\uD7FF\uE000-\uF8FF\uFA6E\uFA6F\uFADA-\uFAFF\uFB07-\uFB12\uFB18-\uFB1C\uFB1E\uFB29\uFB37\uFB3D\uFB3F\uFB42\uFB45\uFBB2-\uFBD2\uFD3E-\uFD4F\uFD90\uFD91\uFDC8-\uFDEF\uFDFC-\uFE6F\uFE75\uFEFD-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65\uFFBF-\uFFC1\uFFC8\uFFC9\uFFD0\uFFD1\uFFD8\uFFD9\uFFDD-\uFFFF]|\uD800[\uDC0C\uDC27\uDC3B\uDC3E\uDC4E\uDC4F\uDC5E-\uDC7F\uDCFB-\uDD06\uDD34-\uDD3F\uDD79-\uDD89\uDD8C-\uDE7F\uDE9D-\uDE9F\uDED1-\uDEE0\uDEFC-\uDEFF\uDF24-\uDF2C\uDF4B-\uDF4F\uDF76-\uDF7F\uDF9E\uDF9F\uDFC4-\uDFC7\uDFD0\uDFD6-\uDFFF]|\uD801[\uDC9E\uDC9F\uDCAA-\uDCAF\uDCD4-\uDCD7\uDCFC-\uDCFF\uDD28-\uDD2F\uDD64-\uDD6F\uDD7B\uDD8B\uDD93\uDD96\uDDA2\uDDB2\uDDBA\uDDBD-\uDDBF\uDDF4-\uDDFF\uDF37-\uDF3F\uDF56-\uDF5F\uDF68-\uDF7F\uDF86\uDFB1\uDFBB-\uDFFF]|\uD802[\uDC06\uDC07\uDC09\uDC36\uDC39-\uDC3B\uDC3D\uDC3E\uDC56\uDC57\uDC77\uDC78\uDC9F-\uDCA6\uDCB0-\uDCDF\uDCF3\uDCF6-\uDCFA\uDD1C-\uDD1F\uDD3A-\uDD7F\uDDB8-\uDDBB\uDDD0\uDDD1\uDE01-\uDE0F\uDE14\uDE18\uDE36-\uDE3F\uDE49-\uDE5F\uDE7F\uDEA0-\uDEBF\uDEC8\uDEE5-\uDEEA\uDEF0-\uDEFF\uDF36-\uDF3F\uDF56\uDF57\uDF73-\uDF77\uDF92-\uDFA8\uDFB0-\uDFFF]|\uD803[\uDC49-\uDC7F\uDCB3-\uDCBF\uDCF3-\uDCF9\uDD24-\uDD2F\uDD3A-\uDD3F\uDD66-\uDD6E\uDD86-\uDE5F\uDE7F\uDEAA-\uDEAF\uDEB2-\uDEC1\uDEC5-\uDEFF\uDF28-\uDF2F\uDF46-\uDF50\uDF55-\uDF6F\uDF82-\uDFAF\uDFCC-\uDFDF\uDFF7-\uDFFF]|\uD804[\uDC00-\uDC02\uDC38-\uDC51\uDC70\uDC73\uDC74\uDC76-\uDC82\uDCB0-\uDCCF\uDCE9-\uDCEF\uDCFA-\uDD02\uDD27-\uDD35\uDD40-\uDD43\uDD45\uDD46\uDD48-\uDD4F\uDD73-\uDD75\uDD77-\uDD82\uDDB3-\uDDC0\uDDC5-\uDDCF\uDDDB\uDDDD-\uDDE0\uDDF5-\uDDFF\uDE12\uDE2C-\uDE3E\uDE41-\uDE7F\uDE87\uDE89\uDE8E\uDE9E\uDEA9-\uDEAF\uDEDF-\uDEEF\uDEFA-\uDF04\uDF0D\uDF0E\uDF11\uDF12\uDF29\uDF31\uDF34\uDF3A-\uDF3C\uDF3E-\uDF4F\uDF51-\uDF5C\uDF62-\uDF7F\uDF8A\uDF8C\uDF8D\uDF8F\uDFB6\uDFB8-\uDFD0\uDFD2\uDFD4-\uDFFF]|\uD805[\uDC35-\uDC46\uDC4B-\uDC4F\uDC5A-\uDC5E\uDC62-\uDC7F\uDCB0-\uDCC3\uDCC6\uDCC8-\uDCCF\uDCDA-\uDD7F\uDDAF-\uDDD7\uDDDC-\uDDFF\uDE30-\uDE43\uDE45-\uDE4F\uDE5A-\uDE7F\uDEAB-\uDEB7\uDEB9-\uDEBF\uDECA-\uDECF\uDEE4-\uDEFF\uDF1B-\uDF2F\uDF3C-\uDF3F\uDF47-\uDFFF]|\uD806[\uDC2C-\uDC9F\uDCF3-\uDCFE\uDD07\uDD08\uDD0A\uDD0B\uDD14\uDD17\uDD30-\uDD3E\uDD40\uDD42-\uDD4F\uDD5A-\uDD9F\uDDA8\uDDA9\uDDD1-\uDDE0\uDDE2\uDDE4-\uDDFF\uDE01-\uDE0A\uDE33-\uDE39\uDE3B-\uDE4F\uDE51-\uDE5B\uDE8A-\uDE9C\uDE9E-\uDEAF\uDEF9-\uDFBF\uDFE1-\uDFEF\uDFFA-\uDFFF]|\uD807[\uDC09\uDC2F-\uDC3F\uDC41-\uDC4F\uDC6D-\uDC71\uDC90-\uDCFF\uDD07\uDD0A\uDD31-\uDD45\uDD47-\uDD4F\uDD5A-\uDD5F\uDD66\uDD69\uDD8A-\uDD97\uDD99-\uDD9F\uDDAA-\uDEDF\uDEF3-\uDF01\uDF03\uDF11\uDF34-\uDF4F\uDF5A-\uDFAF\uDFB1-\uDFBF\uDFD5-\uDFFF]|\uD808[\uDF9A-\uDFFF]|\uD809[\uDC6F-\uDC7F\uDD44-\uDFFF]|[\uD80A\uD812-\uD817\uD819\uD824-\uD82A\uD82D\uD82E\uD830-\uD832\uD836\uD83D\uD83F\uD87C\uD87D\uD87F\uD889-\uDBFF][\uDC00-\uDFFF]|\uD80B[\uDC00-\uDF8F\uDFF1-\uDFFF]|\uD80D[\uDC30-\uDC40\uDC47-\uDC5F]|\uD810[\uDFFB-\uDFFF]|\uD811[\uDE47-\uDFFF]|\uD818[\uDC00-\uDCFF\uDD1E-\uDD2F\uDD3A-\uDFFF]|\uD81A[\uDE39-\uDE3F\uDE5F\uDE6A-\uDE6F\uDEBF\uDECA-\uDECF\uDEEE-\uDEFF\uDF30-\uDF3F\uDF44-\uDF4F\uDF5A\uDF62\uDF78-\uDF7C\uDF90-\uDFFF]|\uD81B[\uDC00-\uDD3F\uDD6D-\uDD6F\uDD7A-\uDE3F\uDE97-\uDEFF\uDF4B-\uDF4F\uDF51-\uDF92\uDFA0-\uDFDF\uDFE2\uDFE4-\uDFFF]|\uD821[\uDFF8-\uDFFF]|\uD823[\uDCD6-\uDCFE\uDD09-\uDFFF]|\uD82B[\uDC00-\uDFEF\uDFF4\uDFFC\uDFFF]|\uD82C[\uDD23-\uDD31\uDD33-\uDD4F\uDD53\uDD54\uDD56-\uDD63\uDD68-\uDD6F\uDEFC-\uDFFF]|\uD82F[\uDC6B-\uDC6F\uDC7D-\uDC7F\uDC89-\uDC8F\uDC9A-\uDFFF]|\uD833[\uDC00-\uDCEF\uDCFA-\uDFFF]|\uD834[\uDC00-\uDEBF\uDED4-\uDEDF\uDEF4-\uDF5F\uDF79-\uDFFF]|\uD835[\uDC55\uDC9D\uDCA0\uDCA1\uDCA3\uDCA4\uDCA7\uDCA8\uDCAD\uDCBA\uDCBC\uDCC4\uDD06\uDD0B\uDD0C\uDD15\uDD1D\uDD3A\uDD3F\uDD45\uDD47-\uDD49\uDD51\uDEA6\uDEA7\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3\uDFCC\uDFCD]|\uD837[\uDC00-\uDEFF\uDF1F-\uDF24\uDF2B-\uDFFF]|\uD838[\uDC00-\uDC2F\uDC6E-\uDCFF\uDD2D-\uDD36\uDD3E\uDD3F\uDD4A-\uDD4D\uDD4F-\uDE8F\uDEAE-\uDEBF\uDEEC-\uDEEF\uDEFA-\uDFFF]|\uD839[\uDC00-\uDCCF\uDCEC-\uDCEF\uDCFA-\uDDCF\uDDEE\uDDEF\uDDFB-\uDFDF\uDFE7\uDFEC\uDFEF\uDFFF]|\uD83A[\uDCC5\uDCC6\uDCD0-\uDCFF\uDD44-\uDD4A\uDD4C-\uDD4F\uDD5A-\uDFFF]|\uD83B[\uDC00-\uDC70\uDCAC\uDCB0\uDCB5-\uDD00\uDD2E\uDD3E-\uDDFF\uDE04\uDE20\uDE23\uDE25\uDE26\uDE28\uDE33\uDE38\uDE3A\uDE3C-\uDE41\uDE43-\uDE46\uDE48\uDE4A\uDE4C\uDE50\uDE53\uDE55\uDE56\uDE58\uDE5A\uDE5C\uDE5E\uDE60\uDE63\uDE65\uDE66\uDE6B\uDE73\uDE78\uDE7D\uDE7F\uDE8A\uDE9C-\uDEA0\uDEA4\uDEAA\uDEBC-\uDFFF]|\uD83C[\uDC00-\uDCFF\uDD0D-\uDFFF]|\uD83E[\uDC00-\uDFEF\uDFFA-\uDFFF]|\uD869[\uDEE0-\uDEFF]|\uD86D[\uDF3A-\uDF3F]|\uD86E[\uDC1E\uDC1F]|\uD873[\uDEA2-\uDEAF]|\uD87A[\uDFE1-\uDFEF]|\uD87B[\uDE5E-\uDFFF]|\uD87E[\uDE1E-\uDFFF]|\uD884[\uDF4B-\uDF4F]|\uD888[\uDFB0-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])+$/g, '')).filter(t => t.length > 0);
+    var tokens = rawQuery.split(/\s+/).map(t => t.replace(/^(?:[\0-\/:-@\[-`\{-\xA9\xAB-\xB1\xB4\xB6-\xB8\xBB\xBF\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u036F\u0375\u0378\u0379\u037E\u0380-\u0385\u0387\u038B\u038D\u03A2\u03F6\u0482-\u0489\u0530\u0557\u0558\u055A-\u055F\u0589-\u05CF\u05EB-\u05EE\u05F3-\u061F\u064B-\u065F\u066A-\u066D\u0670\u06D4\u06D6-\u06E4\u06E7-\u06ED\u06FD\u06FE\u0700-\u070F\u0711\u0730-\u074C\u07A6-\u07B0\u07B2-\u07BF\u07EB-\u07F3\u07F6-\u07F9\u07FB-\u07FF\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u083F\u0859-\u085F\u086B-\u086F\u0888\u088F-\u089F\u08CA-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962-\u0965\u0970\u0981-\u0984\u098D\u098E\u0991\u0992\u09A9\u09B1\u09B3-\u09B5\u09BA-\u09BC\u09BE-\u09CD\u09CF-\u09DB\u09DE\u09E2-\u09E5\u09F2\u09F3\u09FA\u09FB\u09FD-\u0A04\u0A0B-\u0A0E\u0A11\u0A12\u0A29\u0A31\u0A34\u0A37\u0A3A-\u0A58\u0A5D\u0A5F-\u0A65\u0A70\u0A71\u0A75-\u0A84\u0A8E\u0A92\u0AA9\u0AB1\u0AB4\u0ABA-\u0ABC\u0ABE-\u0ACF\u0AD1-\u0ADF\u0AE2-\u0AE5\u0AF0-\u0AF8\u0AFA-\u0B04\u0B0D\u0B0E\u0B11\u0B12\u0B29\u0B31\u0B34\u0B3A-\u0B3C\u0B3E-\u0B5B\u0B5E\u0B62-\u0B65\u0B70\u0B78-\u0B82\u0B84\u0B8B-\u0B8D\u0B91\u0B96-\u0B98\u0B9B\u0B9D\u0BA0-\u0BA2\u0BA5-\u0BA7\u0BAB-\u0BAD\u0BBA-\u0BCF\u0BD1-\u0BE5\u0BF3-\u0C04\u0C0D\u0C11\u0C29\u0C3A-\u0C3C\u0C3E-\u0C57\u0C5B\u0C5C\u0C5E\u0C5F\u0C62-\u0C65\u0C70-\u0C77\u0C7F\u0C81-\u0C84\u0C8D\u0C91\u0CA9\u0CB4\u0CBA-\u0CBC\u0CBE-\u0CDC\u0CDF\u0CE2-\u0CE5\u0CF0\u0CF3-\u0D03\u0D0D\u0D11\u0D3B\u0D3C\u0D3E-\u0D4D\u0D4F-\u0D53\u0D57\u0D62-\u0D65\u0D79\u0D80-\u0D84\u0D97-\u0D99\u0DB2\u0DBC\u0DBE\u0DBF\u0DC7-\u0DE5\u0DF0-\u0E00\u0E31\u0E34-\u0E3F\u0E47-\u0E4F\u0E5A-\u0E80\u0E83\u0E85\u0E8B\u0EA4\u0EA6\u0EB1\u0EB4-\u0EBC\u0EBE\u0EBF\u0EC5\u0EC7-\u0ECF\u0EDA\u0EDB\u0EE0-\u0EFF\u0F01-\u0F1F\u0F34-\u0F3F\u0F48\u0F6D-\u0F87\u0F8D-\u0FFF\u102B-\u103E\u104A-\u104F\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109F\u10C6\u10C8-\u10CC\u10CE\u10CF\u10FB\u1249\u124E\u124F\u1257\u1259\u125E\u125F\u1289\u128E\u128F\u12B1\u12B6\u12B7\u12BF\u12C1\u12C6\u12C7\u12D7\u1311\u1316\u1317\u135B-\u1368\u137D-\u137F\u1390-\u139F\u13F6\u13F7\u13FE-\u1400\u166D\u166E\u1680\u169B-\u169F\u16EB-\u16ED\u16F9-\u16FF\u1712-\u171E\u1732-\u173F\u1752-\u175F\u176D\u1771-\u177F\u17B4-\u17D6\u17D8-\u17DB\u17DD-\u17DF\u17EA-\u17EF\u17FA-\u180F\u181A-\u181F\u1879-\u187F\u1885\u1886\u18A9\u18AB-\u18AF\u18F6-\u18FF\u191F-\u1945\u196E\u196F\u1975-\u197F\u19AC-\u19AF\u19CA-\u19CF\u19DB-\u19FF\u1A17-\u1A1F\u1A55-\u1A7F\u1A8A-\u1A8F\u1A9A-\u1AA6\u1AA8-\u1B04\u1B34-\u1B44\u1B4D-\u1B4F\u1B5A-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BFF\u1C24-\u1C3F\u1C4A-\u1C4C\u1C7E\u1C7F\u1C8B-\u1C8F\u1CBB\u1CBC\u1CC0-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1CFB-\u1CFF\u1DC0-\u1DFF\u1F16\u1F17\u1F1E\u1F1F\u1F46\u1F47\u1F4E\u1F4F\u1F58\u1F5A\u1F5C\u1F5E\u1F7E\u1F7F\u1FB5\u1FBD\u1FBF-\u1FC1\u1FC5\u1FCD-\u1FCF\u1FD4\u1FD5\u1FDC-\u1FDF\u1FED-\u1FF1\u1FF5\u1FFD-\u206F\u2072\u2073\u207A-\u207E\u208A-\u208F\u209D-\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F\u218A-\u245F\u249C-\u24E9\u2500-\u2775\u2794-\u2BFF\u2CE5-\u2CEA\u2CEF-\u2CF1\u2CF4-\u2CFC\u2CFE\u2CFF\u2D26\u2D28-\u2D2C\u2D2E\u2D2F\u2D68-\u2D6E\u2D70-\u2D7F\u2D97-\u2D9F\u2DA7\u2DAF\u2DB7\u2DBF\u2DC7\u2DCF\u2DD7\u2DDF-\u2E2E\u2E30-\u3004\u3008-\u3020\u302A-\u3030\u3036\u3037\u303D-\u3040\u3097-\u309C\u30A0\u30FB\u3100-\u3104\u3130\u318F-\u3191\u3196-\u319F\u31C0-\u31EF\u3200-\u321F\u322A-\u3247\u3250\u3260-\u327F\u328A-\u32B0\u32C0-\u33FF\u4DC0-\u4DFF\uA48D-\uA4CF\uA4FE\uA4FF\uA60D-\uA60F\uA62C-\uA63F\uA66F-\uA67E\uA69E\uA69F\uA6F0-\uA716\uA720\uA721\uA789\uA78A\uA7CE\uA7CF\uA7D2\uA7D4\uA7DD-\uA7F1\uA802\uA806\uA80B\uA823-\uA82F\uA836-\uA83F\uA874-\uA881\uA8B4-\uA8CF\uA8DA-\uA8F1\uA8F8-\uA8FA\uA8FC\uA8FF\uA926-\uA92F\uA947-\uA95F\uA97D-\uA983\uA9B3-\uA9CE\uA9DA-\uA9DF\uA9E5\uA9FF\uAA29-\uAA3F\uAA43\uAA4C-\uAA4F\uAA5A-\uAA5F\uAA77-\uAA79\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAC3-\uAADA\uAADE\uAADF\uAAEB-\uAAF1\uAAF5-\uAB00\uAB07\uAB08\uAB0F\uAB10\uAB17-\uAB1F\uAB27\uAB2F\uAB5B\uAB6A-\uAB6F\uABE3-\uABEF\uABFA-\uABFF\uD7A4-\uD7AF\uD7C7-\uD7CA\uD7FC-\uD7FF\uE000-\uF8FF\uFA6E\uFA6F\uFADA-\uFAFF\uFB07-\uFB12\uFB18-\uFB1C\uFB1E\uFB29\uFB37\uFB3D\uFB3F\uFB42\uFB45\uFBB2-\uFBD2\uFD3E-\uFD4F\uFD90\uFD91\uFDC8-\uFDEF\uFDFC-\uFE6F\uFE75\uFEFD-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65\uFFBF-\uFFC1\uFFC8\uFFC9\uFFD0\uFFD1\uFFD8\uFFD9\uFFDD-\uFFFF]|\uD800[\uDC0C\uDC27\uDC3B\uDC3E\uDC4E\uDC4F\uDC5E-\uDC7F\uDCFB-\uDD06\uDD34-\uDD3F\uDD79-\uDD89\uDD8C-\uDE7F\uDE9D-\uDE9F\uDED1-\uDEE0\uDEFC-\uDEFF\uDF24-\uDF2C\uDF4B-\uDF4F\uDF76-\uDF7F\uDF9E\uDF9F\uDFC4-\uDFC7\uDFD0\uDFD6-\uDFFF]|\uD801[\uDC9E\uDC9F\uDCAA-\uDCAF\uDCD4-\uDCD7\uDCFC-\uDCFF\uDD28-\uDD2F\uDD64-\uDD6F\uDD7B\uDD8B\uDD93\uDD96\uDDA2\uDDB2\uDDBA\uDDBD-\uDDBF\uDDF4-\uDDFF\uDF37-\uDF3F\uDF56-\uDF5F\uDF68-\uDF7F\uDF86\uDFB1\uDFBB-\uDFFF]|\uD802[\uDC06\uDC07\uDC09\uDC36\uDC39-\uDC3B\uDC3D\uDC3E\uDC56\uDC57\uDC77\uDC78\uDC9F-\uDCA6\uDCB0-\uDCDF\uDCF3\uDCF6-\uDCFA\uDD1C-\uDD1F\uDD3A-\uDD7F\uDDB8-\uDDBB\uDDD0\uDDD1\uDE01-\uDE0F\uDE14\uDE18\uDE36-\uDE3F\uDE49-\uDE5F\uDE7F\uDEA0-\uDEBF\uDEC8\uDEE5-\uDEEA\uDEF0-\uDEFF\uDF36-\uDF3F\uDF56\uDF57\uDF73-\uDF77\uDF92-\uDFA8\uDFB0-\uDFFF]|\uD803[\uDC49-\uDC7F\uDCB3-\uDCBF\uDCF3-\uDCF9\uDD24-\uDD2F\uDD3A-\uDD3F\uDD66-\uDD6E\uDD86-\uDE5F\uDE7F\uDEAA-\uDEAF\uDEB2-\uDEC1\uDEC5-\uDEFF\uDF28-\uDF2F\uDF46-\uDF50\uDF55-\uDF6F\uDF82-\uDFAF\uDFCC-\uDFDF\uDFF7-\uDFFF]|\uD804[\uDC00-\uDC02\uDC38-\uDC51\uDC70\uDC73\uDC74\uDC76-\uDC82\uDCB0-\uDCCF\uDCE9-\uDCEF\uDCFA-\uDD02\uDD27-\uDD35\uDD40-\uDD43\uDD45\uDD46\uDD48-\uDD4F\uDD73-\uDD75\uDD77-\uDD82\uDDB3-\uDDC0\uDDC5-\uDDCF\uDDDB\uDDDD-\uDDE0\uDDF5-\uDDFF\uDE12\uDE2C-\uDE3E\uDE41-\uDE7F\uDE87\uDE89\uDE8E\uDE9E\uDEA9-\uDEAF\uDEDF-\uDEEF\uDEFA-\uDF04\uDF0D\uDF0E\uDF11\uDF12\uDF29\uDF31\uDF34\uDF3A-\uDF3C\uDF3E-\uDF4F\uDF51-\uDF5C\uDF62-\uDF7F\uDF8A\uDF8C\uDF8D\uDF8F\uDFB6\uDFB8-\uDFD0\uDFD2\uDFD4-\uDFFF]|\uD805[\uDC35-\uDC46\uDC4B-\uDC4F\uDC5A-\uDC5E\uDC62-\uDC7F\uDCB0-\uDCC3\uDCC6\uDCC8-\uDCCF\uDCDA-\uDD7F\uDDAF-\uDDD7\uDDDC-\uDDFF\uDE30-\uDE43\uDE45-\uDE4F\uDE5A-\uDE7F\uDEAB-\uDEB7\uDEB9-\uDEBF\uDECA-\uDECF\uDEE4-\uDEFF\uDF1B-\uDF2F\uDF3C-\uDF3F\uDF47-\uDFFF]|\uD806[\uDC2C-\uDC9F\uDCF3-\uDCFE\uDD07\uDD08\uDD0A\uDD0B\uDD14\uDD17\uDD30-\uDD3E\uDD40\uDD42-\uDD4F\uDD5A-\uDD9F\uDDA8\uDDA9\uDDD1-\uDDE0\uDDE2\uDDE4-\uDDFF\uDE01-\uDE0A\uDE33-\uDE39\uDE3B-\uDE4F\uDE51-\uDE5B\uDE8A-\uDE9C\uDE9E-\uDEAF\uDEF9-\uDFBF\uDFE1-\uDFEF\uDFFA-\uDFFF]|\uD807[\uDC09\uDC2F-\uDC3F\uDC41-\uDC4F\uDC6D-\uDC71\uDC90-\uDCFF\uDD07\uDD0A\uDD31-\uDD45\uDD47-\uDD4F\uDD5A-\uDD5F\uDD66\uDD69\uDD8A-\uDD97\uDD99-\uDD9F\uDDAA-\uDEDF\uDEF3-\uDF01\uDF03\uDF11\uDF34-\uDF4F\uDF5A-\uDFAF\uDFB1-\uDFBF\uDFD5-\uDFFF]|\uD808[\uDF9A-\uDFFF]|\uD809[\uDC6F-\uDC7F\uDD44-\uDFFF]|[\uD80A\uD812-\uD817\uD819\uD824-\uD82A\uD82D\uD82E\uD830-\uD832\uD836\uD83D\uD83F\uD87C\uD87D\uD87F\uD889-\uDBFF][\uDC00-\uDFFF]|\uD80B[\uDC00-\uDF8F\uDFF1-\uDFFF]|\uD80D[\uDC30-\uDC40\uDC47-\uDC5F]|\uD810[\uDFFB-\uDFFF]|\uD811[\uDE47-\uDFFF]|\uD818[\uDC00-\uDCFF\uDD1E-\uDD2F\uDD3A-\uDFFF]|\uD81A[\uDE39-\uDE3F\uDE5F\uDE6A-\uDE6F\uDEBF\uDECA-\uDECF\uDEEE-\uDEFF\uDF30-\uDF3F\uDF44-\uDF4F\uDF5A\uDF62\uDF78-\uDF7C\uDF90-\uDFFF]|\uD81B[\uDC00-\uDD3F\uDD6D-\uDD6F\uDD7A-\uDE3F\uDE97-\uDEFF\uDF4B-\uDF4F\uDF51-\uDF92\uDFA0-\uDFDF\uDFE2\uDFE4-\uDFFF]|\uD821[\uDFF8-\uDFFF]|\uD823[\uDCD6-\uDCFE\uDD09-\uDFFF]|\uD82B[\uDC00-\uDFEF\uDFF4\uDFFC\uDFFF]|\uD82C[\uDD23-\uDD31\uDD33-\uDD4F\uDD53\uDD54\uDD56-\uDD63\uDD68-\uDD6F\uDEFC-\uDFFF]|\uD82F[\uDC6B-\uDC6F\uDC7D-\uDC7F\uDC89-\uDC8F\uDC9A-\uDFFF]|\uD833[\uDC00-\uDCEF\uDCFA-\uDFFF]|\uD834[\uDC00-\uDEBF\uDED4-\uDEDF\uDEF4-\uDF5F\uDF79-\uDFFF]|\uD835[\uDC55\uDC9D\uDCA0\uDCA1\uDCA3\uDCA4\uDCA7\uDCA8\uDCAD\uDCBA\uDCBC\uDCC4\uDD06\uDD0B\uDD0C\uDD15\uDD1D\uDD3A\uDD3F\uDD45\uDD47-\uDD49\uDD51\uDEA6\uDEA7\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3\uDFCC\uDFCD]|\uD837[\uDC00-\uDEFF\uDF1F-\uDF24\uDF2B-\uDFFF]|\uD838[\uDC00-\uDC2F\uDC6E-\uDCFF\uDD2D-\uDD36\uDD3E\uDD3F\uDD4A-\uDD4D\uDD4F-\uDE8F\uDEAE-\uDEBF\uDEEC-\uDEEF\uDEFA-\uDFFF]|\uD839[\uDC00-\uDCCF\uDCEC-\uDCEF\uDCFA-\uDDCF\uDDEE\uDDEF\uDDFB-\uDFDF\uDFE7\uDFEC\uDFEF\uDFFF]|\uD83A[\uDCC5\uDCC6\uDCD0-\uDCFF\uDD44-\uDD4A\uDD4C-\uDD4F\uDD5A-\uDFFF]|\uD83B[\uDC00-\uDC70\uDCAC\uDCB0\uDCB5-\uDD00\uDD2E\uDD3E-\uDDFF\uDE04\uDE20\uDE23\uDE25\uDE26\uDE28\uDE33\uDE38\uDE3A\uDE3C-\uDE41\uDE43-\uDE46\uDE48\uDE4A\uDE4C\uDE50\uDE53\uDE55\uDE56\uDE58\uDE5A\uDE5C\uDE5E\uDE60\uDE63\uDE65\uDE66\uDE6B\uDE73\uDE78\uDE7D\uDE7F\uDE8A\uDE9C-\uDEA0\uDEA4\uDEAA\uDEBC-\uDFFF]|\uD83C[\uDC00-\uDCFF\uDD0D-\uDFFF]|\uD83E[\uDC00-\uDFEF\uDFFA-\uDFFF]|\uD869[\uDEE0-\uDEFF]|\uD86D[\uDF3A-\uDF3F]|\uD86E[\uDC1E\uDC1F]|\uD873[\uDEA2-\uDEAF]|\uD87A[\uDFE1-\uDFEF]|\uD87B[\uDE5E-\uDFFF]|\uD87E[\uDE1E-\uDFFF]|\uD884[\uDF4B-\uDF4F]|\uD888[\uDFB0-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])+|(?:[\0-\/:-@\[-`\{-\xA9\xAB-\xB1\xB4\xB6-\xB8\xBB\xBF\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u036F\u0375\u0378\u0379\u037E\u0380-\u0385\u0387\u038B\u038D\u03A2\u03F6\u0482-\u0489\u0530\u0557\u0558\u055A-\u055F\u0589-\u05CF\u05EB-\u05EE\u05F3-\u061F\u064B-\u065F\u066A-\u066D\u0670\u06D4\u06D6-\u06E4\u06E7-\u06ED\u06FD\u06FE\u0700-\u070F\u0711\u0730-\u074C\u07A6-\u07B0\u07B2-\u07BF\u07EB-\u07F3\u07F6-\u07F9\u07FB-\u07FF\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u083F\u0859-\u085F\u086B-\u086F\u0888\u088F-\u089F\u08CA-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962-\u0965\u0970\u0981-\u0984\u098D\u098E\u0991\u0992\u09A9\u09B1\u09B3-\u09B5\u09BA-\u09BC\u09BE-\u09CD\u09CF-\u09DB\u09DE\u09E2-\u09E5\u09F2\u09F3\u09FA\u09FB\u09FD-\u0A04\u0A0B-\u0A0E\u0A11\u0A12\u0A29\u0A31\u0A34\u0A37\u0A3A-\u0A58\u0A5D\u0A5F-\u0A65\u0A70\u0A71\u0A75-\u0A84\u0A8E\u0A92\u0AA9\u0AB1\u0AB4\u0ABA-\u0ABC\u0ABE-\u0ACF\u0AD1-\u0ADF\u0AE2-\u0AE5\u0AF0-\u0AF8\u0AFA-\u0B04\u0B0D\u0B0E\u0B11\u0B12\u0B29\u0B31\u0B34\u0B3A-\u0B3C\u0B3E-\u0B5B\u0B5E\u0B62-\u0B65\u0B70\u0B78-\u0B82\u0B84\u0B8B-\u0B8D\u0B91\u0B96-\u0B98\u0B9B\u0B9D\u0BA0-\u0BA2\u0BA5-\u0BA7\u0BAB-\u0BAD\u0BBA-\u0BCF\u0BD1-\u0BE5\u0BF3-\u0C04\u0C0D\u0C11\u0C29\u0C3A-\u0C3C\u0C3E-\u0C57\u0C5B\u0C5C\u0C5E\u0C5F\u0C62-\u0C65\u0C70-\u0C77\u0C7F\u0C81-\u0C84\u0C8D\u0C91\u0CA9\u0CB4\u0CBA-\u0CBC\u0CBE-\u0CDC\u0CDF\u0CE2-\u0CE5\u0CF0\u0CF3-\u0D03\u0D0D\u0D11\u0D3B\u0D3C\u0D3E-\u0D4D\u0D4F-\u0D53\u0D57\u0D62-\u0D65\u0D79\u0D80-\u0D84\u0D97-\u0D99\u0DB2\u0DBC\u0DBE\u0DBF\u0DC7-\u0DE5\u0DF0-\u0E00\u0E31\u0E34-\u0E3F\u0E47-\u0E4F\u0E5A-\u0E80\u0E83\u0E85\u0E8B\u0EA4\u0EA6\u0EB1\u0EB4-\u0EBC\u0EBE\u0EBF\u0EC5\u0EC7-\u0ECF\u0EDA\u0EDB\u0EE0-\u0EFF\u0F01-\u0F1F\u0F34-\u0F3F\u0F48\u0F6D-\u0F87\u0F8D-\u0FFF\u102B-\u103E\u104A-\u104F\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109F\u10C6\u10C8-\u10CC\u10CE\u10CF\u10FB\u1249\u124E\u124F\u1257\u1259\u125E\u125F\u1289\u128E\u128F\u12B1\u12B6\u12B7\u12BF\u12C1\u12C6\u12C7\u12D7\u1311\u1316\u1317\u135B-\u1368\u137D-\u137F\u1390-\u139F\u13F6\u13F7\u13FE-\u1400\u166D\u166E\u1680\u169B-\u169F\u16EB-\u16ED\u16F9-\u16FF\u1712-\u171E\u1732-\u173F\u1752-\u175F\u176D\u1771-\u177F\u17B4-\u17D6\u17D8-\u17DB\u17DD-\u17DF\u17EA-\u17EF\u17FA-\u180F\u181A-\u181F\u1879-\u187F\u1885\u1886\u18A9\u18AB-\u18AF\u18F6-\u18FF\u191F-\u1945\u196E\u196F\u1975-\u197F\u19AC-\u19AF\u19CA-\u19CF\u19DB-\u19FF\u1A17-\u1A1F\u1A55-\u1A7F\u1A8A-\u1A8F\u1A9A-\u1AA6\u1AA8-\u1B04\u1B34-\u1B44\u1B4D-\u1B4F\u1B5A-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BFF\u1C24-\u1C3F\u1C4A-\u1C4C\u1C7E\u1C7F\u1C8B-\u1C8F\u1CBB\u1CBC\u1CC0-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1CFB-\u1CFF\u1DC0-\u1DFF\u1F16\u1F17\u1F1E\u1F1F\u1F46\u1F47\u1F4E\u1F4F\u1F58\u1F5A\u1F5C\u1F5E\u1F7E\u1F7F\u1FB5\u1FBD\u1FBF-\u1FC1\u1FC5\u1FCD-\u1FCF\u1FD4\u1FD5\u1FDC-\u1FDF\u1FED-\u1FF1\u1FF5\u1FFD-\u206F\u2072\u2073\u207A-\u207E\u208A-\u208F\u209D-\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F\u218A-\u245F\u249C-\u24E9\u2500-\u2775\u2794-\u2BFF\u2CE5-\u2CEA\u2CEF-\u2CF1\u2CF4-\u2CFC\u2CFE\u2CFF\u2D26\u2D28-\u2D2C\u2D2E\u2D2F\u2D68-\u2D6E\u2D70-\u2D7F\u2D97-\u2D9F\u2DA7\u2DAF\u2DB7\u2DBF\u2DC7\u2DCF\u2DD7\u2DDF-\u2E2E\u2E30-\u3004\u3008-\u3020\u302A-\u3030\u3036\u3037\u303D-\u3040\u3097-\u309C\u30A0\u30FB\u3100-\u3104\u3130\u318F-\u3191\u3196-\u319F\u31C0-\u31EF\u3200-\u321F\u322A-\u3247\u3250\u3260-\u327F\u328A-\u32B0\u32C0-\u33FF\u4DC0-\u4DFF\uA48D-\uA4CF\uA4FE\uA4FF\uA60D-\uA60F\uA62C-\uA63F\uA66F-\uA67E\uA69E\uA69F\uA6F0-\uA716\uA720\uA721\uA789\uA78A\uA7CE\uA7CF\uA7D2\uA7D4\uA7DD-\uA7F1\uA802\uA806\uA80B\uA823-\uA82F\uA836-\uA83F\uA874-\uA881\uA8B4-\uA8CF\uA8DA-\uA8F1\uA8F8-\uA8FA\uA8FC\uA8FF\uA926-\uA92F\uA947-\uA95F\uA97D-\uA983\uA9B3-\uA9CE\uA9DA-\uA9DF\uA9E5\uA9FF\uAA29-\uAA3F\uAA43\uAA4C-\uAA4F\uAA5A-\uAA5F\uAA77-\uAA79\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAC3-\uAADA\uAADE\uAADF\uAAEB-\uAAF1\uAAF5-\uAB00\uAB07\uAB08\uAB0F\uAB10\uAB17-\uAB1F\uAB27\uAB2F\uAB5B\uAB6A-\uAB6F\uABE3-\uABEF\uABFA-\uABFF\uD7A4-\uD7AF\uD7C7-\uD7CA\uD7FC-\uD7FF\uE000-\uF8FF\uFA6E\uFA6F\uFADA-\uFAFF\uFB07-\uFB12\uFB18-\uFB1C\uFB1E\uFB29\uFB37\uFB3D\uFB3F\uFB42\uFB45\uFBB2-\uFBD2\uFD3E-\uFD4F\uFD90\uFD91\uFDC8-\uFDEF\uFDFC-\uFE6F\uFE75\uFEFD-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65\uFFBF-\uFFC1\uFFC8\uFFC9\uFFD0\uFFD1\uFFD8\uFFD9\uFFDD-\uFFFF]|\uD800[\uDC0C\uDC27\uDC3B\uDC3E\uDC4E\uDC4F\uDC5E-\uDC7F\uDCFB-\uDD06\uDD34-\uDD3F\uDD79-\uDD89\uDD8C-\uDE7F\uDE9D-\uDE9F\uDED1-\uDEE0\uDEFC-\uDEFF\uDF24-\uDF2C\uDF4B-\uDF4F\uDF76-\uDF7F\uDF9E\uDF9F\uDFC4-\uDFC7\uDFD0\uDFD6-\uDFFF]|\uD801[\uDC9E\uDC9F\uDCAA-\uDCAF\uDCD4-\uDCD7\uDCFC-\uDCFF\uDD28-\uDD2F\uDD64-\uDD6F\uDD7B\uDD8B\uDD93\uDD96\uDDA2\uDDB2\uDDBA\uDDBD-\uDDBF\uDDF4-\uDDFF\uDF37-\uDF3F\uDF56-\uDF5F\uDF68-\uDF7F\uDF86\uDFB1\uDFBB-\uDFFF]|\uD802[\uDC06\uDC07\uDC09\uDC36\uDC39-\uDC3B\uDC3D\uDC3E\uDC56\uDC57\uDC77\uDC78\uDC9F-\uDCA6\uDCB0-\uDCDF\uDCF3\uDCF6-\uDCFA\uDD1C-\uDD1F\uDD3A-\uDD7F\uDDB8-\uDDBB\uDDD0\uDDD1\uDE01-\uDE0F\uDE14\uDE18\uDE36-\uDE3F\uDE49-\uDE5F\uDE7F\uDEA0-\uDEBF\uDEC8\uDEE5-\uDEEA\uDEF0-\uDEFF\uDF36-\uDF3F\uDF56\uDF57\uDF73-\uDF77\uDF92-\uDFA8\uDFB0-\uDFFF]|\uD803[\uDC49-\uDC7F\uDCB3-\uDCBF\uDCF3-\uDCF9\uDD24-\uDD2F\uDD3A-\uDD3F\uDD66-\uDD6E\uDD86-\uDE5F\uDE7F\uDEAA-\uDEAF\uDEB2-\uDEC1\uDEC5-\uDEFF\uDF28-\uDF2F\uDF46-\uDF50\uDF55-\uDF6F\uDF82-\uDFAF\uDFCC-\uDFDF\uDFF7-\uDFFF]|\uD804[\uDC00-\uDC02\uDC38-\uDC51\uDC70\uDC73\uDC74\uDC76-\uDC82\uDCB0-\uDCCF\uDCE9-\uDCEF\uDCFA-\uDD02\uDD27-\uDD35\uDD40-\uDD43\uDD45\uDD46\uDD48-\uDD4F\uDD73-\uDD75\uDD77-\uDD82\uDDB3-\uDDC0\uDDC5-\uDDCF\uDDDB\uDDDD-\uDDE0\uDDF5-\uDDFF\uDE12\uDE2C-\uDE3E\uDE41-\uDE7F\uDE87\uDE89\uDE8E\uDE9E\uDEA9-\uDEAF\uDEDF-\uDEEF\uDEFA-\uDF04\uDF0D\uDF0E\uDF11\uDF12\uDF29\uDF31\uDF34\uDF3A-\uDF3C\uDF3E-\uDF4F\uDF51-\uDF5C\uDF62-\uDF7F\uDF8A\uDF8C\uDF8D\uDF8F\uDFB6\uDFB8-\uDFD0\uDFD2\uDFD4-\uDFFF]|\uD805[\uDC35-\uDC46\uDC4B-\uDC4F\uDC5A-\uDC5E\uDC62-\uDC7F\uDCB0-\uDCC3\uDCC6\uDCC8-\uDCCF\uDCDA-\uDD7F\uDDAF-\uDDD7\uDDDC-\uDDFF\uDE30-\uDE43\uDE45-\uDE4F\uDE5A-\uDE7F\uDEAB-\uDEB7\uDEB9-\uDEBF\uDECA-\uDECF\uDEE4-\uDEFF\uDF1B-\uDF2F\uDF3C-\uDF3F\uDF47-\uDFFF]|\uD806[\uDC2C-\uDC9F\uDCF3-\uDCFE\uDD07\uDD08\uDD0A\uDD0B\uDD14\uDD17\uDD30-\uDD3E\uDD40\uDD42-\uDD4F\uDD5A-\uDD9F\uDDA8\uDDA9\uDDD1-\uDDE0\uDDE2\uDDE4-\uDDFF\uDE01-\uDE0A\uDE33-\uDE39\uDE3B-\uDE4F\uDE51-\uDE5B\uDE8A-\uDE9C\uDE9E-\uDEAF\uDEF9-\uDFBF\uDFE1-\uDFEF\uDFFA-\uDFFF]|\uD807[\uDC09\uDC2F-\uDC3F\uDC41-\uDC4F\uDC6D-\uDC71\uDC90-\uDCFF\uDD07\uDD0A\uDD31-\uDD45\uDD47-\uDD4F\uDD5A-\uDD5F\uDD66\uDD69\uDD8A-\uDD97\uDD99-\uDD9F\uDDAA-\uDEDF\uDEF3-\uDF01\uDF03\uDF11\uDF34-\uDF4F\uDF5A-\uDFAF\uDFB1-\uDFBF\uDFD5-\uDFFF]|\uD808[\uDF9A-\uDFFF]|\uD809[\uDC6F-\uDC7F\uDD44-\uDFFF]|[\uD80A\uD812-\uD817\uD819\uD824-\uD82A\uD82D\uD82E\uD830-\uD832\uD836\uD83D\uD83F\uD87C\uD87D\uD87F\uD889-\uDBFF][\uDC00-\uDFFF]|\uD80B[\uDC00-\uDF8F\uDFF1-\uDFFF]|\uD80D[\uDC30-\uDC40\uDC47-\uDC5F]|\uD810[\uDFFB-\uDFFF]|\uD811[\uDE47-\uDFFF]|\uD818[\uDC00-\uDCFF\uDD1E-\uDD2F\uDD3A-\uDFFF]|\uD81A[\uDE39-\uDE3F\uDE5F\uDE6A-\uDE6F\uDEBF\uDECA-\uDECF\uDEEE-\uDEFF\uDF30-\uDF3F\uDF44-\uDF4F\uDF5A\uDF62\uDF78-\uDF7C\uDF90-\uDFFF]|\uD81B[\uDC00-\uDD3F\uDD6D-\uDD6F\uDD7A-\uDE3F\uDE97-\uDEFF\uDF4B-\uDF4F\uDF51-\uDF92\uDFA0-\uDFDF\uDFE2\uDFE4-\uDFFF]|\uD821[\uDFF8-\uDFFF]|\uD823[\uDCD6-\uDCFE\uDD09-\uDFFF]|\uD82B[\uDC00-\uDFEF\uDFF4\uDFFC\uDFFF]|\uD82C[\uDD23-\uDD31\uDD33-\uDD4F\uDD53\uDD54\uDD56-\uDD63\uDD68-\uDD6F\uDEFC-\uDFFF]|\uD82F[\uDC6B-\uDC6F\uDC7D-\uDC7F\uDC89-\uDC8F\uDC9A-\uDFFF]|\uD833[\uDC00-\uDCEF\uDCFA-\uDFFF]|\uD834[\uDC00-\uDEBF\uDED4-\uDEDF\uDEF4-\uDF5F\uDF79-\uDFFF]|\uD835[\uDC55\uDC9D\uDCA0\uDCA1\uDCA3\uDCA4\uDCA7\uDCA8\uDCAD\uDCBA\uDCBC\uDCC4\uDD06\uDD0B\uDD0C\uDD15\uDD1D\uDD3A\uDD3F\uDD45\uDD47-\uDD49\uDD51\uDEA6\uDEA7\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3\uDFCC\uDFCD]|\uD837[\uDC00-\uDEFF\uDF1F-\uDF24\uDF2B-\uDFFF]|\uD838[\uDC00-\uDC2F\uDC6E-\uDCFF\uDD2D-\uDD36\uDD3E\uDD3F\uDD4A-\uDD4D\uDD4F-\uDE8F\uDEAE-\uDEBF\uDEEC-\uDEEF\uDEFA-\uDFFF]|\uD839[\uDC00-\uDCCF\uDCEC-\uDCEF\uDCFA-\uDDCF\uDDEE\uDDEF\uDDFB-\uDFDF\uDFE7\uDFEC\uDFEF\uDFFF]|\uD83A[\uDCC5\uDCC6\uDCD0-\uDCFF\uDD44-\uDD4A\uDD4C-\uDD4F\uDD5A-\uDFFF]|\uD83B[\uDC00-\uDC70\uDCAC\uDCB0\uDCB5-\uDD00\uDD2E\uDD3E-\uDDFF\uDE04\uDE20\uDE23\uDE25\uDE26\uDE28\uDE33\uDE38\uDE3A\uDE3C-\uDE41\uDE43-\uDE46\uDE48\uDE4A\uDE4C\uDE50\uDE53\uDE55\uDE56\uDE58\uDE5A\uDE5C\uDE5E\uDE60\uDE63\uDE65\uDE66\uDE6B\uDE73\uDE78\uDE7D\uDE7F\uDE8A\uDE9C-\uDEA0\uDEA4\uDEAA\uDEBC-\uDFFF]|\uD83C[\uDC00-\uDCFF\uDD0D-\uDFFF]|\uD83E[\uDC00-\uDFEF\uDFFA-\uDFFF]|\uD869[\uDEE0-\uDEFF]|\uD86D[\uDF3A-\uDF3F]|\uD86E[\uDC1E\uDC1F]|\uD873[\uDEA2-\uDEAF]|\uD87A[\uDFE1-\uDFEF]|\uD87B[\uDE5E-\uDFFF]|\uD87E[\uDE1E-\uDFFF]|\uD884[\uDF4B-\uDF4F]|\uD888[\uDFB0-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])+$/g, '')).filter(t => t.length > 0);
     var meaningfulTokens = tokens.filter(t => !STOP_WORDS.has(t) && t.length > 1);
     var context = {
       killerName: null,
@@ -4368,7 +4403,7 @@ var HomeView = _ref24 => {
       var next = meaningfulTokens[i + 1];
       if (!next) continue;
       var pair = meaningfulTokens.slice(i + 1, i + 3).join(' ');
-      var raw = rarityAliases[pair] || killerLookup[pair] || survivorLookup[pair] ? pair : next;
+      var raw = rarityAliases[pair] || killerNames[pair] || survivorLookup[pair] ? pair : next;
       raw.split(' ').forEach(part => usedTokens.add(part));
       context.excluded.push({
         raw,
@@ -4380,8 +4415,8 @@ var HomeView = _ref24 => {
       var t = meaningfulTokens[_i];
       if (usedTokens.has(t)) continue;
       var twoWord = _i + 1 < meaningfulTokens.length ? t + ' ' + meaningfulTokens[_i + 1] : null;
-      if (twoWord && killerLookup[twoWord]) {
-        context.killerName = killerLookup[twoWord];
+      if (twoWord && killerNames[twoWord]) {
+        context.killerName = killerNames[twoWord];
         usedTokens.add(t);
         usedTokens.add(meaningfulTokens[_i + 1]);
         continue;
@@ -4422,7 +4457,7 @@ var HomeView = _ref24 => {
         continue;
       }
       if (!context.killerName) {
-        var exact = killerLookup[_t5];
+        var exact = killerNames[_t5];
         var fuzzy = !exact && !mechanicStems.has(stemWord(_t5)) && _t5.length >= 4 ? fuzzyLookup(_t5, killerLookup) : null;
         if (exact || fuzzy) {
           context.killerName = exact || fuzzy;
@@ -4458,14 +4493,15 @@ var HomeView = _ref24 => {
     };
   };
   var indexSearchItem = item => {
-    var nameLower = (item.name || item.term || '').toLowerCase();
-    var descLower = String(item._category === 'Perk' ? getPerkSearchDescription(item) : item.description || item.def || item.power || '').toLowerCase();
+    var nameLower = normalizeSearchText(item.name || item.term);
+    var descLower = normalizeSearchText(item._category === 'Perk' ? getPerkSearchDescription(item) : item.description || item.def || item.power);
     var descStems = (descLower.match(/[a-z0-9]+/g) || []).map(stemWord);
     var descPositions = new Map();
     descStems.forEach((word, index) => {
       if (!descPositions.has(word)) descPositions.set(word, index);
     });
-    var aliases = (item.aliases || []).map(alias => alias.toLowerCase());
+    var aliases = (item.aliases || []).map(normalizeSearchText);
+    var initials = item._category === 'Perk' ? [item.name].concat(item.aliases || []).map(getPerkInitials) : [];
     return _objectSpread(_objectSpread({}, item), {}, {
       _search: {
         nameLower,
@@ -4473,6 +4509,8 @@ var HomeView = _ref24 => {
         descPositions,
         aliases,
         aliasText: aliases.join('\0'),
+        initials,
+        nameCompact: compactSearchText(nameLower),
         nameWords: nameLower.match(/[a-z0-9]+/g) || [nameLower]
       }
     });
@@ -4589,20 +4627,23 @@ var HomeView = _ref24 => {
       legendary: 'Cosmetic',
       cosmetics: 'Cosmetic'
     };
-    var queryText = (filter ? term : deferredSearchTerm).trim().toLowerCase();
+    var queryText = normalizeSearchText(filter ? term : deferredSearchTerm).trim();
     var {
       tokens,
       context
     } = parseSmartQuery(queryText);
     if (filter && !['killers', 'survivors'].includes(filter) && ['Killer', 'Survivor'].includes(context.category)) context.category = null;
-    if (searchIndex.some(item => item._search.nameLower === queryText) && (queryText.includes(' ') || !CATEGORY_TRIGGERS[queryText])) {
+    var titled = searchIndex.filter(item => item._search.nameLower === queryText);
+    if (titled.length && (queryText.includes(' ') || !CATEGORY_TRIGGERS[queryText])) {
       tokens = queryText.split(/\s+/);
       context = _objectSpread(_objectSpread({}, context), {}, {
         category: null,
         role: null,
         itemType: null,
         rarity: null,
-        excluded: [],
+        excluded: []
+      });
+      if (!titled.every(item => ['Glossary', 'GameIcon'].includes(item._category))) context = _objectSpread(_objectSpread({}, context), {}, {
         descTokens: [],
         synTokens: []
       });
@@ -4612,7 +4653,9 @@ var HomeView = _ref24 => {
       return;
     }
     context.fullQuery = tokens.join(' ');
-    context.fuzzyNameTokens = new Set(tokens.filter(token => token.length >= 4 && !mechanicStems.has(stemWord(token))));
+    context.compactQuery = compactSearchText(context.fullQuery);
+    context.nicknameQuery = tokens.filter(token => !CATEGORY_TRIGGERS[token]).join(' ');
+    context.fuzzyNameTokens = new Set(tokens.filter(token => token.length >= (tokens.length > 1 ? 3 : 4) && !mechanicStems.has(stemWord(token))));
     context.matchingDescStems = new Map(context.descTokens.map(token => [token, descriptionVocabulary.filter(word => word === token || token.length >= 4 && word.startsWith(token))]));
     var matchesRarity = (item, rarity) => rarity === 'iridescent' ? IRIDESCENT_RARITIES.includes((item.rarity || '').toLowerCase()) : (item.rarity || '').toLowerCase() === rarity;
     var scored = searchIndex.filter(item => (!filter || item._category === categoryByPrefix[filter]) && (!context.category || item._category === context.category) && (!context.itemType || item.itemType === context.itemType) && (!context.rarity || matchesRarity(item, context.rarity)) && (!context.role || (item.role || item.type || item.baseCharacterType || item._category).toLowerCase() === context.role) && !context.excluded.some(ex => ex.rarity ? matchesRarity(item, ex.rarity) : item._search.nameLower.includes(ex.raw) || item._search.descPositions.has(ex.stem) || (item._category || '').toLowerCase() === (CATEGORY_TRIGGERS[ex.raw] || ex.raw).toLowerCase())).map(item => {
@@ -4622,10 +4665,15 @@ var HomeView = _ref24 => {
         _score: s
       }) : null;
     }).filter(Boolean);
+    var hasSubject = context.descTokens.length > 0 || context.killerName || context.survivorName;
+    var onSubject = hasSubject ? scored.filter(item => item._score > scoreFilters(item, context)) : [];
+    var ranked = onSubject.length ? onSubject : scored;
     var characterPriority = item => context.characterIntent && (item._category === 'Killer' && item.name === context.killerName || item._category === 'Survivor' && item.name === context.survivorName) ? 1 : 0;
-    scored.sort((a, b) => characterPriority(b) - characterPriority(a) || b._score - a._score || (a.name || '').localeCompare(b.name || ''));
-    setResults(scored.slice(0, 50));
-  }, [deferredSearchTerm, searchIndex, descriptionVocabulary, killerLookup, survivorLookup]);
+    ranked.sort((a, b) => characterPriority(b) - characterPriority(a) || b._score - a._score || (SEARCH_CATEGORY_ORDER.indexOf(a._category) + 1 || 99) - (SEARCH_CATEGORY_ORDER.indexOf(b._category) + 1 || 99) || (a.name || '').localeCompare(b.name || ''));
+    var cosmetics = ranked.filter(item => item._category === 'Cosmetic');
+    var extraCosmetics = new Set(cosmetics.slice(20));
+    setResults([...ranked.filter(item => !extraCosmetics.has(item)), ...extraCosmetics].slice(0, 50));
+  }, [deferredSearchTerm, searchIndex, descriptionVocabulary, killerLookup, killerNames, survivorLookup]);
   var visiblePerks = (data === null || data === void 0 ? void 0 : data.perks) || perks || [];
   return React.createElement("div", _extends({
     ref: pullRef
@@ -5381,7 +5429,7 @@ var HomeView = _ref24 => {
     className: "flex-1 px-4 py-3 rounded-xl bg-zinc-100 text-black font-semibold hover:bg-zinc-300 transition-colors"
   }, "Save Build"))))));
 };
-var SortTh = _ref25 => {
+var SortTh = _ref26 => {
   var {
     label,
     sortKey,
@@ -5389,7 +5437,7 @@ var SortTh = _ref25 => {
     dir,
     defaultDir = 'asc',
     onSort
-  } = _ref25;
+  } = _ref26;
   var isActive = activeKey === sortKey;
   var shownDir = isActive ? dir : defaultDir;
   return React.createElement("th", {
@@ -5408,7 +5456,7 @@ var SortTh = _ref25 => {
     "aria-hidden": "true"
   }, defaultDir === 'asc' ? '▲' : '▼')));
 };
-var ListView = _ref26 => {
+var ListView = _ref27 => {
   var {
     data,
     type,
@@ -5432,7 +5480,7 @@ var ListView = _ref26 => {
     onViewProfile,
     allCharacters = [],
     settings = {}
-  } = _ref26;
+  } = _ref27;
   var comparePress = useRef({
     timer: null,
     firedId: null
@@ -5515,10 +5563,11 @@ var ListView = _ref26 => {
   })[(d || '').toLowerCase()] || d;
   var filtered = useMemo(() => {
     if (!data) return [];
-    var term = localSearch.toLowerCase();
+    var term = normalizeSearchText(localSearch).trim();
+    var wordForm = SEARCH_WORD_FORMS[term];
     var result = data.filter(item => {
-      var searchableDescription = (isPerkList ? getPerkSearchDescription(item) : item.description || '').toLowerCase();
-      var searchMatch = !term || item.name.toLowerCase().includes(term) || item.realName && item.realName.toLowerCase().includes(term) || item.owner && item.owner.toLowerCase().includes(term) || searchableDescription.includes(term);
+      var searchableDescription = normalizeSearchText(isPerkList ? getPerkSearchDescription(item) : item.description);
+      var searchMatch = !term || normalizeSearchText(item.name).includes(term) || normalizeSearchText(item.realName).includes(term) || normalizeSearchText(item.owner).includes(term) || (isPerkList ? perkMatchesNickname(item, term) : SEARCH_NICKNAMES[term] === item.name) || searchableDescription.includes(term) || Boolean(wordForm && searchableDescription.includes(wordForm));
       var filterMatch;
       var perkName = (item.name || '').toLowerCase();
       var perkDesc = searchableDescription;
@@ -5931,14 +5980,14 @@ var ListView = _ref26 => {
     }, '\u25cf')));
   })))));
 };
-var RealmsView = _ref27 => {
+var RealmsView = _ref28 => {
   var {
     maps,
     realms: dbRealms = [],
     onViewLayout,
     initialSearch = '',
     onSearchChange
-  } = _ref27;
+  } = _ref28;
   var [mapSearch, setMapSearch] = useState(initialSearch || '');
   useEffect(() => {
     setMapSearch(initialSearch || '');
@@ -6084,7 +6133,7 @@ var RealmsView = _ref27 => {
     }
   }, "No maps found"))))))));
 };
-var BuildForm = _ref28 => {
+var BuildForm = _ref29 => {
   var _characters$find3, _form$selectedItem2, _form$selectedOfferin2;
   var {
     draft,
@@ -6096,7 +6145,7 @@ var BuildForm = _ref28 => {
     items = [],
     addons = [],
     offerings = []
-  } = _ref28;
+  } = _ref29;
   var empty = {
     id: null,
     name: '',
@@ -6141,8 +6190,8 @@ var BuildForm = _ref28 => {
   var [showCharacterGrid, setShowCharacterGrid] = useState(false);
   var characters = form.role === 'Killer' ? killers : survivors;
   var perkPool = useMemo(() => {
-    var term = perkSearch.toLowerCase();
-    return (perks || []).filter(p => p.type === form.role && (!term || p.name.toLowerCase().includes(term) || (p.owner || '').toLowerCase().includes(term))).sort((a, b) => a.name.localeCompare(b.name, undefined, {
+    var term = normalizeSearchText(perkSearch).trim();
+    return (perks || []).filter(p => p.type === form.role && (!term || normalizeSearchText(p.name).includes(term) || perkMatchesNickname(p, term) || (p.owner || '').toLowerCase().includes(term))).sort((a, b) => a.name.localeCompare(b.name, undefined, {
       sensitivity: 'base'
     }) || (a.owner || '').localeCompare(b.owner || '', undefined, {
       sensitivity: 'base'
@@ -6495,7 +6544,7 @@ var BuildForm = _ref28 => {
     className: "cx-toolbtn cx-toolbtn--primary px-5 py-2.5 text-sm font-bold"
   }, "Save Build")))))));
 };
-var BuildPlannerView = _ref29 => {
+var BuildPlannerView = _ref30 => {
   var {
     builds = [],
     setBuilds,
@@ -6509,7 +6558,7 @@ var BuildPlannerView = _ref29 => {
     seed,
     clearSeed,
     setRoleContext
-  } = _ref29;
+  } = _ref30;
   var [filters, setFilters] = useState({
     role: 'All',
     character: 'All',
@@ -6896,7 +6945,7 @@ var BuildPlannerView = _ref29 => {
     className: "cx-toolbtn mt-3 w-full py-2 text-sm font-bold"
   }, "Clone into Build"))))))));
 };
-var MatchLogView = _ref30 => {
+var MatchLogView = _ref31 => {
   var _form$buildSnapshot3, _prefs$killerWinThres2;
   var {
     matches = [],
@@ -6909,7 +6958,7 @@ var MatchLogView = _ref30 => {
     prefs,
     setPrefs,
     onBuildUsed
-  } = _ref30;
+  } = _ref31;
   var lookups = useMemo(() => buildDataLookups({
     killers,
     survivors,
@@ -7539,7 +7588,7 @@ var summarizePerksAcrossMatches = (list, prefs) => {
     });
   });
 };
-var MatchAnalyticsPanel = _ref31 => {
+var MatchAnalyticsPanel = _ref32 => {
   var {
     matches = [],
     prefs = {},
@@ -7547,7 +7596,7 @@ var MatchAnalyticsPanel = _ref31 => {
     survivors = [],
     builds = [],
     maps = []
-  } = _ref31;
+  } = _ref32;
   var [filters, setFilters] = useState(ANALYTICS_FILTER_DEFAULTS);
   var characterOptions = useMemo(() => {
     var seen = new Set();
@@ -7655,13 +7704,13 @@ var MatchAnalyticsPanel = _ref31 => {
   var mapStats = summarizeMatchesBy(filteredMatches, prefs, match => match.mapId || getMatchMapLabel(match), getMatchMapLabel);
   var perkStats = summarizePerksAcrossMatches(filteredMatches, prefs);
   var sortRows = rows => rows.slice().sort((a, b) => b.rate - a.rate || b.total - a.total || b.avgPerfValue - a.avgPerfValue).slice(0, 8);
-  var AnalyticsBoard = _ref32 => {
+  var AnalyticsBoard = _ref33 => {
     var {
       title,
       rows,
       empty,
       subtitle
-    } = _ref32;
+    } = _ref33;
     return React.createElement("div", {
       className: "p-4 rounded-3xl bg-zinc-900/50 border border-white/10"
     }, React.createElement("div", {
@@ -7831,7 +7880,7 @@ var MatchAnalyticsPanel = _ref31 => {
     subtitle: "Based on saved loadouts"
   }))));
 };
-var WorldleView = _ref33 => {
+var WorldleView = _ref34 => {
   var _WORLDLE_MODE_META$mo, _worldleState$daily, _worldleState$practic, _worldleState$stats, _worldleState$history;
   var {
     killers = [],
@@ -7839,7 +7888,7 @@ var WorldleView = _ref33 => {
     worldleState,
     setWorldleState,
     isCompactLayout = false
-  } = _ref33;
+  } = _ref34;
   var [mode, setMode] = useState('classic');
   var [queueType, setQueueType] = useState('daily');
   var [guessInput, setGuessInput] = useState('');
@@ -8521,8 +8570,8 @@ var WorldleView = _ref33 => {
     scope: "row"
   }, "Histogram"), React.createElement("td", null, React.createElement("div", {
     className: "space-y-2"
-  }, Object.entries(statsBucket.histogram || {}).map(_ref34 => {
-    var [bucket, value] = _ref34;
+  }, Object.entries(statsBucket.histogram || {}).map(_ref35 => {
+    var [bucket, value] = _ref35;
     return React.createElement("div", {
       key: bucket,
       className: "grid grid-cols-[40px,1fr,28px] items-center gap-2"
@@ -8559,7 +8608,7 @@ var WorldleView = _ref33 => {
     className: "text-sm text-zinc-500"
   }, "No recorded runs for this mode yet.")))))));
 };
-var ProgressionView = _ref35 => {
+var ProgressionView = _ref36 => {
   var {
     killers = [],
     survivors = [],
@@ -8573,7 +8622,7 @@ var ProgressionView = _ref35 => {
     setSettings,
     initialTab = 'achievements',
     maps = []
-  } = _ref35;
+  } = _ref36;
   var [tab, setTab] = useState(PROGRESSION_TABS.includes(initialTab) ? initialTab : 'achievements');
   var [roleFilter, setRoleFilter] = useState('All');
   var [showOwnedOnly, setShowOwnedOnly] = useState(false);
@@ -9159,13 +9208,13 @@ var ProgressionView = _ref35 => {
   })))))));
 };
 var ProgressionTrackerView = () => null;
-var TimelineView = _ref36 => {
+var TimelineView = _ref37 => {
   var {
     setView,
     killers = [],
     survivors = [],
     theme = {}
-  } = _ref36;
+  } = _ref37;
   var scrollRef = useRef(null);
   var [expandedRelease, setExpandedRelease] = useState(null);
   var [expandedCharacter, setExpandedCharacter] = useState(null);
@@ -9259,12 +9308,12 @@ var TimelineView = _ref36 => {
         };
     }
   };
-  var CharacterRow = _ref37 => {
+  var CharacterRow = _ref38 => {
     var {
       loreChar,
       type,
       charKey
-    } = _ref37;
+    } = _ref38;
     var isExpanded = expandedCharacter === charKey;
     var fullData = findCharacterData(loreChar, type);
     var imageUrl = fullData === null || fullData === void 0 ? void 0 : fullData.image;
@@ -9628,10 +9677,10 @@ var TimelineView = _ref36 => {
     }
   }, "View All ", selectedCharacter.type === 'Killer' ? 'Killers' : 'Survivors')))));
 };
-var GlossaryView = _ref38 => {
+var GlossaryView = _ref39 => {
   var {
     initialSearch = ''
-  } = _ref38;
+  } = _ref39;
   var scrollRef = useRef(null);
   var [search, setSearch] = useState(initialSearch);
   var allTerms = useMemo(() => {
@@ -9742,7 +9791,7 @@ var GlossaryView = _ref38 => {
     }, letter);
   })));
 };
-var ItemsView = _ref39 => {
+var ItemsView = _ref40 => {
   var {
     onSearchChange,
     items = [],
@@ -9757,7 +9806,7 @@ var ItemsView = _ref39 => {
     favoriteAddons = [],
     onToggleFavoriteItem,
     onToggleFavoriteAddon
-  } = _ref39;
+  } = _ref40;
   var [search, setSearch] = useState(initialSearch);
   var [expandedId, setExpandedId] = useState(null);
   var [mode, setMode] = useState(initialMode);
@@ -10204,7 +10253,7 @@ var ItemsView = _ref39 => {
     }, "No addons found for this killer's power."))));
   }))))));
 };
-var OfferingsView = _ref40 => {
+var OfferingsView = _ref41 => {
   var {
     onSearchChange,
     offerings = [],
@@ -10212,7 +10261,7 @@ var OfferingsView = _ref40 => {
     initialTargetId = '',
     favoriteOfferings = [],
     onToggleFavoriteOffering
-  } = _ref40;
+  } = _ref41;
   var [search, setSearch] = useState(initialSearch);
   var [filterRole, setFilterRole] = useState('All');
   var [filterSecret, setFilterSecret] = useState(false);
@@ -10473,7 +10522,7 @@ var sortCosmeticsByRarity = function sortCosmeticsByRarity() {
     return raritySortRank(left.rarity) - raritySortRank(right.rarity) || compareUiText(left.rarity, right.rarity) || compareUiText(left.name, right.name) || compareUiText(left.baseCharacterName, right.baseCharacterName);
   });
 };
-var CosmeticCard = _ref41 => {
+var CosmeticCard = _ref42 => {
   var {
     entry,
     accentColor = 'var(--accent)',
@@ -10481,7 +10530,7 @@ var CosmeticCard = _ref41 => {
     onOpen,
     assetRevision = 0,
     eagerImage = false
-  } = _ref41;
+  } = _ref42;
   if (!entry) return null;
   var isCharacterSwap = entry.isCharacterSwap === true || String(entry.outfitLinkMode || '').toLowerCase() === 'character_swap';
   var outfitLinkMode = String(entry.outfitLinkMode || (isCharacterSwap ? 'character_swap' : 'unlinked')).toLowerCase();
@@ -10556,11 +10605,11 @@ var useCharacterCosmetics = (characterId, catalogEntries) => {
     source
   };
 };
-var LazyPage = _ref42 => {
+var LazyPage = _ref43 => {
   var {
     title,
     source
-  } = _ref42;
+  } = _ref43;
   return React.createElement("div", {
     className: "flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar"
   }, React.createElement(ViewCrumbs, {
@@ -10576,7 +10625,7 @@ var LazyPage = _ref42 => {
     label: title
   }));
 };
-var CosmeticsView = _ref43 => {
+var CosmeticsView = _ref44 => {
   var {
     cosmeticsCatalog = {
       characterSwaps: [],
@@ -10587,7 +10636,7 @@ var CosmeticsView = _ref43 => {
     fullSetCatalogCount = 0,
     onRefreshFullSetPack = null,
     cosmeticsAssetRevision = 0
-  } = _ref43;
+  } = _ref44;
   var [search, setSearch] = useState('');
   var [roleFilter, setRoleFilter] = useState('Killer');
   var [characterFilter, setCharacterFilter] = useState('__all__');
@@ -10608,8 +10657,8 @@ var CosmeticsView = _ref43 => {
       if (!acc[entry.baseCharacterId]) acc[entry.baseCharacterId] = entry.baseCharacterName;
       return acc;
     }, {});
-    return Object.entries(grouped).map(_ref44 => {
-      var [id, name] = _ref44;
+    return Object.entries(grouped).map(_ref45 => {
+      var [id, name] = _ref45;
       return {
         id,
         name
@@ -10642,8 +10691,8 @@ var CosmeticsView = _ref43 => {
       acc[key].push(entry);
       return acc;
     }, {});
-    return Object.entries(buckets).map(_ref45 => {
-      var [label, entries] = _ref45;
+    return Object.entries(buckets).map(_ref46 => {
+      var [label, entries] = _ref46;
       return {
         label,
         entries: sortCosmeticsByRarity(entries)
@@ -10864,12 +10913,12 @@ var COMMUNITY_LINKS = [{
   url: 'https://dbdguide.com/',
   sourceType: 'guides'
 }];
-var CommunityContentView = _ref46 => {
+var CommunityContentView = _ref47 => {
   var {
     communityContent,
     allPerks = [],
     settings = {}
-  } = _ref46;
+  } = _ref47;
   var [activeTab, setActiveTab] = useState('addons');
   var [addonSearch, setAddonSearch] = useState('');
   var [selectedKillerKey, setSelectedKillerKey] = useState('');
@@ -10969,8 +11018,8 @@ var CommunityContentView = _ref46 => {
       accumulator[categoryLabel].push(entry);
       return accumulator;
     }, {});
-    return Object.entries(grouped).map(_ref47 => {
-      var [categoryLabel, entries] = _ref47;
+    return Object.entries(grouped).map(_ref48 => {
+      var [categoryLabel, entries] = _ref48;
       var ordered = [...entries].sort((a, b) => {
         if (a.dateIso && b.dateIso) return b.dateIso.localeCompare(a.dateIso);
         if (a.dateIso) return -1;
@@ -11534,7 +11583,7 @@ var CommunityContentView = _ref46 => {
     className: "px-3 py-1.5 rounded-xl bg-[var(--panel)] border border-[var(--stroke)] text-[11px] text-zinc-300 hover:text-white transition-colors"
   }, link.label || link.url))))));
 };
-var FavoritesView = _ref48 => {
+var FavoritesView = _ref49 => {
   var {
     settings,
     killers = [],
@@ -11546,7 +11595,7 @@ var FavoritesView = _ref48 => {
     toggleFavorite,
     setView,
     onPerkTap
-  } = _ref48;
+  } = _ref49;
   var [activeTab, setActiveTab] = useState('All');
   var tabs = ['All', 'Killers', 'Survivors', 'Perks', 'Items', 'Addons', 'Offerings'];
   var resolve = (ids, pool) => (ids || []).map(id => pool.find(x => x.id === id)).filter(Boolean);
@@ -11590,13 +11639,13 @@ var FavoritesView = _ref48 => {
         return '#71717a';
     }
   };
-  var FavSection = _ref49 => {
+  var FavSection = _ref50 => {
     var {
       title,
       items: sectionItems,
       columns,
       renderItem
-    } = _ref49;
+    } = _ref50;
     if (sectionItems.length === 0) return null;
     return React.createElement("div", {
       className: "mb-8"
@@ -11627,11 +11676,11 @@ var FavoritesView = _ref48 => {
   }, {
     label: 'Chapter'
   }];
-  var CharRow = _ref50 => {
+  var CharRow = _ref51 => {
     var {
       item,
       category
-    } = _ref50;
+    } = _ref51;
     var rel = releaseByChar.get(item.name);
     return React.createElement("tr", {
       key: item.id,
@@ -11691,10 +11740,10 @@ var FavoritesView = _ref48 => {
   }, {
     label: 'Owner'
   }];
-  var PerkRow = _ref51 => {
+  var PerkRow = _ref52 => {
     var {
       item
-    } = _ref51;
+    } = _ref52;
     return React.createElement("tr", {
       key: item.id,
       onClick: () => onPerkTap && onPerkTap(item),
@@ -11746,12 +11795,12 @@ var FavoritesView = _ref48 => {
     label: 'Rarity'
   }];
   var fmtRaritySm = r => (r || '').replace('veryrare', 'Very Rare').replace('ultrarare', 'Ultra Rare');
-  var SmallRow = _ref52 => {
+  var SmallRow = _ref53 => {
     var {
       item,
       category,
       subtitle
-    } = _ref52;
+    } = _ref53;
     return React.createElement("tr", {
       key: item.id
     }, React.createElement("td", {
@@ -11899,13 +11948,13 @@ var FavoritesView = _ref48 => {
     })
   }))));
 };
-var SettingsToggleRow = _ref53 => {
+var SettingsToggleRow = _ref54 => {
   var {
     checked,
     onChange,
     label,
     description
-  } = _ref53;
+  } = _ref54;
   return React.createElement("button", {
     type: "button",
     role: "switch",
@@ -11935,7 +11984,7 @@ var SettingsToggleRow = _ref53 => {
     className: "mt-1 block text-xs leading-relaxed text-zinc-400"
   }, description)));
 };
-var SettingsView = _ref54 => {
+var SettingsView = _ref55 => {
   var _restorePreview$meta, _restorePreview$meta2, _META$contact, _META$contact2, _META$contact3;
   var {
     settings,
@@ -11945,7 +11994,7 @@ var SettingsView = _ref54 => {
     onDownloadBackup,
     onRestoreBackup,
     isMobile = false
-  } = _ref54;
+  } = _ref55;
   var updateSetting = (field, value) => setSettings(prev => {
     return _objectSpread(_objectSpread({}, prev), {}, {
       [field]: value
@@ -12602,7 +12651,7 @@ var PrestigeCalculatorView = () => {
     className: "text-zinc-500"
   }, "P25/50/75/100"), " Character badge reward tiers"))))))));
 };
-var WikiDialog = _ref55 => {
+var WikiDialog = _ref56 => {
   var {
     title,
     eyebrow,
@@ -12611,7 +12660,7 @@ var WikiDialog = _ref55 => {
     children,
     footer,
     className = ''
-  } = _ref55;
+  } = _ref56;
   var panelRef = useRef(null);
   var closeRef = useRef(onClose);
   closeRef.current = onClose;
@@ -12698,11 +12747,11 @@ var WikiDialog = _ref55 => {
     className: "cx-dialog-footer"
   }, footer))), document.body);
 };
-var GameIconsView = _ref56 => {
+var GameIconsView = _ref57 => {
   var {
     theme,
     initialSearch = ''
-  } = _ref56;
+  } = _ref57;
   var scrollRef = useRef(null);
   var [search, setSearch] = useState(initialSearch);
   var [filter, setFilter] = useState('All');
@@ -12959,12 +13008,12 @@ var GameIconsView = _ref56 => {
     className: "cx-sec"
   }, "In the Trial"), React.createElement("p", null, getQuickTip(flashcardIcon)))));
 };
-var FloatingCompareBadge = _ref57 => {
+var FloatingCompareBadge = _ref58 => {
   var {
     count,
     onClick,
     onClear
-  } = _ref57;
+  } = _ref58;
   if (!count) return null;
   return React.createElement("div", {
     className: "cx-compare-bar",
@@ -12987,13 +13036,13 @@ var FloatingCompareBadge = _ref57 => {
     height: 16
   })));
 };
-var MapLayoutModal = _ref58 => {
+var MapLayoutModal = _ref59 => {
   var {
     map,
     onClose,
     noteValue = '',
     onNoteChange
-  } = _ref58;
+  } = _ref59;
   var [currentIndex, setCurrentIndex] = useState(0);
   var [layoutBroken, setLayoutBroken] = useState(false);
   var [zoom, setZoom] = useState(1);
@@ -13112,14 +13161,14 @@ var MapLayoutModal = _ref58 => {
     className: "cx-reference-caption"
   }, "Saved on this device.")))));
 };
-var PerkCompareModal = _ref59 => {
+var PerkCompareModal = _ref60 => {
   var {
     perks,
     onClose,
     onRemove,
     theme,
     settings = {}
-  } = _ref59;
+  } = _ref60;
   if (!(perks !== null && perks !== void 0 && perks.length)) return null;
   return React.createElement(WikiDialog, {
     title: "Compare perks",
@@ -13165,12 +13214,12 @@ var PerkCompareModal = _ref59 => {
     lineClassName: "leading-relaxed"
   })))));
 };
-var WikiTable = _ref60 => {
+var WikiTable = _ref61 => {
   var {
     caption,
     headers,
     rows
-  } = _ref60;
+  } = _ref61;
   return React.createElement("table", {
     className: "cx-wikitable w-full"
   }, caption ? React.createElement("caption", null, caption) : null, headers && headers.length > 0 ? React.createElement("thead", null, React.createElement("tr", null, headers.map((h, i) => React.createElement("th", {
@@ -13186,7 +13235,7 @@ var WikiTable = _ref60 => {
   }, cell))))));
 };
 var normRealmName = v => (v || '').trim().toLowerCase().replace(/^the\s+/, '');
-var CxSection = _ref61 => {
+var CxSection = _ref62 => {
   var {
     id,
     view,
@@ -13194,7 +13243,7 @@ var CxSection = _ref61 => {
     title,
     children,
     collapsible = true
-  } = _ref61;
+  } = _ref62;
   var narrow = useNarrowTier();
   var storeKey = "cx-sec:".concat(view, ":").concat(id);
   var [open, setOpen] = useState(() => {
@@ -13249,7 +13298,7 @@ var CxSection = _ref61 => {
     "aria-hidden": "true"
   }, open ? '▾' : '▸')), open ? children : null);
 };
-var PerkArticleView = _ref62 => {
+var PerkArticleView = _ref63 => {
   var {
     perk,
     perks = [],
@@ -13259,7 +13308,7 @@ var PerkArticleView = _ref62 => {
     onNoteChange,
     settings = {},
     scrollSection = null
-  } = _ref62;
+  } = _ref63;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var ownerChar = useMemo(() => {
@@ -13449,7 +13498,7 @@ var PerkArticleView = _ref62 => {
     className: "cx-sep"
   }, " \xB7 "), t, " Perks")))));
 };
-var ReleaseArticleView = _ref63 => {
+var ReleaseArticleView = _ref64 => {
   var {
     release,
     releases = [],
@@ -13458,7 +13507,7 @@ var ReleaseArticleView = _ref63 => {
     killers = [],
     survivors = [],
     scrollSection = null
-  } = _ref63;
+  } = _ref64;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var norm = v => (v || '').trim().toLowerCase();
@@ -13709,7 +13758,7 @@ var ReleaseArticleView = _ref63 => {
     className: "cx-sep"
   }, " \xB7 "), "Original releases"))));
 };
-var RealmArticleView = _ref64 => {
+var RealmArticleView = _ref65 => {
   var {
     realm,
     maps = [],
@@ -13720,7 +13769,7 @@ var RealmArticleView = _ref64 => {
     noteValue = '',
     onNoteChange,
     scrollSection = null
-  } = _ref64;
+  } = _ref65;
   var scrollRef = useRef(null);
   var sectionEls = useRef({});
   var norm = v => (v || '').trim().toLowerCase();
@@ -14061,7 +14110,7 @@ var guideSourceLabel = url => {
   if (u.includes('deadbydaylight.com') || u.includes('bhvr')) return 'Behaviour';
   return 'Source';
 };
-var CharacterArticleView = _ref65 => {
+var CharacterArticleView = _ref66 => {
   var {
     character,
     roleCount = 0,
@@ -14075,7 +14124,7 @@ var CharacterArticleView = _ref65 => {
     allAddons = [],
     cosmeticFocusId = null,
     scrollSection = null
-  } = _ref65;
+  } = _ref66;
   if (!character) return null;
   var isKiller = character.type === 'Killer' || character.power;
   var roleNoun = isKiller ? 'Killer' : 'Survivor';
@@ -14840,13 +14889,13 @@ var App = () => {
     if (!(plugin !== null && plugin !== void 0 && plugin.addListener)) return undefined;
     var listenerHandle;
     var setup = function () {
-      var _ref67 = _asyncToGenerator(function* () {
+      var _ref68 = _asyncToGenerator(function* () {
         listenerHandle = yield plugin.addListener('resume', () => {
           refreshCosmeticsFullSetPack();
         });
       });
       return function setup() {
-        return _ref67.apply(this, arguments);
+        return _ref68.apply(this, arguments);
       };
     }();
     setup();
@@ -14920,7 +14969,7 @@ var App = () => {
   useEffect(() => {
     var listenerHandle;
     var setup = function () {
-      var _ref68 = _asyncToGenerator(function* () {
+      var _ref69 = _asyncToGenerator(function* () {
         var _window$Capacitor9;
         if ((_window$Capacitor9 = window.Capacitor) !== null && _window$Capacitor9 !== void 0 && (_window$Capacitor9 = _window$Capacitor9.Plugins) !== null && _window$Capacitor9 !== void 0 && _window$Capacitor9.App) {
           listenerHandle = yield window.Capacitor.Plugins.App.addListener('backButton', () => {
@@ -14929,7 +14978,7 @@ var App = () => {
         }
       });
       return function setup() {
-        return _ref68.apply(this, arguments);
+        return _ref69.apply(this, arguments);
       };
     }();
     setup();

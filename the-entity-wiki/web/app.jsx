@@ -9,6 +9,16 @@
       }
       return words.map(w => w[0]).join('').toUpperCase();
     };
+    // Lowercase, straight quotes and no accents, so typed text meets catalog text.
+    const normalizeSearchText = (text) => String(text || '').toLowerCase()
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
+    const compactSearchText = (text) => text.replace(/[^a-z0-9]+/g, '');
+    // "Hex: No One Escapes Death" -> "noed"
+    const getPerkInitials = (name) => (normalizeSearchText(name)
+      .replace(/^(hex|boon|scourge hook|teamwork|invocation):\s*/, '').replace(/'/g, '').match(/[a-z0-9]+/g) || [])
+      .map(word => word[0]).join('');
+    const perkMatchesNickname = (perk, query) => query.length > 1 && (SEARCH_NICKNAMES[query] === perk.name
+      || [perk.name].concat(perk.aliases || []).some(name => getPerkInitials(name) === query));
     const perkMatchesName = (perk, name) => {
       if (!perk || !name) return false;
       const target = String(name).toLowerCase();
@@ -3123,6 +3133,7 @@
       // Rarity aliases: maps common DBD slang to internal rarity values
     /* Moved to ./games/dbd/config.js (DBD adapter, loaded above). */
       const rarityAliases = Object.assign(Object.create(null), RARITY_ALIASES);
+      const SEARCH_CATEGORY_ORDER = ['Killer', 'Survivor', 'Perk', 'Item', 'Addon', 'Offering', 'Map', 'Build', 'Challenge', 'Glossary', 'GameIcon', 'Chapter'];
       const IRIDESCENT_RARITIES = ['ultrarare', 'visceral'];
 
       // Category trigger words
@@ -3157,7 +3168,8 @@
       // Player slang → canonical description words (keys are stems; see stemWord).
       // Lets sentence queries like "perks that help heal" or "slow down generators" land.
       const MECHANIC_SYNONYMS = Object.assign(Object.create(null), {
-        'gen': ['generator'],
+        'generator': ['generator'],
+        'expos': ['expos'],
         'heal': ['heal', 'recover', 'mend'],
         'mend': ['mend', 'heal'],
         'recover': ['recover', 'heal'],
@@ -3191,7 +3203,7 @@
         'stealth': ['undetectabl', 'sneak'],
         'collaps': ['collaps'],
         'endgam': ['endgam', 'collaps'],
-        'regression': ['regression', 'kick'],
+        'regress': ['regress', 'kick'],
         'repair': ['repair'],
         'runn': ['run'],
         'stunn': ['stun'],
@@ -3209,6 +3221,7 @@
       // Applied to BOTH query tokens and description words, so both sides always agree.
       const stemWord = (w) => {
         if (!w || w.length <= 2) return w;
+        if (SEARCH_WORD_FORMS[w]) return SEARCH_WORD_FORMS[w];
         if (w.endsWith('ies') && w.length > 5) return w.slice(0, -3) + 'y';
         if (w.endsWith('ness') && w.length > 7) return w.slice(0, -4);
         if (w.endsWith('ing') && w.length > 6) {
@@ -3274,12 +3287,12 @@
       const buildKillerLookup = () => {
         const lookup = Object.create(null);
         (data.killers || []).forEach(k => {
-          const name = k.name.toLowerCase();
+          const name = normalizeSearchText(k.name);
           const shortName = name.replace(/^the\s+/, '');
           lookup[name] = k.name;
           lookup[shortName] = k.name;
           if (k.realName) {
-            const realLower = k.realName.toLowerCase();
+            const realLower = normalizeSearchText(k.realName);
             lookup[realLower] = k.name;
             // Also first name only (e.g., "sally" for "Sally Smithson")
             const firstName = realLower.split(' ')[0];
@@ -3293,62 +3306,33 @@
       const buildSurvivorLookup = () => {
         const lookup = Object.create(null);
         (data.survivors || []).forEach(s => {
-          const name = s.name.toLowerCase();
+          const name = normalizeSearchText(s.name);
           lookup[name] = s.name;
           const firstName = name.split(' ')[0];
           if (firstName.length > 2) lookup[firstName] = s.name;
+          const nickname = name.match(/"(.+)"/)?.[1];
+          if (nickname) lookup[nickname] = s.name;
         });
         return lookup;
       };
 
       const killerLookup = useMemo(() => buildKillerLookup(), [data.killers]);
+      // Nicknames count only when typed exactly, so they add no typo matches.
+      const killerNames = useMemo(() => {
+        const lookup = Object.create(null);
+        (data.killers || []).forEach(k => {
+          (WORLDLE_METADATA.aliases?.[k.name] || []).forEach(alias => { lookup[normalizeSearchText(alias)] = k.name; });
+        });
+        Object.entries(SEARCH_NICKNAMES).forEach(([nickname, name]) => {
+          if ((data.killers || []).some(k => k.name === name)) lookup[nickname] = name;
+        });
+        return Object.assign(lookup, killerLookup);
+      }, [data.killers, killerLookup]);
       const survivorLookup = useMemo(() => buildSurvivorLookup(), [data.survivors]);
 
-      // Score a single item against parsed search context
-      const scoreItem = (item, tokens, context) => {
+      // Points for passing the query's rarity, category, item type and role filters
+      const scoreFilters = (item, context) => {
         let score = 0;
-        const { nameLower, descLower, descPositions, nameWords } = item._search;
-
-        // ── Exact full-query substring match in name (classic search behavior) ──
-        const fullQuery = context.fullQuery;
-        if (fullQuery) {
-          if (nameLower === fullQuery) score += 100;
-          else if (nameLower.includes(fullQuery)) score += 50;
-        }
-
-        // ── Per-token name matching (exact + typo-tolerant fuzzy fallback) ──
-        let exactHits = 0;
-        let fuzzyHits = 0;
-        for (const t of tokens) {
-          if (nameLower.includes(t)) { exactHits++; continue; }
-          if (context.fuzzyNameTokens.has(t)) {
-            const max = t.length >= 7 ? 2 : 1;
-            let matches = context.fuzzyNameMatches.get(t);
-            if (!matches) { matches = new Map(); context.fuzzyNameMatches.set(t, matches); }
-            if (nameWords.some(word => {
-              if (t.length <= 5 && word.length < t.length) return false;
-              if (!matches.has(word)) matches.set(word, editDistance(t, word, max) <= max);
-              return matches.get(word);
-            })) fuzzyHits++;
-          }
-        }
-        const nameTokenHits = exactHits + fuzzyHits;
-        if (nameTokenHits > 0) score += exactHits * 8 + fuzzyHits * 5;
-        if (tokens.length > 0 && nameTokenHits === tokens.length) score += 15; // all tokens in name
-
-        // ── Killer name match (naming the exact character is top intent) ──
-        if (context.killerName) {
-          if (item.killerName === context.killerName) score += 20;
-          if (item.owner === context.killerName) score += 20;
-          if ((item.name || '') === context.killerName) score += 50;
-        }
-
-        // ── Survivor name match (naming the exact character is top intent) ──
-        if (context.survivorName) {
-          if (item.owner === context.survivorName) score += 20;
-          if ((item.name || '') === context.survivorName) score += 50;
-        }
-
         // ── Rarity match ──
         if (context.rarity) {
           const itemRarity = (item.rarity || '').toLowerCase();
@@ -3372,6 +3356,65 @@
           const itemRole = (item.role || item.type || '').toLowerCase();
           if (itemRole === context.role) score += 5;
         }
+        return score;
+      };
+
+      // Score a single item against parsed search context
+      const scoreItem = (item, tokens, context) => {
+        let score = 0;
+        const { nameLower, descLower, descPositions, nameWords, nameCompact } = item._search;
+
+        // ── Exact full-query substring match in name (classic search behavior) ──
+        const fullQuery = context.fullQuery;
+        if (fullQuery) {
+          if (nameLower === fullQuery) score += 100;
+          else if (nameLower.includes(fullQuery)) score += 50;
+          else if (nameCompact === context.compactQuery) score += 100;
+        }
+
+        // ── Nicknames: a listed one outranks its glossary entry, plain initials do not ──
+        if (context.nicknameQuery.length > 1) {
+          if (SEARCH_NICKNAMES[context.nicknameQuery] === item.name) score += 140;
+          else if (item._category === 'Perk' && item._search.initials.includes(context.nicknameQuery)) score += 60;
+          else if (tokens.some(token => SEARCH_NICKNAMES[token] === item.name)) score += 40;
+        }
+
+        // ── Per-token name matching (exact + typo-tolerant fuzzy fallback) ──
+        let exactHits = 0;
+        let fuzzyHits = 0;
+        for (const t of tokens) {
+          if (nameLower.includes(t)) { exactHits++; continue; }
+          if (context.fuzzyNameTokens.has(t)) {
+            const max = t.length >= 7 ? 2 : 1;
+            let matches = context.fuzzyNameMatches.get(t);
+            if (!matches) { matches = new Map(); context.fuzzyNameMatches.set(t, matches); }
+            if (nameWords.some(word => {
+              if (t.length <= 5 && word.length < t.length + (t.length === 3 ? 1 : 0)) return false;
+              if (!matches.has(word)) matches.set(word, editDistance(t, word, max) <= max);
+              return matches.get(word);
+            })) fuzzyHits++;
+          }
+        }
+        const nameTokenHits = exactHits + fuzzyHits;
+        if (nameTokenHits > 0) score += exactHits * 8 + fuzzyHits * 5;
+        if (tokens.length > 0 && nameTokenHits === tokens.length) score += 15; // all tokens in name
+
+        // ── Killer name match (naming the exact character is top intent) ──
+        if (context.killerName) {
+          if (item.killerName === context.killerName) score += 20;
+          if (item.owner === context.killerName) score += 20;
+          if (item.baseCharacterName === context.killerName) score += 20;
+          if ((item.name || '') === context.killerName) score += 50;
+        }
+
+        // ── Survivor name match (naming the exact character is top intent) ──
+        if (context.survivorName) {
+          if (item.owner === context.survivorName) score += 20;
+          if (item.baseCharacterName === context.survivorName) score += 20;
+          if ((item.name || '') === context.survivorName) score += 50;
+        }
+
+        score += scoreFilters(item, context);
 
         // ── Alias match (perks, cosmetics): exact alias === full query is strong,
         // a substring mention is weak. Counted once - some entries carry 7+
@@ -3458,7 +3501,7 @@
       // Parse the search query into structured context
       const parseSmartQuery = (rawQuery) => {
         // Strip edge punctuation so "repair?", "(hex)" and '"ruin"' match cleanly
-        const tokens = rawQuery.toLowerCase().split(/\s+/).map(t => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(t => t.length > 0);
+        const tokens = rawQuery.split(/\s+/).map(t => t.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')).filter(t => t.length > 0);
         const meaningfulTokens = tokens.filter(t => !STOP_WORDS.has(t) && t.length > 1);
 
         const context = {
@@ -3484,7 +3527,7 @@
           const next = meaningfulTokens[i + 1];
           if (!next) continue;
           const pair = meaningfulTokens.slice(i + 1, i + 3).join(' ');
-          const raw = rarityAliases[pair] || killerLookup[pair] || survivorLookup[pair] ? pair : next;
+          const raw = rarityAliases[pair] || killerNames[pair] || survivorLookup[pair] ? pair : next;
           raw.split(' ').forEach(part => usedTokens.add(part));
           context.excluded.push({ raw, stem: stemWord(raw), rarity: rarityAliases[raw] || null });
         }
@@ -3496,8 +3539,8 @@
           const twoWord = i + 1 < meaningfulTokens.length ? t + ' ' + meaningfulTokens[i + 1] : null;
 
           // Check two-word combos first
-          if (twoWord && killerLookup[twoWord]) {
-            context.killerName = killerLookup[twoWord];
+          if (twoWord && killerNames[twoWord]) {
+            context.killerName = killerNames[twoWord];
             usedTokens.add(t);
             usedTokens.add(meaningfulTokens[i + 1]);
             continue;
@@ -3544,7 +3587,7 @@
 
           // Killer name (exact, then typo-tolerant fuzzy fallback)
           if (!context.killerName) {
-            const exact = killerLookup[t];
+            const exact = killerNames[t];
             const fuzzy = !exact && !mechanicStems.has(stemWord(t)) && t.length >= 4 ? fuzzyLookup(t, killerLookup) : null;
             if (exact || fuzzy) {
               context.killerName = exact || fuzzy;
@@ -3586,13 +3629,14 @@
       };
 
       const indexSearchItem = item => {
-        const nameLower = (item.name || item.term || '').toLowerCase();
-        const descLower = String(item._category === 'Perk' ? getPerkSearchDescription(item) : (item.description || item.def || item.power || '')).toLowerCase();
+        const nameLower = normalizeSearchText(item.name || item.term);
+        const descLower = normalizeSearchText(item._category === 'Perk' ? getPerkSearchDescription(item) : (item.description || item.def || item.power));
         const descStems = (descLower.match(/[a-z0-9]+/g) || []).map(stemWord);
         const descPositions = new Map();
         descStems.forEach((word, index) => { if (!descPositions.has(word)) descPositions.set(word, index); });
-        const aliases = (item.aliases || []).map(alias => alias.toLowerCase());
-        return { ...item, _search: { nameLower, descLower, descPositions, aliases, aliasText: aliases.join('\0'), nameWords: nameLower.match(/[a-z0-9]+/g) || [nameLower] } };
+        const aliases = (item.aliases || []).map(normalizeSearchText);
+          const initials = item._category === 'Perk' ? [item.name].concat(item.aliases || []).map(getPerkInitials) : [];
+        return { ...item, _search: { nameLower, descLower, descPositions, aliases, aliasText: aliases.join('\0'), initials, nameCompact: compactSearchText(nameLower), nameWords: nameLower.match(/[a-z0-9]+/g) || [nameLower] } };
       };
       const coreSearchIndex = useMemo(() => {
         // ── Build flat list of all searchable items ──
@@ -3670,23 +3714,28 @@
         const categoryByPrefix = { killers: 'Killer', survivors: 'Survivor', perks: 'Perk', builds: 'Build', maps: 'Map', items: 'Item', addons: 'Addon', offerings: 'Offering', glossary: 'Glossary', icons: 'GameIcon', challenges: 'Challenge', chapter: 'Chapter', legendary: 'Cosmetic', cosmetics: 'Cosmetic' };
 
         // ── Smart score every item ──
-        const queryText = (filter ? term : deferredSearchTerm).trim().toLowerCase();
+        const queryText = normalizeSearchText(filter ? term : deferredSearchTerm).trim();
         let { tokens, context } = parseSmartQuery(queryText);
         // Within a scoped content search, killer/survivor describe role.
         if (filter && !['killers', 'survivors'].includes(filter) && ['Killer', 'Survivor'].includes(context.category)) context.category = null;
         // Exact catalog titles can contain command words (Sole Survivor, No Mither).
         // Preserve them before interpreting those words as filters or negation.
-        if (searchIndex.some(item => item._search.nameLower === queryText)
+        const titled = searchIndex.filter(item => item._search.nameLower === queryText);
+        if (titled.length
           && (queryText.includes(' ') || !CATEGORY_TRIGGERS[queryText])) {
           tokens = queryText.split(/\s+/);
-          context = { ...context, category: null, role: null, itemType: null, rarity: null, excluded: [], descTokens: [], synTokens: [] };
+          context = { ...context, category: null, role: null, itemType: null, rarity: null, excluded: [] };
+          // A glossary or status word also describes other entries, so keep searching descriptions for it.
+          if (!titled.every(item => ['Glossary', 'GameIcon'].includes(item._category))) context = { ...context, descTokens: [], synTokens: [] };
         }
         if (!tokens.length && !filter && !context.excluded.length) {
           setResults([]);
           return;
         }
         context.fullQuery = tokens.join(' ');
-        context.fuzzyNameTokens = new Set(tokens.filter(token => token.length >= 4 && !mechanicStems.has(stemWord(token))));
+        context.compactQuery = compactSearchText(context.fullQuery);
+        context.nicknameQuery = tokens.filter(token => !CATEGORY_TRIGGERS[token]).join(' ');
+        context.fuzzyNameTokens = new Set(tokens.filter(token => token.length >= (tokens.length > 1 ? 3 : 4) && !mechanicStems.has(stemWord(token))));
         // Resolve description prefixes once per query, then use constant-time position lookups.
         context.matchingDescStems = new Map(context.descTokens.map(token => [token,
           descriptionVocabulary.filter(word => word === token || (token.length >= 4 && word.startsWith(token)))
@@ -3707,17 +3756,26 @@
             return s > 0 ? { ...item, category: item._category, _score: s } : null;
           })
           .filter(Boolean);
+        // "exhaustion perks" means the perks about exhaustion, not every perk.
+        const hasSubject = context.descTokens.length > 0 || context.killerName || context.survivorName;
+        const onSubject = hasSubject ? scored.filter(item => item._score > scoreFilters(item, context)) : [];
+        const ranked = onSubject.length ? onSubject : scored;
 
-        // Sort by score descending, then alphabetically as tiebreaker
+        // Sort by score, then game content before cosmetics, then alphabetically
         // A bare character name means the entity, even when a cosmetic has that exact name.
         // Explicit cosmetic/category terms disable this priority.
         const characterPriority = item => context.characterIntent && (
           (item._category === 'Killer' && item.name === context.killerName)
           || (item._category === 'Survivor' && item.name === context.survivorName)) ? 1 : 0;
-        scored.sort((a, b) => characterPriority(b) - characterPriority(a) || b._score - a._score || (a.name || '').localeCompare(b.name || ''));
+        ranked.sort((a, b) => characterPriority(b) - characterPriority(a) || b._score - a._score
+          || (SEARCH_CATEGORY_ORDER.indexOf(a._category) + 1 || 99) - (SEARCH_CATEGORY_ORDER.indexOf(b._category) + 1 || 99)
+          || (a.name || '').localeCompare(b.name || ''));
 
-        setResults(scored.slice(0, 50));
-      }, [deferredSearchTerm, searchIndex, descriptionVocabulary, killerLookup, survivorLookup]);
+        // Thousands of cosmetic names must not push game content out of the visible results.
+        const cosmetics = ranked.filter(item => item._category === 'Cosmetic');
+        const extraCosmetics = new Set(cosmetics.slice(20));
+        setResults([...ranked.filter(item => !extraCosmetics.has(item)), ...extraCosmetics].slice(0, 50));
+      }, [deferredSearchTerm, searchIndex, descriptionVocabulary, killerLookup, killerNames, survivorLookup]);
       const visiblePerks = data?.perks || perks || [];
       return (
         <div ref={pullRef} {...pullHandlers} className="relative flex flex-col h-full px-4 sm:px-6 pt-6 sm:pt-8 pb-32 overflow-y-auto custom-scrollbar">
@@ -4285,14 +4343,17 @@
       const fmtDiff = (d) => ({ easy: 'Easy', intermediate: 'Intermediate', hard: 'Hard', veryhard: 'Very hard' }[(d || '').toLowerCase()] || d);
       const filtered = useMemo(() => {
         if (!data) return [];
-        const term = localSearch.toLowerCase();
+        const term = normalizeSearchText(localSearch).trim();
+        const wordForm = SEARCH_WORD_FORMS[term];
         let result = data.filter(item => {
-          const searchableDescription = (isPerkList ? getPerkSearchDescription(item) : (item.description || '')).toLowerCase();
+          const searchableDescription = normalizeSearchText(isPerkList ? getPerkSearchDescription(item) : item.description);
           const searchMatch = !term
-            || item.name.toLowerCase().includes(term)
-            || (item.realName && item.realName.toLowerCase().includes(term))
-            || (item.owner && item.owner.toLowerCase().includes(term))
-            || searchableDescription.includes(term);
+            || normalizeSearchText(item.name).includes(term)
+            || normalizeSearchText(item.realName).includes(term)
+            || normalizeSearchText(item.owner).includes(term)
+            || (isPerkList ? perkMatchesNickname(item, term) : SEARCH_NICKNAMES[term] === item.name)
+            || searchableDescription.includes(term)
+            || Boolean(wordForm && searchableDescription.includes(wordForm));
           let filterMatch;
           const perkName = (item.name || '').toLowerCase();
           const perkDesc = searchableDescription;
@@ -4728,9 +4789,9 @@
     /* Moved to ./games/dbd/config.js (DBD adapter, loaded above). */
       const characters = form.role === 'Killer' ? killers : survivors;
       const perkPool = useMemo(() => {
-        const term = perkSearch.toLowerCase();
+        const term = normalizeSearchText(perkSearch).trim();
         return (perks || [])
-          .filter(p => p.type === form.role && (!term || p.name.toLowerCase().includes(term) || (p.owner || '').toLowerCase().includes(term)))
+          .filter(p => p.type === form.role && (!term || normalizeSearchText(p.name).includes(term) || perkMatchesNickname(p, term) || (p.owner || '').toLowerCase().includes(term)))
           .sort((a, b) =>
             a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }) ||
             (a.owner || '').localeCompare(b.owner || '', undefined, { sensitivity: 'base' })
