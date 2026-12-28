@@ -164,9 +164,9 @@ async def run_navigation(base_url):
           });
         };
         const click = (label) => {
-          const button = [...document.querySelectorAll('button')].find((node) => node.textContent.trim().startsWith(label));
-          if (!button) throw new Error(`missing button: ${label}`);
-          button.click();
+          const link = [...document.querySelectorAll('a[href]')].find((node) => node.textContent.trim().startsWith(label));
+          if (!link) throw new Error(`missing link: ${label}`);
+          link.click();
         };
         await new Promise((resolve) => setTimeout(resolve, 3200));
         await record();

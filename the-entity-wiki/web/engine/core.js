@@ -184,4 +184,23 @@
       }, [route.key]);
       return { route, routeRef, navigate, syncSearch };
     };
+    /* Moves to another page. Provided by the app around everything it renders. */
+    const WikiNavContext = React.createContext(null);
+    /* A link to a wiki page. It carries the page's real address, so search
+       engines can follow it and visitors can open it in a new tab; a plain click
+       changes page without reloading. onClick runs first and can cancel the move
+       with preventDefault. */
+    const RouteLink = ({ to, context, onClick, className = '', children, ...rest }) => {
+      const go = React.useContext(WikiNavContext);
+      const handleClick = (event) => {
+        /* Clickable table rows must not act on the same click. */
+        event.stopPropagation();
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        onClick?.(event);
+        if (event.defaultPrevented || !go) return;
+        event.preventDefault();
+        go(to, context);
+      };
+      return <a {...rest} href={buildRouteUrl(to, context)} className={`cx-route ${className}`} onClick={handleClick}>{children}</a>;
+    };
     const getNoteKey = (type, id) => `${type}:${id}`;

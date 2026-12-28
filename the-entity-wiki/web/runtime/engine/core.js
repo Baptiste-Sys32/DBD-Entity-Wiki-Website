@@ -1,3 +1,7 @@
+var _excluded = ["to", "context", "onClick", "className", "children"];
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
+function _objectWithoutProperties(e, t) { if (null == e) return {}; var o, r, i = _objectWithoutPropertiesLoose(e, t); if (Object.getOwnPropertySymbols) { var s = Object.getOwnPropertySymbols(e); for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]); } return i; }
+function _objectWithoutPropertiesLoose(r, e) { if (null == r) return {}; var t = {}; for (var n in r) if ({}.hasOwnProperty.call(r, n)) { if (e.includes(n)) continue; t[n] = r[n]; } return t; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(e, r, t) { return (r = _toPropertyKey(r)) in e ? Object.defineProperty(e, r, { value: t, enumerable: !0, configurable: !0, writable: !0 }) : e[r] = t, e; }
@@ -243,5 +247,30 @@ var useWikiRouter = _ref3 => {
     navigate,
     syncSearch
   };
+};
+var WikiNavContext = React.createContext(null);
+var RouteLink = _ref4 => {
+  var {
+      to,
+      context,
+      onClick,
+      className = '',
+      children
+    } = _ref4,
+    rest = _objectWithoutProperties(_ref4, _excluded);
+  var go = React.useContext(WikiNavContext);
+  var handleClick = event => {
+    event.stopPropagation();
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    onClick === null || onClick === void 0 || onClick(event);
+    if (event.defaultPrevented || !go) return;
+    event.preventDefault();
+    go(to, context);
+  };
+  return React.createElement("a", _extends({}, rest, {
+    href: buildRouteUrl(to, context),
+    className: "cx-route ".concat(className),
+    onClick: handleClick
+  }), children);
 };
 var getNoteKey = (type, id) => "".concat(type, ":").concat(id);
