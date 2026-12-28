@@ -781,9 +781,11 @@
       table.cx-wikitable th[scope="row"] + td { overflow-wrap: anywhere; }
       table.cx-wikitable td.cx-effect { min-width: 240px; }
     }
-    /* Search box pinned over a scrolling page: opaque, and flush with the top edge even where the page has 24px top padding */
+    /* Search box pinned over a scrolling page: opaque and flush with the top edge. Where the page has 24px top
+       padding, a spacer replaces it, because browsers may not agree on whether top: 0 counts that padding. */
     .cx-search-sticky { top: 0; padding-top: 8px; background: #000000; }
-    .overflow-y-auto.pt-6 > .cx-search-sticky, .overflow-y-auto.p-6 > .cx-search-sticky { top: -24px; }
+    .overflow-y-auto.pt-6:has(> .cx-search-sticky) { padding-top: 0; }
+    .overflow-y-auto.pt-6:has(> .cx-search-sticky)::before { content: ""; height: 24px; flex-shrink: 0; }
     .light-mode .cx-search-sticky { background: var(--site-shell-bg); }
     /* Phase 3 - collapsible article sections (Minerva-style, narrow tier only) */
     .cx-sec--toggle { cursor: pointer; display: flex; align-items: center; gap: 8px; }
