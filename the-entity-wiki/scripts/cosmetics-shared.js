@@ -340,6 +340,7 @@ module.exports = {
   decodeHtml,
   stripHtml,
   stripWikiMarkup,
+  request,
   requestJson,
   fetchWikitext,
   fetchRenderedHtml,
