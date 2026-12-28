@@ -53,14 +53,14 @@
     {
       "source": "games/dbd/config.js",
       "output": "runtime/games/dbd/config.js",
-      "sourceSha256": "abdd6448f32d3543f20dc8c3fc16842acea666aedc98d0311e361678881b28c5",
-      "outputSha256": "d8783f098e33e856ba0186f44114e9f9b46d0d6970e66711010c3cdff8fc46d9"
+      "sourceSha256": "8539860389f854e4ec73338dd63cc4b03b08b5b2856da90c66f74a638c257daf",
+      "outputSha256": "b549f542af4aabaee0d9af996f9aec3530dcd392bd0daa7131dbc2b79db29101"
     },
     {
       "source": "app.jsx",
       "output": "runtime/app.js",
-      "sourceSha256": "0309ee4975e6b465320c8ed98c22e146324fc09d4e3e1d82f34f742d916ca84c",
-      "outputSha256": "439964ceca17ebd967c5964982187756d94ab10a4331ef2e7c76e9cf8dccf0cf"
+      "sourceSha256": "2b648377066954925be18d72a141bdcc4a2f2b8cf5ee04845225a35134c19cf6",
+      "outputSha256": "2c7a5959c3ebe173121711583df5797ba75cee7ef3fc73f4d63d6120d35d2461"
     }
   ]
 }
