@@ -5309,7 +5309,9 @@ var HomeView = _ref25 => {
     if (latestTwo.length === 0) {
       return null;
     }
-    return React.createElement("table", {
+    return React.createElement("div", {
+      className: "cx-tablewrap"
+    }, React.createElement("table", {
       className: "cx-wikitable"
     }, React.createElement("caption", null, "Latest releases from the lore timeline"), React.createElement("thead", null, React.createElement("tr", null, React.createElement("th", null, "Release"), React.createElement("th", null, "Date"), React.createElement("th", null, "Summary"), React.createElement("th", null))), React.createElement("tbody", null, latestTwo.map(rel => React.createElement("tr", {
       key: rel.id || rel.name
@@ -5324,7 +5326,7 @@ var HomeView = _ref25 => {
     }, rel.description)), React.createElement("td", null, React.createElement(RouteLink, {
       to: "timeline",
       className: "inline-block text-center px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white whitespace-nowrap"
-    }, "Open timeline"))))));
+    }, "Open timeline")))))));
   })()), React.createElement("nav", {
     className: "cx-cats",
     "aria-label": "Categories"
@@ -5989,7 +5991,9 @@ var ListView = _ref28 => {
         textAlign: 'center',
         verticalAlign: 'middle'
       }
-    }, item.type), React.createElement("td", null, item.description ? React.createElement(PerkDescriptionBlock, {
+    }, item.type), React.createElement("td", {
+      className: "cx-effect"
+    }, item.description ? React.createElement(PerkDescriptionBlock, {
       perk: item,
       settings: settings,
       accentColor: "var(--link)",
@@ -10028,7 +10032,9 @@ var ItemsView = _ref41 => {
     className: "pb-32 space-y-3 -mx-6 px-6"
   }, mode === 'survivor' && (filteredItems.length === 0 ? React.createElement("div", {
     className: "text-center text-zinc-500 mt-12"
-  }, "No items found.") : React.createElement("table", {
+  }, "No items found.") : React.createElement("div", {
+    className: "cx-tablewrap"
+  }, React.createElement("table", {
     className: "cx-wikitable"
   }, React.createElement("thead", null, React.createElement("tr", null, React.createElement(SortTh, {
     label: "Item",
@@ -10168,7 +10174,7 @@ var ItemsView = _ref41 => {
     }, React.createElement("p", {
       className: "text-zinc-600 text-xs"
     }, "No addons for this item type."))));
-  })))), mode === 'killer' && (filteredKillers.length === 0 ? React.createElement("div", {
+  }))))), mode === 'killer' && (filteredKillers.length === 0 ? React.createElement("div", {
     className: "text-center text-zinc-500 mt-12"
   }, "No killers found.") : React.createElement("table", {
     className: "cx-wikitable"
