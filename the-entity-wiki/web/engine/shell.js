@@ -97,6 +97,7 @@
               {crumb.to ? (
                 <RouteLink
                   to={crumb.to}
+                  context={crumb.context}
                   className="cx-crumbs__link text-zinc-500 hover:text-zinc-200 transition-colors font-medium truncate"
                 >
                   {crumb.label}
