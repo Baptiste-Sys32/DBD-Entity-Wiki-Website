@@ -1736,6 +1736,30 @@ var formatDate = iso => {
   });
 };
 var roleFromString = role => role && role.toLowerCase().includes('kill') ? 'Killer' : 'Survivor';
+var mapCatalog = null;
+var getMapCatalog = () => {
+  if (!mapCatalog) mapCatalog = buildMapCatalog(DATABASE, TIMELINE_DATA.releases);
+  return mapCatalog;
+};
+var getMapArticle = id => getMapCatalog().byId.get(id) || null;
+var ReleaseMapLinks = _ref14 => {
+  var {
+    entry
+  } = _ref14;
+  var found = getMapCatalog().articles.filter(article => mapMatchesReleaseEntry(article.map.name, entry.name));
+  if (found.length === 0) return React.createElement("span", {
+    className: "font-semibold"
+  }, entry.name);
+  return found.map((article, idx) => React.createElement("span", {
+    key: article.id
+  }, idx > 0 && ', ', React.createElement(RouteLink, {
+    className: "cx-alink font-semibold",
+    to: "map",
+    context: {
+      id: article.id
+    }
+  }, found.length === 1 ? entry.name : article.map.name)));
+};
 var MAP_LAYOUTS = {
   "Coal Tower": [{
     path: "map_layouts_hens/coal_tower.webp",
@@ -1987,30 +2011,6 @@ var getMapLayoutsForName = mapName => {
   var withTheMatch = MAP_LAYOUTS[withThe];
   if (Array.isArray(withTheMatch)) return withTheMatch;
   return [];
-};
-var mapCatalog = null;
-var getMapCatalog = () => {
-  if (!mapCatalog) mapCatalog = buildMapCatalog(DATABASE, TIMELINE_DATA.releases);
-  return mapCatalog;
-};
-var getMapArticle = id => getMapCatalog().byId.get(id) || null;
-var ReleaseMapLinks = _ref14 => {
-  var {
-    entry
-  } = _ref14;
-  var found = getMapCatalog().articles.filter(article => mapMatchesReleaseEntry(article.map.name, entry.name));
-  if (found.length === 0) return React.createElement("span", {
-    className: "font-semibold"
-  }, entry.name);
-  return found.map((article, idx) => React.createElement("span", {
-    key: article.id
-  }, idx > 0 && ', ', React.createElement(RouteLink, {
-    className: "cx-alink font-semibold",
-    to: "map",
-    context: {
-      id: article.id
-    }
-  }, found.length === 1 ? entry.name : article.map.name)));
 };
 var GAME_ICONS = [{
   id: "healthy",
@@ -15313,7 +15313,7 @@ var App = () => {
   };
   var getMapNote = id => {
     var _getMapArticle5;
-    return (((_getMapArticle5 = getMapArticle(id)) === null || _getMapArticle5 === void 0 ? void 0 : _getMapArticle5.ids) || [id]).map(mapId => getEntityNote('map', mapId)).find(Boolean) || '';
+    return [...new Set((((_getMapArticle5 = getMapArticle(id)) === null || _getMapArticle5 === void 0 ? void 0 : _getMapArticle5.ids) || [id]).map(mapId => getEntityNote('map', mapId)).filter(Boolean))].join('\n\n');
   };
   var setMapNote = (id, value) => {
     var article = getMapArticle(id);

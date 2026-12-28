@@ -1568,6 +1568,21 @@
     /* Moved to ./engine/articles.js (wiki engine bundle, loaded above). */
     /* Moved to ./engine/articles.js (wiki engine bundle, loaded above). */
     /* Moved to ./games/dbd/config.js (DBD adapter, loaded above). */
+    /* One entry per map page, looked up by any of that map's IDs. */
+    let mapCatalog = null;
+    const getMapCatalog = () => {
+      if (!mapCatalog) mapCatalog = buildMapCatalog(DATABASE, TIMELINE_DATA.releases);
+      return mapCatalog;
+    };
+    const getMapArticle = (id) => getMapCatalog().byId.get(id) || null;
+    /* Chronicle entries can cover several maps, such as Badham Preschool I to V. */
+    const ReleaseMapLinks = ({ entry }) => {
+      const found = getMapCatalog().articles.filter(article => mapMatchesReleaseEntry(article.map.name, entry.name));
+      if (found.length === 0) return <span className="font-semibold">{entry.name}</span>;
+      return found.map((article, idx) => (
+        <span key={article.id}>{idx > 0 && ', '}<RouteLink className="cx-alink font-semibold" to="map" context={{ id: article.id }}>{found.length === 1 ? entry.name : article.map.name}</RouteLink></span>
+      ));
+    };
     const MAP_LAYOUTS = {
       "Coal Tower": [
         { path: "map_layouts_hens/coal_tower.webp", label: "Variation I" },
@@ -1670,21 +1685,6 @@
       if (Array.isArray(withTheMatch)) return withTheMatch;
 
       return [];
-    };
-    /* One entry per map page, looked up by any of that map's IDs. */
-    let mapCatalog = null;
-    const getMapCatalog = () => {
-      if (!mapCatalog) mapCatalog = buildMapCatalog(DATABASE, TIMELINE_DATA.releases);
-      return mapCatalog;
-    };
-    const getMapArticle = (id) => getMapCatalog().byId.get(id) || null;
-    /* Chronicle entries can cover several maps, such as Badham Preschool I to V. */
-    const ReleaseMapLinks = ({ entry }) => {
-      const found = getMapCatalog().articles.filter(article => mapMatchesReleaseEntry(article.map.name, entry.name));
-      if (found.length === 0) return <span className="font-semibold">{entry.name}</span>;
-      return found.map((article, idx) => (
-        <span key={article.id}>{idx > 0 && ', '}<RouteLink className="cx-alink font-semibold" to="map" context={{ id: article.id }}>{found.length === 1 ? entry.name : article.map.name}</RouteLink></span>
-      ));
     };
     const GAME_ICONS = [
       { id: "healthy", name: "Healthy", category: "health", type: "neutral", icon: "./dbd_images/game_icons/healthy.png", description: "The Survivor is at full health and can take two hits before being downed." },
@@ -11334,8 +11334,9 @@
           return next;
         });
       };
-      /* A map page covers every ID its map has, so older notes stay visible. */
-      const getMapNote = (id) => (getMapArticle(id)?.ids || [id]).map(mapId => getEntityNote('map', mapId)).find(Boolean) || '';
+      /* A map page covers every ID its map has. Notes saved under several of
+         them are shown together, then kept under the page's ID once edited. */
+      const getMapNote = (id) => [...new Set((getMapArticle(id)?.ids || [id]).map(mapId => getEntityNote('map', mapId)).filter(Boolean))].join('\n\n');
       const setMapNote = (id, value) => {
         const article = getMapArticle(id);
         (article?.ids || [id]).forEach(mapId => setEntityNote('map', mapId, mapId === (article?.id || id) ? value : ''));
