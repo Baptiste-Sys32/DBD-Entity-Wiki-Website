@@ -1,75 +1,44 @@
-# Cloudflare deploy (custom domain + incremental uploads)
+# Manual deploy and optional Cloudflare setup
 
-This project can be hosted with:
-- **Cloudflare Pages** for the static site (`the-entity-wiki/web`)
-- **Cloudflare R2** for heavy assets (`the-entity-wiki/web/dbd_images`)
+Normal deploys are automatic. See [`CLOUDFLARE_AUTOMATION.md`](../CLOUDFLARE_AUTOMATION.md).
 
-This keeps the website fast and lets you upload large asset sets progressively.
+Cloudflare Pages hosts the whole site, images included. The site does not use Cloudflare R2.
 
-## 1) Create Cloudflare resources
+## Deploy by hand
 
-1. In Cloudflare dashboard, create a **Pages project** (you can deploy manually first).
-2. Create an **R2 bucket** (example: `entity-wiki-assets`).
-3. In R2 bucket settings, make objects public using one of:
-   - an R2 custom domain, or
-   - a public bucket URL.
-
-Save your public base URL, for example:
-
-`https://assets.yourdomain.com`
-
-## 2) Deploy the site to Pages
-
-From `the-entity-wiki`:
+A manual deploy skips the checks that protect the live site, so run them first. From `the-entity-wiki`:
 
 ```bash
-npm install
-npx wrangler pages deploy web --project-name your-pages-project
+npm ci
+npm run check:data
+node --test scripts/maintenance.test.js
+node scripts/build-data.js --check
+node scripts/build-sitemap.js --check
+npm run verify:offline
+npm run test:smoke
+npm run cf:pages -- entity-wiki
 ```
 
-If this is your first use of Wrangler, it will ask for Cloudflare login/authorization.
+Wrangler asks you to sign in to Cloudflare the first time. The smoke test needs Chrome and the Python `websockets` package.
 
-## 3) Upload images incrementally to R2
+## Custom domain
 
-Use the helper script:
+1. In the Pages project, open **Custom domains**.
+2. Add your domain or subdomain. Cloudflare sets up DNS and SSL if the domain is on Cloudflare.
+3. The site address is also written in `SEO_SITE_BASE` (`web/games/dbd/config.js`), `web/index.html`, `web/robots.txt` and `web/sitemap.xml`. Update those too.
 
-```bash
-./scripts/upload-r2-assets.sh \
-  --bucket entity-wiki-assets \
-  --public-base-url https://assets.yourdomain.com \
-  --source web/dbd_images
-```
+## Optional: serve images from R2
 
-You can upload one subfolder at a time:
+This is not in use. The code supports it if you ever want images outside Pages.
 
-```bash
-./scripts/upload-r2-assets.sh --bucket entity-wiki-assets --public-base-url https://assets.yourdomain.com --source web/dbd_images/perks --prefix perks
-./scripts/upload-r2-assets.sh --bucket entity-wiki-assets --public-base-url https://assets.yourdomain.com --source web/dbd_images/killers --prefix killers
-```
+1. Create an R2 bucket and make it public.
+2. Upload the images. This needs `rclone`. Re-running it sends only changed or missing files.
 
-The script uses `rclone sync`, so re-running only transfers changed/missing files.
+   ```bash
+   ./scripts/upload-r2-assets.sh \
+     --bucket <bucket> \
+     --public-base-url https://<your-assets-domain> \
+     --source web/dbd_images
+   ```
 
-## 4) Point site asset URLs to R2
-
-Set this in your website before production:
-
-- `window.DBD_IMAGE_BASE_URL = "https://assets.yourdomain.com"`
-
-Then image URLs should resolve to:
-
-`https://assets.yourdomain.com/<prefix>/<file>`
-
-If your website currently uses relative local paths, keep them for development and switch to this base URL in production.
-
-## 5) Attach custom domain
-
-In Cloudflare Pages project:
-
-1. Open **Custom domains**
-2. Add your domain/subdomain (example: `wiki.yourdomain.com`)
-3. Cloudflare handles DNS + SSL automatically if your domain is on Cloudflare.
-
-## Cost notes
-
-- Cloudflare Pages has a generous free tier for personal projects.
-- R2 has free allowances, then pay-as-you-go for storage/operations/egress beyond limits.
+3. Set `window.DBD_IMAGE_BASE_URL = "https://<your-assets-domain>"` in `web/index.html`, before the runtime scripts. Without it, the site uses its own `dbd_images` folder.

@@ -18,7 +18,7 @@ const lookup = vm.runInNewContext(`${html.slice(start, end)}; ({ layouts: MAP_LA
 const references = new Set(Object.values(lookup.layouts).flat().map(entry => entry.path));
 const database = JSON.parse(fs.readFileSync(path.join(root, 'content', 'database.json'), 'utf8'));
 const hashes = new Map();
-const directories = ['map_layouts', 'map_layouts_hens', 'map_layouts_steam'].map(name => {
+const directories = ['map_layouts', 'map_layouts_hens'].map(name => {
   const files = fs.readdirSync(path.join(web, 'dbd_images', name)).sort().filter(file => fs.statSync(path.join(web, 'dbd_images', name, file)).isFile()).map(file => {
     const relative = `${name}/${file}`;
     const data = fs.readFileSync(path.join(web, 'dbd_images', relative));
@@ -48,8 +48,8 @@ const result = {
   byteIdenticalGroups: [...hashes.values()].filter(paths => paths.length > 1),
   decision: {
     active: 'Hens callouts plus separate legacy Midwich floor plans. All current database maps resolve to existing files.',
-    retained: 'Unreferenced Steam and legacy assets are historical source archives. Retained pending a separate asset cleanup decision; no browser request is made for these by the layout resolver.',
-    deployment: 'The Pages script uploads the entire web directory, so archives increase deployment storage even though they are not requested during browsing.',
+    retained: 'Unused Steam and older drawings were deleted on December 28, 2026. Git history keeps them.',
+    deployment: 'The Pages script uploads the entire web directory, so any unused drawing increases deployment storage.',
     sync: 'sync-map-layouts.js preserves the first existing file unless --upgrade-legacy is explicitly requested. No source refresh or game-data sync was run.'
   }
 };

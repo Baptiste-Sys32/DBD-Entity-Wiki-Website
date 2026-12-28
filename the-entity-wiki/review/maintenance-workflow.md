@@ -34,7 +34,7 @@ Cosmetic counts derive from the resulting catalog. asOf gives deterministic coll
 
 ## Verify and port
 
-Run check:data, test:smoke, verify:offline, build-data --check, maintenance.test.js and targeted browser checks. maintenance-browser.py compares an immutable Git baseline with the current site, records three cold runs per CPU profile and captures affected surfaces. hardening-browser.py covers 24 queries and all 98 character names.
+Run check:data, test:smoke, verify:offline, build-data --check, build-sitemap --check, maintenance.test.js and targeted browser checks. If killers, survivors, perks, realms or releases changed, run build:sitemap first. maintenance-browser.py compares an immutable Git baseline with the current site, records three cold runs per CPU profile and captures affected surfaces. hardening-browser.py covers 24 queries and all 98 character names.
 
 Use the website parity checker with --peer, and again with --local pointing at Android. It compares all shared canonical record fields, each generated payload against its own source, shared game metadata and referenced asset hashes. App/site release metadata and changelog histories intentionally differ. The older Android parity tool remains unchanged.
 
@@ -50,4 +50,4 @@ Map/realm contracts are checked before promotion and by check:data. A map must h
 
 ## CI parity policy
 
-Normal parity-check remains strict for data-port verification. Website CI passes --site-first: valid content differences and different referenced asset sets are reported as pending-port warnings rather than website failures. Each repository still must contain its own referenced images, and generated bundles must match its own JSON. Missing canonical files, malformed JSON, bundle evaluation failures and stale generated payloads stay fatal. Shared asset hash differences are pending-port differences. CI uploads parity diagnostics even on failure and runs maintenance regression tests in addition to the existing data/offline/smoke gates. No continue-on-error or blanket suppression is used.
+Normal parity-check remains strict for data-port verification. Website CI (`.github/workflows/app-parity.yml`, compared with the app's main branch) passes --site-first and does not block the deploy: valid content differences and different referenced asset sets are reported as pending-port warnings rather than website failures. Each repository still must contain its own referenced images, and generated bundles must match its own JSON. Missing canonical files, malformed JSON, bundle evaluation failures and stale generated payloads stay fatal. Shared asset hash differences are pending-port differences. CI uploads parity diagnostics even on failure. The data, offline, sitemap, smoke and maintenance regression gates are in `content-guardrails.yml`, and the deploy waits for them. No continue-on-error or blanket suppression is used.

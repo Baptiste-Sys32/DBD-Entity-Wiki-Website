@@ -1,8 +1,8 @@
-# AGENTS.md - DBD site (projet-perso-dbdsite-deploy)
+# AGENTS.md - DBD site (DBD-Entity-Wiki-Website)
 
-> Applies ONLY when cwd is inside `projet-perso-dbdsite-deploy/`.
+> Applies ONLY when cwd is inside `DBD-Entity-Wiki-Website/`.
 > Global `~/AGENTS.md` still applies. On conflict, global security/safety wins, otherwise this file wins.
-> Sibling repo: `projet-perso-dbdapp/` (app). See its AGENTS.md when porting.
+> Sibling repo: `DBD-Entity-Wiki-Android/` (app). See its AGENTS.md when porting.
 
 ## 0. Scope
 
