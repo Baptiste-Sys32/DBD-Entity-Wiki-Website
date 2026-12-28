@@ -13,7 +13,7 @@ Game specifics live in `games/<game>/`.
 | File | Contents |
 |---|---|
 | `icons.js` | Generic SVG icon set (`Icons.*`). Game logos stay in the adapter. |
-| `core.js` | Haptics gate, launch-context URL parsing, entity note keys. |
+| `core.js` | Haptics gate, address router (`useWikiRouter`: URL, Back/Forward, scroll memory), entity note keys. |
 | `theme.js` | `COLOR_MODES`, generic rarity-glow helper. |
 | `storage.js` | Namespaced `localStorage` helpers, ordered-list utilities. Key *prefixes* (`dbd_*_v1`) are adapter data via `STORAGE_KEYS`. |
 | `device.js` | Device profile, pull-to-refresh, glass button, pull indicator. |
@@ -26,7 +26,7 @@ Game specifics live in `games/<game>/`.
 A game adapter MUST define (DBD values in `games/dbd/config.js`):
 
 - **Brand/SEO**: `SEO_SUFFIX`, `SEO_DEFAULT_TITLE`, `SEO_SITE_BASE`, `SEO_VIEW_LABELS`
-- **Navigation**: `ALL_NAV_OPTIONS` (`[{id,label}]`), `NAV_ICON_MAP`, `WEBSITE_NAV_SECTIONS`, `NAV_EXTRA_LABELS`, `getNavDisplayLabel(id)`, `MAIN_PAGE_TOOLS`, `BROWSE_SHORTLIST`, `ARTICLE_VIEWS`
+- **Navigation**: `ALL_NAV_OPTIONS` (`[{id,label}]`), `NAV_ICON_MAP`, `WEBSITE_NAV_SECTIONS`, `NAV_EXTRA_LABELS`, `getNavDisplayLabel(id)`, `MAIN_PAGE_TOOLS`, `BROWSE_SHORTLIST`, `ARTICLE_VIEWS`, `KNOWN_VIEWS` (any other `?view=` shows the not-found page)
 - **Entities**: `FAVORITE_KEYS`, `resolveCharacterView(entity)`, `Meta` (`META`)
 - **Settings**: `PROGRESSION_TABS`, `DEFAULT_SETTINGS`, `STORAGE_KEYS`
 - **Taxonomy**: `RARITY_ORDER`, `getRarityOrder`, `getRarityColor`, `formatRarity`, `RARITY_ALIASES`
@@ -63,7 +63,7 @@ must stay green. Sitemap: `node scripts/build-sitemap.js [--check]
 ## Verification gates (run after every extraction/seam)
 
 1. `npm run check:data`
-2. `python3 scripts/smoke-test.py` (11 scenarios)
+2. `python3 scripts/smoke-test.py` (13 scenarios)
 3. `node scripts/verify-offline-runtime.js`
 4. 10 headless screenshots (home/killer/perk/realm/timeline × phone/desktop)
    byte-compared against pristine baseline (see `git worktree` baseline flow)

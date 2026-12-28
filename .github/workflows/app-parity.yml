@@ -1,0 +1,49 @@
+name: App Parity
+
+# Compares the site with the app repository. Kept out of the deploy gate so a
+# problem in the app repository cannot block a site deploy.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    name: App port status
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: the-entity-wiki
+    steps:
+      - name: Check out site repository
+        uses: actions/checkout@v4
+
+      # Peer checkout for parity-check. Works with the default token while both
+      # repos are visible to it; if the app repo is private, add a PAT with
+      # repo scope as APP_CHECKOUT_TOKEN and use it here instead.
+      - name: Check out app repository (parity peer)
+        uses: actions/checkout@v4
+        with:
+          repository: Baptiste-Sys32/DBD-Entity-Wiki-Android
+          ref: modernize/vite-cap8
+          path: dbd-app
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: App integrity and pending data-port report
+        run: node scripts/parity-check.js --site-first --peer ../dbd-app/the-entity-wiki --json review/parity-report.json
+
+      - name: Save parity diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parity-report
+          path: the-entity-wiki/review/parity-report.json
+          if-no-files-found: warn

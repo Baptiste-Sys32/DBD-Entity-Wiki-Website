@@ -38,7 +38,8 @@ def load_json(path):
 
 
 def wait_for_debug_port():
-    deadline = time.time() + 15
+    # Slow CI runners have needed more than 15 seconds to start Chrome.
+    deadline = time.time() + 60
     while time.time() < deadline:
         try:
             with urllib.request.urlopen(f"http://127.0.0.1:{DEBUG_PORT}/json/version", timeout=1) as response:
@@ -147,6 +148,64 @@ async def run_scenario(base_url, scenario):
     print(f"smoke-test: passed {scenario['label']}")
 
 
+async def run_navigation(base_url):
+    """Address, Back and Forward must follow the page, including article to article."""
+    script = """
+      (async () => {
+        const pause = () => new Promise((resolve) => setTimeout(resolve, 600));
+        const steps = [];
+        const record = async () => {
+          await pause();
+          const profile = document.querySelector('[data-smoke-profile]');
+          steps.push({
+            address: location.search,
+            view: document.querySelector('[data-smoke-ready]')?.getAttribute('data-smoke-view') || '',
+            profile: profile ? profile.getAttribute('data-smoke-profile') : '',
+          });
+        };
+        const click = (label) => {
+          const button = [...document.querySelectorAll('button')].find((node) => node.textContent.trim().startsWith(label));
+          if (!button) throw new Error(`missing button: ${label}`);
+          button.click();
+        };
+        await new Promise((resolve) => setTimeout(resolve, 3200));
+        await record();
+        click('Killers'); await record();
+        document.querySelector('main table .cx-alink').click(); await record();
+        document.querySelector('main #perks .cx-alink').click(); await record();
+        history.back(); await record();
+        history.back(); await record();
+        history.back(); await record();
+        history.forward(); await record();
+        return steps;
+      })();
+    """
+    async with websockets.connect(get_browser_ws_url(), max_size=None) as browser_ws:
+        created = await cdp_send(browser_ws, "Target.createTarget", {"url": "about:blank"}, message_id=1)
+        target_id = created["result"]["targetId"]
+        async with websockets.connect(wait_for_target_ws_url(target_id), max_size=None) as target_ws:
+            await cdp_send(target_ws, "Page.enable", message_id=2)
+            await cdp_send(target_ws, "Emulation.setDeviceMetricsOverride", {"width": 1300, "height": 850, "deviceScaleFactor": 1, "mobile": False}, message_id=6)
+            await cdp_send(target_ws, "Page.navigate", {"url": f"{base_url}/"}, message_id=3)
+            await cdp_wait_for_method(target_ws, "Page.loadEventFired")
+            response = await cdp_send(target_ws, "Runtime.evaluate", {"expression": script, "awaitPromise": True, "returnByValue": True}, message_id=4)
+        await cdp_send(browser_ws, "Target.closeTarget", {"targetId": target_id}, message_id=5)
+    steps = response["result"]["result"].get("value")
+    if not steps:
+        raise RuntimeError(f"navigation: script failed: {json.dumps(response)}")
+    home, killers, killer, perk = steps[:4]
+    if [step["view"] for step in steps[:4]] != ["home", "killers", "killer", "perk"]:
+        raise RuntimeError(f"navigation: unexpected pages: {json.dumps(steps)}")
+    if home["address"] != "" or killers["address"] != "?view=killers":
+        raise RuntimeError(f"navigation: address did not follow the page: {json.dumps(steps)}")
+    for step in (killer, perk):
+        if step["address"] != f"?view={step['view']}&id={step['profile']}":
+            raise RuntimeError(f"navigation: article address is wrong: {json.dumps(step)}")
+    if steps[4:] != [killer, killers, home, killers]:
+        raise RuntimeError(f"navigation: Back or Forward opened the wrong page: {json.dumps(steps)}")
+    print("smoke-test: passed navigation")
+
+
 def main():
     database = load_json(DATABASE_PATH)
     cosmetics = load_json(COSMETICS_PATH)
@@ -171,6 +230,13 @@ def main():
                 state["smokeReady"] or (_ for _ in ()).throw(RuntimeError("boot: website did not mount")),
                 state["smokeView"] == "home" or (_ for _ in ()).throw(RuntimeError(f"boot: expected home, found {state['smokeView']}")),
                 "Something went wrong" not in state["text"] or (_ for _ in ()).throw(RuntimeError("boot: error boundary rendered")),
+            ),
+        },
+        {
+            "label": "unknown-view",
+            "params": {"view": "no-such-page"},
+            "check": lambda state: (
+                "Page not found" in state["text"] or (_ for _ in ()).throw(RuntimeError("unknown-view: not-found page missing")),
             ),
         },
         {
@@ -280,7 +346,8 @@ def main():
         wait_for_debug_port()
         for scenario in scenarios:
             asyncio.run(run_scenario(base_url, scenario))
-        print(f"smoke-test: passed {len(scenarios)} scenarios")
+        asyncio.run(run_navigation(base_url))
+        print(f"smoke-test: passed {len(scenarios) + 1} scenarios")
     finally:
         server.shutdown()
         server.server_close()

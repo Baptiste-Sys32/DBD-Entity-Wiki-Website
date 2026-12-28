@@ -6,8 +6,21 @@ on:
       - main
   workflow_dispatch:
 
+# One deploy at a time, so an older push can never finish after a newer one.
+concurrency:
+  group: deploy-cloudflare-production
+  cancel-in-progress: false
+
 jobs:
+  checks:
+    # This workflow always publishes to production, so only main may run it.
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+    uses: ./.github/workflows/content-guardrails.yml
+
   deploy:
+    needs: checks
     runs-on: ubuntu-latest
     permissions:
       contents: read
