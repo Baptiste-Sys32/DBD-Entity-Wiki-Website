@@ -1945,7 +1945,7 @@
     /* Moved to ./engine/assets.js (wiki engine bundle, loaded above). */
     /* Moved to ./engine/assets.js (wiki engine bundle, loaded above). */
     /* Moved to ./engine/shell.js (wiki engine bundle, loaded above). */
-    const WikiHeader = ({ currentView, setView }) => {
+    const WikiHeader = ({ currentView }) => {
       useEffect(() => {
         const onKey = (e) => {
           if (e.key !== '/') return;
@@ -1965,13 +1965,13 @@
       const hasSearch = !['home'].includes(currentView);
       return (
         <header className="wiki-header sticky top-0 z-30 flex items-center justify-between gap-4 px-4">
-          <button type="button" onClick={() => setView('home')} className="flex items-center gap-3 shrink-0" aria-label="Main page">
+          <RouteLink to="home" className="flex items-center gap-3 shrink-0" aria-label="Main page">
             <img src="./assets/wiki-logo.png" alt="" width={100} height={42} className="wiki-logo-img" style={{ objectFit: 'contain' }} />
             <span className="flex flex-col leading-none text-left">
               <span className="text-[15px] font-bold text-[var(--text)]" style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}>The Entity's Wiki</span>
               <span className="text-[8.5px] uppercase tracking-[0.18em] mt-1" style={{ color: 'var(--text-faint)' }}>Dead by Daylight</span>
             </span>
-          </button>
+          </RouteLink>
           <div
             id="wiki-header-search-slot"
             className="absolute flex items-center"
@@ -1984,14 +1984,13 @@
               overflow: hasSearch ? 'visible' : 'hidden'
             }}
           />
-          <button
-            type="button"
-            onClick={() => setView('settings')}
+          <RouteLink
+            to="settings"
             className="shrink-0 w-9 h-9 border border-white/10 text-zinc-400 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center"
             aria-label="Settings"
           >
             <Icons.Gear width={16} height={16} />
-          </button>
+          </RouteLink>
         </header>
       );
     };
@@ -2057,7 +2056,7 @@
         </div>
       );
     };
-    const WebsiteHeader = ({ currentView, setView, titleOverride, onOpenDrawer }) => {
+    const WebsiteHeader = ({ currentView, titleOverride, onOpenDrawer }) => {
       const headerTitle = currentView === 'home' ? 'Search' : (titleOverride || getNavDisplayLabel(currentView));
       return (
         <header className="website-topbar shrink-0 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
@@ -2067,7 +2066,7 @@
               <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
             </button>
           )}
-          <button onClick={() => setView('home')} className="group flex items-center gap-3 min-w-0 text-left" aria-label="Open search">
+          <RouteLink to="home" className="group flex items-center gap-3 min-w-0 text-left" aria-label="Open search">
             <div className="website-brand-mark w-9 h-9 shrink-0 flex items-center justify-center border border-white/15">
               <Icons.DbdLogo width={36} height={36} />
             </div>
@@ -2075,20 +2074,20 @@
               <p className="text-[9px] font-bold uppercase tracking-[0.32em] text-zinc-500">The Entity's Wiki</p>
               <h1 className="text-lg text-[var(--text)] truncate" style={{ fontFamily: 'var(--font-display)', fontWeight: 600, letterSpacing: '0.01em' }}>{headerTitle}</h1>
             </div>
-          </button>
+          </RouteLink>
           </div>
           <div className="hidden md:flex items-center gap-5">
             <span style={{ fontFamily: 'var(--mono-fallback, ui-monospace, monospace)', fontSize: '10px', letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--faint, var(--muted))' }}>
               Patch {META.gameVersion} · synced {META.lastSynced}
             </span>
           </div>
-          <button
-            onClick={() => setView('settings')}
+          <RouteLink
+            to="settings"
             className="shrink-0 w-10 h-10 border border-white/10 bg-white/[0.035] text-zinc-400 hover:text-white hover:bg-white/10 transition-colors flex items-center justify-center"
             aria-label="Open settings"
           >
             <Icons.Gear width={18} height={18} />
-          </button>
+          </RouteLink>
         </header>
       );
     };
@@ -2142,7 +2141,7 @@
       </div>
     );
 
-    const Navigation = ({ currentView, setView, theme, isMobile = false, onPerksReset, customNavItems = [], hideAppCta = false, onHideAppCta = null }) => {
+    const Navigation = ({ currentView, theme, isMobile = false, onPerksReset, customNavItems = [], hideAppCta = false, onHideAppCta = null }) => {
       const navItems = useMemo(() => {
         const items = [{ id: 'home', label: 'Search' }];
         customNavItems.forEach(id => {
@@ -2190,12 +2189,12 @@
         return (
           <aside className="website-sidebar cx-side relative z-10 hidden md:flex h-full shrink-0 flex-col">
             <nav className="website-sidebar-scroll flex-1 overflow-y-auto cx-side-nav">
-              <button
-                onClick={() => setView('home')}
+              <RouteLink
+                to="home"
                 className={`cx-side-link ${currentView === 'home' ? 'cx-side-link--active' : ''} cx-side-mainpage`}
               >
                 <span className="truncate">Main page</span>
-              </button>
+              </RouteLink>
               {WEBSITE_NAV_SECTIONS.map((section) => (
                 <div key={section.label}>
                   <h5 className="cx-side-h5">{section.label}</h5>
@@ -2203,15 +2202,15 @@
                     const isActive = currentView === id;
                     const count = navCounts[id];
                     return (
-                      <button
+                      <RouteLink
                         key={id}
-                        onClick={() => setView(id)}
+                        to={id}
                         onDoubleClick={() => id === 'perks' && onPerksReset?.()}
                         className={`cx-side-link ${isActive ? 'cx-side-link--active' : ''}`}
                       >
                         <span className="truncate">{getNavDisplayLabel(id)}</span>
                         {typeof count === 'number' && count > 0 ? <span className="cx-side-count">{count}</span> : null}
-                      </button>
+                      </RouteLink>
                     );
                   })}
                 </div>
@@ -2245,9 +2244,9 @@
                 const labelVisibility = (isMobile || hasMany) ? (isActive ? '' : 'hidden') : '';
                 const IconComponent = Icons[NAV_ICON_MAP[item.id]] || Icons.Zap;
                 return (
-                  <button
+                  <RouteLink
                     key={item.id}
-                    onClick={() => setView(item.id)}
+                    to={item.id}
                     onDoubleClick={() => item.id === 'perks' && onPerksReset?.()}
                     aria-label={item.label}
                     className={`nav-item ${isMobile ? 'shrink-0 flex items-center justify-center gap-2 rounded-xl px-3 py-2' : `flex-1 flex items-center justify-center gap-2 rounded-xl sm:rounded-full py-2.5 ${hasMany ? 'px-3' : ''}`} transition-all duration-200 ${isActive ? 'nav-item--active' : 'hover:text-white'}`}
@@ -2255,7 +2254,7 @@
                   >
                     <IconComponent width={20} height={20} strokeWidth={isActive ? 2.3 : 2} />
                     <span className={`text-[11px] font-semibold ${labelVisibility} ${isActive ? 'text-white' : 'text-zinc-400'}`}>{item.label}</span>
-                  </button>
+                  </RouteLink>
                 );
               })}
             </div>
@@ -2446,7 +2445,7 @@
         </div>
       );
     };
-    const ChaosShuffleView = ({ onBack, perks, killers = [], survivors = [], items = [], addons = [], offerings = [], settings = {}, ownedOnlyGlobal = false }) => {
+    const ChaosShuffleView = ({ perks, killers = [], survivors = [], items = [], addons = [], offerings = [], settings = {}, ownedOnlyGlobal = false }) => {
       const [role, setRole] = useState('Survivor');
       const [isSpinning, setIsSpinning] = useState(false);
       const [randomizeCharacter, setRandomizeCharacter] = useState(true);
@@ -2675,7 +2674,7 @@
       );
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar space-y-4">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Chaos Shuffle" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Chaos Shuffle" />
           <h1 className="cx-title">Chaos Shuffle</h1>
           <p className="cx-hatnote">Randomize perk combos and loadouts.</p>
           <h2 className="cx-sec">Role</h2>
@@ -2906,7 +2905,7 @@
       );
     };
     const isListedItem = (item) => item.bloodweb === true && item.role === 'survivor';
-    const HomeView = ({ setView, initialSearch = '', onSearchChange, data, theme, builds = [], maps = [], challenges = [], setBuildSeed, perks = [], setBuilds, items = [], addons = [], offerings = [], cosmeticsCatalog = { characterSwaps: [], fullSets: [] }, allCharacters = [], onOpenCharacterProfile, onPerkTap, settings = {} }) => {
+    const HomeView = ({ setView, initialSearch = '', onSearchChange, data, theme, builds = [], maps = [], challenges = [], setBuildSeed, perks = [], setBuilds, items = [], addons = [], offerings = [], cosmeticsCatalog = { characterSwaps: [], fullSets: [] }, allCharacters = [], settings = {} }) => {
       const { killers = [], survivors = [] } = data || {};
       const [searchTerm, setSearchTerm] = useState(initialSearch);
       useEffect(() => { onSearchChange?.(searchTerm); }, [searchTerm]);
@@ -3072,15 +3071,6 @@
         const fullSets = Array.isArray(cosmeticsCatalog.fullSets) ? cosmeticsCatalog.fullSets.filter((entry) => entry.status === 'ready') : [];
         return [...characterSwaps, ...fullSets];
       }, [cosmeticsCatalog]);
-      const openCosmeticProfile = (cosmetic) => {
-        if (!cosmetic || !onOpenCharacterProfile) return;
-        const baseCharacter = allCharactersById[cosmetic.baseCharacterId];
-        if (!baseCharacter) return;
-        onOpenCharacterProfile({
-          ...baseCharacter,
-          cosmeticFocusId: cosmetic.id
-        });
-      };
       const handleImportBuild = () => {
         if (!importCode.trim()) {
           setImportError('Please paste shared build text.');
@@ -3900,16 +3890,22 @@
                     if (!byCat[c]) { byCat[c] = []; groups.push(c); }
                     byCat[c].push(item);
                   });
-                  const row = (key, thumb, name, tag, onTap) => (
-                    <button key={key} type="button" className="cx-result-row" onClick={onTap}>
-                      {thumb}
-                      <span style={{ minWidth: 0 }}>
-                        <span className="nm">{name}</span><br />
-                        <span className="tag">{tag}</span>
-                      </span>
-                      <span className="chev">›</span>
-                    </button>
-                  );
+                  /* open is a [view, context] address, or a function for results that need more than an address. */
+                  const row = (key, thumb, name, tag, open) => {
+                    const content = (
+                      <React.Fragment>
+                        {thumb}
+                        <span style={{ minWidth: 0 }}>
+                          <span className="nm">{name}</span><br />
+                          <span className="tag">{tag}</span>
+                        </span>
+                        <span className="chev">›</span>
+                      </React.Fragment>
+                    );
+                    return Array.isArray(open)
+                      ? <RouteLink key={key} className="cx-result-row" to={open[0]} context={open[1]}>{content}</RouteLink>
+                      : <button key={key} type="button" className="cx-result-row" onClick={open}>{content}</button>;
+                  };
                   const img = (type, imageUrl, fallback) => (
                     <span className="thumb"><AssetFrame type={type} size="fill" imageUrl={imageUrl} fallbackIcon={fallback} /></span>
                   );
@@ -3923,17 +3919,18 @@
                       const isK = item.category === 'Killer';
                       return row(key, img(isK ? 'Killer' : 'Survivor', item.image, <Icons.User width={18} height={18} className="text-white/40" />),
                         item.name, `${item.category}${item.realName && item.realName !== item.name ? ` · ${item.realName}` : ''}`,
-                        () => onOpenCharacterProfile && onOpenCharacterProfile(item));
+                        [resolveCharacterView(item), { id: item.id }]);
                     }
                     if (item.category === 'Perk') {
                       return row(key, diamond(item.image), item.name,
                         `${item.type ? `${item.type} perk` : 'Perk'}${item.owner ? ` · ${item.owner}` : ''}`,
-                        () => onPerkTap && onPerkTap(item));
+                        ['perk', { id: item.id }]);
                     }
                     if (item.category === 'Cosmetic') {
+                      const baseCharacter = allCharactersById[item.baseCharacterId];
                       return row(key, img(item.baseCharacterType, item.image, <Icons.User width={18} height={18} className="text-white/40" />),
                         item.name, `${item.isCharacterSwap ? 'Character swap' : `${item.pieceType || 'Cosmetic'} Cosmetic`} • ${item.baseCharacterName || ''}`,
-                        () => openCosmeticProfile(item));
+                        baseCharacter ? [resolveCharacterView(baseCharacter), { id: baseCharacter.id, cosmeticId: item.id }] : undefined);
                     }
                     if (item.category === 'Build') {
                       return row(key, glyph(<Icons.Wrench width={18} height={18} className="text-white/40" />),
@@ -3943,44 +3940,44 @@
                     if (item.category === 'Map') {
                       return row(key, glyph(<Icons.Map width={18} height={18} className="text-white/40" />),
                         item.name, 'Map',
-                        () => setView('realms', { search: item.name }));
+                        ['realms', { search: item.name }]);
                     }
                     if (item.category === 'Challenge') {
                       return row(key, glyph(<Icons.Target width={18} height={18} className="text-white/40" />),
                         item.name, 'Challenge',
-                        () => setView('progression', { tab: 'challenges' }));
+                        ['progression', { tab: 'challenges' }]);
                     }
                     if (item.category === 'Item') {
                       return row(key, img('Item', item.image, <Icons.Package width={16} height={16} className="text-white/40" />),
                         item.name, `Item • ${item.itemType || 'Unknown'}`,
-                        () => setView('items', { search: item.name, mode: 'survivor', targetId: item.id, targetType: 'item' }));
+                        ['items', { search: item.name, mode: 'survivor', targetId: item.id, targetType: 'item' }]);
                     }
                     if (item.category === 'Addon') {
                       const isKillerAddon = item.role === 'killer';
                       const searchQuery = item.name || (isKillerAddon ? (item.killerName || '') : (item.itemType || ''));
                       return row(key, img('Addon', item.image, <Icons.Wrench width={16} height={16} className="text-white/40" />),
                         item.name, `${isKillerAddon ? 'Killer' : 'Survivor'} Addon${item.killerName ? ` • ${item.killerName}` : item.itemType ? ` • ${item.itemType}` : ''}`,
-                        () => setView('items', { search: searchQuery, mode: isKillerAddon ? 'killer' : 'survivor', targetId: item.id, targetType: 'addon' }));
+                        ['items', { search: searchQuery, mode: isKillerAddon ? 'killer' : 'survivor', targetId: item.id, targetType: 'addon' }]);
                     }
                     if (item.category === 'Offering') {
                       return row(key, img('Offering', item.image, <Icons.Flame width={16} height={16} className="text-white/40" />),
                         item.name, `Offering${item.type ? ` • ${item.type}` : ''}`,
-                        () => setView('offerings', { search: item.name, targetId: item.id, targetType: 'offering' }));
+                        ['offerings', { search: item.name, targetId: item.id, targetType: 'offering' }]);
                     }
                     if (item.category === 'GameIcon') {
                       return row(key, img('GameIcon', item.icon, <Icons.AlertCircle width={16} height={16} className="text-white/40" />),
                         item.name, `Game Icon • ${item.iconCategory || ''}`,
-                        () => setView('gameIcons', { search: item.name }));
+                        ['gameIcons', { search: item.name }]);
                     }
                     if (item.category === 'Glossary') {
                       return row(key, glyph(<Icons.BookOpen width={18} height={18} className="text-white/40" />),
                         item.name, `Glossary • ${item.section || ''}`,
-                        () => setView('glossary', { search: item.name }));
+                        ['glossary', { search: item.name }]);
                     }
                     if (item.category === 'Chapter') {
                       return row(key, glyph(<Icons.Clock width={18} height={18} className="text-white/40" />),
                         item.name, `${item.chapterNumber ? `Chapter ${item.chapterNumber}` : item.type === 'base' ? 'Base Game' : 'Release'} • ${item.displayDate || ''}`,
-                        () => setView('release', { id: item.id }));
+                        ['release', { id: item.id }]);
                     }
                     return null;
                   };
@@ -4004,21 +4001,21 @@
                   <h2 className="cx-sec">Browse by category</h2>
                   <div className="cx-linkcols">
                     {[
-                      { label: 'Killers', count: killers.length, open: () => setView('killers') },
-                      { label: 'Survivors', count: survivors.length, open: () => setView('survivors') },
-                      { label: 'Perk Finder', count: visiblePerks.length, open: () => setView('perks') },
-                      { label: 'Items & Addons', count: items.filter(isListedItem).length, open: () => setView('items', { mode: 'survivor' }) },
-                      { label: 'Add-ons', count: addons.length, open: () => setView('items', { mode: 'killer' }) },
-                      { label: 'Offerings', count: offerings.filter((offering) => !offering.retired).length, open: () => setView('offerings') },
-                      { label: 'Cosmetics', count: (cosmeticsCatalog.fullSets || []).length + (cosmeticsCatalog.characterSwaps || []).length, open: () => setView('cosmetics') },
-                      { label: 'Realms', count: new Set(maps.map((m) => m.realm)).size, open: () => setView('realms') },
-                      { label: 'Chronicle', count: (typeof TIMELINE_DATA !== 'undefined' && TIMELINE_DATA.releases) ? TIMELINE_DATA.releases.length : 0, open: () => setView('timeline') },
-                      { label: 'Glossary', count: GLOSSARY.reduce((n, sec) => n + sec.items.length, 0), open: () => setView('glossary') },
-                      { label: 'My Favorites', count: null, open: () => setView('favorites') },
-                      { label: 'Community Content', count: null, open: () => setView('communityContent') },
+                      { label: 'Killers', count: killers.length, to: 'killers' },
+                      { label: 'Survivors', count: survivors.length, to: 'survivors' },
+                      { label: 'Perk Finder', count: visiblePerks.length, to: 'perks' },
+                      { label: 'Items & Addons', count: items.filter(isListedItem).length, to: 'items', context: { mode: 'survivor' } },
+                      { label: 'Add-ons', count: addons.length, to: 'items', context: { mode: 'killer' } },
+                      { label: 'Offerings', count: offerings.filter((offering) => !offering.retired).length, to: 'offerings' },
+                      { label: 'Cosmetics', count: (cosmeticsCatalog.fullSets || []).length + (cosmeticsCatalog.characterSwaps || []).length, to: 'cosmetics' },
+                      { label: 'Realms', count: new Set(maps.map((m) => m.realm)).size, to: 'realms' },
+                      { label: 'Chronicle', count: (typeof TIMELINE_DATA !== 'undefined' && TIMELINE_DATA.releases) ? TIMELINE_DATA.releases.length : 0, to: 'timeline' },
+                      { label: 'Glossary', count: GLOSSARY.reduce((n, sec) => n + sec.items.length, 0), to: 'glossary' },
+                      { label: 'My Favorites', count: null, to: 'favorites' },
+                      { label: 'Community Content', count: null, to: 'communityContent' },
                     ].map((entry) => (
                       <div key={entry.label}>
-                        <button type="button" className="cx-alink" onClick={entry.open}>{entry.label}</button>
+                        <RouteLink className="cx-alink" to={entry.to} context={entry.context}>{entry.label}</RouteLink>
                         {typeof entry.count === 'number' && entry.count > 0 ? <span className="cx-cnt"> {entry.count}</span> : null}
                       </div>
                     ))}
@@ -4040,7 +4037,9 @@
                         };
                         return (
                           <tr key={tile.id} onClick={openTile} style={{ cursor: 'pointer' }}>
-                            <td><button type="button" className="cx-alink" onClick={(e) => { e.stopPropagation(); openTile(); }}>{tile.label}</button></td>
+                            <td>{tile.id === 'import'
+                              ? <button type="button" className="cx-alink" onClick={(e) => { e.stopPropagation(); openTile(); }}>{tile.label}</button>
+                              : <RouteLink className="cx-alink" to={tile.id}>{tile.label}</RouteLink>}</td>
                             <td style={{ color: 'var(--text-soft)' }}>{tile.desc}</td>
                           </tr>
                         );
@@ -4072,7 +4071,7 @@
                               </td>
                               <td className="whitespace-nowrap">{rel.displayDate}</td>
                               <td><span className="block text-xs text-zinc-400 line-clamp-2">{rel.description}</span></td>
-                              <td><button onClick={() => setView('timeline')} className="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white whitespace-nowrap">Open timeline</button></td>
+                              <td><RouteLink to="timeline" className="inline-block text-center px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white whitespace-nowrap">Open timeline</RouteLink></td>
                             </tr>
                           ))}
                         </tbody>
@@ -4083,17 +4082,17 @@
 
                 <nav className="cx-cats" aria-label="Categories">
                   <span>Categories:</span>
-                  <button onClick={() => setView('killers')} style={{ color: 'var(--link)' }}>Killers</button>
+                  <RouteLink to="killers" style={{ color: 'var(--link)' }}>Killers</RouteLink>
                   <span> · </span>
-                  <button onClick={() => setView('survivors')} style={{ color: 'var(--link)' }}>Survivors</button>
+                  <RouteLink to="survivors" style={{ color: 'var(--link)' }}>Survivors</RouteLink>
                   <span> · </span>
-                  <button onClick={() => setView('perks')} style={{ color: 'var(--link)' }}>Perks</button>
+                  <RouteLink to="perks" style={{ color: 'var(--link)' }}>Perks</RouteLink>
                   <span> · </span>
-                  <button onClick={() => setView('realms')} style={{ color: 'var(--link)' }}>Realms</button>
+                  <RouteLink to="realms" style={{ color: 'var(--link)' }}>Realms</RouteLink>
                   <span> · </span>
-                  <button onClick={() => setView('timeline')} style={{ color: 'var(--link)' }}>Timeline</button>
+                  <RouteLink to="timeline" style={{ color: 'var(--link)' }}>Timeline</RouteLink>
                   <span> · </span>
-                  <button onClick={() => setView('glossary')} style={{ color: 'var(--link)' }}>Glossary</button>
+                  <RouteLink to="glossary" style={{ color: 'var(--link)' }}>Glossary</RouteLink>
                 </nav>
                 <SiteFooterContent />
               </div>
@@ -4226,7 +4225,7 @@
         </th>
       );
     };
-    const ListView = ({ data, type, filterOptions, activeFilter, setActiveFilter, allPerks = [], setView, onPerkSelect, initialSearch = '', onSearchChange, buildsByOwner = {}, onCreateBuildSeed, onBack, comparePerks = [], onPerkLongPress, favoritePerks = [], onToggleFavorite, onPerkTap, onPerkPreview, onShowLore, onShowPower, onViewProfile, allCharacters = [], settings = {} }) => {
+    const ListView = ({ data, type, filterOptions, activeFilter, setActiveFilter, allPerks = [], onPerkSelect, initialSearch = '', onSearchChange, buildsByOwner = {}, onCreateBuildSeed, comparePerks = [], onPerkLongPress, favoritePerks = [], onToggleFavorite, onPerkTap, onPerkPreview, onShowLore, onShowPower, onViewProfile, allCharacters = [], settings = {} }) => {
       const comparePress = useRef({ timer: null, firedId: null });
       useEffect(() => () => clearTimeout(comparePress.current.timer), []);
       const scrollRef = useRef(null);
@@ -4372,7 +4371,7 @@
       return (
         <div ref={scrollRef} className="flex flex-col h-full pt-6 pb-32 overflow-y-auto custom-scrollbar">
           <div className="cx-listhead">
-            <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current={type} />
+            <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current={type} />
             <h1 className="cx-title">{type}</h1>
             <p className="cx-hatnote">{listHatnote}</p>
           </div>
@@ -4447,6 +4446,7 @@
               };
               const handleTouchStart = (e) => {
                 if (!isPerk || !onPerkLongPress) return;
+                if (e.type === 'mousedown' && e.button !== 0) return;
                 const point = e.touches?.[0] || e;
                 comparePress.current.x = point.clientX;
                 comparePress.current.y = point.clientY;
@@ -4486,13 +4486,13 @@
                           <AssetFrame type={category} imageUrl={item.image} fallbackIcon={fallbackIcon} size="fill" />
                         </div>
                         <span>
-                          <button type="button" className="cx-alink" onClick={(e) => { e.stopPropagation(); handleCharacterClick(); }}>{item.name}</button>
+                          <RouteLink className="cx-alink" to={resolveCharacterView(item)} context={{ id: item.id }}>{item.name}</RouteLink>
                           {category === 'Killer' && item.realName && item.realName !== item.name ? <small>{item.realName}</small> : null}
                         </span>
                       </div>
                     </td>
                     {category === 'Killer' ? (
-                      <td>{guide && guide.powerName ? <button type="button" className="cx-alink" onClick={(e) => { e.stopPropagation(); handleCharacterClick(); }}>{guide.powerName}</button> : '\u2014'}</td>
+                      <td>{guide && guide.powerName ? <RouteLink className="cx-alink" to={resolveCharacterView(item)} context={{ id: item.id }}>{guide.powerName}</RouteLink> : '\u2014'}</td>
                     ) : null}
                     <td>{chapterLabel}</td>
                     <td>
@@ -4502,14 +4502,13 @@
                           ? perksByOwner[item.name].map((perk, perkIdx) => (
                             <span key={perk.id}>
                               {perkIdx > 0 && <span style={{ color: 'var(--text-faint)' }}> · </span>}
-                              <button
-                                type="button"
+                              <RouteLink
                                 className="cx-alink"
-                                onClick={(e) => { e.stopPropagation(); setView && setView('survivor', { id: item.id, scroll: 'perks' }); }}
+                                to="survivor" context={{ id: item.id, scroll: 'perks' }}
                                 title={`Open ${item.name} \u2014 ${perk.name}`}
                               >
                                 {perk.name}
-                              </button>
+                              </RouteLink>
                             </span>
                           ))
                           : '\u2014')}
@@ -4555,7 +4554,14 @@
                         </div>
                       )}
                       {onPerkTapFn ? (
-                        <button type="button" className="cx-alink" onClick={(e) => { e.stopPropagation(); handlePerkClick(); }}>{item.name}</button>
+                        <RouteLink
+                          className="cx-alink cx-presslink"
+                          to="perk"
+                          context={{ id: item.id }}
+                          draggable={false}
+                          onClick={(e) => { if (consumeComparePress()) e.preventDefault(); }}
+                          onContextMenu={(e) => { if (onPerkLongPress && e.nativeEvent.pointerType === 'touch') e.preventDefault(); }}
+                        >{item.name}</RouteLink>
                       ) : <span className="font-semibold text-zinc-100">{item.name}</span>}
                       <small>{typeLabel}</small>
                       {onPerkLongPress && <button type="button" className="cx-compare-pick" aria-label={`${isInCompare ? 'Remove' : 'Add'} ${item.name} ${isInCompare ? 'from' : 'to'} comparison`} aria-pressed={isInCompare} onMouseDown={event => event.stopPropagation()} onTouchStart={event => event.stopPropagation()} onClick={event => { event.stopPropagation(); comparePress.current.firedId = null; onPerkLongPress(item); }}>{isInCompare ? 'Selected' : 'Compare'}</button>}
@@ -4563,7 +4569,7 @@
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>
                     {ownerChar ? (
-                      <button type="button" className="cx-alink" onClick={(e) => { e.stopPropagation(); setView && setView((ownerChar.power || ownerChar.type === 'Killer') ? 'killer' : 'survivor', { id: ownerChar.id }); }}>{item.owner}</button>
+                      <RouteLink className="cx-alink" to={resolveCharacterView(ownerChar)} context={{ id: ownerChar.id }}>{item.owner}</RouteLink>
                     ) : (item.owner || 'Universal')}
                   </td>
                   <td style={{ textAlign: 'center', verticalAlign: 'middle' }}>{item.type}</td>
@@ -4584,7 +4590,7 @@
         </div>
       );
     };
-    const RealmsView = ({ onBack, maps, realms: dbRealms = [], onViewLayout, onOpenRealm, initialSearch = '', onSearchChange }) => {
+    const RealmsView = ({ maps, realms: dbRealms = [], onViewLayout, initialSearch = '', onSearchChange }) => {
       const [mapSearch, setMapSearch] = useState(initialSearch || '');
       useEffect(() => {
         setMapSearch(initialSearch || '');
@@ -4637,7 +4643,7 @@
       }, [maps, dbRealms, mapsById, mapSearch]);
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Realms" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Realms" />
           <h1 className="cx-title">Realms</h1>
           <p className="cx-hatnote">Maps and locations of the trials, grouped by realm.</p>
           <WikiHeaderSearchPortal>
@@ -4661,7 +4667,7 @@
                   {rows.map((row) => (
                     <tr key={row.key}>
                       <td>{row.realm ? (
-                        <><button type="button" className="cx-alink font-semibold" onClick={() => onOpenRealm && onOpenRealm(row.realm)}>{row.name}</button><small style={{ display: 'block', color: 'var(--text-faint)', fontSize: '11px' }}>{row.maps.length} map{row.maps.length === 1 ? '' : 's'}</small></>
+                        <><RouteLink className="cx-alink font-semibold" to="realm" context={{ id: row.realm.id }}>{row.name}</RouteLink><small style={{ display: 'block', color: 'var(--text-faint)', fontSize: '11px' }}>{row.maps.length} map{row.maps.length === 1 ? '' : 's'}</small></>
                       ) : (
                         <><span className="font-semibold text-zinc-100">{row.name}</span><small style={{ display: 'block', color: 'var(--text-faint)', fontSize: '11px' }}>{row.maps.length} map{row.maps.length === 1 ? '' : 's'}</small></>
                       )}</td>
@@ -5053,7 +5059,7 @@
         </div>
       );
     };
-    const BuildPlannerView = ({ builds = [], setBuilds, perks = [], killers = [], survivors = [], items = [], addons = [], offerings = [], templates = [], onBack, seed, clearSeed, setRoleContext }) => {
+    const BuildPlannerView = ({ builds = [], setBuilds, perks = [], killers = [], survivors = [], items = [], addons = [], offerings = [], templates = [], seed, clearSeed, setRoleContext }) => {
       const [filters, setFilters] = useState({ role: 'All', character: 'All', tag: 'All', search: '', include: '', exclude: '' });
       const [editing, setEditing] = useState(null);
       const [showForm, setShowForm] = useState(false);
@@ -5163,7 +5169,7 @@
       };
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Build & Loadout Lab" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Build & Loadout Lab" />
           <h1 className="cx-title">Build &amp; Loadout Lab</h1>
           <p className="cx-hatnote">Craft, save, favorite and clone builds.</p>
           <h2 className="cx-sec">Actions</h2>
@@ -5304,7 +5310,7 @@
     };
 
 
-    const MatchLogView = ({ onBack, matches = [], setMatches, killers = [], survivors = [], perks = [], builds = [], maps = [], prefs, setPrefs, onBuildUsed, onOpenAnalytics }) => {
+    const MatchLogView = ({ matches = [], setMatches, killers = [], survivors = [], perks = [], builds = [], maps = [], prefs, setPrefs, onBuildUsed }) => {
       const lookups = useMemo(() => buildDataLookups({ killers, survivors, perks, builds, maps }), [killers, survivors, perks, builds, maps]);
       // Remembered picks only apply to the role they belong to.
       const blankForm = (role = prefs?.lastRole || 'Survivor', remembered = prefs) => ({
@@ -5448,7 +5454,7 @@
       };
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Match Log" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Match Log" />
           <h1 className="cx-title">Match Log</h1>
           <p className="cx-hatnote">Log games with saved build and map details.</p>
           <h2 className="cx-sec">Log match</h2>
@@ -5579,12 +5585,12 @@
               <p className="text-[9px] text-zinc-600 mt-1">Survivor: Escaped = Win</p>
             </td></tr>
             <tr><th scope="row">Analytics</th><td>
-              <button
-                onClick={onOpenAnalytics}
-                className="w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-200 hover:bg-white/10 transition-colors"
+              <RouteLink
+                to="progression" context={{ tab: 'analytics' }}
+                className="block text-center w-full px-3 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-zinc-200 hover:bg-white/10 transition-colors"
               >
                 Open Progression Analytics
-              </button>
+              </RouteLink>
               <div className="text-xs text-zinc-400 mt-2">Showing {filteredMatches.length} / {matches.length} logged matches.</div>
             </td></tr>
           </tbody></table>
@@ -5690,7 +5696,7 @@
         };
       });
     };
-    const MatchAnalyticsPanel = ({ matches = [], prefs = {}, killers = [], survivors = [], builds = [], maps = [], onOpenMatches }) => {
+    const MatchAnalyticsPanel = ({ matches = [], prefs = {}, killers = [], survivors = [], builds = [], maps = [] }) => {
       const [filters, setFilters] = useState(ANALYTICS_FILTER_DEFAULTS);
       const characterOptions = useMemo(() => {
         const seen = new Set();
@@ -5794,9 +5800,9 @@
           <div className="p-4 rounded-3xl bg-zinc-900/60 border border-white/10">
             <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
               <p className="text-xs text-zinc-400 font-bold uppercase tracking-wider">Analytics Filters</p>
-              <button onClick={onOpenMatches} className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-zinc-200 hover:bg-white/10 transition-colors">
+              <RouteLink to="matches" className="inline-block text-center px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-[11px] text-zinc-200 hover:bg-white/10 transition-colors">
                 Open Match Log
-              </button>
+              </RouteLink>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               <select value={filters.role} onChange={e => setFilters(current => ({ ...current, role: e.target.value }))} className="themed-select w-full text-sm">
@@ -5846,7 +5852,7 @@
         </div>
       );
     };
-    const WorldleView = ({ onBack, killers = [], perks = [], worldleState, setWorldleState, isCompactLayout = false }) => {
+    const WorldleView = ({ killers = [], perks = [], worldleState, setWorldleState, isCompactLayout = false }) => {
       const [mode, setMode] = useState('classic');
       const [queueType, setQueueType] = useState('daily');
       const [guessInput, setGuessInput] = useState('');
@@ -6162,7 +6168,7 @@
       if (!target || activeCatalog.length === 0) {
         return (
           <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-            <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Wordle" />
+            <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Wordle" />
             <h1 className="cx-title">Wordle</h1>
             <p className="cx-hatnote">Test your DBD knowledge - daily and practice modes.</p>
             <table className="cx-wikitable"><tbody>
@@ -6175,7 +6181,7 @@
       }
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Wordle" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Wordle" />
           <h1 className="cx-title">Wordle</h1>
           <p className="cx-hatnote">Test your DBD knowledge - daily and practice modes.</p>
           <h2 className="cx-sec">Game mode</h2>
@@ -6472,7 +6478,7 @@
         </div>
       );
     };
-    const ProgressionView = ({ onBack, onGoTo, killers = [], survivors = [], perks = [], progression, setProgression, builds = [], matches = [], prefs = {}, settings = {}, setSettings, initialTab = 'achievements', maps = [] }) => {
+    const ProgressionView = ({ killers = [], survivors = [], perks = [], progression, setProgression, builds = [], matches = [], prefs = {}, settings = {}, setSettings, initialTab = 'achievements', maps = [] }) => {
       const [tab, setTab] = useState(PROGRESSION_TABS.includes(initialTab) ? initialTab : 'achievements');
       const [roleFilter, setRoleFilter] = useState('All');
       const [showOwnedOnly, setShowOwnedOnly] = useState(false);
@@ -6605,7 +6611,7 @@
       };
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Progression Hub" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Progression Hub" />
           <h1 className="cx-title">Progression Hub</h1>
           <p className="cx-hatnote">Achievements, roster, challenges and analytics.</p>
           <h2 className="cx-sec">Hub tabs</h2>
@@ -6832,7 +6838,6 @@
                     survivors={survivors}
                     builds={builds}
                     maps={maps}
-                    onOpenMatches={() => onGoTo && onGoTo('matches')}
                   />
                 </td></tr>
               </tbody></table>
@@ -6847,7 +6852,7 @@
     // ═══════════════════════════════════════════════════════════════════════════════
     // TIMELINE VIEW - Vertical scrolling lore timeline with proper portrait loading
     // ═══════════════════════════════════════════════════════════════════════════════
-    const TimelineView = ({ onBack, setView, killers = [], survivors = [], theme = {} }) => {
+    const TimelineView = ({ setView, killers = [], survivors = [], theme = {} }) => {
       const scrollRef = useRef(null);
       const [expandedRelease, setExpandedRelease] = useState(null);
       const [expandedCharacter, setExpandedCharacter] = useState(null);
@@ -7014,12 +7019,9 @@
                 <p className="text-sm text-zinc-300 leading-relaxed">{loreChar.fogEntry}</p>
 
                 {fullData && (
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      const full = findCharacterData(loreChar, type);
-                      if (full) setView(type === 'killers' ? 'killer' : 'survivor', { id: full.id });
-                    }}
+                  <RouteLink
+                    to={type === 'killers' ? 'killer' : 'survivor'}
+                    context={{ id: fullData.id }}
                     className="mt-4 w-full py-2.5 rounded-xl text-sm font-semibold transition-colors flex items-center justify-center gap-2 border"
                     style={{
                       backgroundColor: `${accent}20`,
@@ -7029,7 +7031,7 @@
                   >
                     <Icons.ChevronRight width={14} height={14} />
                     View Full Profile
-                  </button>
+                  </RouteLink>
                 )}
               </div>
             )}
@@ -7041,7 +7043,7 @@
         <div className="h-full flex flex-col">
           {/* Header */}
           <div className="flex-shrink-0 px-6 pt-6 pb-4">
-            <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Chronicle" />
+            <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Chronicle" />
             <h1 className="cx-title">Chronicle</h1>
             <p className="cx-hatnote">Releases from June 2016 to the present, most recent first.</p>
 
@@ -7128,7 +7130,7 @@
                             >
                               <td style={{ whiteSpace: 'nowrap', color: 'var(--dim)' }}>{release.displayDate}</td>
                               <td>
-                                <button type="button" className="cx-alink font-semibold" onClick={(e) => { e.stopPropagation(); setView('release', { id: release.id }); }}>{release.name}</button>
+                                <RouteLink className="cx-alink font-semibold" to="release" context={{ id: release.id }}>{release.name}</RouteLink>
                                 {release.chapterNumber ? <small style={{ display: 'block', color: 'var(--text-faint)', fontSize: '11px' }}>Chapter {release.chapterNumber}</small> : null}
                               </td>
                               <td>{badge.label}</td>
@@ -7284,7 +7286,7 @@
     };
 
 
-    const GlossaryView = ({ onBack, initialSearch = '' }) => {
+    const GlossaryView = ({ initialSearch = '' }) => {
       const scrollRef = useRef(null);
       const [search, setSearch] = useState(initialSearch);
 
@@ -7331,7 +7333,7 @@
         <div className="flex h-full pt-6">
           {/* Main content */}
           <div ref={scrollRef} className="flex-1 overflow-y-auto custom-scrollbar px-6 pb-28 md:pb-8">
-            <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Glossary" />
+            <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Glossary" />
             <h1 className="cx-title">Glossary</h1>
             <p className="cx-hatnote">Community terminology and callouts.</p>
 
@@ -7395,7 +7397,7 @@
         </div>
       );
     };
-    const ItemsView = ({ onBack, onSearchChange, items = [], addons = [], killers = [], settings = {}, initialSearch = '', initialMode = 'survivor', initialTargetId = '', initialTargetType = '', favoriteItems = [], favoriteAddons = [], onToggleFavoriteItem, onToggleFavoriteAddon }) => {
+    const ItemsView = ({ onSearchChange, items = [], addons = [], killers = [], settings = {}, initialSearch = '', initialMode = 'survivor', initialTargetId = '', initialTargetType = '', favoriteItems = [], favoriteAddons = [], onToggleFavoriteItem, onToggleFavoriteAddon }) => {
       const [search, setSearch] = useState(initialSearch);
       const [expandedId, setExpandedId] = useState(null);
       const [mode, setMode] = useState(initialMode);
@@ -7519,7 +7521,7 @@
       }, [initialTargetType, targetItem, targetAddon, targetKillerAddonHost, targetSurvivorAddonHostItem, mode, expandedId, filteredItems, filteredKillers]);
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Items & Addons" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Items & Addons" />
           <h1 className="cx-title">Items &amp; Addons</h1>
           <p className="cx-hatnote">Survivor items, Killer powers, and their add-ons.</p>
           <WikiHeaderSearchPortal>
@@ -7725,7 +7727,7 @@
         </div>
       );
     };
-    const OfferingsView = ({ onBack, onSearchChange, offerings = [], initialSearch = '', initialTargetId = '', favoriteOfferings = [], onToggleFavoriteOffering }) => {
+    const OfferingsView = ({ onSearchChange, offerings = [], initialSearch = '', initialTargetId = '', favoriteOfferings = [], onToggleFavoriteOffering }) => {
       const [search, setSearch] = useState(initialSearch);
       const [filterRole, setFilterRole] = useState('All');
       const [filterSecret, setFilterSecret] = useState(false);
@@ -7780,7 +7782,7 @@
       }, [targetOffering, expandedId, filtered]);
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Offerings" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Offerings" />
           <h1 className="cx-title">Offerings</h1>
           <p className="cx-hatnote">Offerings for the Entity, by rarity.</p>
           <WikiHeaderSearchPortal>
@@ -7955,9 +7957,7 @@
         </div>
       );
     };
-    const CosmeticsView = ({
-      onBack,
-      cosmeticsCatalog = { characterSwaps: [], fullSets: [] },
+    const CosmeticsView = ({ cosmeticsCatalog = { characterSwaps: [], fullSets: [] },
       onOpenCosmetic,
       fullSetPackState = defaultCosmeticsFullSetPackState(),
       fullSetCatalogCount = 0,
@@ -8080,7 +8080,7 @@
 
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar" data-smoke-cosmetics="true">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Cosmetics" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Cosmetics" />
           <h1 className="cx-title">Cosmetics</h1>
           <p className="cx-hatnote">Browse all cosmetics by role, character, and rarity.</p>
           {showFullSetPackBanner && (
@@ -8192,7 +8192,7 @@
       { label: 'SpookyLoopz (YouTube)', context: 'High-level killer guides and decision-making demos. Link-out only.', url: 'https://www.youtube.com/@SpookyLoopz', sourceType: 'video' },
       { label: 'DBDGuide', context: 'Codes, perk tier lists and counter guides. Link-out only.', url: 'https://dbdguide.com/', sourceType: 'guides' }
     ];
-    const CommunityContentView = ({ onBack, communityContent }) => {
+    const CommunityContentView = ({ communityContent }) => {
       const [activeTab, setActiveTab] = useState('addons');
       const [addonSearch, setAddonSearch] = useState('');
       const [selectedKillerKey, setSelectedKillerKey] = useState('');
@@ -8469,7 +8469,7 @@
 
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Community Content" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Community Content" />
           <h1 className="cx-title">Community Content</h1>
           <p className="cx-hatnote">Guides, builds, and tierlists from the community.</p>
           <div className="max-w-5xl mx-auto w-full pb-32 space-y-4">
@@ -8825,7 +8825,7 @@
         </div>
       );
     };
-    const FavoritesView = ({ onBack, settings, killers = [], survivors = [], perks = [], items = [], addons = [], offerings = [], toggleFavorite, setView, onPerkTap }) => {
+    const FavoritesView = ({ settings, killers = [], survivors = [], perks = [], items = [], addons = [], offerings = [], toggleFavorite, setView, onPerkTap }) => {
       const [activeTab, setActiveTab] = useState('All');
       const tabs = ['All', 'Killers', 'Survivors', 'Perks', 'Items', 'Addons', 'Offerings'];
       const resolve = (ids, pool) => (ids || []).map(id => pool.find(x => x.id === id)).filter(Boolean);
@@ -8878,7 +8878,7 @@
                   <AssetFrame type={category} size="fill" imageUrl={item.image} fallbackIcon={<Icons.User width={20} height={20} className="text-white/40" />} />
                 </div>
                 <span>
-                  <span className="font-semibold text-zinc-100">{item.name}</span>
+                  <RouteLink className="font-semibold text-zinc-100" to={category === 'Killer' ? 'killer' : 'survivor'} context={{ id: item.id }}>{item.name}</RouteLink>
                   {item.realName && item.realName !== item.name ? <small>{item.realName}</small> : null}
                 </span>
               </div>
@@ -8898,7 +8898,7 @@
               <div className="cx-imgbox">
                 <AssetFrame type="Perk" size="fill" imageUrl={item.image} fallbackIcon={<Icons.BookOpen width={16} height={16} className="text-white/40" />} />
               </div>
-              <span className="font-semibold text-zinc-100">{item.name}</span>
+              <RouteLink className="font-semibold text-zinc-100" to="perk" context={{ id: item.id }}>{item.name}</RouteLink>
               <small>{item.type} Perk{item.name.startsWith('Hex:') ? ' · Hex' : ''}</small>
             </div>
           </td>
@@ -8932,7 +8932,7 @@
       const showSection = (tab) => activeTab === 'All' || activeTab === tab;
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="My Favorites" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="My Favorites" />
           <h1 className="cx-title">My Favorites</h1>
           <p className="cx-hatnote">Your bookmarked killers, survivors, perks, items, add-ons, and offerings.</p>
           <div className="max-w-3xl mx-auto flex flex-wrap justify-center gap-2 mb-6 mt-4">
@@ -8957,7 +8957,7 @@
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2 [font-family:var(--font-display)]">No Favorites Yet</h3>
                 <p className="text-zinc-500 text-sm max-w-xs">Star any killer, survivor, perk, item, addon, or offering to see them here for quick access.</p>
-                <button onClick={() => setView('home')} className="mt-6 px-6 py-3 rounded-xl bg-[var(--panel)] border border-[var(--stroke)] text-zinc-300 text-sm font-semibold transition-colors">Browse Content</button>
+                <RouteLink to="home" className="inline-block text-center mt-6 px-6 py-3 rounded-xl bg-[var(--panel)] border border-[var(--stroke)] text-zinc-300 text-sm font-semibold transition-colors">Browse Content</RouteLink>
               </div>
             ) : (
               <div className="animate-in fade-in slide-in-from-bottom-4 duration-500">
@@ -9000,7 +9000,7 @@
         </span>
       </button>
     );
-    const SettingsView = ({ onBack, settings, setSettings, backupSummary, onCopyBackup, onDownloadBackup, onRestoreBackup, isMobile = false }) => {
+    const SettingsView = ({ settings, setSettings, backupSummary, onCopyBackup, onDownloadBackup, onRestoreBackup, isMobile = false }) => {
       const updateSetting = (field, value) => setSettings((prev) => {
         return { ...prev, [field]: value };
       });
@@ -9055,7 +9055,7 @@
       const restorePreview = backupPreview?.payload || null;
       return (
         <div className="flex flex-col h-full pt-6 pb-32 px-6 overflow-y-auto custom-scrollbar">
-          <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Settings" />
+          <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Settings" />
           <h1 className="cx-title">Settings</h1>
           <p className="cx-hatnote">Website preferences and backups.</p>
           <div className="pb-32 -mx-6 px-6 space-y-4">
@@ -9373,7 +9373,7 @@
         </div>
       );
     };
-    const PrestigeCalculatorView = ({ onBack }) => {
+    const PrestigeCalculatorView = () => {
       const [currentPrestige, setCurrentPrestige] = useState(0);
       const [currentLevel, setCurrentLevel] = useState(1);
       const [targetPrestige, setTargetPrestige] = useState(100);
@@ -9425,7 +9425,7 @@
             <div className="fog-layer fixed inset-0 pointer-events-none z-0" style={{
             }} />
             <div className="relative z-10">
-              <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="The Entity's Offering" />
+              <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="The Entity's Offering" />
               <h1 className="cx-title">The Entity's Offering</h1>
               <p className="cx-hatnote">Bloodpoint calculator for prestige goals.</p>
               <p className="text-zinc-100/80 text-sm italic font-medium tracking-wide text-center mb-4">{getEntityQuote()}</p>
@@ -9590,7 +9590,7 @@
         </div>, document.body
       );
     };
-    const GameIconsView = ({ onBack, theme, initialSearch = '' }) => {
+    const GameIconsView = ({ theme, initialSearch = '' }) => {
       const scrollRef = useRef(null);
       const [search, setSearch] = useState(initialSearch);
       const [filter, setFilter] = useState('All');
@@ -9682,7 +9682,7 @@
       return (
         <div ref={scrollRef} className="h-full overflow-y-auto custom-scrollbar">
           <article className="cx-article cx-icons-page">
-            <ViewCrumbs trail={[{ label: 'Main page', onClick: onBack }]} current="Game icons" />
+            <ViewCrumbs trail={[{ label: 'Main page', to: 'home' }]} current="Game icons" />
             <h1 className="cx-title">Game icons</h1>
             <p className="cx-hatnote">A reference to health states, status effects and the Trial HUD.</p>
             <WikiHeaderSearchPortal><div className="cx-icon-search"><Icons.Search width={16} height={16} /><input aria-label="Search game icons" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search icons and descriptions..." />{search && <button type="button" onClick={() => setSearch('')} aria-label="Clear icon search"><Icons.X width={16} height={16} /></button>}</div></WikiHeaderSearchPortal>
@@ -9855,7 +9855,7 @@
         </section>
       );
     };
-    const PerkArticleView = ({ perk, perks = [], killers = [], survivors = [], onHome, onOpenList, onOpenCharacter, onOpenPerk, noteValue = '', onNoteChange, settings = {}, scrollSection = null }) => {
+    const PerkArticleView = ({ perk, perks = [], killers = [], survivors = [], noteValue = '', onNoteChange, settings = {}, scrollSection = null }) => {
       const scrollRef = useRef(null);
       const sectionEls = useRef({});
       const ownerChar = useMemo(() => {
@@ -9901,16 +9901,16 @@
         <div className="flex flex-col h-full overflow-y-auto custom-scrollbar" ref={scrollRef}>
           <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full" data-smoke-profile={perk.id}>
             <ViewCrumbs
-              trail={[{ label: 'Main page', onClick: onHome }, { label: 'Perks', onClick: onOpenList }]}
+              trail={[{ label: 'Main page', to: 'home' }, { label: 'Perks', to: 'perks' }]}
               current={perk.name}
             />
             <h1 className="cx-title">{perk.name}</h1>
             {ownerChar ? (
-              <p className="cx-hatnote">For the owner of this perk, see <button type="button" className="cx-alink" onClick={() => onOpenCharacter && onOpenCharacter(ownerChar)}>{ownerChar.name}</button>.</p>
+              <p className="cx-hatnote">For the owner of this perk, see <RouteLink className="cx-alink" to={resolveCharacterView(ownerChar)} context={{ id: ownerChar.id }}>{ownerChar.name}</RouteLink>.</p>
             ) : null}
             <div className="cx-leadgrid">
               <div className="cx-leadmain">
-                <p><b>{perk.name}</b> is a {(perk.type || '').toLowerCase()} perk in <i>Dead by Daylight</i>{ownerChar ? <span> belonging to <button type="button" className="cx-alink" onClick={() => onOpenCharacter && onOpenCharacter(ownerChar)}>{perk.owner}</button></span> : <span> available to all {perk.type === 'Killer' ? 'Killers' : 'Survivors'}</span>}.</p>
+                <p><b>{perk.name}</b> is a {(perk.type || '').toLowerCase()} perk in <i>Dead by Daylight</i>{ownerChar ? <span> belonging to <RouteLink className="cx-alink" to={resolveCharacterView(ownerChar)} context={{ id: ownerChar.id }}>{perk.owner}</RouteLink></span> : <span> available to all {perk.type === 'Killer' ? 'Killers' : 'Survivors'}</span>}.</p>
                 <nav className="cx-toc" aria-label="Contents">
                   <p className="cx-toc-title">Contents</p>
                   <ol>
@@ -9931,7 +9931,7 @@
                 <table>
                   <tbody>
                     <tr><th>Owner</th><td>{ownerChar ? (
-                      <button type="button" className="cx-alink" onClick={() => onOpenCharacter && onOpenCharacter(ownerChar)}>{perk.owner}</button>
+                      <RouteLink className="cx-alink" to={resolveCharacterView(ownerChar)} context={{ id: ownerChar.id }}>{perk.owner}</RouteLink>
                     ) : (perk.owner || 'Universal')}</td></tr>
                     <tr><th>Type</th><td>{perk.type}</td></tr>
                   </tbody>
@@ -9945,7 +9945,7 @@
               <CxSection id="synergies" view="perk" setRef={setSectionRef} title="Works Well With">
                 <div className="flex flex-wrap gap-2">
                   {synergies.map((s) => s.full ? (
-                    <button key={s.name} type="button" className="cx-chip text-xs font-semibold" style={{ cursor: 'pointer' }} onClick={() => onOpenPerk && onOpenPerk(s.full)}>{s.name}</button>
+                    <RouteLink key={s.name} className="cx-chip text-xs font-semibold" style={{ cursor: 'pointer' }} to="perk" context={{ id: s.full.id }}>{s.name}</RouteLink>
                   ) : (
                     <span key={s.name} className="cx-chip text-xs font-semibold">{s.name}</span>
                   ))}
@@ -9962,7 +9962,7 @@
             </CxSection>
             <div className="cx-cats">
               <span>Categories:</span>
-              <button type="button" className="cx-alink" onClick={onOpenList}>Perks</button>
+              <RouteLink className="cx-alink" to="perks">Perks</RouteLink>
               <span><span className="cx-sep"> · </span>{perk.type} Perks</span>
               {tags.map((t) => (
                 <span key={t}><span className="cx-sep"> · </span>{t} Perks</span>
@@ -9973,7 +9973,7 @@
       );
     };
 
-    const ReleaseArticleView = ({ release, releases = [], realms = [], maps = [], killers = [], survivors = [], onHome, onOpenList, onOpenCharacter, onOpenRelease, onOpenRealm, scrollSection = null }) => {
+    const ReleaseArticleView = ({ release, releases = [], realms = [], maps = [], killers = [], survivors = [], scrollSection = null }) => {
       const scrollRef = useRef(null);
       const sectionEls = useRef({});
       const norm = (v) => (v || '').trim().toLowerCase();
@@ -10054,7 +10054,7 @@
                     ) : null}
                     <div>
                       {row.full ? (
-                        <button type="button" className="cx-alink font-semibold" onClick={() => onOpenCharacter && onOpenCharacter(row.full)}>{row.entry.name}</button>
+                        <RouteLink className="cx-alink font-semibold" to={resolveCharacterView(row.full)} context={{ id: row.full.id }}>{row.entry.name}</RouteLink>
                       ) : (
                         <span className="font-semibold">{row.entry.name}</span>
                       )}
@@ -10073,11 +10073,11 @@
         <div className="flex flex-col h-full overflow-y-auto custom-scrollbar" ref={scrollRef}>
           <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full" data-smoke-profile={release.id}>
             <ViewCrumbs
-              trail={[{ label: 'Main page', onClick: onHome }, { label: 'Chronicle', onClick: onOpenList }]}
+              trail={[{ label: 'Main page', to: 'home' }, { label: 'Chronicle', to: 'timeline' }]}
               current={release.name}
             />
             <h1 className="cx-title">{release.name}</h1>
-            <p className="cx-hatnote">{typeLabel} released {release.displayDate}. See also the full <button type="button" className="cx-alink" onClick={onOpenList}>Chronicle</button>.</p>
+            <p className="cx-hatnote">{typeLabel} released {release.displayDate}. See also the full <RouteLink className="cx-alink" to="timeline">Chronicle</RouteLink>.</p>
             <div className="cx-leadgrid">
               <div className="cx-leadmain">
                 <p><b>{release.name}</b> is {release.type === 'base' ? 'the' : 'a'} {typeLabel.toLowerCase()} of <i>Dead by Daylight</i> released on <b>{release.displayDate}</b>, adding <b>{charCount} character{charCount === 1 ? '' : 's'}</b>{mapRows.length > 0 ? <span> and <b>{mapRows.length} map{mapRows.length === 1 ? '' : 's'}</b></span> : null}.</p>
@@ -10128,8 +10128,8 @@
                     {mapRows.map((row) => (
                       <tr key={`${row.entry.name}-${row.entry.realm}`}>
                         <td><span className="font-semibold">{row.entry.name}</span></td>
-                        <td>{row.realm && onOpenRealm ? (
-                          <button type="button" className="cx-alink" onClick={() => onOpenRealm(row.realm)}>{row.entry.realm}</button>
+                        <td>{row.realm ? (
+                          <RouteLink className="cx-alink" to="realm" context={{ id: row.realm.id }}>{row.entry.realm}</RouteLink>
                         ) : (
                           <span>{row.entry.realm}</span>
                         )}</td>
@@ -10140,12 +10140,12 @@
               </CxSection>
             )}
             <div className="flex justify-between gap-2 mt-6">
-              {prev ? <button type="button" className="cx-alink" onClick={() => onOpenRelease && onOpenRelease(prev)}>← {prev.name}</button> : <span />}
-              {next ? <button type="button" className="cx-alink" onClick={() => onOpenRelease && onOpenRelease(next)}>{next.name} →</button> : <span />}
+              {prev ? <RouteLink className="cx-alink" to="release" context={{ id: prev.id }}>← {prev.name}</RouteLink> : <span />}
+              {next ? <RouteLink className="cx-alink" to="release" context={{ id: next.id }}>{next.name} →</RouteLink> : <span />}
             </div>
             <div className="cx-cats">
               <span>Categories:</span>
-              <button type="button" className="cx-alink" onClick={onOpenList}>Chronicle</button>
+              <RouteLink className="cx-alink" to="timeline">Chronicle</RouteLink>
               {/^\d{4}$/.test(year) ? <span><span className="cx-sep"> · </span>{year} releases</span> : null}
               <span><span className="cx-sep"> · </span>{release.type === 'base' ? 'Base game' : release.type === 'chapter' ? 'Chapters' : 'Paragraphs'}</span>
               {licensed ? <span><span className="cx-sep"> · </span>Licensed releases</span> : <span><span className="cx-sep"> · </span>Original releases</span>}
@@ -10155,7 +10155,7 @@
       );
     };
 
-    const RealmArticleView = ({ realm, maps = [], killers = [], survivors = [], releases = [], onHome, onOpenList, onOpenTimeline, onOpenRelease, onOpenCharacter, onViewLayout, noteValue = '', onNoteChange, scrollSection = null }) => {
+    const RealmArticleView = ({ realm, maps = [], killers = [], survivors = [], releases = [], onViewLayout, noteValue = '', onNoteChange, scrollSection = null }) => {
       const scrollRef = useRef(null);
       const sectionEls = useRef({});
       const norm = (v) => (v || '').trim().toLowerCase();
@@ -10247,14 +10247,14 @@
         <div className="flex flex-col h-full overflow-y-auto custom-scrollbar" ref={scrollRef}>
           <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full" data-smoke-profile={realm.id}>
             <ViewCrumbs
-              trail={[{ label: 'Main page', onClick: onHome }, { label: 'Realms', onClick: onOpenList }]}
+              trail={[{ label: 'Main page', to: 'home' }, { label: 'Realms', to: 'realms' }]}
               current={realm.name}
             />
             <h1 className="cx-title">{realm.name}</h1>
             {matchedReleases.length > 0 && (
               <p className="cx-hatnote">
                 For the {matchedReleases.length === 1 ? 'release' : 'releases'} featuring this realm, see {matchedReleases.map((rel, idx) => (
-                  <span key={rel.id}>{idx > 0 && ', '}<button type="button" className="cx-alink" onClick={() => onOpenRelease && onOpenRelease(rel)}>{rel.name}</button></span>
+                  <span key={rel.id}>{idx > 0 && ', '}<RouteLink className="cx-alink" to="release" context={{ id: rel.id }}>{rel.name}</RouteLink></span>
                 ))}.
               </p>
             )}
@@ -10283,7 +10283,7 @@
                     <tr><th>Maps</th><td>{mapCount}</td></tr>
                     {matchedReleases.length > 0 && (
                       <tr><th>Releases</th><td>{matchedReleases.map((rel, idx) => (
-                        <span key={rel.id}>{idx > 0 && ', '}<button type="button" className="cx-alink" onClick={() => onOpenRelease && onOpenRelease(rel)}>{rel.name}</button></span>
+                        <span key={rel.id}>{idx > 0 && ', '}<RouteLink className="cx-alink" to="release" context={{ id: rel.id }}>{rel.name}</RouteLink></span>
                       ))}</td></tr>
                     )}
                   </tbody>
@@ -10292,7 +10292,7 @@
             </div>
             <CxSection id="overview" view="realm" setRef={setSectionRef} title="Overview" collapsible={false}>
               <p>{realm.name} is one of the realms of the Entity's world in <i>Dead by Daylight</i>. It contains {mapCount} playable map{mapCount === 1 ? '' : 's'}{matchedReleases.length > 0 ? <span>, first appearing alongside {matchedReleases.map((rel, idx) => (
-                <span key={rel.id}>{idx > 0 && ', '}<button type="button" className="cx-alink" onClick={() => onOpenRelease && onOpenRelease(rel)}>{rel.name}</button></span>
+                <span key={rel.id}>{idx > 0 && ', '}<RouteLink className="cx-alink" to="release" context={{ id: rel.id }}>{rel.name}</RouteLink></span>
               ))}</span> : null}.</p>
             </CxSection>
             {realmMaps.length > 0 && (
@@ -10324,7 +10324,7 @@
                     {alongsideRows.map((row) => (
                       <tr key={`${row.role}-${row.entry.name}`}>
                         <td>{row.full ? (
-                          <button type="button" className="cx-alink font-semibold" onClick={() => onOpenCharacter && onOpenCharacter(row.full)}>{row.entry.name}</button>
+                          <RouteLink className="cx-alink font-semibold" to={resolveCharacterView(row.full)} context={{ id: row.full.id }}>{row.entry.name}</RouteLink>
                         ) : (
                           <span className="font-semibold">{row.entry.name}</span>
                         )}{row.entry.realName ? <small style={{ display: 'block', color: 'var(--text-faint)', fontSize: '11px' }}>{row.entry.realName}</small> : null}</td>
@@ -10342,7 +10342,7 @@
                   <tbody>
                     {matchedReleases.map((rel) => (
                       <tr key={rel.id}>
-                        <td><button type="button" className="cx-alink font-semibold" onClick={() => onOpenRelease && onOpenRelease(rel)}>{rel.name}</button>{rel.chapterNumber ? <small style={{ display: 'block', color: 'var(--text-faint)', fontSize: '11px' }}>Chapter {rel.chapterNumber}</small> : null}</td>
+                        <td><RouteLink className="cx-alink font-semibold" to="release" context={{ id: rel.id }}>{rel.name}</RouteLink>{rel.chapterNumber ? <small style={{ display: 'block', color: 'var(--text-faint)', fontSize: '11px' }}>Chapter {rel.chapterNumber}</small> : null}</td>
                         <td>{rel.displayDate}</td>
                       </tr>
                     ))}
@@ -10360,7 +10360,7 @@
             </CxSection>
             <div className="cx-cats">
               <span>Categories:</span>
-              <button type="button" className="cx-alink" onClick={onOpenList}>Realms</button>
+              <RouteLink className="cx-alink" to="realms">Realms</RouteLink>
               {years.map((y) => (
                 <span key={y}><span className="cx-sep"> · </span>{y} releases</span>
               ))}
@@ -10381,7 +10381,7 @@
       if (u.includes('deadbydaylight.com') || u.includes('bhvr')) return 'Behaviour';
       return 'Source';
     };
-    const CharacterArticleView = ({ character, roleCount = 0, onHome, onOpenList, onOpenTimeline, onOpenCommunity, allPerks = [], onPerkTap, theme, settings = {}, noteValue = '', onNoteChange, cosmeticsByBaseId = {}, allAddons = [], cosmeticFocusId = null, scrollSection = null }) => {
+    const CharacterArticleView = ({ character, roleCount = 0, allPerks = [], onPerkTap, theme, settings = {}, noteValue = '', onNoteChange, cosmeticsByBaseId = {}, allAddons = [], cosmeticFocusId = null, scrollSection = null }) => {
       if (!character) return null;
       const isKiller = character.type === 'Killer' || character.power;
       const roleNoun = isKiller ? 'Killer' : 'Survivor';
@@ -10522,14 +10522,14 @@
         <div className="flex flex-col h-full overflow-y-auto custom-scrollbar" ref={scrollRef}>
           <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full" data-smoke-profile={character.id}>
             <ViewCrumbs
-              trail={[{ label: 'Main page', onClick: onHome }, { label: rolePlural, onClick: onOpenList }]}
+              trail={[{ label: 'Main page', to: 'home' }, { label: rolePlural, to: isKiller ? 'killers' : 'survivors' }]}
               current={character.name}
             />
             <h1 className="cx-title">{character.name}</h1>
             {(releaseChapter || (isKiller && character.power)) && (
               <p className="cx-hatnote">
                 {releaseChapter ? (
-                  <span>For the chapter this {roleNoun} was introduced in, see <button type="button" className="cx-alink" onClick={onOpenTimeline}>{releaseChapter}</button>. </span>
+                  <span>For the chapter this {roleNoun} was introduced in, see <RouteLink className="cx-alink" to="timeline">{releaseChapter}</RouteLink>. </span>
                 ) : null}
                 {isKiller && character.power ? (
                   <span>For {isKiller ? 'its' : 'their'} power, see <button type="button" className="cx-alink" onClick={() => scrollToSection('power')}>{guide?.powerName || 'Power'}</button>.</span>
@@ -10539,7 +10539,7 @@
 
             <div className="cx-leadgrid">
               <div className="cx-leadmain">
-                <p><b>{character.name}</b> is one of <b>{roleCount} {rolePlural}</b> featured in <i>Dead by Daylight</i>. {isKiller ? 'It was' : 'They were'} introduced as the {roleNoun} of {chapterNumber ? <span>CHAPTER {chapterNumber}: </span> : null}<button type="button" className="cx-alink" onClick={onOpenTimeline}>{releaseChapter}</button>{releaseDesc && releaseDesc.includes('community-created') ? ', a community-created Chapter' : ''} released on {releaseDate}.</p>
+                <p><b>{character.name}</b> is one of <b>{roleCount} {rolePlural}</b> featured in <i>Dead by Daylight</i>. {isKiller ? 'It was' : 'They were'} introduced as the {roleNoun} of {chapterNumber ? <span>CHAPTER {chapterNumber}: </span> : null}<RouteLink className="cx-alink" to="timeline">{releaseChapter}</RouteLink>{releaseDesc && releaseDesc.includes('community-created') ? ', a community-created Chapter' : ''} released on {releaseDate}.</p>
                 {leadP2 ? <p>{leadP2}</p> : null}
                 {leadP3 ? (
                   <p>{leadP3.split(new RegExp(`(${teachables.map(t => t.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'g')).map((part, idx) => {
@@ -10579,7 +10579,7 @@
                     {isKiller && character.power && (
                       <tr><th>Power</th><td><button type="button" className="cx-alink" onClick={() => scrollToSection('power')}>{guide?.powerName || 'Power'}</button></td></tr>
                     )}
-                    {releaseChapter && <tr><th>Chapter</th><td><button type="button" className="cx-alink" onClick={onOpenTimeline}>{releaseChapter}</button>{chapterNumber ? ` (${chapterNumber})` : ''}</td></tr>}
+                    {releaseChapter && <tr><th>Chapter</th><td><RouteLink className="cx-alink" to="timeline">{releaseChapter}</RouteLink>{chapterNumber ? ` (${chapterNumber})` : ''}</td></tr>}
                     {releaseDate && <tr><th>Released</th><td>{releaseDate}</td></tr>}
                     {isLicensed && <tr><th>Licensed</th><td>Yes</td></tr>}
                     <tr><th>Teachable perks</th><td>{teachables.length}</td></tr>
@@ -10643,7 +10643,7 @@
                             <div className="cx-imgbox">
                               <AssetFrame type="Perk" size="fill" imageUrl={perk.image} fallbackIcon={<Icons.BookOpen width={24} height={24} className="text-zinc-600" />} />
                             </div>
-                            <button type="button" className="cx-alink" onClick={(e) => { e.stopPropagation(); onPerkTap && onPerkTap(perk); }}>{perk.name}</button>
+                            <RouteLink className="cx-alink" to="perk" context={{ id: perk.id }}>{perk.name}</RouteLink>
                             <small>{perk.type} Perk{perk.name.startsWith('Hex:') ? ' · Hex' : ''}</small>
                           </div>
                         </td>
@@ -10686,7 +10686,7 @@
 
             {releaseDesc && (
               <CxSection id="chronicle" view="character" setRef={setSectionRef} title="Chronicle">
-                <p>{character.name} entered the fog on <b>{releaseDate}</b> with {chapterNumber ? <span>CHAPTER {chapterNumber}: </span> : null}<button type="button" className="cx-alink" onClick={onOpenTimeline}>{releaseChapter}</button>, {releaseDesc.charAt(0).toLowerCase() + releaseDesc.slice(1)}</p>
+                <p>{character.name} entered the fog on <b>{releaseDate}</b> with {chapterNumber ? <span>CHAPTER {chapterNumber}: </span> : null}<RouteLink className="cx-alink" to="timeline">{releaseChapter}</RouteLink>, {releaseDesc.charAt(0).toLowerCase() + releaseDesc.slice(1)}</p>
               </CxSection>
             )}
 
@@ -10726,8 +10726,8 @@
 
             <div className="cx-cats">
               <span>Categories:</span>
-              <button type="button" className="cx-alink" onClick={onOpenList}>{rolePlural}</button>
-              {releaseChapter && <span><span className="cx-sep"> · </span><button type="button" className="cx-alink" onClick={onOpenTimeline}>{chapterNumber ? `Chapter ${chapterNumber} ` : ''}{rolePlural}</button></span>}
+              <RouteLink className="cx-alink" to={isKiller ? 'killers' : 'survivors'}>{rolePlural}</RouteLink>
+              {releaseChapter && <span><span className="cx-sep"> · </span><RouteLink className="cx-alink" to="timeline">{chapterNumber ? `Chapter ${chapterNumber} ` : ''}{rolePlural}</RouteLink></span>}
               {character.difficulty && (character.difficulty || '').toLowerCase() !== 'none' && <span><span className="cx-sep"> · </span>{fmtDiff(character.difficulty)} {rolePlural}</span>}
               {isLicensed
                 ? <span><span className="cx-sep"> · </span>Licensed Characters</span>
@@ -10827,8 +10827,15 @@
             canonical = siteBase + '/?view=' + encodeURIComponent(currentView);
             if (id) canonical += '&id=' + encodeURIComponent(id);
           }
-          const canonicalLink = document.querySelector('link[rel="canonical"]');
-          if (canonicalLink) canonicalLink.setAttribute('href', canonical);
+          /* index.html serves every address, so it must not name a canonical
+             itself: Google advises against changing one from a script. */
+          let canonicalLink = document.querySelector('link[rel="canonical"]');
+          if (!canonicalLink) {
+            canonicalLink = document.createElement('link');
+            canonicalLink.setAttribute('rel', 'canonical');
+            document.head.appendChild(canonicalLink);
+          }
+          canonicalLink.setAttribute('href', canonical);
           const ogUrlTag = document.querySelector('meta[property="og:url"]');
           if (ogUrlTag) ogUrlTag.setAttribute('content', canonical);
           const ogTitleTag = document.querySelector('meta[property="og:title"]');
@@ -10915,14 +10922,6 @@
         if (!character) return;
         const view = resolveCharacterView(character);
         setView(view, { id: character.id, ...(character.cosmeticFocusId ? { cosmeticId: character.cosmeticFocusId } : {}) });
-      }, []);
-      const openRealmArticle = useCallback((realm) => {
-        if (!realm) return;
-        setView('realm', { id: realm.id });
-      }, []);
-      const openReleaseArticle = useCallback((release) => {
-        if (!release) return;
-        setView('release', { id: release.id });
       }, []);
       const openPerkArticle = useCallback((perk) => {
         if (!perk) return;
@@ -11232,12 +11231,10 @@
       };
       const renderContent = () => {
         switch (currentView) {
-          case 'home': return <HomeView setView={setView} initialSearch={viewContext.search || ''} onSearchChange={syncSearch} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} onOpenCharacterProfile={openCharacterArticle} onPerkTap={openPerkArticle} settings={settings} />;
+          case 'home': return <HomeView setView={setView} initialSearch={viewContext.search || ''} onSearchChange={syncSearch} data={{ killers: visibleKillers, survivors: visibleSurvivors, perks: visiblePerks }} theme={theme} builds={builds} maps={maps} challenges={progression?.challenges || []} setBuildSeed={setBuildSeed} perks={visiblePerks} items={items} addons={visibleAddons} offerings={offerings} cosmeticsCatalog={cosmeticsCatalogForDisplay} allCharacters={[...killers, ...survivors]} settings={settings} />;
           case 'progression':
             return (
               <ProgressionView
-                onBack={() => setView('home')}
-                onGoTo={setView}
                 killers={killers}
                 survivors={survivors}
                 perks={perks}
@@ -11253,9 +11250,9 @@
               />
             );
           case 'worldle':
-            return <WorldleView onBack={() => setView('home')} killers={killers} perks={perks} worldleState={worldleState} setWorldleState={setWorldleState} isCompactLayout={device.width <= 640} />;
+            return <WorldleView killers={killers} perks={perks} worldleState={worldleState} setWorldleState={setWorldleState} isCompactLayout={device.width <= 640} />;
           case 'cosmetics':
-            return <CosmeticsView onBack={() => setView('home')} cosmeticsCatalog={cosmeticsCatalogForDisplay} onOpenCosmetic={openCosmeticProfile} fullSetPackState={cosmeticsFullSetPackState} fullSetCatalogCount={fullSetCatalogCount} onRefreshFullSetPack={refreshCosmeticsFullSetPack} cosmeticsAssetRevision={cosmeticsAssetRevision} />;
+            return <CosmeticsView cosmeticsCatalog={cosmeticsCatalogForDisplay} onOpenCosmetic={openCosmeticProfile} fullSetPackState={cosmeticsFullSetPackState} fullSetCatalogCount={fullSetCatalogCount} onRefreshFullSetPack={refreshCosmeticsFullSetPack} cosmeticsAssetRevision={cosmeticsAssetRevision} />;
           case 'buildLab':
           case 'builds':
             return (
@@ -11269,14 +11266,13 @@
                 addons={visibleAddons}
                 offerings={offerings}
                 templates={settings.showTemplates ? PREMADE_BUILDS : []}
-                onBack={() => setView('home')}
                 seed={buildSeed}
                 clearSeed={() => setBuildSeed(null)}
                 setRoleContext={(role) => setMatchPrefs(p => ({ ...p, lastRole: role }))}
               />
             );
           case 'matches':
-            return <MatchLogView onBack={() => setView('home')} matches={matches} setMatches={setMatches} killers={killers} survivors={survivors} perks={perks} builds={builds} maps={maps} prefs={matchPrefs} setPrefs={setMatchPrefs} onBuildUsed={markBuildUsed} onOpenAnalytics={() => setView('progression', { tab: 'analytics' })} />;
+            return <MatchLogView matches={matches} setMatches={setMatches} killers={killers} survivors={survivors} perks={perks} builds={builds} maps={maps} prefs={matchPrefs} setPrefs={setMatchPrefs} onBuildUsed={markBuildUsed} />;
           case 'killer':
           case 'survivor': {
             const isKillerView = currentView === 'killer';
@@ -11287,11 +11283,11 @@
                 <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
                   <h1 className="cx-title">Unknown article</h1>
                   <p className="cx-hatnote">The requested character could not be found.</p>
-                  <p><button type="button" className="cx-alink" onClick={() => setView('home')}>Return to the Main page</button>.</p>
+                  <p><RouteLink className="cx-alink" to="home">Return to the Main page</RouteLink>.</p>
                 </div>
               </div>
             );
-            return <CharacterArticleView character={article} roleCount={articleList.length} cosmeticFocusId={viewContext.cosmeticId || null} scrollSection={scrollSection} onHome={() => setView('home')} onOpenList={() => setView(isKillerView ? 'killers' : 'survivors')} onOpenTimeline={() => setView('timeline')} onOpenCommunity={() => setView('communityContent')} allPerks={perks} onPerkTap={openPerkArticle} theme={theme} settings={settings} noteValue={isKillerView ? getEntityNote('killer', article.id) : ''} onNoteChange={(value) => { if (isKillerView) setEntityNote('killer', article.id, value); }} cosmeticsByBaseId={cosmeticsByBaseId} allAddons={addons} />;
+            return <CharacterArticleView character={article} roleCount={articleList.length} cosmeticFocusId={viewContext.cosmeticId || null} scrollSection={scrollSection} allPerks={perks} onPerkTap={openPerkArticle} theme={theme} settings={settings} noteValue={isKillerView ? getEntityNote('killer', article.id) : ''} onNoteChange={(value) => { if (isKillerView) setEntityNote('killer', article.id, value); }} cosmeticsByBaseId={cosmeticsByBaseId} allAddons={addons} />;
           }
           case 'realm': {
             const realm = (realms || []).find(r => r.id === viewContext.id) || null;
@@ -11300,11 +11296,11 @@
                 <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
                   <h1 className="cx-title">Unknown article</h1>
                   <p className="cx-hatnote">The requested realm could not be found.</p>
-                  <p><button type="button" className="cx-alink" onClick={() => setView('home')}>Return to the Main page</button>.</p>
+                  <p><RouteLink className="cx-alink" to="home">Return to the Main page</RouteLink>.</p>
                 </div>
               </div>
             );
-            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} onHome={() => setView('home')} onOpenList={() => setView('realms')} onOpenTimeline={() => setView('timeline')} onOpenRelease={openReleaseArticle} onOpenCharacter={openCharacterArticle} onViewLayout={setLayoutMap} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={scrollSection} />;
+            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} onViewLayout={setLayoutMap} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={scrollSection} />;
           }
           case 'release': {
             const release = (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) || null;
@@ -11313,11 +11309,11 @@
                 <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
                   <h1 className="cx-title">Unknown article</h1>
                   <p className="cx-hatnote">The requested release could not be found.</p>
-                  <p><button type="button" className="cx-alink" onClick={() => setView('home')}>Return to the Main page</button>.</p>
+                  <p><RouteLink className="cx-alink" to="home">Return to the Main page</RouteLink>.</p>
                 </div>
               </div>
             );
-            return <ReleaseArticleView release={release} releases={TIMELINE_DATA.releases} realms={realms} killers={killers} survivors={survivors} perks={perks} maps={maps} onHome={() => setView('home')} onOpenList={() => setView('timeline')} onOpenCharacter={openCharacterArticle} onOpenRelease={openReleaseArticle} onOpenRealm={openRealmArticle} scrollSection={scrollSection} />;
+            return <ReleaseArticleView release={release} releases={TIMELINE_DATA.releases} realms={realms} killers={killers} survivors={survivors} perks={perks} maps={maps} scrollSection={scrollSection} />;
           }
           case 'perk': {
             const perk = (perks || []).find(x => x.id === viewContext.id) || null;
@@ -11326,40 +11322,41 @@
                 <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
                   <h1 className="cx-title">Unknown article</h1>
                   <p className="cx-hatnote">The requested perk could not be found.</p>
-                  <p><button type="button" className="cx-alink" onClick={() => setView('home')}>Return to the Main page</button>.</p>
+                  <p><RouteLink className="cx-alink" to="home">Return to the Main page</RouteLink>.</p>
                 </div>
               </div>
             );
-            return <PerkArticleView perk={perk} perks={perks} killers={killers} survivors={survivors} onHome={() => setView('home')} onOpenList={() => setView('perks')} onOpenCharacter={openCharacterArticle} onOpenPerk={openPerkArticle} noteValue={getEntityNote('perk', perk.id)} onNoteChange={(value) => setEntityNote('perk', perk.id, value)} settings={settings} scrollSection={scrollSection} />;
+            return <PerkArticleView perk={perk} perks={perks} killers={killers} survivors={survivors} noteValue={getEntityNote('perk', perk.id)} onNoteChange={(value) => setEntityNote('perk', perk.id, value)} settings={settings} scrollSection={scrollSection} />;
           }
-          case 'killers': return <ListView allCharacters={[...killers, ...survivors]} data={visibleKillers} type="Killers" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} onShowPower={openCharacterArticle} favoritePerks={settings.favoriteKillers || []} onToggleFavorite={(id) => toggleFavorite('Killer', id)} onViewProfile={openCharacterArticle} settings={settings} />;
-          case 'survivors': return <ListView allCharacters={[...killers, ...survivors]} data={visibleSurvivors} type="Survivors" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} setView={setView} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onBack={() => setView('home')} onShowLore={openCharacterArticle} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterArticle} settings={settings} />;
-          case 'perks': return <ListView allCharacters={[...killers, ...survivors]} data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={changePerkSearch} onBack={() => setView('home')} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkArticle} onPerkPreview={setPreviewPerk} settings={settings} />;
-          case 'roulette': return <ChaosShuffleView onBack={() => setView('home')} perks={visiblePerks} killers={visibleKillers} survivors={visibleSurvivors} items={items} addons={visibleAddons} offerings={offerings} settings={settings} ownedOnlyGlobal={settings.ownedOnlyGlobal === true} />;
-          case 'realms': return <RealmsView onBack={() => setView('home')} onSearchChange={syncSearch} maps={maps} realms={realms} onViewLayout={setLayoutMap} onOpenRealm={openRealmArticle} initialSearch={viewContext.search || ''} />;
-          case 'glossary': return <GlossaryView onBack={() => setView('home')} initialSearch={viewContext.search || ''} />;
-          case 'prestige': return <PrestigeCalculatorView onBack={() => setView('home')} />;
-          case 'gameIcons': return <GameIconsView onBack={() => setView('home')} theme={theme} initialSearch={viewContext.search || ''} />;
-          case 'items': return <ItemsView onBack={() => setView('home')} onSearchChange={syncSearch} items={items} addons={visibleAddons} killers={visibleKillers} settings={settings} initialSearch={viewContext.search || ''} initialMode={viewContext.mode || 'survivor'} initialTargetId={viewContext.targetId || ''} initialTargetType={viewContext.targetType || ''} favoriteItems={settings.favoriteItems || []} favoriteAddons={settings.favoriteAddons || []} onToggleFavoriteItem={(id) => toggleFavorite('Item', id)} onToggleFavoriteAddon={(id) => toggleFavorite('Addon', id)} />;
-          case 'offerings': return <OfferingsView onBack={() => setView('home')} onSearchChange={syncSearch} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
+          case 'killers': return <ListView allCharacters={[...killers, ...survivors]} data={visibleKillers} type="Killers" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onShowLore={openCharacterArticle} onShowPower={openCharacterArticle} favoritePerks={settings.favoriteKillers || []} onToggleFavorite={(id) => toggleFavorite('Killer', id)} onViewProfile={openCharacterArticle} settings={settings} />;
+          case 'survivors': return <ListView allCharacters={[...killers, ...survivors]} data={visibleSurvivors} type="Survivors" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onShowLore={openCharacterArticle} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterArticle} settings={settings} />;
+          case 'perks': return <ListView allCharacters={[...killers, ...survivors]} data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={changePerkSearch} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkArticle} onPerkPreview={setPreviewPerk} settings={settings} />;
+          case 'roulette': return <ChaosShuffleView perks={visiblePerks} killers={visibleKillers} survivors={visibleSurvivors} items={items} addons={visibleAddons} offerings={offerings} settings={settings} ownedOnlyGlobal={settings.ownedOnlyGlobal === true} />;
+          case 'realms': return <RealmsView onSearchChange={syncSearch} maps={maps} realms={realms} onViewLayout={setLayoutMap} initialSearch={viewContext.search || ''} />;
+          case 'glossary': return <GlossaryView initialSearch={viewContext.search || ''} />;
+          case 'prestige': return <PrestigeCalculatorView />;
+          case 'gameIcons': return <GameIconsView theme={theme} initialSearch={viewContext.search || ''} />;
+          case 'items': return <ItemsView onSearchChange={syncSearch} items={items} addons={visibleAddons} killers={visibleKillers} settings={settings} initialSearch={viewContext.search || ''} initialMode={viewContext.mode || 'survivor'} initialTargetId={viewContext.targetId || ''} initialTargetType={viewContext.targetType || ''} favoriteItems={settings.favoriteItems || []} favoriteAddons={settings.favoriteAddons || []} onToggleFavoriteItem={(id) => toggleFavorite('Item', id)} onToggleFavoriteAddon={(id) => toggleFavorite('Addon', id)} />;
+          case 'offerings': return <OfferingsView onSearchChange={syncSearch} offerings={offerings} initialSearch={viewContext.search || ''} initialTargetId={viewContext.targetId || ''} favoriteOfferings={settings.favoriteOfferings || []} onToggleFavoriteOffering={(id) => toggleFavorite('Offering', id)} />;
           case 'communityContent':
           case 'quotes':
-            return <CommunityContentView onBack={() => setView('home')} communityContent={communityContent} />;
-          case 'timeline': return <TimelineView onBack={() => setView('home')} setView={setView} killers={killers} survivors={survivors} theme={theme} />;
-          case 'settings': return <SettingsView onBack={() => setView('home')} settings={settings} setSettings={setSettings} backupSummary={websiteBackupSummary} onCopyBackup={copyWebsiteBackup} onDownloadBackup={downloadWebsiteBackup} onRestoreBackup={restoreWebsiteBackup} isMobile={device.isMobile} />;
-          case 'favorites': return <FavoritesView onBack={() => setView('home')} settings={settings} killers={killers} survivors={survivors} perks={perks} items={items} addons={addons} offerings={offerings} toggleFavorite={toggleFavorite} setView={setView} onPerkTap={openPerkArticle} />;
+            return <CommunityContentView communityContent={communityContent} />;
+          case 'timeline': return <TimelineView setView={setView} killers={killers} survivors={survivors} theme={theme} />;
+          case 'settings': return <SettingsView settings={settings} setSettings={setSettings} backupSummary={websiteBackupSummary} onCopyBackup={copyWebsiteBackup} onDownloadBackup={downloadWebsiteBackup} onRestoreBackup={restoreWebsiteBackup} isMobile={device.isMobile} />;
+          case 'favorites': return <FavoritesView settings={settings} killers={killers} survivors={survivors} perks={perks} items={items} addons={addons} offerings={offerings} toggleFavorite={toggleFavorite} setView={setView} onPerkTap={openPerkArticle} />;
           default: return (
             <div className="flex flex-col h-full overflow-y-auto custom-scrollbar">
               <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
                 <h1 className="cx-title">Page not found</h1>
                 <p className="cx-hatnote">This address does not match any page on the wiki.</p>
-                <p><button type="button" className="cx-alink" onClick={() => setView('home')}>Return to the Main page</button>.</p>
+                <p><RouteLink className="cx-alink" to="home">Return to the Main page</RouteLink>.</p>
               </div>
             </div>
           );
         }
       };
       return (
+        <WikiNavContext.Provider value={setView}>
         <div
           data-smoke-ready="true"
           data-smoke-view={currentView}
@@ -11367,15 +11364,15 @@
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-          {!device.isMobile && <WikiHeader currentView={currentView} setView={setView} />}
+          {!device.isMobile && <WikiHeader currentView={currentView} />}
           <SiteFooter currentView={currentView} />
-          {device.isMobile && <WebsiteHeader currentView={currentView} setView={setView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={!KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
+          {device.isMobile && <WebsiteHeader currentView={currentView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={!KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
           <div className="website-workspace relative z-10 flex-1 min-h-0 flex">
-            {!device.isMobile && <Navigation currentView={currentView} setView={setView} theme={theme} isMobile={false} onPerksReset={() => changePerkSearch('')} customNavItems={DEFAULT_SETTINGS.navItems} />}
+            {!device.isMobile && <Navigation currentView={currentView} theme={theme} isMobile={false} onPerksReset={() => changePerkSearch('')} customNavItems={DEFAULT_SETTINGS.navItems} />}
             <main ref={mainRef} className="website-main relative flex-1 min-w-0 overflow-hidden"><div key={route.key} className="view-transition h-full">{renderContent()}</div></main>
           </div>
           {device.isMobile && (
-            <SectionDrawer open={drawerOpen} currentView={currentView} onBrowse={(id) => { setDrawerOpen(false); setView(id); }} onClose={() => setDrawerOpen(false)} />
+            <SectionDrawer open={drawerOpen} currentView={currentView} onClose={() => setDrawerOpen(false)} />
           )}
           <ScrollToTopFAB mainRef={mainRef} currentView={currentView} />
           {device.isMobile && (
@@ -11384,10 +11381,7 @@
               <AppToolbar
                 currentView={currentView}
                 drawerOpen={drawerOpen}
-                onSearch={() => setView('home')}
                 onSections={() => { setDrawerOpen(true); triggerHaptic('Light'); }}
-                onSaved={() => setView('favorites')}
-                onSettings={() => setView('settings')}
               />
             </div>
           )}
@@ -11422,6 +11416,7 @@
             />
           )}
         </div>
+        </WikiNavContext.Provider>
       );
     };
     class ErrorBoundary extends React.Component {
