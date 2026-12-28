@@ -1671,6 +1671,21 @@
 
       return [];
     };
+    /* One entry per map page, looked up by any of that map's IDs. */
+    let mapCatalog = null;
+    const getMapCatalog = () => {
+      if (!mapCatalog) mapCatalog = buildMapCatalog(DATABASE, TIMELINE_DATA.releases);
+      return mapCatalog;
+    };
+    const getMapArticle = (id) => getMapCatalog().byId.get(id) || null;
+    /* Chronicle entries can cover several maps, such as Badham Preschool I to V. */
+    const ReleaseMapLinks = ({ entry }) => {
+      const found = getMapCatalog().articles.filter(article => mapMatchesReleaseEntry(article.map.name, entry.name));
+      if (found.length === 0) return <span className="font-semibold">{entry.name}</span>;
+      return found.map((article, idx) => (
+        <span key={article.id}>{idx > 0 && ', '}<RouteLink className="cx-alink font-semibold" to="map" context={{ id: article.id }}>{found.length === 1 ? entry.name : article.map.name}</RouteLink></span>
+      ));
+    };
     const GAME_ICONS = [
       { id: "healthy", name: "Healthy", category: "health", type: "neutral", icon: "./dbd_images/game_icons/healthy.png", description: "The Survivor is at full health and can take two hits before being downed." },
       { id: "injured", name: "Injured", category: "health", type: "neutral", icon: "./dbd_images/game_icons/injured.png", description: "The Survivor has taken one hit and is bleeding. They make noise and leave blood trails. One more hit will down them." },
@@ -3605,7 +3620,7 @@
           data.perks.forEach(p => allItems.push({ ...p, _category: 'Perk' }));
         }
         builds.forEach(b => allItems.push({ ...b, _category: 'Build' }));
-        maps.forEach(m => allItems.push({ ...m, _category: 'Map' }));
+        maps.filter(m => getMapArticle(m.id)?.id === m.id).forEach(m => allItems.push({ ...m, _category: 'Map' }));
         (challenges || []).forEach(ch => allItems.push({ ...ch, _category: 'Challenge' }));
         // Only list entries the Items & Addons page can open.
         items.filter(isValidEntry).filter(isListedItem).forEach(i => allItems.push({ ...i, _category: 'Item' }));
@@ -3939,8 +3954,8 @@
                     }
                     if (item.category === 'Map') {
                       return row(key, glyph(<Icons.Map width={18} height={18} className="text-white/40" />),
-                        item.name, 'Map',
-                        ['realms', { search: item.name }]);
+                        item.name, `Map${item.realm ? ` • ${item.realm}` : ''}`,
+                        ['map', { id: item.id }]);
                     }
                     if (item.category === 'Challenge') {
                       return row(key, glyph(<Icons.Target width={18} height={18} className="text-white/40" />),
@@ -4590,7 +4605,7 @@
         </div>
       );
     };
-    const RealmsView = ({ maps, realms: dbRealms = [], onViewLayout, initialSearch = '', onSearchChange }) => {
+    const RealmsView = ({ maps, realms: dbRealms = [], initialSearch = '', onSearchChange }) => {
       const [mapSearch, setMapSearch] = useState(initialSearch || '');
       useEffect(() => {
         setMapSearch(initialSearch || '');
@@ -4673,11 +4688,10 @@
                       )}</td>
                       <td>
                         {row.maps.map((mp, idx) => {
-                          const hasLayout = MAP_LAYOUTS[mp.name] && MAP_LAYOUTS[mp.name].length > 0;
                           return (
                             <span key={mp.id}>
                               {idx > 0 && <span className="cx-sep" style={{ color: 'var(--text-faint)' }}> · </span>}
-                              <button type="button" className="cx-alink" onClick={() => onViewLayout && onViewLayout(mp)} title={hasLayout ? 'Open details + layout' : 'Open details'}>{mp.name}</button>
+                              <RouteLink className="cx-alink" to="map" context={{ id: getMapArticle(mp.id)?.id || mp.id }}>{mp.name}</RouteLink>
                             </span>
                           );
                         })}
@@ -7169,7 +7183,7 @@
                                       <p style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--text-faint)', fontWeight: 700, marginBottom: '6px' }}>Maps ({release.maps.length})</p>
                                       {release.maps.map(map => (
                                         <p key={map.name} style={{ margin: '2px 0', color: 'var(--text-soft)' }}>
-                                          <span className="font-semibold text-zinc-100">{map.name}</span>
+                                          <ReleaseMapLinks entry={map} />
                                           {map.realm ? <span style={{ color: 'var(--text-faint)' }}> - {map.realm}</span> : null}
                                         </p>
                                       ))}
@@ -9728,11 +9742,11 @@
       return <div className="cx-compare-bar" role="region" aria-label="Selected perks"><button type="button" onClick={onClick}><Icons.BookOpen width={16} height={16} /><span aria-live="polite">Compare ({count}/4)</span></button><button type="button" onClick={onClear} aria-label="Clear comparison"><Icons.X width={16} height={16} /></button></div>;
     };
     const MapLayoutModal = ({ map, onClose, noteValue = '', onNoteChange }) => {
-      const [currentIndex, setCurrentIndex] = useState(0);
+      const [currentIndex, setCurrentIndex] = useState(map?.layoutIndex || 0);
       const [layoutBroken, setLayoutBroken] = useState(false);
       const [zoom, setZoom] = useState(1);
       const stageRef = useRef(null);
-      useEffect(() => { setCurrentIndex(0); setZoom(1); setLayoutBroken(false); }, [map?.id]);
+      useEffect(() => { setCurrentIndex(map?.layoutIndex || 0); setZoom(1); setLayoutBroken(false); }, [map?.id, map?.layoutIndex]);
       useEffect(() => { setLayoutBroken(false); setZoom(1); stageRef.current?.scrollTo(0, 0); }, [currentIndex]);
       if (!map) return null;
       const layouts = getMapLayoutsForName(map.name);
@@ -10136,7 +10150,7 @@
                   <tbody>
                     {mapRows.map((row) => (
                       <tr key={`${row.entry.name}-${row.entry.realm}`}>
-                        <td><span className="font-semibold">{row.entry.name}</span></td>
+                        <td><ReleaseMapLinks entry={row.entry} /></td>
                         <td>{row.realm ? (
                           <RouteLink className="cx-alink" to="realm" context={{ id: row.realm.id }}>{row.entry.realm}</RouteLink>
                         ) : (
@@ -10164,7 +10178,7 @@
       );
     };
 
-    const RealmArticleView = ({ realm, maps = [], killers = [], survivors = [], releases = [], onViewLayout, noteValue = '', onNoteChange, scrollSection = null }) => {
+    const RealmArticleView = ({ realm, maps = [], killers = [], survivors = [], releases = [], noteValue = '', onNoteChange, scrollSection = null }) => {
       const scrollRef = useRef(null);
       const sectionEls = useRef({});
       const norm = (v) => (v || '').trim().toLowerCase();
@@ -10315,7 +10329,7 @@
                           <button type="button" onClick={() => setPreviewMap(mp)} style={{ display: 'block', width: '100%', maxWidth: '320px', padding: 0, border: 0, background: 'none', cursor: 'zoom-in' }} aria-label={`Preview ${mp.name}`}>
                             <img src={`./${mp.image}`} alt={mp.name} loading="lazy" style={{ display: 'block', width: '100%' }} />
                           </button>
-                          <button type="button" className="cx-alink font-semibold" style={{ marginTop: '6px' }} onClick={() => onViewLayout && onViewLayout(mp)}>{mp.name}</button>
+                          <RouteLink className="cx-alink font-semibold" style={{ display: 'inline-block', marginTop: '6px' }} to="map" context={{ id: getMapArticle(mp.id)?.id || mp.id }}>{mp.name}</RouteLink>
                         </td>
                         <td style={{ color: 'var(--text-soft)' }}>{mp.description || '-'}</td>
                       </tr>
@@ -10375,6 +10389,155 @@
               ))}
             </div>
             {previewMap && <ImageLightbox src={`./${previewMap.image}`} alt={previewMap.name} onClose={() => setPreviewMap(null)} />}
+          </div>
+        </div>
+      );
+    };
+
+    const MapArticleView = ({ article, killers = [], survivors = [], onOpenLayout, noteValue = '', onNoteChange, scrollSection = null }) => {
+      const { map, realm, releases, siblings } = article;
+      const scrollRef = useRef(null);
+      const sectionEls = useRef({});
+      const [previewOpen, setPreviewOpen] = useState(false);
+      const layouts = getMapLayoutsForName(map.name);
+      const paragraphs = String(map.description || '').split(/\n+/).map(text => text.trim()).filter(Boolean);
+      const isCallout = layouts.some(layout => layout.path.startsWith('map_layouts_hens/'));
+      const characters = useMemo(() => releases.flatMap(({ release }) => [
+        ...(release.killers || []).map(entry => ({ entry, role: 'Killer', full: killers.find(c => c.name === entry.name) || null })),
+        ...(release.survivors || []).map(entry => ({ entry, role: 'Survivor', full: survivors.find(c => c.name === entry.name) || null })),
+      ]), [releases, killers, survivors]);
+      const tocEntries = [
+        { id: 'layouts', label: layouts.length > 1 ? 'Layouts' : 'Layout' },
+        ...(paragraphs.length > 0 ? [{ id: 'overview', label: 'Overview' }] : []),
+        ...(siblings.length > 0 ? [{ id: 'related', label: `Other maps in ${realm.name}` }] : []),
+        ...(characters.length > 0 ? [{ id: 'characters', label: 'Introduced alongside' }] : []),
+        { id: 'notes', label: 'Notes' },
+      ];
+      const scrollToSection = (id, delay = 60) => {
+        try { window.dispatchEvent(new CustomEvent('cx-expand-section', { detail: id })); } catch (e) {}
+        return window.setTimeout(() => sectionEls.current[id]?.scrollIntoView({ behavior: 'smooth', block: 'start' }), delay);
+      };
+      const setSectionRef = (id) => (node) => {
+        if (node) sectionEls.current[id] = node;
+        else delete sectionEls.current[id];
+      };
+      useEffect(() => {
+        if (!scrollSection) return undefined;
+        const timer = scrollToSection(scrollSection, 300);
+        return () => window.clearTimeout(timer);
+      }, [scrollSection, article.id]);
+      const releaseLinks = releases.map(({ release }, idx) => (
+        <span key={release.id}>{idx > 0 && ', '}<RouteLink className="cx-alink" to="release" context={{ id: release.id }}>{release.name}</RouteLink></span>
+      ));
+      const releasedAs = releases.map(item => item.releasedAs).find(Boolean);
+      return (
+        <div className="flex flex-col h-full overflow-y-auto custom-scrollbar" ref={scrollRef}>
+          <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full" data-smoke-profile={article.id}>
+            <ViewCrumbs
+              trail={[{ label: 'Main page', to: 'home' }, { label: 'Realms', to: 'realms' }, { label: realm.name, to: 'realm', context: { id: realm.id } }]}
+              current={map.name}
+            />
+            <h1 className="cx-title">{map.name}</h1>
+            <p className="cx-hatnote">For the realm this map belongs to, see <RouteLink className="cx-alink" to="realm" context={{ id: realm.id }}>{realm.name}</RouteLink>.</p>
+            <div className="cx-leadgrid">
+              <div className="cx-leadmain">
+                <p><b>{map.name}</b> is a map in <i>Dead by Daylight</i>, set in {/^the /i.test(realm.name) ? '' : 'the '}<RouteLink className="cx-alink" to="realm" context={{ id: realm.id }}>{realm.name}</RouteLink>{/^the /i.test(realm.name) ? '' : ' realm'}.{releases.length > 0 ? <span> {releases[0].release.type === 'base' ? <span>It is part of the base game, released on {releases[0].release.displayDate}</span> : <span>{releasedAs ? `It belongs to ${releasedAs}, which` : 'It'} arrived with {releaseLinks} on {releases[0].release.displayDate}</span>}.</span> : null}</p>
+                <nav className="cx-toc" aria-label="Contents">
+                  <p className="cx-toc-title">Contents</p>
+                  <ol>
+                    {tocEntries.map((entry) => (
+                      <li key={entry.id}>
+                        <button type="button" className="cx-alink" onClick={() => scrollToSection(entry.id)}>{entry.label}</button>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              </div>
+              <aside className="cx-infobox" aria-label={`${map.name} infobox`}>
+                <p className="cx-ib-title">{map.name}</p>
+                <p className="cx-ib-sub">Map</p>
+                <div className="cx-ib-media">
+                  <button type="button" className="cx-map-photo" onClick={() => setPreviewOpen(true)} aria-label={`Enlarge the picture of ${map.name}`}>
+                    <img src={`./${map.image}`} alt={map.name} />
+                  </button>
+                </div>
+                <table>
+                  <tbody>
+                    <tr><th>Realm</th><td><RouteLink className="cx-alink" to="realm" context={{ id: realm.id }}>{realm.name}</RouteLink></td></tr>
+                    {releases.length > 0 && <tr><th>Release</th><td>{releaseLinks}</td></tr>}
+                    {releases.length > 0 && <tr><th>Released</th><td>{releases[0].release.displayDate}</td></tr>}
+                    {layouts.length > 1 && <tr><th>Layouts</th><td>{layouts.length}</td></tr>}
+                  </tbody>
+                </table>
+              </aside>
+            </div>
+            <CxSection id="layouts" view="map" setRef={setSectionRef} title={layouts.length > 1 ? 'Layouts' : 'Layout'}>
+              {layouts.length === 0 ? <p>No layout drawing is available for this map yet.</p> : (
+                <>
+                  <p>{isCallout ? 'Numbers are clock positions for callouts. M marks the main building and S marks the shack. ' : ''}Select a drawing to zoom in.</p>
+                  <div className="cx-map-layouts">
+                    {layouts.map((layout, index) => (
+                      <figure key={layout.path}>
+                        <button type="button" className="cx-map-photo" onClick={() => onOpenLayout({ ...map, layoutIndex: index })} aria-label={`Zoom in on ${map.name}${layout.label ? `, ${layout.label}` : ''}`}>
+                          <img src={`./dbd_images/${layout.path}`} alt={`${map.name} map layout${layout.label ? `, ${layout.label}` : ''}`} loading="lazy" />
+                        </button>
+                        {layout.label ? <figcaption>{layout.label}</figcaption> : null}
+                      </figure>
+                    ))}
+                  </div>
+                </>
+              )}
+            </CxSection>
+            {paragraphs.length > 0 && (
+              <CxSection id="overview" view="map" setRef={setSectionRef} title="Overview">
+                {paragraphs.map((text, idx) => <p key={idx}>{text}</p>)}
+              </CxSection>
+            )}
+            {siblings.length > 0 && (
+              <CxSection id="related" view="map" setRef={setSectionRef} title={`Other maps in ${realm.name}`}>
+                <div className="cx-map-related">
+                  {siblings.map(other => (
+                    <RouteLink key={other.id} to="map" context={{ id: other.id }}>
+                      <img src={`./${other.map.image}`} alt="" loading="lazy" />
+                      <span className="cx-alink">{other.map.name}</span>
+                    </RouteLink>
+                  ))}
+                </div>
+              </CxSection>
+            )}
+            {characters.length > 0 && (
+              <CxSection id="characters" view="map" setRef={setSectionRef} title="Introduced alongside">
+                <table className="cx-wikitable">
+                  <thead><tr><th>Character</th><th>Role</th></tr></thead>
+                  <tbody>
+                    {characters.map((row) => (
+                      <tr key={`${row.role}-${row.entry.name}`}>
+                        <td>{row.full ? (
+                          <RouteLink className="cx-alink font-semibold" to={resolveCharacterView(row.full)} context={{ id: row.full.id }}>{row.entry.name}</RouteLink>
+                        ) : (
+                          <span className="font-semibold">{row.entry.name}</span>
+                        )}</td>
+                        <td style={{ color: 'var(--text-soft)' }}>{row.role}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </CxSection>
+            )}
+            <CxSection id="notes" view="map" setRef={setSectionRef} title="Notes">
+              <NotesEditor
+                title="Map Notes"
+                value={noteValue}
+                onChange={onNoteChange}
+                placeholder="Loops, spawns, tiles and callouts for this map..."
+              />
+            </CxSection>
+            <div className="cx-cats">
+              <span>Categories:</span>
+              <RouteLink className="cx-alink" to="realms">Realms</RouteLink>
+              <span><span className="cx-sep"> · </span><RouteLink className="cx-alink" to="realm" context={{ id: realm.id }}>{realm.name}</RouteLink></span>
+            </div>
+            {previewOpen && <ImageLightbox src={`./${map.image}`} alt={map.name} onClose={() => setPreviewOpen(false)} />}
           </div>
         </div>
       );
@@ -10834,7 +10997,8 @@
           let canonical = siteBase + '/';
           if (currentView && currentView !== 'home') {
             canonical = siteBase + '/?view=' + encodeURIComponent(currentView);
-            if (id) canonical += '&id=' + encodeURIComponent(id);
+            const pageId = currentView === 'map' ? getMapArticle(id)?.id || id : id;
+            if (pageId) canonical += '&id=' + encodeURIComponent(pageId);
           }
           /* index.html serves every address, so it must not name a canonical
              itself: Google advises against changing one from a script. */
@@ -11142,6 +11306,12 @@
           return next;
         });
       };
+      /* A map page covers every ID its map has, so older notes stay visible. */
+      const getMapNote = (id) => (getMapArticle(id)?.ids || [id]).map(mapId => getEntityNote('map', mapId)).find(Boolean) || '';
+      const setMapNote = (id, value) => {
+        const article = getMapArticle(id);
+        (article?.ids || [id]).forEach(mapId => setEntityNote('map', mapId, mapId === (article?.id || id) ? value : ''));
+      };
       const markBuildUsed = (id) => setBuilds(prev => prev.map(b => b.id === id ? { ...b, lastUsedAt: new Date().toISOString() } : b));
       const quickAddMatch = (entry) => {
         const now = new Date().toISOString();
@@ -11309,7 +11479,20 @@
                 </div>
               </div>
             );
-            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} onViewLayout={setLayoutMap} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={scrollSection} />;
+            return <RealmArticleView realm={realm} maps={maps} killers={killers} survivors={survivors} perks={perks} releases={TIMELINE_DATA.releases} noteValue={getEntityNote('realm', realm.id)} onNoteChange={(value) => setEntityNote('realm', realm.id, value)} scrollSection={scrollSection} />;
+          }
+          case 'map': {
+            const article = getMapArticle(viewContext.id);
+            if (!article) return (
+              <div className="flex flex-col h-full overflow-y-auto custom-scrollbar">
+                <div className="cx-article w-full max-w-[1280px] mx-auto min-h-full">
+                  <h1 className="cx-title">Unknown article</h1>
+                  <p className="cx-hatnote">The requested map could not be found.</p>
+                  <p><RouteLink className="cx-alink" to="realms">See all realms and maps</RouteLink>.</p>
+                </div>
+              </div>
+            );
+            return <MapArticleView article={article} killers={killers} survivors={survivors} onOpenLayout={setLayoutMap} noteValue={getMapNote(article.id)} onNoteChange={(value) => setMapNote(article.id, value)} scrollSection={scrollSection} />;
           }
           case 'release': {
             const release = (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) || null;
@@ -11341,7 +11524,7 @@
           case 'survivors': return <ListView allCharacters={[...killers, ...survivors]} data={visibleSurvivors} type="Survivors" onSearchChange={syncSearch} activeFilter="All" setActiveFilter={() => { }} allPerks={perks} onPerkSelect={changePerkSearch} initialSearch={viewContext.search || ''} buildsByOwner={buildsByOwner} onCreateBuildSeed={setBuildSeed} onShowLore={openCharacterArticle} favoritePerks={settings.favoriteSurvivors || []} onToggleFavorite={(id) => toggleFavorite('Survivor', id)} onViewProfile={openCharacterArticle} settings={settings} />;
           case 'perks': return <ListView allCharacters={[...killers, ...survivors]} data={visiblePerks} type="Perks" filterOptions={['All', 'Survivor', 'Killer', 'Favorites', 'Exhaustion', 'Hex', 'Boon', 'Scourge', 'Obsession', 'Aura', 'Stealth', 'Gen', 'Healing']} activeFilter={perkFilter} setActiveFilter={setPerkFilter} initialSearch={perkSearch} onSearchChange={changePerkSearch} comparePerks={comparePerks} onPerkLongPress={togglePerkCompare} favoritePerks={settings.favoritePerks || []} onToggleFavorite={toggleFavoritePerk} onPerkTap={openPerkArticle} onPerkPreview={setPreviewPerk} settings={settings} />;
           case 'roulette': return <ChaosShuffleView perks={visiblePerks} killers={visibleKillers} survivors={visibleSurvivors} items={items} addons={visibleAddons} offerings={offerings} settings={settings} ownedOnlyGlobal={settings.ownedOnlyGlobal === true} />;
-          case 'realms': return <RealmsView onSearchChange={syncSearch} maps={maps} realms={realms} onViewLayout={setLayoutMap} initialSearch={viewContext.search || ''} />;
+          case 'realms': return <RealmsView onSearchChange={syncSearch} maps={maps} realms={realms} initialSearch={viewContext.search || ''} />;
           case 'glossary': return <GlossaryView initialSearch={viewContext.search || ''} />;
           case 'prestige': return <PrestigeCalculatorView />;
           case 'gameIcons': return <GameIconsView theme={theme} initialSearch={viewContext.search || ''} />;
@@ -11375,7 +11558,7 @@
         >
           {!device.isMobile && <WikiHeader currentView={currentView} />}
           <SiteFooter currentView={currentView} />
-          {device.isMobile && <WebsiteHeader currentView={currentView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={!KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
+          {device.isMobile && <WebsiteHeader currentView={currentView} onOpenDrawer={() => setDrawerOpen(true)} titleOverride={!KNOWN_VIEWS.has(currentView) ? 'Page not found' : (currentView === 'killer' || currentView === 'survivor') && viewContext.id && allCharactersById.get(viewContext.id) ? allCharactersById.get(viewContext.id).name : (currentView === 'map' && getMapArticle(viewContext.id) ? getMapArticle(viewContext.id).map.name : currentView === 'realm' && viewContext.id && (realms || []).find(r => r.id === viewContext.id) ? (realms || []).find(r => r.id === viewContext.id).name : (currentView === 'release' && viewContext.id && (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id) ? (TIMELINE_DATA.releases || []).find(r => r.id === viewContext.id).name : (currentView === 'perk' && viewContext.id && (perks || []).find(x => x.id === viewContext.id) ? (perks || []).find(x => x.id === viewContext.id).name : null)))} />}
           <div className="website-workspace relative z-10 flex-1 min-h-0 flex">
             {!device.isMobile && <Navigation currentView={currentView} theme={theme} isMobile={false} onPerksReset={() => changePerkSearch('')} customNavItems={DEFAULT_SETTINGS.navItems} />}
             <main ref={mainRef} className="website-main relative flex-1 min-w-0 overflow-hidden"><div key={route.key} className="view-transition h-full">{renderContent()}</div></main>
@@ -11410,8 +11593,8 @@
             <MapLayoutModal
               map={layoutMap}
               onClose={() => setLayoutMap(null)}
-              noteValue={getEntityNote('map', layoutMap?.id)}
-              onNoteChange={(value) => setEntityNote('map', layoutMap?.id, value)}
+              noteValue={getMapNote(layoutMap.id)}
+              onNoteChange={(value) => setMapNote(layoutMap.id, value)}
             />
           )}
           {/* Bottom Sheet for perk details */}

@@ -211,6 +211,7 @@ def main():
     cosmetics = load_json(COSMETICS_PATH)
     timeline = load_json(TIMELINE_PATH)
     realm = database["realms"][0]
+    realm_map = next(entry for entry in database["maps"] if entry["id"] == realm["maps"][0])
     release = timeline["releases"][0]
     perk = database["perks"][0]
     killer = database["killers"][0]
@@ -278,6 +279,15 @@ def main():
                 state["smokeView"] == "realm" or (_ for _ in ()).throw(RuntimeError(f"realm-profile: expected realm, found {state['smokeView']}")),
                 state["smokeProfile"] == realm["id"] or (_ for _ in ()).throw(RuntimeError("realm-profile: article did not render")),
                 realm["name"] in state["text"] or (_ for _ in ()).throw(RuntimeError("realm-profile: missing title")),
+            ),
+        },
+        {
+            "label": "map-profile",
+            "params": {"view": "map", "id": realm["maps"][0]},
+            "check": lambda state: (
+                state["smokeView"] == "map" or (_ for _ in ()).throw(RuntimeError(f"map-profile: expected map, found {state['smokeView']}")),
+                state["smokeProfile"] == realm["maps"][0] or (_ for _ in ()).throw(RuntimeError("map-profile: article did not render")),
+                realm_map["name"] in state["text"] or (_ for _ in ()).throw(RuntimeError("map-profile: missing title")),
             ),
         },
         {
