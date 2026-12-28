@@ -273,6 +273,17 @@ async function getImageInfo(fileTitle) {
   };
 }
 
+// Reads the first bytes, because a wiki file can have an image name and hold
+// something else: one "portrait" was a sound file.
+function isImageFile(filePath) {
+  const head = Buffer.alloc(12);
+  const handle = fs.openSync(filePath, 'r');
+  try { fs.readSync(handle, head, 0, 12, 0); } finally { fs.closeSync(handle); }
+  return head.subarray(0, 4).toString('latin1') === '\x89PNG'
+    || (head.subarray(0, 4).toString('latin1') === 'RIFF' && head.subarray(8, 12).toString('latin1') === 'WEBP')
+    || (head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff);
+}
+
 async function downloadToFile(url, filePath) {
   ensureDir(path.dirname(filePath));
   const buffer = await request(url, 'buffer');
@@ -339,6 +350,7 @@ module.exports = {
   scoreFullSetImageTitle,
   getImageInfo,
   downloadToFile,
+  isImageFile,
   buildCharacterLookup,
   buildAliases
 };

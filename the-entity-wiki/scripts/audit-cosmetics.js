@@ -7,7 +7,8 @@ const {
   CONTENT_PATH,
   DATABASE_PATH,
   AUDIT_PATH,
-  readJson
+  readJson,
+  isImageFile
 } = require('./cosmetics-shared');
 const { dedupeCosmetics } = require('./dedupe-cosmetics');
 
@@ -58,6 +59,7 @@ function main() {
         if (!fs.existsSync(imagePath)) {
           fail(`missing local image for ready cosmetic ${entry.id}: ${path.relative(path.resolve(__dirname, '..'), imagePath)}`);
         }
+        if (!isImageFile(imagePath)) fail(`not an image file, for cosmetic ${entry.id}: ${path.relative(path.resolve(__dirname, '..'), imagePath)}`);
       } else {
         blockedCount += 1;
         blockedEntries.push({

@@ -362,9 +362,14 @@ function generateTimelineModule(timeline) {
   ].join('\n');
 }
 
+// One entry per line: indenting several thousand entries adds megabytes.
 function generateCosmeticsModule(catalog) {
+  const { characterSwaps, fullSets, ...rest } = catalog;
+  const lines = (entries) => `[\n${entries.map((entry) => JSON.stringify(entry)).join(',\n')}\n]`;
   return [
-    `var COSMETICS_CATALOG = ${toJson(catalog)};`,
+    `var COSMETICS_CATALOG = ${JSON.stringify(rest).slice(0, -1)},`,
+    `"characterSwaps": ${lines(characterSwaps)},`,
+    `"fullSets": ${lines(fullSets)}};`,
     '',
     "if (typeof module !== 'undefined' && module.exports) {",
     '  module.exports = COSMETICS_CATALOG;',
