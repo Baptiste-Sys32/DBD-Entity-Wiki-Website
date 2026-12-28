@@ -9,6 +9,8 @@
       }
       return words.map(w => w[0]).join('').toUpperCase();
     };
+    // Items the Items & Addons page lists
+    const isListedItem = (item) => item.bloodweb === true && item.role === 'survivor';
     // Lowercase, straight quotes and no accents, so typed text meets catalog text.
     const normalizeSearchText = (text) => String(text || '').toLowerCase()
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2018\u2019]/g, "'");
@@ -2190,8 +2192,8 @@
           survivors: DATABASE.survivors.length,
           perks: DATABASE.perks.length,
           addons: DATABASE.addons.length,
-          items: DATABASE.items.length,
-          offerings: DATABASE.offerings.length,
+          items: DATABASE.items.filter(isListedItem).length,
+          offerings: DATABASE.offerings.filter(offering => !offering.retired).length,
           realms: DATABASE.realms.length,
           maps: DATABASE.maps.length,
           cosmetics: LAZY_DATA.counts.cosmetics,
@@ -2930,7 +2932,6 @@
         </div>
       );
     };
-    const isListedItem = (item) => item.bloodweb === true && item.role === 'survivor';
     const HomeView = ({ setView, initialSearch = '', onSearchChange, data, theme, builds = [], maps = [], challenges = [], setBuildSeed, perks = [], setBuilds, items = [], addons = [], offerings = [], cosmeticsCatalog = { characterSwaps: [], fullSets: [] }, cosmeticsSource, onNeedCosmetics, allCharacters = [], settings = {} }) => {
       const { killers = [], survivors = [] } = data || {};
       const [searchTerm, setSearchTerm] = useState(initialSearch);
