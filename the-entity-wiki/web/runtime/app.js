@@ -10620,7 +10620,7 @@ var CosmeticCard = _ref43 => {
     style: {
       color: 'var(--text-faint)'
     }
-  }, entry.rarity ? "".concat(entry.rarity, " \xB7 ") : '', collectionLabel, !isCharacterSwap && boundSlotsLabel && pieceLabel === 'Outfit' ? " \xB7 Binds: ".concat(boundSlotsLabel) : ''), focused && React.createElement("p", {
+  }, entry.rarity && entry.rarity !== collectionLabel ? "".concat(entry.rarity, " \xB7 ") : '', collectionLabel, !isCharacterSwap && boundSlotsLabel && pieceLabel === 'Outfit' ? " \xB7 Binds: ".concat(boundSlotsLabel) : ''), focused && React.createElement("p", {
     className: "text-[10px] uppercase tracking-[0.18em] font-bold",
     style: {
       color: 'var(--link)'
@@ -14582,9 +14582,17 @@ var CharacterArticleView = _ref70 => {
   }, [scrollSection, character.id]);
   useEffect(() => {
     if (!focusedCosmeticId || cosmeticsEntries.length === 0 || !cosmeticsSectionRef.current) return undefined;
+    try {
+      window.dispatchEvent(new CustomEvent('cx-expand-section', {
+        detail: 'cosmetics'
+      }));
+    } catch (e) {}
     var timer = window.setTimeout(() => {
-      var _cosmeticsSectionRef$;
-      (_cosmeticsSectionRef$ = cosmeticsSectionRef.current) === null || _cosmeticsSectionRef$ === void 0 || _cosmeticsSectionRef$.scrollIntoView({
+      var section = cosmeticsSectionRef.current;
+      var card = section === null || section === void 0 ? void 0 : section.querySelector('[data-smoke-target="true"]');
+      if (card) card.scrollIntoView({
+        block: 'center'
+      });else section === null || section === void 0 || section.scrollIntoView({
         behavior: 'smooth',
         block: 'nearest'
       });

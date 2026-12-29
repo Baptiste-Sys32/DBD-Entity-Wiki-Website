@@ -8026,7 +8026,7 @@
             <p className="text-sm font-semibold text-zinc-100 leading-tight">{entry.name}</p>
             <p className="text-xs" style={{ color: 'var(--dim)' }}>{entry.baseCharacterName}</p>
             <p className="text-[11px]" style={{ color: 'var(--text-faint)' }}>
-              {entry.rarity ? `${entry.rarity} · ` : ''}{collectionLabel}
+              {entry.rarity && entry.rarity !== collectionLabel ? `${entry.rarity} · ` : ''}{collectionLabel}
               {!isCharacterSwap && boundSlotsLabel && pieceLabel === 'Outfit' ? ` · Binds: ${boundSlotsLabel}` : ''}
             </p>
             {focused && (
@@ -10737,8 +10737,13 @@
       }, [scrollSection, character.id]);
       useEffect(() => {
         if (!focusedCosmeticId || cosmeticsEntries.length === 0 || !cosmeticsSectionRef.current) return undefined;
+        try { window.dispatchEvent(new CustomEvent('cx-expand-section', { detail: 'cosmetics' })); } catch (e) {}
         const timer = window.setTimeout(() => {
-          cosmeticsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          const section = cosmeticsSectionRef.current;
+          const card = section?.querySelector('[data-smoke-target="true"]');
+          /* The card can be thousands of pixels down, so jump to it instead of gliding. */
+          if (card) card.scrollIntoView({ block: 'center' });
+          else section?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }, 140);
         return () => window.clearTimeout(timer);
       }, [focusedCosmeticId, character.id, cosmeticsEntries]);
